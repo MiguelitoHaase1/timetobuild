@@ -6,6 +6,25 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  ::selection {
+    background: rgba(217, 119, 87, 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D97757;
+    outline-offset: 3px;
+  }
+
   body {
     @apply bg-cream font-sans text-text-primary;
   }
@@ -28,13 +47,26 @@
 }
 
 @layer components {
+  /* Display sizes: larger than the 36/24px base so headings carry the page */
+  .display-heading {
+    @apply font-serif font-semibold tracking-tight text-text-primary;
+    font-size: clamp(3.25rem, 9vw, 6.5rem);
+    line-height: 1.02;
+  }
+
+  .section-heading {
+    @apply font-serif font-semibold tracking-tight;
+    font-size: clamp(2.125rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+  }
+
   .btn-primary {
-    @apply bg-coral text-white px-6 py-3 rounded-button font-medium transition-all duration-hover;
+    @apply inline-block bg-coral text-white px-6 py-3 rounded-button font-medium transition-all duration-hover;
     @apply hover:shadow-lg hover:-translate-y-0.5;
   }
 
   .btn-secondary {
-    @apply bg-white text-text-primary border-2 border-border-medium px-6 py-3 rounded-button font-medium transition-all duration-hover;
+    @apply inline-block bg-white text-text-primary border border-border-medium px-6 py-3 rounded-button font-medium transition-all duration-hover;
     @apply hover:border-coral hover:-translate-y-0.5;
   }
 

@@ -1,4 +1,5 @@
-import { Opening, Hero, Shift, Approach, Examples, Contact } from './components/sections'
+import { Opening, Hero, LovableEnterprise, Shift, Approach, Examples, Contact } from './components/sections'
+import { SiteHeader } from './components/ui/SiteHeader'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 
@@ -15,7 +16,8 @@ function App() {
   const heroY = useTransform(scrollYProgress, [0, 0.8], [80, 0])
 
   return (
-    <div className="min-h-screen">
+    <div id="top" className="min-h-screen">
+      <SiteHeader />
       <Opening />
       {/* Hero section slides up with breathing room below video */}
       <motion.div
@@ -27,6 +29,7 @@ function App() {
       >
         <Hero />
       </motion.div>
+      <LovableEnterprise />
       <Approach />
       <Examples />
       <Shift />

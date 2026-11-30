@@ -1,8 +1,13 @@
 export const hero = {
+  eyebrow: "AI enablement, done by people who build",
   heading: "How is your AI?",
   paragraphs: [
-    "Your company probably has a high-level AI mission statement, access to Co-pilot, and initiated some big monolithic AI platform bet.",
-    "However, to succeed with AI you need to think different. The whole organization needs to think different. AI enablement of your workforce is not an IT project.",
+    "Your company probably has an AI mission statement. It has Copilot. It has made one big platform bet.",
+    "That is not enough. To win with AI, your whole organization has to think differently.",
   ],
-  callout: "'Time To Build' is a consultancy that onboards your organization to the world's best AI tools to ensure a succesful transformation of your workforce to be 'AI empowered'.",
+  punchline: "AI enablement of your workforce is not an IT project.",
+  callout: "Time To Build is a consultancy. It onboards your organization to the world's best AI tools, so your people become AI empowered.",
+  primaryCta: "Talk to Michael",
+  secondaryCta: "See Lovable at the enterprise",
+  toolsLabel: "The tools your people will build with",
 } as const;

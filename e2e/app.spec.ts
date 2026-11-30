@@ -1,29 +1,28 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Homepage', () => {
-  test('should display the main heading', async ({ page }) => {
+  test('shows the hero message', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { name: 'Time to Build' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'How is your AI?' })).toBeAttached()
+    await expect(page.getByText('AI enablement of your workforce is not an IT project.')).toBeAttached()
   })
 
-  test('should display the coming soon panel', async ({ page }) => {
+  test('renders the official Lovable logo in the Lovable section', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { name: 'Coming Soon' })).toBeVisible()
+    const section = page.locator('#lovable')
+    await section.scrollIntoViewIfNeeded()
+    await expect(section.getByRole('heading', { name: 'Lovable at the enterprise' })).toBeVisible()
+
+    const logo = section.locator('img[src="/logos/lovable-logo.svg"]')
+    await expect(logo).toBeVisible()
+    expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   })
 
-  test('should increment counter when button is clicked', async ({ page }) => {
+  test('says Time To Build is independent of Lovable', async ({ page }) => {
     await page.goto('/')
 
-    const button = page.getByRole('button', { name: /Learn More/i })
-
-    await expect(button).toHaveText('Learn More (0)')
-
-    await button.click()
-    await expect(button).toHaveText('Learn More (1)')
-
-    await button.click()
-    await expect(button).toHaveText('Learn More (2)')
+    await expect(page.getByText(/independent consultancy\. We are not Lovable/)).toBeAttached()
   })
 })

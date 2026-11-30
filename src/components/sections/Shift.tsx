@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Button } from '../ui/Button'
+import { Eyebrow } from '../ui/Eyebrow'
+import { Reveal } from '../ui/Reveal'
 import { ExamplesCarouselModal } from '../ui/ExamplesCarouselModal'
 import { shift } from '@/content'
 import { useSectionTracking, useAnalytics } from '@/hooks'
@@ -51,78 +53,83 @@ export function Shift() {
 
   return (
     <>
-      <section ref={sectionRef} className="relative py-20 px-6 overflow-hidden">
+      <section ref={sectionRef} id="why" className="relative scroll-mt-16 overflow-hidden px-6 py-24 md:py-32">
         {/* Background image with overlay */}
         <div className="absolute inset-0 z-0">
           <img
             src="/superman-after.png"
             alt="Empowered employee celebrating"
-            className="w-full h-full object-cover object-[75%_center] md:object-[center_40%]"
+            className="h-full w-full object-cover object-[75%_center] md:object-[center_40%]"
           />
-          {/* Dark overlay for text readability */}
-          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/80" />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <SectionHeading level={2} centered className="mb-12 text-white">
-            {shift.heading}
-          </SectionHeading>
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <Reveal className="text-center">
+            <Eyebrow className="mb-4">{shift.eyebrow}</Eyebrow>
+            <SectionHeading level={2} centered className="section-heading mb-10 text-white">
+              {shift.heading}
+            </SectionHeading>
+          </Reveal>
 
-          {/* Introduction paragraphs - white text */}
-          <div className="space-y-6 text-xl text-white leading-relaxed mb-12">
-            {shift.introduction.map((paragraph, index) => (
-              <p key={index} className="text-center max-w-3xl mx-auto drop-shadow-lg">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <Reveal delay={0.1}>
+            <div className="mx-auto mb-12 max-w-3xl space-y-6 text-center">
+              {shift.introduction.map((paragraph, index) => (
+                <p
+                  key={paragraph}
+                  className={
+                    index === 0
+                      ? 'font-serif text-2xl leading-snug text-white md:text-[28px]'
+                      : 'text-lg leading-relaxed text-white/85 md:text-xl'
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Reveal>
 
           {/* Featured quotes carousel */}
-          <div className="mb-12 max-w-2xl mx-auto">
-            <div className="bg-white/95 backdrop-blur-sm border-l-4 border-coral rounded-lg p-5">
-              <blockquote className="text-sm md:text-base text-text-primary leading-relaxed mb-3 italic">
+          <Reveal delay={0.15}>
+            <figure className="mx-auto mb-12 max-w-2xl rounded-panel border border-white/15 bg-white/95 p-6 backdrop-blur-sm md:p-8">
+              <blockquote className="mb-5 font-serif text-[17px] leading-relaxed text-text-primary md:text-lg">
                 "{currentQuote.quote}"
               </blockquote>
-              <div className="flex items-center justify-between">
+              <figcaption className="flex items-center justify-between gap-4">
                 <div className="flex flex-col gap-0.5">
-                  <div className="text-sm font-semibold text-text-primary">{currentQuote.author}</div>
-                  <div className="text-xs text-text-muted">{currentQuote.role} • {currentQuote.source}</div>
+                  <span className="text-sm font-semibold text-text-primary">{currentQuote.author}</span>
+                  <span className="text-xs text-text-muted">
+                    {currentQuote.role} • {currentQuote.source}
+                  </span>
                 </div>
-                {/* Carousel controls */}
-                <div className="flex items-center gap-3">
+                <div className="flex flex-shrink-0 items-center gap-2">
                   <button
                     onClick={prevQuote}
-                    className="text-coral hover:text-coral/80 transition-colors text-lg font-bold"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-border-light text-coral transition-colors hover:border-coral"
                     aria-label="Previous quote"
                   >
                     ←
                   </button>
-                  <span className="text-xs text-text-muted">
+                  <span className="text-xs tabular-nums text-text-muted">
                     {currentQuoteIndex + 1}/{featuredQuotes.length}
                   </span>
                   <button
                     onClick={nextQuote}
-                    className="text-coral hover:text-coral/80 transition-colors text-lg font-bold"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-border-light text-coral transition-colors hover:border-coral"
                     aria-label="Next quote"
                   >
                     →
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
+              </figcaption>
+            </figure>
 
-          {/* Button */}
-          <div className="flex justify-center">
-            <Button
-              onClick={handleOpenCarousel}
-              variant="primary"
-              className="shadow-2xl text-base px-8 py-4"
-            >
-              Examples of what AI empowered employees build
-            </Button>
-          </div>
+            <div className="flex justify-center">
+              <Button onClick={handleOpenCarousel} variant="primary" className="px-8 py-4 text-base shadow-2xl">
+                {shift.examplesCta}
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
 

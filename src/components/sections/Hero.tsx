@@ -1,31 +1,66 @@
 import { SectionHeading } from '../ui/SectionHeading'
-import { ContactCTA } from '../ui/ContactCTA'
-import { hero } from '@/content'
-import { useSectionTracking } from '@/hooks'
+import { Eyebrow } from '../ui/Eyebrow'
+import { Reveal } from '../ui/Reveal'
+import { ToolLogos } from '../ui/ToolLogos'
+import { contact, hero } from '@/content'
+import { useAnalytics, useSectionTracking } from '@/hooks'
 
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
+  const { trackEvent, EVENTS } = useAnalytics()
 
   return (
-    <section ref={sectionRef} className="bg-cream min-h-screen flex items-center justify-center px-6 py-12">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-16">
-          <SectionHeading level={1} centered className="mb-8">
+    <section
+      ref={sectionRef}
+      id="hero"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-6 py-24"
+    >
+      {/* Soft coral glow behind the headline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[820px] max-w-none -translate-x-1/2 rounded-full bg-coral/10 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-4xl text-center">
+        <Reveal>
+          <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
+          <SectionHeading level={1} centered className="display-heading mb-10">
             {hero.heading}
           </SectionHeading>
+        </Reveal>
 
-          <div className="max-w-3xl mx-auto space-y-4 text-xl text-text-primary mb-12">
-            {hero.paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
+        <Reveal delay={0.1}>
+          <div className="mx-auto max-w-2xl space-y-4 text-xl leading-relaxed text-text-secondary md:text-[22px]">
+            {hero.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-inherit">
+                {paragraph}
+              </p>
             ))}
           </div>
 
-          <p className="text-body text-text-secondary max-w-3xl mx-auto mb-12">
-            {hero.callout}
+          <p className="mx-auto mt-8 max-w-3xl font-serif text-2xl font-semibold leading-snug text-text-primary md:text-[32px]">
+            {hero.punchline}
           </p>
 
-          <ContactCTA />
-        </div>
+          <p className="mx-auto mt-8 max-w-2xl text-body leading-relaxed text-text-secondary">{hero.callout}</p>
+        </Reveal>
+
+        <Reveal delay={0.2}>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={`mailto:${contact.email}`}
+              className="btn-primary w-full text-center sm:w-auto"
+              onClick={() => trackEvent(EVENTS.CTA_CLICK_EMAIL, { location: 'hero', email: contact.email })}
+            >
+              {hero.primaryCta}
+            </a>
+            <a href="#lovable" className="btn-secondary w-full text-center sm:w-auto">
+              {hero.secondaryCta}
+            </a>
+          </div>
+
+          <ToolLogos label={hero.toolsLabel} limit={6} className="mt-16" />
+        </Reveal>
       </div>
     </section>
   )

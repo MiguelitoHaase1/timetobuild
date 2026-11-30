@@ -29,4 +29,16 @@ describe('Approach', () => {
     render(<Approach />)
     expect(screen.getByText(/Lean Transformations/i)).toBeInTheDocument()
   })
+
+  it('names Lovable in the tools step and shows its logo', () => {
+    render(<Approach />)
+    expect(screen.getByText(/Lovable for building apps/i)).toBeInTheDocument()
+    expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
+  })
+
+  it('calls the logos tools, not partners', () => {
+    render(<Approach />)
+    expect(screen.getByRole('list', { name: /Tools we roll out/i })).toBeInTheDocument()
+    expect(screen.queryByText(/partner/i)).not.toBeInTheDocument()
+  })
 })

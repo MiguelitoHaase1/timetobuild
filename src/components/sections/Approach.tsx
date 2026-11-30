@@ -1,6 +1,7 @@
 import { SectionHeading } from '../ui/SectionHeading'
-import { Card } from '../ui/Card'
-import { PartnerLogos } from '../ui/PartnerLogos'
+import { Eyebrow } from '../ui/Eyebrow'
+import { Reveal } from '../ui/Reveal'
+import { ToolLogos } from '../ui/ToolLogos'
 import { approach } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
@@ -8,45 +9,37 @@ export function Approach() {
   const sectionRef = useSectionTracking('approach')
 
   return (
-    <section ref={sectionRef} className="py-12 px-6 bg-cream-panel">
-      <div className="max-w-4xl mx-auto">
-        <SectionHeading level={2} centered className="mb-8">
-          {approach.heading}
-        </SectionHeading>
+    <section ref={sectionRef} id="approach" className="scroll-mt-16 bg-cream-panel px-6 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <Eyebrow className="mb-4">{approach.eyebrow}</Eyebrow>
+          <SectionHeading level={2} centered className="section-heading mb-6">
+            {approach.heading}
+          </SectionHeading>
+          <p className="text-lg leading-relaxed text-text-secondary md:text-xl">{approach.subheading}</p>
+        </Reveal>
 
-        <p className="text-lg text-text-primary text-center mb-8">
-          {approach.subheading}
-        </p>
+        <ol className="mt-14 grid gap-5 md:grid-cols-3">
+          {approach.cards.map((card, index) => (
+            <li key={card.number}>
+              <Reveal delay={index * 0.08} className="h-full">
+                <article className="flex h-full flex-col rounded-panel border border-border-light bg-white p-7 md:p-8">
+                  <span aria-hidden="true" className="font-serif text-6xl font-semibold leading-none text-coral">
+                    {card.number}
+                  </span>
+                  <h3 className="mb-3 mt-6 text-[22px] font-semibold leading-tight text-text-primary">
+                    {card.title}
+                  </h3>
+                  <p className="text-[16px] leading-relaxed text-text-secondary">{card.description}</p>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
 
-        <div className="space-y-4 mb-8">
-          <Card>
-            <h3 className="text-lg font-serif font-semibold text-coral mb-2">
-              {approach.cards[0].number}. {approach.cards[0].title}
-            </h3>
-            <p className="text-text-secondary text-small">
-              {approach.cards[0].description}
-            </p>
-            <PartnerLogos />
-          </Card>
-
-          <Card>
-            <h3 className="text-lg font-serif font-semibold text-coral mb-2">
-              {approach.cards[1].number}. {approach.cards[1].title}
-            </h3>
-            <p className="text-text-secondary text-small">
-              {approach.cards[1].description}
-            </p>
-          </Card>
-
-          <Card>
-            <h3 className="text-lg font-serif font-semibold text-coral mb-2">
-              {approach.cards[2].number}. {approach.cards[2].title}
-            </h3>
-            <p className="text-text-secondary text-small">
-              {approach.cards[2].description}
-            </p>
-          </Card>
-        </div>
+        <Reveal className="mt-12">
+          <ToolLogos label={approach.toolsLabel} />
+        </Reveal>
       </div>
     </section>
   )

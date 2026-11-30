@@ -1,24 +1,26 @@
 export const approach = {
+  eyebrow: "How we work",
   heading: "Our Approach",
-  subheading: "We do not build our own AI products. Rather, we help your organization integrate existing world class products in your employees' existing workflows. We do it in 3 stages, inspired by McKinsey, BCG, Bain's Playbook for 'Lean Transformations' in the 2000's:",
+  subheading: "We do not build our own AI products. We bring world class products into the work your people already do. We do it in three stages, inspired by the 'Lean Transformations' playbook McKinsey, BCG and Bain ran in the 2000s.",
 
   cards: [
     {
       number: "1",
       title: "Availability of World-Class Tools",
-      description: "Via small products and architectural work, we ensure that best-in-class tools like Claude Code, Codex, Obsidian, and Wispr Flow become broadly available within your security and compliance frameworks.",
+      description: "We make the best tools broadly available inside your security and compliance rules. Lovable for building apps. Claude Code, Codex, Obsidian and Wispr Flow for daily work.",
     },
     {
       number: "2",
       title: "CEO-Level Engagement",
-      description: "The CEO owns this and is expected to live it. When treated as \"another IT project,\" teams optimize for approval. It is a completely different game when the CEO walk the talk, integrating AI in her work first as a role model.",
+      description: "The CEO owns this and lives it. Treat it as \"another IT project\" and teams optimize for approval. When the CEO builds first, as a role model, the game changes.",
     },
     {
       number: "3",
       title: "Train-the-trainer",
-      description: "After the CEO, we start with a few pilot teams (5-20 people). We deliver hands-on coaching on bringing AI to the teams' workflows. Next, capability spreads through demonstration: \"I saw what Sarah built and I want to do that.\"",
+      description: "After the CEO, we start with a few pilot teams (5-20 people). We coach them hands-on, in their own workflows. Then the skill spreads by demonstration: \"I saw what Sarah built and I want to do that.\"",
     },
   ],
 
+  toolsLabel: "Tools we roll out",
   assessmentCta: "Identify Your Pilot Team",
 } as const;

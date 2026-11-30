@@ -16,13 +16,26 @@ describe('Hero', () => {
   it('renders consultancy callout', () => {
     render(<Hero />)
     expect(screen.getByText(/onboards your organization to the world's best AI tools/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/Time To Build/i).length).toBeGreaterThan(0)
   })
 
-  it('renders contact CTA', () => {
+  it('links the primary CTA to Michael by email', () => {
     render(<Hero />)
-    expect(screen.getByText(/Want to know more\?/i)).toBeInTheDocument()
-    const timeToBuildRefs = screen.getAllByText(/Time To Build/i)
-    expect(timeToBuildRefs.length).toBeGreaterThan(0)
-    expect(screen.getByText(/michael@timetobuild.ai/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Talk to Michael/i })).toHaveAttribute(
+      'href',
+      'mailto:michael@timetobuild.ai'
+    )
+  })
+
+  it('links to the Lovable section', () => {
+    render(<Hero />)
+    expect(screen.getByRole('link', { name: /See Lovable at the enterprise/i })).toHaveAttribute('href', '#lovable')
+  })
+
+  it('names Lovable first among the tools, with its logo', () => {
+    render(<Hero />)
+    const toolLinks = screen.getByRole('list', { name: /tools your people will build with/i }).querySelectorAll('a')
+    expect(toolLinks[0]).toHaveTextContent('Lovable')
+    expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
   })
 })

@@ -6,6 +6,19 @@ export const contact = {
   expandedText: "We prefer to work with SMEs, scale-ups or very innovation-friendly Enterprises. We are also actively looking for partnerships with Consultancies as well as Venture Capital Firms.",
 } as const;
 
+export const site = {
+  name: "Time To Build",
+  closingHeading: "Ready to make your people builders?",
+  closingBody: "Start with one team and one real problem. We bring the tools and the coaching.",
+  independence: "Time To Build is an independent consultancy. We are not Lovable and we do not speak for Lovable. Product names and logos belong to their owners.",
+  nav: [
+    { label: "Lovable", href: "#lovable" },
+    { label: "Approach", href: "#approach" },
+    { label: "Impact", href: "#impact" },
+  ],
+  headerCta: "Get in touch",
+} as const;
+
 export const cta = {
   primary: "Start the Conversation",
   secondary: "Take the Assessment",

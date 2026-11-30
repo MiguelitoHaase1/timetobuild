@@ -62,3 +62,6 @@ Thumbs.db
 # Scripts with API keys
 generate-video.js
 generate_claus_image.py
+
+# Browser verification screenshots
+.preview-shots/

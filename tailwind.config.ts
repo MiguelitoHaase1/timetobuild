@@ -28,7 +28,7 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['Source Serif 4', 'Georgia', 'serif'],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       fontSize: {
