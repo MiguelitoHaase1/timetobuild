@@ -58,6 +58,10 @@ export const ANALYTICS_EVENTS = {
   IMPACT_SECTION_TOGGLE: 'impact_section_toggle',
   IMPACT_SPOTLIGHT_NAV: 'impact_spotlight_nav',
 
+  // Opening film
+  FILM_OPEN: 'film_open',
+  FILM_CLOSE: 'film_close',
+
   // Section tracking
   SECTION_VIEW: 'section_view',
   SECTION_TIME: 'section_time',

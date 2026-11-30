@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useSectionTracking } from '@/hooks'
 import { ScrollSequence } from '@/components/scroll'
+import { FilmPlayButton } from '@/components/ui/FilmPlayButton'
 
 export function Opening() {
   const [showSubtitle, setShowSubtitle] = useState(false)
+  const [openingDone, setOpeningDone] = useState(false)
   const sectionRef = useSectionTracking('opening')
+  const handleOpeningEnded = useCallback(() => setOpeningDone(true), [])
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -48,6 +51,8 @@ export function Opening() {
         >
           ... or take away their superpowers?
         </p>
+
+        <FilmPlayButton visible={openingDone} />
       </div>
     </div>
   )
@@ -56,6 +61,7 @@ export function Opening() {
     <ScrollSequence
       videoConfig={videoConfig}
       openingContent={openingContent}
+      onVideoEnded={handleOpeningEnded}
     />
   )
 }

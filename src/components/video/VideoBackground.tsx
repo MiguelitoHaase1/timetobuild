@@ -6,6 +6,8 @@ interface VideoBackgroundProps {
   posterSrc: string
   fallbackSrc: string
   className?: string
+  /** Called once the clip has played to its last frame, or straight away when only a still is shown. */
+  onEnded?: () => void
 }
 
 /**
@@ -23,7 +25,8 @@ export function VideoBackground({
   mp4Src,
   posterSrc,
   fallbackSrc,
-  className = ''
+  className = '',
+  onEnded,
 }: VideoBackgroundProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [shouldLoad, setShouldLoad] = useState(false)
@@ -63,6 +66,7 @@ export function VideoBackground({
       video.pause()
       // Keep showing the last frame
     }
+    onEnded?.()
   }
 
   // Check for reduced motion preference
@@ -77,8 +81,15 @@ export function VideoBackground({
     'saveData' in navigator.connection &&
     navigator.connection.saveData === true
 
+  const showStill = prefersReducedMotion || saveData || hasError
+
+  // No clip to wait for: a still counts as already ended
+  useEffect(() => {
+    if (showStill) onEnded?.()
+  }, [showStill, onEnded])
+
   // Show poster only if reduced motion or save data
-  if (prefersReducedMotion || saveData || hasError) {
+  if (showStill) {
     return (
       <div
         className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${className}`}

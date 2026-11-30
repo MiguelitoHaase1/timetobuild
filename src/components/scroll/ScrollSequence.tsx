@@ -13,6 +13,7 @@ interface VideoConfig {
 interface ScrollSequenceProps {
   videoConfig: VideoConfig
   openingContent: ReactNode
+  onVideoEnded?: () => void
 }
 
 /**
@@ -28,6 +29,7 @@ interface ScrollSequenceProps {
 export function ScrollSequence({
   videoConfig,
   openingContent,
+  onVideoEnded,
 }: ScrollSequenceProps) {
   const {
     containerRef,
@@ -68,6 +70,7 @@ export function ScrollSequence({
             mp4Src={videoConfig.mp4Src}
             posterSrc={videoConfig.posterSrc}
             fallbackSrc={videoConfig.fallbackSrc}
+            onEnded={onVideoEnded}
           />
           {/* Dark overlay for text readability */}
           <div
