@@ -4,8 +4,7 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ADPResearchThumbnail } from '../ui/ADPResearchThumbnail'
 import { ADPResearchModal } from '../ui/ADPResearchModal'
-import { impact, teamOs } from '@/content'
-import { TeamOsGrid } from '../ui/TeamOsGrid'
+import { impact } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
 export function Examples() {
@@ -50,20 +49,6 @@ export function Examples() {
             <ADPResearchThumbnail onClick={() => setIsModalOpen(true)} />
           </Reveal>
 
-          {/* Where we start: the Team OS */}
-          <div className="mt-24">
-            <Reveal className="mx-auto mb-12 max-w-3xl text-center">
-              <Eyebrow className="mb-4">{teamOs.eyebrow}</Eyebrow>
-              <h3 className="mb-5 font-serif text-[30px] font-semibold leading-tight text-text-primary md:text-[36px]">
-                {teamOs.heading}
-              </h3>
-              <p className="text-lg leading-relaxed text-text-secondary md:text-xl">{teamOs.introduction}</p>
-            </Reveal>
-            <TeamOsGrid />
-            <Reveal className="mx-auto mt-10 max-w-3xl text-center">
-              <p className="text-lg leading-relaxed text-text-primary">{teamOs.closing}</p>
-            </Reveal>
-          </div>
         </div>
       </section>
 

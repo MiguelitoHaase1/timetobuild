@@ -41,4 +41,26 @@ describe('Approach', () => {
     expect(screen.getByRole('list', { name: /Tools we roll out/i })).toBeInTheDocument()
     expect(screen.queryByText(/partner/i)).not.toBeInTheDocument()
   })
+  it('shows the Team OS as a subsection', () => {
+    render(<Approach />)
+    expect(screen.getByRole('heading', { name: /How do we start with the CEO and other leaders\?/i })).toBeInTheDocument()
+  })
+
+  it('shows the nine Team OS products in three rows', () => {
+    render(<Approach />)
+    for (const row of ['Set direction', 'Learn as a team', 'Coach individuals']) {
+      expect(screen.getByRole('group', { name: row })).toBeInTheDocument()
+    }
+    for (const title of ['Goal Setting', 'Retro', '1 On 1', 'Performance Review', 'Team Calendar', '360', 'Team Problem Solving', 'Decision Log', 'Presentation Framework']) {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
+    }
+    expect(screen.getByText(/part of how you work from week 1/i)).toBeInTheDocument()
+  })
+
+  it('puts the Team OS before the tools', () => {
+    render(<Approach />)
+    const teamOsHeading = screen.getByRole('heading', { name: /How do we start with the CEO/i })
+    const tools = screen.getByRole('list', { name: /Tools we roll out/i })
+    expect(teamOsHeading.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
 })

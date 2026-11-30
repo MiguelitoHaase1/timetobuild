@@ -2,7 +2,8 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ToolLogos } from '../ui/ToolLogos'
-import { approach } from '@/content'
+import { approach, teamOs } from '@/content'
+import { TeamOsGrid } from '../ui/TeamOsGrid'
 import { useSectionTracking } from '@/hooks'
 
 export function Approach() {
@@ -37,7 +38,22 @@ export function Approach() {
           ))}
         </ol>
 
-        <Reveal className="mt-12">
+          {/* Where we start: the Team OS */}
+          <div className="mt-20">
+            <Reveal className="mx-auto mb-12 max-w-3xl text-center">
+              <Eyebrow className="mb-4">{teamOs.eyebrow}</Eyebrow>
+              <h3 className="mb-5 font-serif text-[30px] font-semibold leading-tight text-text-primary md:text-[36px]">
+                {teamOs.heading}
+              </h3>
+              <p className="text-lg leading-relaxed text-text-secondary md:text-xl">{teamOs.introduction}</p>
+            </Reveal>
+            <TeamOsGrid />
+            <Reveal className="mx-auto mt-10 max-w-3xl text-center">
+              <p className="text-lg leading-relaxed text-text-primary">{teamOs.closing}</p>
+            </Reveal>
+          </div>
+
+        <Reveal className="mt-16">
           <ToolLogos label={approach.toolsLabel} />
         </Reveal>
       </div>

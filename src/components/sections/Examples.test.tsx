@@ -23,22 +23,10 @@ describe('Examples', () => {
     expect(screen.getByText(/rises 30-50%/i)).toBeInTheDocument()
   })
 
-  it('replaces "what employees build" with the Team OS', () => {
+  it('no longer carries "what employees build" or the Team OS', () => {
     render(<Examples />)
     expect(screen.queryByText(/Employees will start using AI to build/i)).not.toBeInTheDocument()
-    expect(screen.queryByText(/Custom Apps/i)).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /How do we start with the CEO and other leaders\?/i })).toBeInTheDocument()
-  })
-
-  it('shows the nine Team OS products in three rows', () => {
-    render(<Examples />)
-    for (const row of ['Set direction', 'Learn as a team', 'Coach individuals']) {
-      expect(screen.getByRole('group', { name: row })).toBeInTheDocument()
-    }
-    for (const title of ['Goal Setting', 'Retro', '1 On 1', 'Performance Review', 'Team Calendar', '360', 'Team Problem Solving', 'Decision Log', 'Presentation Framework']) {
-      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
-    }
-    expect(screen.getByText(/part of how you work from week 1/i)).toBeInTheDocument()
+    expect(screen.queryByText(/How do we start with the CEO/i)).not.toBeInTheDocument()
   })
 
   it('does not single out Lovable in the capability cards', () => {
