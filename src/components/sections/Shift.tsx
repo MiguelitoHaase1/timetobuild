@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import { SectionHeading } from '../ui/SectionHeading'
-import { Button } from '../ui/Button'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
-import { ExamplesCarouselModal } from '../ui/ExamplesCarouselModal'
 import { shift } from '@/content'
-import { useSectionTracking, useAnalytics } from '@/hooks'
+import { useSectionTracking } from '@/hooks'
 
 const featuredQuotes = [
   {
@@ -30,17 +28,7 @@ const featuredQuotes = [
 
 export function Shift() {
   const sectionRef = useSectionTracking('shift')
-  const [isCarouselModalOpen, setIsCarouselModalOpen] = useState(false)
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0)
-  const { trackEvent, EVENTS } = useAnalytics()
-
-  const handleOpenCarousel = () => {
-    trackEvent(EVENTS.EXAMPLES_CAROUSEL_NAV, {
-      action: 'open',
-    })
-    setIsCarouselModalOpen(true)
-  }
-
   const nextQuote = () => {
     setCurrentQuoteIndex((prev) => (prev + 1) % featuredQuotes.length)
   }
@@ -91,7 +79,7 @@ export function Shift() {
 
           {/* Featured quotes carousel */}
           <Reveal delay={0.15}>
-            <figure className="mx-auto mb-12 max-w-2xl rounded-panel border border-white/15 bg-white/95 p-6 backdrop-blur-sm md:p-8">
+            <figure className="mx-auto max-w-2xl rounded-panel border border-white/15 bg-white/95 p-6 backdrop-blur-sm md:p-8">
               <blockquote className="mb-5 font-serif text-[17px] leading-relaxed text-text-primary md:text-lg">
                 "{currentQuote.quote}"
               </blockquote>
@@ -123,20 +111,9 @@ export function Shift() {
                 </div>
               </figcaption>
             </figure>
-
-            <div className="flex justify-center">
-              <Button onClick={handleOpenCarousel} variant="primary" className="px-8 py-4 text-base shadow-2xl">
-                {shift.examplesCta}
-              </Button>
-            </div>
           </Reveal>
         </div>
       </section>
-
-      <ExamplesCarouselModal
-        isOpen={isCarouselModalOpen}
-        onClose={() => setIsCarouselModalOpen(false)}
-      />
     </>
   )
 }

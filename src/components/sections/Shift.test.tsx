@@ -29,9 +29,8 @@ describe('Shift', () => {
     expect(screen.getByText('Teresa Torres')).toBeInTheDocument()
   })
 
-  it('opens the examples carousel', async () => {
+  it('has no examples button', () => {
     render(<Shift />)
-    await userEvent.click(screen.getByRole('button', { name: /Examples of what AI empowered employees build/i }))
-    expect(screen.getByRole('heading', { name: /AI Empowered Employee Behavior/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Examples of what AI empowered employees build/i })).not.toBeInTheDocument()
   })
 })
