@@ -18,7 +18,7 @@ const tools: Tool[] = [
   { name: lovable.name, url: lovable.url, logo: lovable.icon },
   { name: 'Obsidian', url: 'https://obsidian.md/', logo: '/logos/obsidian.png' },
   { name: 'Wispr Flow', url: 'https://www.wisprflow.com/', logo: '/logos/wispr-flow.svg' },
-  { name: 'Granola', url: 'https://www.granola.so/' },
+  { name: 'Granola', url: 'https://www.granola.ai/', logo: '/logos/granola.svg' },
   { name: 'GitHub', url: 'https://github.com/', logo: '/logos/github.png' },
   { name: 'AntiGravity', url: 'https://www.antigravity.com/', logo: '/logos/antigravity.png' },
   { name: 'Kapa', url: 'https://www.kapa.ai/' },

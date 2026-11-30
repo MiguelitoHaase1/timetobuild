@@ -12,7 +12,12 @@ interface TeamMember {
   role: string
   description: string
   isHuman: boolean
+  /** A photo fills the avatar circle. */
   image?: string
+  /** A vendor logo sits inside the circle, on white, uncropped. */
+  logo?: string
+  /** For logo files that already carry their own white space. */
+  logoTight?: boolean
   isOpen?: boolean
 }
 
@@ -25,37 +30,52 @@ const teamMembers: TeamMember[] = [
     image: '/michael-haase.jpg',
   },
   {
-    name: 'Claus',
-    role: 'Problem Solver & System Architect',
-    description: 'Trained on millions of GitHub repositories, Stack Overflow discussions, and technical documentation. Debugs complex multi-service architectures, traces issues across 10+ interconnected systems. MCP: GitHub integration for PR analysis. Skills: Feature Development, System Design, Root Cause Analysis.',
+    name: 'Claude Code',
+    role: 'Builder & Reviewer',
+    description: 'Writes and reviews the code. Runs the systems behind Time To Build. Drafts the documents, decks and spreadsheets too.',
     isHuman: false,
-    image: '/claus.png',
+    logo: '/logos/claude-code.png',
   },
   {
-    name: 'Claudio',
-    role: 'Code Reviewer & Security Auditor',
-    description: 'Trained on OWASP Top 10, CVE databases, and enterprise codebases. Reviews 1000+ line PRs in seconds, catches SQL injection, XSS, and authentication flaws before they reach production. MCP: Git history analysis. Skills: Security Review, Performance Optimization, Tech Debt Detection.',
+    name: 'Codex',
+    role: 'Second Coding Agent',
+    description: 'Works from the same instructions as Claude. Reviews its work and builds alongside it.',
     isHuman: false,
-    image: '/claudio.png',
+    logo: '/logos/openai.png',
   },
   {
-    name: 'Claudia',
-    role: 'Full-Stack Developer',
-    description: 'Trained on React, TypeScript, Python, Node.js, and 50+ frameworks. Builds production apps from scratch—authentication, databases, APIs, testing. Deployed 100+ features across finance, healthcare, and e-commerce. MCP: Vercel, Supabase, Playwright. Skills: End-to-End Testing, CI/CD, Database Design.',
+    name: 'Lovable',
+    role: 'App & Front-End Builder',
+    description: 'Builds the apps and front ends people click on.',
     isHuman: false,
-    image: '/claudia.png',
+    logo: '/logos/lovable-icon.svg',
   },
   {
-    name: 'Claudieta',
-    role: 'Microsoft 365 & Document Expert',
-    description: 'Trained on millions of corporate presentations, financial models, and professional documents. Generates boardroom-ready PowerPoints with data visualizations, complex Excel models with pivot tables and macros, polished PDFs and Word docs. Skills: XLSX/DOCX/PPTX/PDF manipulation, Data Analysis, Visual Design.',
+    name: 'ElevenLabs',
+    role: 'Voice & Narration',
+    description: 'Voices and narrates the videos.',
     isHuman: false,
-    image: '/claudieta.png',
+    logo: '/logos/elevenlabs-symbol.svg',
+    logoTight: true,
+  },
+  {
+    name: 'Granola',
+    role: 'Meeting Notes',
+    description: 'Takes the notes in every meeting.',
+    isHuman: false,
+    logo: '/logos/granola.svg',
+  },
+  {
+    name: 'Wispr Flow',
+    role: 'Dictation',
+    description: 'Turns speech into text, so Michael talks instead of types.',
+    isHuman: false,
+    logo: '/logos/wispr-flow.svg',
   },
   {
     name: 'Open Position',
-    role: 'Claude Code Power User',
-    description: `Interested in joining this journey? If you know a lot about Claude Code and want to help organizations transform how they work, reach out to ${contact.email}`,
+    role: 'AI Builder',
+    description: `Interested in joining this journey? If you build with AI tools every day and want to help organizations change how they work, reach out to ${contact.email}`,
     isHuman: false,
     isOpen: true,
   },
@@ -75,8 +95,8 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
         {/* Humorous disclaimer */}
         <div className="mb-8">
           <p className="text-small text-text-muted italic text-center max-w-2xl mx-auto">
-            We are a consultancy that believes in the 'AI empowered employee'. We eat our own dogfood - so the "Time To Build" team is simply Michael and his best trained AI friends — Claude in various
-            professional disguises. Our value proposition is to have every employee in your company operate that way.
+            We believe in the 'AI empowered employee', and we eat our own dog food. So the "Time To Build" team is
+            Michael and the AI tools he works with every day. It is the same setup we help your people get.
           </p>
         </div>
 
@@ -85,13 +105,25 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
           {teamMembers.map((member, index) => (
             <div
               key={index}
-              className={`panel ${member.isOpen ? 'border-2 border-dashed border-coral' : 'bg-white'}`}
+              className={`panel ${member.isOpen ? 'border-2 border-dashed border-coral' : 'bg-white border border-border-light'}`}
             >
               {/* Avatar */}
               <div className="mb-4 flex justify-center">
                 {member.isOpen ? (
                   <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl bg-cream-panel border-2 border-dashed border-coral">
                     ❓
+                  </div>
+                ) : member.logo ? (
+                  <div
+                    className={`w-20 h-20 rounded-full bg-white border border-border-light flex items-center justify-center ${
+                      member.logoTight ? 'p-1' : 'p-4'
+                    }`}
+                  >
+                    <img
+                      src={member.logo}
+                      alt={`${member.name} logo`}
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                 ) : member.image ? (
                   <img
