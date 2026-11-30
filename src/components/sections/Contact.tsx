@@ -18,12 +18,9 @@ export function Contact() {
       </Reveal>
 
       <footer className="mx-auto mt-24 max-w-6xl border-t border-white/10 py-8 text-[13px] leading-relaxed text-white/50">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <p className="flex-shrink-0">
-            © {new Date().getFullYear()} {site.name} · {contact.name}
-          </p>
-          <p className="max-w-xl md:text-right">{site.independence}</p>
-        </div>
+        <p>
+          © {new Date().getFullYear()} {site.name} · {contact.name}
+        </p>
       </footer>
     </section>
   )

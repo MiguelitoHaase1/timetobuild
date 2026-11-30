@@ -15,7 +15,7 @@ describe('Hero', () => {
 
   it('renders consultancy callout', () => {
     render(<Hero />)
-    expect(screen.getByText(/onboards your organization to the world's best AI tools/i)).toBeInTheDocument()
+    expect(screen.getByText(/onboards your organization to AI\. We show what's possible/i)).toBeInTheDocument()
     expect(screen.getAllByText(/Time To Build/i).length).toBeGreaterThan(0)
   })
 

@@ -21,9 +21,6 @@ const tools: Tool[] = [
   { name: 'Granola', url: 'https://www.granola.ai/', logo: '/logos/granola.svg' },
   { name: 'GitHub', url: 'https://github.com/', logo: '/logos/github.png' },
   { name: 'AntiGravity', url: 'https://www.antigravity.com/', logo: '/logos/antigravity.png' },
-  { name: 'Kapa', url: 'https://www.kapa.ai/' },
-  { name: 'Amp', url: 'https://www.withamp.com/' },
-  { name: 'OpenCode', url: 'https://opencode.dev/' },
 ]
 
 const chipClass =

@@ -6,3 +6,4 @@ export * from './approach';
 export * from './proof';
 export * from './assessment';
 export * from './impact';
+export * from './teamOs';

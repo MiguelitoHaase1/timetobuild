@@ -4,7 +4,8 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ADPResearchThumbnail } from '../ui/ADPResearchThumbnail'
 import { ADPResearchModal } from '../ui/ADPResearchModal'
-import { impact } from '@/content'
+import { impact, teamOs } from '@/content'
+import { TeamOsGrid } from '../ui/TeamOsGrid'
 import { useSectionTracking } from '@/hooks'
 
 export function Examples() {
@@ -49,26 +50,20 @@ export function Examples() {
             <ADPResearchThumbnail onClick={() => setIsModalOpen(true)} />
           </Reveal>
 
-          {/* What people build */}
-          <Reveal className="mt-20">
-            <h3 className="mb-8 text-center text-[26px] font-semibold text-text-primary">
-              {impact.capabilitiesHeading}
-            </h3>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {impact.capabilities.map((capability) => (
-                <li
-                  key={capability.title}
-                  className="rounded-panel border border-border-light bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-coral/60"
-                >
-                  <span aria-hidden="true" className="mb-4 block text-3xl">
-                    {capability.icon}
-                  </span>
-                  <h4 className="mb-2 font-sans text-[16px] font-semibold text-text-primary">{capability.title}</h4>
-                  <p className="text-[14px] leading-relaxed text-text-secondary">{capability.description}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          {/* Where we start: the Team OS */}
+          <div className="mt-24">
+            <Reveal className="mx-auto mb-12 max-w-3xl text-center">
+              <Eyebrow className="mb-4">{teamOs.eyebrow}</Eyebrow>
+              <h3 className="mb-5 font-serif text-[30px] font-semibold leading-tight text-text-primary md:text-[36px]">
+                {teamOs.heading}
+              </h3>
+              <p className="text-lg leading-relaxed text-text-secondary md:text-xl">{teamOs.introduction}</p>
+            </Reveal>
+            <TeamOsGrid />
+            <Reveal className="mx-auto mt-10 max-w-3xl text-center">
+              <p className="text-lg leading-relaxed text-text-primary">{teamOs.closing}</p>
+            </Reveal>
+          </div>
         </div>
       </section>
 

@@ -34,9 +34,9 @@ describe('App', () => {
     expect(screen.getByRole('dialog', { name: /Lovable at the enterprise/i })).toBeInTheDocument()
   })
 
-  it('says Time To Build is independent of Lovable', () => {
+  it('keeps the independence line out of the page itself (it lives in the Lovable pop-up)', () => {
     render(<App />)
-    expect(screen.getAllByText(/independent consultancy\. We are not Lovable/i).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/independent consultancy\. We are not Lovable/i)).not.toBeInTheDocument()
   })
 
   it('renders contact CTA at the bottom', () => {

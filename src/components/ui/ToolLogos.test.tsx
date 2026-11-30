@@ -17,6 +17,13 @@ describe('ToolLogos', () => {
     expect(names.length).toBeGreaterThan(6)
   })
 
+  it('no longer lists Kapa, Amp or OpenCode', () => {
+    render(<ToolLogos label="Tools we roll out" />)
+    const items = within(screen.getByRole('list', { name: 'Tools we roll out' })).getAllByRole('listitem')
+    const names = items.map((item) => item.textContent)
+    for (const dropped of ['Kapa', 'Amp', 'OpenCode']) expect(names).not.toContain(dropped)
+  })
+
   it('shows the official Lovable logo on a clickable, labelled button', () => {
     render(<ToolLogos label="Tools" />)
     const button = screen.getByRole('button', { name: /Lovable: read how it works at the enterprise/i })

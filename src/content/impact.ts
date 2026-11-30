@@ -12,7 +12,6 @@ export const impact = {
     { when: "1 quarter", what: "Real efficiency gains show up." },
   ],
 
-  capabilitiesHeading: "Employees will start using AI to build...",
   capabilities: [
     {
       icon: "📊",
