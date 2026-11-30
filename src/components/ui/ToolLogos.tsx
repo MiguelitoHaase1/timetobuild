@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { lovable } from '@/content'
+import { useAnalytics } from '@/hooks'
+import { LovableModal } from './LovableModal'
 
 interface Tool {
   name: string
@@ -6,12 +10,12 @@ interface Tool {
   logo?: string
 }
 
-/** Lovable comes first: it is the tool we lead with. Logos are the vendors' own files. */
+/** Logos are the vendors' own files. Lovable is one tool among the others. */
 const tools: Tool[] = [
-  { name: lovable.name, url: lovable.url, logo: lovable.icon },
   { name: 'Claude Code', url: 'https://claude.ai/code', logo: '/logos/claude-code.png' },
   { name: 'Codex', url: 'https://openai.com/index/openai-codex/', logo: '/logos/openai.png' },
   { name: 'Cursor', url: 'https://www.cursor.com/', logo: '/logos/cursor.png' },
+  { name: lovable.name, url: lovable.url, logo: lovable.icon },
   { name: 'Obsidian', url: 'https://obsidian.md/', logo: '/logos/obsidian.png' },
   { name: 'Wispr Flow', url: 'https://www.wisprflow.com/', logo: '/logos/wispr-flow.svg' },
   { name: 'Granola', url: 'https://www.granola.so/' },
@@ -22,6 +26,29 @@ const tools: Tool[] = [
   { name: 'OpenCode', url: 'https://opencode.dev/' },
 ]
 
+const chipClass =
+  'group flex cursor-pointer items-center gap-2 rounded-full border border-border-light bg-white px-4 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-coral hover:shadow-subtle'
+
+function ToolChipContent({ tool }: { tool: Tool }) {
+  return (
+    <>
+      {tool.logo ? (
+        <img src={tool.logo} alt={`${tool.name} logo`} className="h-5 w-5 object-contain" loading="lazy" />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex h-5 w-5 items-center justify-center rounded bg-coral/10 text-xs font-bold text-coral"
+        >
+          {tool.name.charAt(0)}
+        </span>
+      )}
+      <span className="whitespace-nowrap text-[13px] font-medium text-text-secondary transition-colors group-hover:text-coral">
+        {tool.name}
+      </span>
+    </>
+  )
+}
+
 interface ToolLogosProps {
   label: string
   /** Show only the first N tools. */
@@ -30,6 +57,8 @@ interface ToolLogosProps {
 }
 
 export function ToolLogos({ label, limit, className = '' }: ToolLogosProps) {
+  const [isLovableOpen, setIsLovableOpen] = useState(false)
+  const { trackEvent, EVENTS } = useAnalytics()
   const shown = limit ? tools.slice(0, limit) : tools
 
   return (
@@ -39,40 +68,36 @@ export function ToolLogos({ label, limit, className = '' }: ToolLogosProps) {
       </p>
 
       <ul className="flex flex-wrap justify-center gap-2.5" aria-label={label}>
-        {shown.map((tool, index) => {
-          const featured = index === 0
-          return (
-            <li key={tool.name}>
-              <a
-                href={tool.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center gap-2 rounded-full border bg-white px-4 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-coral hover:shadow-subtle ${
-                  featured ? 'border-coral/50 shadow-subtle' : 'border-border-light'
-                }`}
+        {shown.map((tool) => (
+          <li key={tool.name}>
+            {tool.name === lovable.name ? (
+              // The Lovable chip opens our write-up instead of leaving the site.
+              <button
+                type="button"
+                className={chipClass}
+                aria-haspopup="dialog"
+                aria-label="Lovable: read how it works at the enterprise"
+                onClick={() => {
+                  trackEvent(EVENTS.DEMO_MODAL_OPEN, { capability: 'lovable' })
+                  setIsLovableOpen(true)
+                }}
               >
-                {tool.logo ? (
-                  <img src={tool.logo} alt={`${tool.name} logo`} className="h-5 w-5 object-contain" loading="lazy" />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="flex h-5 w-5 items-center justify-center rounded bg-coral/10 text-xs font-bold text-coral"
-                  >
-                    {tool.name.charAt(0)}
-                  </span>
-                )}
-                <span
-                  className={`whitespace-nowrap text-[13px] font-medium transition-colors group-hover:text-coral ${
-                    featured ? 'text-text-primary' : 'text-text-secondary'
-                  }`}
-                >
-                  {tool.name}
-                </span>
+                <ToolChipContent tool={tool} />
+              </button>
+            ) : (
+              <a href={tool.url} target="_blank" rel="noopener noreferrer" className={chipClass}>
+                <ToolChipContent tool={tool} />
               </a>
-            </li>
-          )
-        })}
+            )}
+          </li>
+        ))}
       </ul>
+
+      {/* Portal to <body>: the tool row sits inside animated (transformed) wrappers, which would trap a fixed overlay. */}
+      {createPortal(
+        <LovableModal isOpen={isLovableOpen} onClose={() => setIsLovableOpen(false)} />,
+        document.body
+      )}
     </div>
   )
 }

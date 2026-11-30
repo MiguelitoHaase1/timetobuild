@@ -8,6 +8,6 @@ export const hero = {
   punchline: "AI enablement of your workforce is not an IT project.",
   callout: "Time To Build is a consultancy. It onboards your organization to the world's best AI tools, so your people become AI empowered.",
   primaryCta: "Talk to Michael",
-  secondaryCta: "See Lovable at the enterprise",
+  secondaryCta: "See how we work",
   toolsLabel: "The tools your people will build with",
 } as const;

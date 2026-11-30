@@ -1,4 +1,4 @@
-import { Opening, Hero, LovableEnterprise, Shift, Approach, Examples, Contact } from './components/sections'
+import { Opening, Hero, Shift, Approach, Examples, Contact } from './components/sections'
 import { SiteHeader } from './components/ui/SiteHeader'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
@@ -29,7 +29,6 @@ function App() {
       >
         <Hero />
       </motion.div>
-      <LovableEnterprise />
       <Approach />
       <Examples />
       <Shift />

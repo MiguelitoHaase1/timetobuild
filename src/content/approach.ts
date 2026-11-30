@@ -7,7 +7,7 @@ export const approach = {
     {
       number: "1",
       title: "Availability of World-Class Tools",
-      description: "We make the best tools broadly available inside your security and compliance rules. Lovable for building apps. Claude Code, Codex, Obsidian and Wispr Flow for daily work.",
+      description: "We make the best tools broadly available inside your security and compliance rules. Claude Code, Codex, Lovable, Obsidian and Wispr Flow, to name a few.",
     },
     {
       number: "2",

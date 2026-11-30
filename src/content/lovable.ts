@@ -14,7 +14,7 @@ export const lovable = {
   logo: "/logos/lovable-logo.svg",
   icon: "/logos/lovable-icon.svg",
 
-  eyebrow: "The tool we lead with",
+  eyebrow: "One of the tools we roll out",
   heading: "Lovable at the enterprise",
   lead: [
     "Lovable turns plain language into working software. Your people describe the app they need. Lovable builds it: frontend, backend, database and login.",

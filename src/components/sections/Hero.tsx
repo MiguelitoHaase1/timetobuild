@@ -54,7 +54,7 @@ export function Hero() {
             >
               {hero.primaryCta}
             </a>
-            <a href="#lovable" className="btn-secondary w-full text-center sm:w-auto">
+            <a href="#approach" className="btn-secondary w-full text-center sm:w-auto">
               {hero.secondaryCta}
             </a>
           </div>

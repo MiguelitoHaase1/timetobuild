@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@/test/test-utils'
+import userEvent from '@testing-library/user-event'
+import { render, screen, within } from '@/test/test-utils'
 import App from './App'
 
 describe('App', () => {
@@ -18,17 +19,24 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Our Approach/i })).toBeInTheDocument()
   })
 
-  it('renders the Lovable section between the hero and the approach', () => {
+  it('keeps the Lovable write-up out of the main scroll and the top menu', () => {
     render(<App />)
-    const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)
-    const lovableIndex = headings.indexOf('Lovable at the enterprise')
-    expect(lovableIndex).toBeGreaterThanOrEqual(0)
-    expect(lovableIndex).toBeLessThan(headings.indexOf('Our Approach'))
+    const headings = screen.getAllByRole('heading').map((heading) => heading.textContent)
+    expect(headings).not.toContain('Lovable at the enterprise')
+    expect(screen.queryByText(/What your security team will ask/i)).not.toBeInTheDocument()
+    expect(within(screen.getByRole('navigation', { name: 'Main' })).queryByText(/Lovable/i)).not.toBeInTheDocument()
+  })
+
+  it('opens the Lovable write-up when a Lovable logo is clicked', async () => {
+    render(<App />)
+    const [firstLovableChip] = screen.getAllByRole('button', { name: /Lovable: read how it works/i })
+    await userEvent.click(firstLovableChip)
+    expect(screen.getByRole('dialog', { name: /Lovable at the enterprise/i })).toBeInTheDocument()
   })
 
   it('says Time To Build is independent of Lovable', () => {
     render(<App />)
-    expect(screen.getByText(/independent consultancy\. We are not Lovable/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/independent consultancy\. We are not Lovable/i).length).toBeGreaterThan(0)
   })
 
   it('renders contact CTA at the bottom', () => {

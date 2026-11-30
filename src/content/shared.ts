@@ -12,9 +12,9 @@ export const site = {
   closingBody: "Start with one team and one real problem. We bring the tools and the coaching.",
   independence: "Time To Build is an independent consultancy. We are not Lovable and we do not speak for Lovable. Product names and logos belong to their owners.",
   nav: [
-    { label: "Lovable", href: "#lovable" },
     { label: "Approach", href: "#approach" },
     { label: "Impact", href: "#impact" },
+    { label: "Why now", href: "#why" },
   ],
   headerCta: "Get in touch",
 } as const;

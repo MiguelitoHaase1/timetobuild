@@ -8,16 +8,22 @@ test.describe('Homepage', () => {
     await expect(page.getByText('AI enablement of your workforce is not an IT project.')).toBeAttached()
   })
 
-  test('renders the official Lovable logo in the Lovable section', async ({ page }) => {
+  test('keeps Lovable out of the main scroll and opens it from the logo', async ({ page }) => {
     await page.goto('/')
 
-    const section = page.locator('#lovable')
-    await section.scrollIntoViewIfNeeded()
-    await expect(section.getByRole('heading', { name: 'Lovable at the enterprise' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Lovable at the enterprise' })).toHaveCount(0)
 
-    const logo = section.locator('img[src="/logos/lovable-logo.svg"]')
-    await expect(logo).toBeVisible()
+    const chip = page.getByRole('button', { name: /Lovable: read how it works/ }).first()
+    await chip.scrollIntoViewIfNeeded()
+    await chip.click()
+
+    const dialog = page.getByRole('dialog', { name: 'Lovable at the enterprise' })
+    await expect(dialog).toBeVisible()
+    const logo = dialog.locator('img[src="/logos/lovable-logo.svg"]')
     expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
   })
 
   test('says Time To Build is independent of Lovable', async ({ page }) => {

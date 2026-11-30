@@ -30,9 +30,9 @@ describe('Approach', () => {
     expect(screen.getByText(/Lean Transformations/i)).toBeInTheDocument()
   })
 
-  it('names Lovable in the tools step and shows its logo', () => {
+  it('names Lovable among the tools and shows its logo', () => {
     render(<Approach />)
-    expect(screen.getByText(/Lovable for building apps/i)).toBeInTheDocument()
+    expect(screen.getByText(/Claude Code, Codex, Lovable, Obsidian and Wispr Flow/i)).toBeInTheDocument()
     expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
   })
 

@@ -32,7 +32,12 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black bg-opacity-50"
@@ -42,7 +47,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 
       {/* Modal content */}
       <div className="relative bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b border-border-light px-6 py-4 flex justify-between items-center">
+        <div className="sticky top-0 z-10 bg-white border-b border-border-light px-6 py-4 flex justify-between items-center">
           {title && <h2 className="text-2xl font-serif font-semibold text-text-primary">{title}</h2>}
           <Button variant="secondary" onClick={onClose} className="ml-auto">
             Close

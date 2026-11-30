@@ -29,10 +29,10 @@ describe('Examples', () => {
     expect(screen.getByText(/Automated Workflows/i)).toBeInTheDocument()
   })
 
-  it('ties custom apps to Lovable, with its logo', () => {
+  it('does not single out Lovable in the capability cards', () => {
     render(<Examples />)
-    expect(screen.getByText(/Built in Lovable and deployed/i)).toBeInTheDocument()
-    expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
+    expect(screen.queryByText(/Lovable/i)).not.toBeInTheDocument()
+    expect(screen.queryByAltText('Lovable logo')).not.toBeInTheDocument()
   })
 
   it('opens the ADP research when the thumbnail is clicked', async () => {

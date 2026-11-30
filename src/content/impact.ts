@@ -22,7 +22,7 @@ export const impact = {
     {
       icon: "🚀",
       title: "Custom Apps",
-      description: "Built in Lovable and deployed - tailored for their workflows, done in hours not quarters",
+      description: "Deployed to production, fully functional - tailored for their workflows, done in hours not quarters",
     },
     {
       icon: "📚",

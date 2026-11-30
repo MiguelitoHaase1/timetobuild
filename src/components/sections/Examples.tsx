@@ -4,11 +4,8 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ADPResearchThumbnail } from '../ui/ADPResearchThumbnail'
 import { ADPResearchModal } from '../ui/ADPResearchModal'
-import { impact, lovable } from '@/content'
+import { impact } from '@/content'
 import { useSectionTracking } from '@/hooks'
-
-/** Index of the "Custom Apps" capability, the one people build in Lovable. */
-const CUSTOM_APPS_INDEX = 1
 
 export function Examples() {
   const sectionRef = useSectionTracking('examples')
@@ -58,20 +55,14 @@ export function Examples() {
               {impact.capabilitiesHeading}
             </h3>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {impact.capabilities.map((capability, index) => (
+              {impact.capabilities.map((capability) => (
                 <li
                   key={capability.title}
                   className="rounded-panel border border-border-light bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-coral/60"
                 >
-                  <div className="mb-4 flex h-10 items-center">
-                    {index === CUSTOM_APPS_INDEX ? (
-                      <img src={lovable.icon} alt="Lovable logo" className="h-8 w-8" />
-                    ) : (
-                      <span aria-hidden="true" className="text-3xl">
-                        {capability.icon}
-                      </span>
-                    )}
-                  </div>
+                  <span aria-hidden="true" className="mb-4 block text-3xl">
+                    {capability.icon}
+                  </span>
                   <h4 className="mb-2 font-sans text-[16px] font-semibold text-text-primary">{capability.title}</h4>
                   <p className="text-[14px] leading-relaxed text-text-secondary">{capability.description}</p>
                 </li>
