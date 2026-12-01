@@ -26,9 +26,9 @@ test.describe('Homepage', () => {
     await expect(dialog).toHaveCount(0)
   })
 
-  test('says Time To Build is independent of Lovable', async ({ page }) => {
+  test('keeps the Lovable independence line off the page itself (it lives in the Lovable pop-up)', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByText(/independent consultancy\. We are not Lovable/)).toBeAttached()
+    await expect(page.getByText(/independent consultancy\. We are not Lovable/)).toHaveCount(0)
   })
 })
