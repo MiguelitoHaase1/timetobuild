@@ -14,16 +14,13 @@ export function ContactCTA() {
         <p className="text-body text-text-primary text-center">
           {contact.mainText}{' '}
           <a
-            href={`mailto:${contact.email}`}
+            href={contact.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-coral hover:underline font-semibold"
-            onClick={() =>
-              trackEvent(EVENTS.CTA_CLICK_EMAIL, {
-                location: 'contact_cta',
-                email: contact.email,
-              })
-            }
+            onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'contact_cta' })}
           >
-            {contact.email}
+            {contact.bookingText}
           </a>
         </p>
 

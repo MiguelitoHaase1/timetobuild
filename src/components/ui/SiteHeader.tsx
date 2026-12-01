@@ -44,8 +44,10 @@ export function SiteHeader() {
             </a>
           ))}
           <a
-            href={`mailto:${contact.email}`}
-            onClick={() => trackEvent(EVENTS.CTA_CLICK_EMAIL, { location: 'header', email: contact.email })}
+            href={contact.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'header' })}
             className="rounded-button bg-coral px-4 py-2 text-sm font-medium text-white transition-all duration-hover hover:-translate-y-0.5 hover:shadow-lg"
           >
             {site.headerCta}

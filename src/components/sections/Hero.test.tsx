@@ -19,12 +19,12 @@ describe('Hero', () => {
     expect(screen.getAllByText(/Time To Build/i).length).toBeGreaterThan(0)
   })
 
-  it('links the primary CTA to Michael by email', () => {
+  it('links the primary CTA to the hej-michael booking page', () => {
     render(<Hero />)
-    expect(screen.getByRole('link', { name: /Talk to Michael/i })).toHaveAttribute(
-      'href',
-      'mailto:michael@timetobuild.ai'
-    )
+    const link = screen.getByRole('link', { name: /Talk to Michael/i })
+    expect(link).toHaveAttribute('href', 'https://hej-michael.lovable.app')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
   it('links to the approach section', () => {

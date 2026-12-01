@@ -2,6 +2,8 @@ export const contact = {
   name: "Michael Haase",
   email: "michael@timetobuild.ai",
   domain: "timetobuild.ai",
+  bookingUrl: "https://hej-michael.lovable.app",
+  bookingText: "Book 15 minutes with Michael",
   mainText: "Want to know more? Reach out.",
   expandedText: "We prefer to work with SMEs, scale-ups or very innovation-friendly Enterprises. We are also actively looking for partnerships with Consultancies as well as Venture Capital Firms.",
 } as const;

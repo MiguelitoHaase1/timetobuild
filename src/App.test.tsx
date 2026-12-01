@@ -39,9 +39,11 @@ describe('App', () => {
     expect(screen.queryByText(/independent consultancy\. We are not Lovable/i)).not.toBeInTheDocument()
   })
 
-  it('renders contact CTA at the bottom', () => {
+  it('sends every contact button to the hej-michael booking page, not to mail', () => {
     render(<App />)
-    const ctaLinks = screen.getAllByText(/michael@timetobuild.ai/i)
-    expect(ctaLinks.length).toBeGreaterThan(0)
+    for (const name of [/Get in touch/i, /Talk to Michael/i, /Book 15 minutes with Michael/i]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', 'https://hej-michael.lovable.app')
+    }
+    expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 })

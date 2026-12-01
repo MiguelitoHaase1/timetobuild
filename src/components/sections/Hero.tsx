@@ -48,9 +48,11 @@ export function Hero() {
         <Reveal delay={0.2}>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={`mailto:${contact.email}`}
+              href={contact.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary w-full text-center sm:w-auto"
-              onClick={() => trackEvent(EVENTS.CTA_CLICK_EMAIL, { location: 'hero', email: contact.email })}
+              onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'hero' })}
             >
               {hero.primaryCta}
             </a>

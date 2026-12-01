@@ -37,6 +37,7 @@ export const posthogConfig = {
 export const ANALYTICS_EVENTS = {
   // CTA interactions
   CTA_CLICK_EMAIL: 'cta_click_email',
+  CTA_CLICK_BOOKING: 'cta_click_booking',
   CTA_TOGGLE_DETAILS: 'cta_toggle_details',
   CTA_OPEN_TEAM_MODAL: 'cta_open_team_modal',
 
