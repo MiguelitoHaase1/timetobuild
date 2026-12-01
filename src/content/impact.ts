@@ -2,14 +2,14 @@ export const impact = {
   heading: "Impact",
   eyebrow: "What to expect",
   introduction: [
-    "A Time To Build transformation moves fast. Expect the CEO to be an active AI role model within a month. Expect real efficiency gains within a quarter.",
+    "A Time To Build transformation moves fast. It starts at the top, spreads to pilot teams in the second month, and reaches the whole company within the first quarter.",
     "The leading indicator of a successful AI transformation is rising 'Employee Engagement'. Watch it closely.",
   ],
 
   milestones: [
-    { when: "1 month", what: "The CEO is an active AI role model." },
-    { when: "2 months", what: "Engagement in pilot teams rises 30-50%." },
-    { when: "1 quarter", what: "Real efficiency gains show up." },
+    { when: "Month 1", what: "The CEO or key executives are active AI role models, together with their teams." },
+    { when: "Month 2", what: "We engage more than 10 pilot teams." },
+    { when: "First quarter", what: "We roll out an AI adoption program across the company." },
   ],
 
   capabilities: [

@@ -26,11 +26,18 @@ export interface TeamOsRow {
 
 export const teamOs = {
   eyebrow: 'Where we start',
-  heading: 'How do we start with the CEO and other leaders?',
+  heading: 'How do we start with senior executives and their management teams?',
   introduction:
-    "We start by building a 'Team OS'. It helps the CEO and the management team set direction, learn as a team and coach individuals.",
+    "We start by building a 'Team OS'. It supports the three roles every executive has with a team: set direction, learn as a team and coach individuals.",
   closing:
-    'We build each of the nine products with AI, tailored together with the executives. Each one lives in a concrete meeting or ritual, so it is part of how you work from week 1.',
+    'We build each of the nine products with AI, tailored together with the executives and their management teams. Each one lives in a concrete meeting or ritual, so it is part of how you work from week 1.',
+  /** The scroll story: the three roles first, then one rhythm at a time. */
+  steps: [
+    { label: 'Three roles', caption: 'Every executive has three roles with a team.' },
+    { label: 'Every week', caption: 'Three rituals run every week.' },
+    { label: 'Every quarter', caption: 'Three more come round every quarter.' },
+    { label: 'Always on', caption: 'And three are always on.' },
+  ] as const,
   cadences: [
     { key: 'week', label: 'Every week' },
     { key: 'quarter', label: 'Every quarter' },
@@ -65,4 +72,12 @@ export const teamOs = {
       ],
     },
   ] satisfies readonly TeamOsRow[],
+}
+
+/** How far the pinned story has come: 0 = the three roles, then one more rhythm per step. */
+export function stepForProgress(progress: number): number {
+  if (progress < 0.04) return 0
+  if (progress < 0.36) return 1
+  if (progress < 0.68) return 2
+  return 3
 }

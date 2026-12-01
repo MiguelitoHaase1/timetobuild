@@ -16,7 +16,7 @@ describe('Approach', () => {
   it('renders the three essential elements', () => {
     render(<Approach />)
     expect(screen.getByText(/Availability of World-Class Tools/i)).toBeInTheDocument()
-    expect(screen.getByText(/CEO-Level Engagement/i)).toBeInTheDocument()
+    expect(screen.getByText(/Senior Executive Engagement/i)).toBeInTheDocument()
     expect(screen.getByText(/Train-the-trainer/i)).toBeInTheDocument()
   })
 
@@ -43,7 +43,7 @@ describe('Approach', () => {
   })
   it('shows the Team OS as a subsection', () => {
     render(<Approach />)
-    expect(screen.getByRole('heading', { name: /How do we start with the CEO and other leaders\?/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /How do we start with senior executives and their management teams\?/i })).toBeInTheDocument()
   })
 
   it('shows the nine Team OS products in three rows', () => {
@@ -57,9 +57,16 @@ describe('Approach', () => {
     expect(screen.getByText(/part of how you work from week 1/i)).toBeInTheDocument()
   })
 
+  it('speaks to senior executives and their management teams, not to the CEO alone', () => {
+    const { container } = render(<Approach />)
+    expect(screen.getByText(/three roles every executive has with a team/i)).toBeInTheDocument()
+    expect(screen.getByText(/tailored together with the executives and their management teams/i)).toBeInTheDocument()
+    expect(container.textContent).not.toMatch(/CEO/)
+  })
+
   it('puts the Team OS before the tools', () => {
     render(<Approach />)
-    const teamOsHeading = screen.getByRole('heading', { name: /How do we start with the CEO/i })
+    const teamOsHeading = screen.getByRole('heading', { name: /How do we start with senior executives/i })
     const tools = screen.getByRole('list', { name: /Tools we roll out/i })
     expect(teamOsHeading.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })

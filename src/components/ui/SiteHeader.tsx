@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react'
 import { contact, site } from '@/content'
 import { useAnalytics } from '@/hooks'
 
-/** Fixed top bar. See-through over the opening video, cream once the reader scrolls past it. */
+/** Fixed top bar. Bare at the very top of the page, frosted cream once the reader scrolls. */
 export function SiteHeader() {
   const [solid, setSolid] = useState(false)
   const { trackEvent, EVENTS } = useAnalytics()
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.85)
+    const onScroll = () => setSolid(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -23,9 +23,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
         <a
           href="#top"
-          className={`flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight transition-colors ${
-            solid ? 'text-text-primary' : 'text-white'
-          }`}
+          className="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-text-primary"
         >
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-coral" />
           {site.name}
@@ -36,9 +34,7 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className={`hidden text-sm font-medium transition-colors hover:text-coral md:block ${
-                solid ? 'text-text-secondary' : 'text-white/85'
-              }`}
+              className="hidden text-sm font-medium text-text-secondary transition-colors hover:text-coral md:block"
             >
               {item.label}
             </a>

@@ -29,6 +29,13 @@ describe('Shift', () => {
     expect(screen.getByText('Teresa Torres')).toBeInTheDocument()
   })
 
+  it('uses the dot field from the film as its backdrop, not Superman', () => {
+    const { container } = render(<Shift />)
+    expect(screen.getByTestId('bloom-field')).toBeInTheDocument()
+    expect(container.querySelector('img')).toBeNull()
+    expect(container.innerHTML).not.toMatch(/superman/i)
+  })
+
   it('has no examples button', () => {
     render(<Shift />)
     expect(screen.queryByRole('button', { name: /Examples of what AI empowered employees build/i })).not.toBeInTheDocument()

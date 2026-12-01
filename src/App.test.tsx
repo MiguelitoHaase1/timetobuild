@@ -46,4 +46,31 @@ describe('App', () => {
     }
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
+
+  it('has no Superman anywhere on the page', () => {
+    const { container } = render(<App />)
+    expect(container.innerHTML).not.toMatch(/superman|superpower|before-hero/i)
+  })
+
+  it('plays the film at the top of the page, before the hero', () => {
+    render(<App />)
+    const film = screen.getByTestId('opening-film')
+    const hero = screen.getByRole('heading', { level: 1, name: /How is your AI?/i })
+    expect(film.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('opens the full-screen film on document.body, above the header and every section', async () => {
+    const { container } = render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'Watch full screen' }))
+    const dialog = screen.getByRole('dialog', { name: 'AI at work has one problem' })
+    expect(dialog.parentElement).toBe(document.body)
+    expect(container.contains(dialog)).toBe(false)
+  })
+
+  it('addresses senior executives and their teams; the CEO appears only in the timeline', () => {
+    const { container } = render(<App />)
+    const mentions = container.textContent?.match(/CEO/g) ?? []
+    expect(mentions).toHaveLength(1)
+    expect(screen.getByText(/The CEO or key executives are active AI role models/i)).toBeInTheDocument()
+  })
 })

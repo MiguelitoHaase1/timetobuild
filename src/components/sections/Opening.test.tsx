@@ -3,32 +3,22 @@ import { render, screen } from '@/test/test-utils'
 import { Opening } from './Opening'
 
 describe('Opening', () => {
-  it('renders the main question', () => {
+  it('names the problem the film is about', () => {
     render(<Opening />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      /Do your AI tools empower your employees\?/i
-    )
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI at work has one problem.')
+    expect(screen.getByText(/Michael Haase explains it in one minute/i)).toBeInTheDocument()
   })
 
-  it('renders the follow-up question', () => {
+  it('shows the film itself at the top, not a button that leads to it', () => {
     render(<Opening />)
-    const followUpTexts = screen.getAllByText(/or take away their superpowers\?/i)
-    expect(followUpTexts.length).toBeGreaterThan(0)
+    const video = screen.getByTestId('opening-film')
+    expect(video).toHaveAttribute('src', '/videos/ai-at-work-one-problem.mp4')
+    expect(video).toHaveAttribute('poster', '/videos/ai-at-work-one-problem-poster.jpg')
   })
 
-  it('renders as a full-height section', () => {
-    render(<Opening />)
-    const scrollContainer = screen.getByTestId('scroll-sequence-container')
-    expect(scrollContainer).toBeInTheDocument()
-    // Check that the container has the 130vh height for scroll animation
-    expect(scrollContainer.style.height).toBe('130vh')
-  })
-
-  it('has video background with fallback', () => {
+  it('has no trace of the Superman opening', () => {
     const { container } = render(<Opening />)
-    // Check for video element or fallback background
-    const video = container.querySelector('video')
-    const fallback = container.querySelector('[style*="before-hero-poster.jpg"]')
-    expect(video || fallback).toBeTruthy()
+    expect(container.innerHTML).not.toMatch(/superman|superpower|before-hero/i)
+    expect(screen.queryByTestId('scroll-sequence-container')).not.toBeInTheDocument()
   })
 })

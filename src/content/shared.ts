@@ -11,7 +11,7 @@ export const contact = {
 export const site = {
   name: "Time To Build",
   closingHeading: "Ready to make your people builders?",
-  closingBody: "Start with one team and one real problem. We bring the tools and the coaching.",
+  closingBody: "Start with one management team and one real problem. We bring the tools and the coaching.",
   independence: "Time To Build is an independent consultancy. We are not Lovable and we do not speak for Lovable. Product names and logos belong to their owners.",
   nav: [
     { label: "Approach", href: "#approach" },

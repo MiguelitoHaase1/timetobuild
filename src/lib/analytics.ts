@@ -62,6 +62,7 @@ export const ANALYTICS_EVENTS = {
   // Opening film
   FILM_OPEN: 'film_open',
   FILM_CLOSE: 'film_close',
+  FILM_SOUND_ON: 'film_sound_on',
 
   // Section tracking
   SECTION_VIEW: 'section_view',

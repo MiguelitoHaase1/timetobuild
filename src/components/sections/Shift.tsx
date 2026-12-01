@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
+import { BloomField } from '../ui/BloomField'
 import { shift } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
@@ -42,14 +43,13 @@ export function Shift() {
   return (
     <>
       <section ref={sectionRef} id="why" className="relative scroll-mt-16 overflow-hidden px-6 py-24 md:py-32">
-        {/* Background image with overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/superman-after.png"
-            alt="Empowered employee celebrating"
-            className="h-full w-full object-cover object-[75%_center] md:object-[center_40%]"
+        {/* Backdrop: the film's "a thousand flowers bloom" dot field on charcoal */}
+        <div className="absolute inset-0 z-0 bg-[#141413]">
+          <BloomField className="h-full w-full" />
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-0 h-[420px] w-[820px] max-w-none -translate-x-1/2 rounded-full bg-coral/15 blur-3xl"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/80" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl">

@@ -1,7 +1,8 @@
-import { ReactNode } from 'react'
-import { teamOs } from '@/content'
+import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { useInView, useMotionValueEvent, useScroll } from 'framer-motion'
+import { stepForProgress, teamOs } from '@/content'
 import type { TeamOsCadence, TeamOsIcon, TeamOsRow } from '@/content/teamOs'
-import { Reveal } from './Reveal'
+import { useMediaQuery, usePrefersReducedMotion } from '@/hooks'
 
 /** Stroke icons drawn on a 24px grid, so they share one weight and colour. */
 const icons: Record<TeamOsIcon | TeamOsRow['icon'] | TeamOsCadence, ReactNode> = {
@@ -108,52 +109,186 @@ function Icon({ name, className = 'h-6 w-6' }: { name: keyof typeof icons; class
 
 const labelClass = 'flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-coral'
 
-const cadenceLabel = Object.fromEntries(teamOs.cadences.map((c) => [c.key, c.label])) as Record<
-  TeamOsCadence,
-  string
->
+// Tailwind only ships classes it can read in full, so the grid positions are spelled out.
+const colStart = ['lg:col-start-2', 'lg:col-start-3', 'lg:col-start-4'] as const
+const rowStart = ['lg:row-start-2', 'lg:row-start-3', 'lg:row-start-4'] as const
+
+const cadenceKeys = teamOs.cadences.map((c) => c.key) as readonly TeamOsCadence[]
+
+interface CadenceLabelProps {
+  cadence: TeamOsCadence
+  index: number
+  label: string
+  shown: boolean
+  watch: boolean
+  onSeen: (cadence: TeamOsCadence) => void
+  transition: string
+}
+
+/** A rhythm heading. In the stacked layout it also tells the grid when its cards scroll into view. */
+function CadenceLabel({ cadence, index, label, shown, watch, onSeen, transition }: CadenceLabelProps) {
+  const ref = useRef<HTMLParagraphElement>(null)
+  const inView = useInView(ref, { once: true, margin: '0px 0px -18% 0px' })
+
+  useEffect(() => {
+    if (watch && inView) onSeen(cadence)
+  }, [watch, inView, cadence, onSeen])
+
+  return (
+    <p
+      ref={ref}
+      data-cadence={cadence}
+      data-revealed={shown}
+      style={{ order: (index + 1) * 10 }}
+      className={`${labelClass} mt-6 sm:col-span-3 lg:col-span-1 lg:row-start-1 lg:mt-0 ${colStart[index]} ${transition} ${
+        shown ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
+      <Icon name={cadence} className="h-5 w-5" />
+      {label}
+    </p>
+  )
+}
 
 /**
- * The nine Team OS products: three jobs a leadership team does (rows),
- * across three rhythms (columns). On small screens it stacks by row and
- * each card carries its own rhythm label.
+ * The nine Team OS products, told as a scroll story.
+ *
+ * It opens on the three roles an executive has with a team. Scrolling on adds what happens
+ * every week, then every quarter, then what is always on.
+ *
+ * - Wide screens: the grid pins while the columns arrive (roles are rows, rhythms are columns).
+ * - Small screens: it stacks by rhythm, and each rhythm fades in as it scrolls into view.
+ * - Reduced motion: everything shows at once.
+ *
+ * All nine products are in the DOM from the start, whatever is showing.
  */
 export function TeamOsGrid() {
-  return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-[170px_repeat(3,minmax(0,1fr))] lg:gap-5">
-      <div aria-hidden="true" className="hidden lg:block" />
-      {teamOs.cadences.map((cadence) => (
-        <p key={cadence.key} className={`${labelClass} hidden sm:flex`}>
-          <Icon name={cadence.key} className="h-5 w-5" />
-          {cadence.label}
-        </p>
-      ))}
+  const reducedMotion = usePrefersReducedMotion()
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const tall = useMediaQuery('(min-height: 730px)')
+  const pinned = wide && tall && !reducedMotion
 
-      {teamOs.rows.map((row, rowIndex) => (
-        <div key={row.label} role="group" aria-label={row.label} className="contents">
-          <h4 className={`${labelClass} mt-6 sm:col-span-3 lg:col-span-1 lg:mt-0 lg:self-center`}>
-            <Icon name={row.icon} className="h-5 w-5" />
-            {row.label}
-          </h4>
-          {row.products.map((product, index) => (
-            <Reveal key={product.number} delay={(rowIndex * 3 + index) * 0.04} className="h-full">
-              <article className="h-full rounded-panel border border-border-light bg-white p-6 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-coral/60">
-                <div className="mb-4 flex items-start justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream-panel text-[13px] font-semibold tabular-nums text-text-primary">
-                    {product.number}
-                  </span>
-                  <Icon name={product.icon} />
-                </div>
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-coral sm:hidden">
-                  {cadenceLabel[product.cadence]}
-                </p>
-                <h5 className="mb-2 text-[19px] font-semibold leading-snug text-text-primary">{product.title}</h5>
-                <p className="text-[15px] leading-relaxed text-text-secondary">{product.description}</p>
-              </article>
-            </Reveal>
+  const trackRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] })
+  const [pinStep, setPinStep] = useState(0)
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => setPinStep(stepForProgress(progress)))
+
+  const [seen, setSeen] = useState<readonly TeamOsCadence[]>([])
+  const markSeen = useCallback(
+    (cadence: TeamOsCadence) => setSeen((current) => (current.includes(cadence) ? current : [...current, cadence])),
+    []
+  )
+
+  const isShown = (cadence: TeamOsCadence) => {
+    if (reducedMotion) return true
+    if (pinned) return cadenceKeys.indexOf(cadence) < pinStep
+    return seen.includes(cadence)
+  }
+  const step = cadenceKeys.filter(isShown).length
+  const transition = reducedMotion ? '' : 'transition-[opacity,transform] duration-500 ease-out'
+  // A wide but short window cannot pin. There the columns arrive one after the other on a timer.
+  const columnDelay = wide && !pinned ? 450 : 0
+
+  return (
+    <div
+      ref={trackRef}
+      data-testid="team-os-track"
+      data-mode={reducedMotion ? 'static' : pinned ? 'pinned' : 'flow'}
+      data-step={step}
+      style={pinned ? { height: '240vh' } : undefined}
+    >
+      <div className={pinned ? 'sticky top-[88px]' : undefined}>
+        {pinned && (
+          <div aria-hidden="true" className="mb-5 flex items-center justify-between gap-6">
+            <p className="font-serif text-xl text-text-primary">{teamOs.steps[step].caption}</p>
+            <ol className="flex items-center gap-2">
+              {teamOs.steps.map((item, index) => (
+                <li
+                  key={item.label}
+                  className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors duration-300 ${
+                    index === step
+                      ? 'bg-coral text-white'
+                      : index < step
+                        ? 'bg-coral/15 text-coral'
+                        : 'bg-white text-text-muted'
+                  }`}
+                >
+                  {item.label}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-[170px_repeat(3,minmax(0,1fr))]">
+          {teamOs.cadences.map((cadence, index) => (
+            <CadenceLabel
+              key={cadence.key}
+              cadence={cadence.key}
+              index={index}
+              label={cadence.label}
+              shown={isShown(cadence.key)}
+              watch={!pinned && !reducedMotion}
+              onSeen={markSeen}
+              transition={transition}
+            />
+          ))}
+
+          {teamOs.rows.map((row, rowIndex) => (
+            <div key={row.label} role="group" aria-label={row.label} className="contents">
+              <h4
+                style={{ order: rowIndex }}
+                className={`${labelClass} rounded-panel border border-border-light bg-white px-4 py-3 lg:col-start-1 lg:self-center lg:border-0 lg:bg-transparent lg:p-0 ${rowStart[rowIndex]}`}
+              >
+                <Icon name={row.icon} className="h-5 w-5" />
+                {row.label}
+              </h4>
+              {row.products.map((product) => {
+                const column = cadenceKeys.indexOf(product.cadence)
+                const shown = isShown(product.cadence)
+                return (
+                  <div
+                    key={product.number}
+                    data-testid="team-os-product"
+                    data-cadence={product.cadence}
+                    data-revealed={shown}
+                    style={{ order: (column + 1) * 10 + 1 + rowIndex }}
+                    className={`relative h-full ${colStart[column]} ${rowStart[rowIndex]}`}
+                  >
+                    {/* The empty slot this card will fill */}
+                    <div
+                      aria-hidden="true"
+                      className={`absolute inset-0 hidden rounded-panel border border-dashed border-border-medium lg:block ${transition} ${
+                        shown ? 'opacity-0' : 'opacity-100'
+                      }`}
+                    />
+                    <div
+                      style={{ transitionDelay: shown ? `${column * columnDelay + rowIndex * 90}ms` : '0ms' }}
+                      className={`relative h-full ${transition} ${shown ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}
+                    >
+                      <article className="h-full rounded-panel border border-border-light bg-white p-5 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-coral/60">
+                        <div className="mb-3 flex items-start justify-between">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream-panel text-[13px] font-semibold tabular-nums text-text-primary">
+                            {product.number}
+                          </span>
+                          <Icon name={product.icon} />
+                        </div>
+                        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-coral lg:hidden">
+                          {row.label}
+                        </p>
+                        <h5 className="mb-1.5 text-[19px] font-semibold leading-snug text-text-primary">
+                          {product.title}
+                        </h5>
+                        <p className="text-[15px] leading-relaxed text-text-secondary">{product.description}</p>
+                      </article>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           ))}
         </div>
-      ))}
+      </div>
     </div>
   )
 }

@@ -11,22 +11,24 @@ describe('Examples', () => {
 
   it('renders the introduction text', () => {
     render(<Examples />)
-    expect(screen.getByText(/Expect the CEO to be an active AI role model/i)).toBeInTheDocument()
+    expect(screen.getByText(/It starts at the top, spreads to pilot teams in the second month/i)).toBeInTheDocument()
     expect(screen.getByText(/leading indicator of a successful AI transformation/i)).toBeInTheDocument()
   })
 
-  it('renders the three milestones', () => {
+  it('tells the timeline in order: role models, pilot teams, company-wide program', () => {
     render(<Examples />)
-    expect(screen.getByText('1 month')).toBeInTheDocument()
-    expect(screen.getByText('2 months')).toBeInTheDocument()
-    expect(screen.getByText('1 quarter')).toBeInTheDocument()
-    expect(screen.getByText(/rises 30-50%/i)).toBeInTheDocument()
+    const steps = screen.getAllByRole('listitem').map((item) => item.textContent)
+    expect(steps).toEqual([
+      'Month 1The CEO or key executives are active AI role models, together with their teams.',
+      'Month 2We engage more than 10 pilot teams.',
+      'First quarterWe roll out an AI adoption program across the company.',
+    ])
   })
 
   it('no longer carries "what employees build" or the Team OS', () => {
     render(<Examples />)
     expect(screen.queryByText(/Employees will start using AI to build/i)).not.toBeInTheDocument()
-    expect(screen.queryByText(/How do we start with the CEO/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/How do we start with senior executives/i)).not.toBeInTheDocument()
   })
 
   it('does not single out Lovable in the capability cards', () => {

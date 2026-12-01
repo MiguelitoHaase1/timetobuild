@@ -11,13 +11,13 @@ export const approach = {
     },
     {
       number: "2",
-      title: "CEO-Level Engagement",
-      description: "The CEO owns this and lives it. Treat it as \"another IT project\" and teams optimize for approval. When the CEO builds first, as a role model, the game changes.",
+      title: "Senior Executive Engagement",
+      description: "Senior executives own this and live it, together with their management teams. Treat it as \"another IT project\" and teams optimize for approval. When leaders build first, as role models, the game changes.",
     },
     {
       number: "3",
       title: "Train-the-trainer",
-      description: "After the CEO, we start with a few pilot teams (5-20 people). We coach them hands-on, in their own workflows. Then the skill spreads by demonstration: \"I saw what Sarah built and I want to do that.\"",
+      description: "After the executives and their management teams, we move to pilot teams (5-20 people each). We coach them hands-on, in their own workflows. Then the skill spreads by demonstration: \"I saw what Sarah built and I want to do that.\"",
     },
   ],
 
