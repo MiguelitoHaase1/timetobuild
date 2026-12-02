@@ -13,10 +13,30 @@ describe('Hero', () => {
     expect(screen.getByText(/Making it produce outcomes is a product problem/i)).toBeInTheDocument()
   })
 
-  it('renders consultancy callout', () => {
+  it('underlines the promise in the headline', () => {
     render(<Hero />)
-    expect(screen.getByText(/product partner to your CTO and product leadership/i)).toBeInTheDocument()
-    expect(screen.getAllByText(/Time To Build/i).length).toBeGreaterThan(0)
+    const accent = screen.getByText('outcome factory.')
+    expect(accent).toHaveClass('heading-accent')
+    expect(screen.getByRole('heading', { level: 1 })).toContainElement(accent)
+  })
+
+  it('says who builds the factory and what we add, in one short paragraph', () => {
+    render(<Hero />)
+    expect(
+      screen.getByText(
+        'Your engineers can build the software factory. We make sure it builds the right things and turns into a business.'
+      )
+    ).toBeInTheDocument()
+  })
+
+  it('names the product partner once, in the eyebrow', () => {
+    render(<Hero />)
+    expect(screen.getAllByText(/product partner/i)).toHaveLength(1)
+  })
+
+  it('draws the headline as a line of features turning into outcomes', () => {
+    render(<Hero />)
+    expect(screen.getByTestId('outcome-line')).toHaveTextContent('FeaturesOutcomes')
   })
 
   it('links the primary CTA to the hej-michael booking page', () => {

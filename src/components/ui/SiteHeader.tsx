@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion, useScroll } from 'framer-motion'
 import { contact, site } from '@/content'
 import { useAnalytics } from '@/hooks'
 
@@ -6,6 +7,7 @@ import { useAnalytics } from '@/hooks'
 export function SiteHeader() {
   const [solid, setSolid] = useState(false)
   const { trackEvent, EVENTS } = useAnalytics()
+  const { scrollYProgress } = useScroll()
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 8)
@@ -50,6 +52,13 @@ export function SiteHeader() {
           </a>
         </nav>
       </div>
+      {/* How far down the page the reader is */}
+      <motion.div
+        aria-hidden="true"
+        data-testid="scroll-progress"
+        style={{ scaleX: scrollYProgress }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-coral"
+      />
     </header>
   )
 }

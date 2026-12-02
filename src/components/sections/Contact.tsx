@@ -8,7 +8,7 @@ export function Contact() {
   const sectionRef = useSectionTracking('contact')
 
   return (
-    <section ref={sectionRef} id="contact" className="scroll-mt-16 bg-text-primary px-6 pt-24 md:pt-32">
+    <section ref={sectionRef} id="contact" className="scroll-mt-16 rounded-t-[28px] bg-text-primary px-6 pt-24 md:rounded-t-[48px] md:pt-32">
       <Reveal className="mx-auto max-w-4xl text-center">
         <SectionHeading level={2} centered className="section-heading mb-5 text-white">
           {site.closingHeading}

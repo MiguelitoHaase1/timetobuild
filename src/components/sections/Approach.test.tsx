@@ -13,6 +13,17 @@ describe('Approach', () => {
     expect(screen.getByText(/alongside your CPO, not instead of them/i)).toBeInTheDocument()
   })
 
+  it('says who we are a partner to', () => {
+    render(<Approach />)
+    expect(screen.getByText(/product partner to your CTO and product leadership/i)).toBeInTheDocument()
+  })
+
+  it('gives each of the three cards its own icon', () => {
+    const { container } = render(<Approach />)
+    const icons = Array.from(container.querySelectorAll('ol > li [data-icon]')).map((icon) => icon.getAttribute('data-icon'))
+    expect(icons).toEqual(['discovery', 'team', 'service'])
+  })
+
   it('renders the three things we set up', () => {
     render(<Approach />)
     for (const title of ['A continuous discovery model', 'The team', 'A service model']) {

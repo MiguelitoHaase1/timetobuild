@@ -1,12 +1,15 @@
 export const hero = {
   eyebrow: "The product partner for your software factory",
   heading: "From feature factory to outcome factory.",
+  /** The part of the heading that gets the coral underline. Must be the end of `heading`. */
+  headingAccent: "outcome factory.",
+  /** Tiny labels on the squares-to-dots line under the heading. */
+  lineLabels: { from: "Features", to: "Outcomes" },
   paragraphs: [
     "Your engineers can build the software factory.",
-    "We make sure it builds the right things, and turns into a business.",
+    "We make sure it builds the right things and turns into a business.",
   ],
   punchline: "Building the factory is an engineering problem. Making it produce outcomes is a product problem.",
-  callout: "Time To Build is the product partner to your CTO and product leadership. We set up the product and design capability around your software factory.",
   primaryCta: "Talk to Michael",
   secondaryCta: "See how we work",
   toolsLabel: "The AI tools software factories are built on",

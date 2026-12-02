@@ -2,8 +2,12 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ToolLogos } from '../ui/ToolLogos'
+import { OutcomeLine } from '../ui/OutcomeLine'
 import { contact, hero } from '@/content'
 import { useAnalytics, useSectionTracking } from '@/hooks'
+
+// The heading ends on the words that carry the promise, so they get the coral underline.
+const headingLead = hero.heading.slice(0, hero.heading.length - hero.headingAccent.length)
 
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
@@ -24,25 +28,21 @@ export function Hero() {
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
           <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
-          <SectionHeading level={1} centered className="display-heading mb-10">
-            {hero.heading}
+          <SectionHeading level={1} centered className="display-heading mb-8">
+            {headingLead}
+            <span className="heading-accent">{hero.headingAccent}</span>
           </SectionHeading>
+          <OutcomeLine from={hero.lineLabels.from} to={hero.lineLabels.to} className="mb-10" />
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mx-auto max-w-2xl space-y-4 text-xl leading-relaxed text-text-secondary md:text-[22px]">
-            {hero.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-inherit">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <p className="mx-auto max-w-2xl text-xl leading-relaxed text-text-secondary md:text-[22px]">
+            {hero.paragraphs.join(' ')}
+          </p>
 
           <p className="mx-auto mt-8 max-w-3xl font-serif text-2xl font-semibold leading-snug text-text-primary md:text-[32px]">
             {hero.punchline}
           </p>
-
-          <p className="mx-auto mt-8 max-w-2xl text-body leading-relaxed text-text-secondary">{hero.callout}</p>
         </Reveal>
 
         <Reveal delay={0.2}>

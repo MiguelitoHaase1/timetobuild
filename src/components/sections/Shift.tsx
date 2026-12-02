@@ -2,14 +2,19 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { BloomField } from '../ui/BloomField'
+import { FactoryStack } from '../ui/FactoryStack'
 import { shift } from '@/content'
 import { useSectionTracking } from '@/hooks'
+
+const [lead, next, last] = shift.introduction
+// The section ends on its strongest words, so they are set apart.
+const lastLead = last.slice(0, last.length - shift.punch.length)
 
 export function Shift() {
   const sectionRef = useSectionTracking('shift')
   return (
     <>
-      <section ref={sectionRef} id="why" className="relative scroll-mt-16 overflow-hidden px-6 py-24 md:py-32">
+      <section ref={sectionRef} id="why" className="relative scroll-mt-16 overflow-hidden rounded-t-[28px] px-6 py-24 md:rounded-t-[48px] md:py-32">
         {/* Backdrop: the film's "a thousand flowers bloom" dot field on charcoal */}
         <div className="absolute inset-0 z-0 bg-[#141413]">
           <BloomField className="h-full w-full" />
@@ -29,19 +34,20 @@ export function Shift() {
 
           <Reveal delay={0.1}>
             <div className="mx-auto max-w-3xl space-y-6 text-center">
-              {shift.introduction.map((paragraph, index) => (
-                <p
-                  key={paragraph}
-                  className={
-                    index === 0
-                      ? 'font-serif text-2xl leading-snug text-white md:text-[28px]'
-                      : 'text-lg leading-relaxed text-white/85 md:text-xl'
-                  }
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <p className="font-serif text-2xl leading-snug text-white md:text-[28px]">{lead}</p>
+              <p className="text-lg leading-relaxed text-white/85 md:text-xl">{next}</p>
             </div>
+          </Reveal>
+
+          <FactoryStack className="mt-14 md:mt-16" />
+
+          <Reveal className="mx-auto mt-14 max-w-3xl text-center md:mt-16">
+            <p className="text-lg leading-relaxed text-white/85 md:text-xl">
+              {lastLead}
+              <span className="mt-3 block font-serif text-[28px] font-semibold leading-tight text-coral md:text-[40px]">
+                {shift.punch}
+              </span>
+            </p>
           </Reveal>
 
         </div>

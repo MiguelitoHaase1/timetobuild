@@ -1,3 +1,5 @@
+import { CSSProperties } from 'react'
+
 /** Small deterministic generator, so the field looks the same on every render and in every test. */
 function seeded(seed: number) {
   let state = seed
@@ -49,6 +51,11 @@ export function BloomField({ className = '' }: { className?: string }) {
           r={dot.r.toFixed(1)}
           fill={dot.coral ? '#D97757' : '#FAF9F6'}
           opacity={(dot.coral ? dot.opacity : dot.opacity * 0.55).toFixed(2)}
+          {...(dot.coral && {
+            // The coral ones breathe, each on its own beat. CSS switches this off for reduced motion.
+            className: 'bloom-twinkle',
+            style: { '--bloom-opacity': dot.opacity.toFixed(2), animationDelay: `${(-(dot.key % 12) * 0.5).toFixed(1)}s` } as CSSProperties,
+          })}
         />
       ))}
     </svg>

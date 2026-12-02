@@ -1,6 +1,7 @@
 import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
+import { LineIcon } from '../ui/LineIcon'
 import { impact } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
@@ -13,33 +14,40 @@ export function Examples() {
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow className="mb-4">{impact.eyebrow}</Eyebrow>
-            <SectionHeading level={2} centered className="section-heading mb-6">
+            <SectionHeading level={2} centered className="section-heading">
               {impact.heading}
             </SectionHeading>
-            <div className="space-y-4 text-lg leading-relaxed text-text-secondary md:text-xl">
-              {impact.introduction.map((paragraph) => (
-                <p key={paragraph} className="text-inherit">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
           </Reveal>
 
-          {/* What happens, and when */}
-          <ol className="mx-auto mt-14 grid max-w-3xl gap-5 md:grid-cols-2">
+          {/* One box per outcome. The heading counts them, so keep the two in step. */}
+          <ol className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
             {impact.milestones.map((milestone, index) => (
               <li key={milestone.when}>
-                <Reveal delay={index * 0.08} className="h-full">
-                  <div className="h-full border-t-2 border-coral bg-white px-6 py-6 shadow-subtle rounded-b-panel">
-                    <p className="font-serif text-[34px] font-semibold leading-none text-text-primary">
+                <Reveal delay={index * 0.12} className="h-full">
+                  <div className="group relative h-full overflow-hidden rounded-panel bg-white px-7 py-8 shadow-subtle transition-transform duration-300 hover:-translate-y-1 md:px-9 md:py-10">
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-coral" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-6 top-5 select-none font-serif text-[120px] font-semibold leading-none text-coral/10 transition-colors duration-300 group-hover:text-coral/25 md:right-8"
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="relative mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-coral text-white">
+                      <LineIcon name={milestone.icon} />
+                    </span>
+                    <p className="relative font-serif text-[30px] font-semibold leading-[1.1] text-text-primary md:text-[34px]">
                       {milestone.when}
                     </p>
-                    <p className="mt-3 text-[16px] leading-relaxed text-text-secondary">{milestone.what}</p>
+                    <p className="relative mt-3 text-[17px] leading-relaxed text-text-secondary">{milestone.what}</p>
                   </div>
                 </Reveal>
               </li>
             ))}
           </ol>
+
+          <Reveal className="mx-auto mt-12 max-w-2xl text-center">
+            <p className="text-lg leading-relaxed text-text-secondary md:text-xl">{impact.engagement}</p>
+          </Reveal>
 
         </div>
       </section>

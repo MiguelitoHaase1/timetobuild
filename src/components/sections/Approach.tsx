@@ -2,6 +2,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ToolLogos } from '../ui/ToolLogos'
+import { LineIcon } from '../ui/LineIcon'
 import { approach, teamOs } from '@/content'
 import { TeamOsGrid } from '../ui/TeamOsGrid'
 import { useSectionTracking } from '@/hooks'
@@ -24,10 +25,19 @@ export function Approach() {
           {approach.cards.map((card, index) => (
             <li key={card.number}>
               <Reveal delay={index * 0.08} className="h-full">
-                <article className="flex h-full flex-col rounded-panel border border-border-light bg-white p-7 md:p-8">
-                  <span aria-hidden="true" className="font-serif text-6xl font-semibold leading-none text-coral">
-                    {card.number}
-                  </span>
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-light bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-coral/60 hover:shadow-subtle md:p-8">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-coral transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                  />
+                  <div className="flex items-start justify-between">
+                    <span aria-hidden="true" className="font-serif text-6xl font-semibold leading-none text-coral">
+                      {card.number}
+                    </span>
+                    <span className="flex h-12 w-12 items-center justify-center rounded-card bg-coral/10 text-coral transition-colors duration-300 group-hover:bg-coral group-hover:text-white">
+                      <LineIcon name={card.icon} />
+                    </span>
+                  </div>
                   <h3 className="mb-3 mt-6 text-[22px] font-semibold leading-tight text-text-primary">
                     {card.title}
                   </h3>
