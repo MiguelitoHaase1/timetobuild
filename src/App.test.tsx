@@ -6,7 +6,7 @@ import App from './App'
 describe('App', () => {
   it('renders the Hero section', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: /How is your AI?/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'From feature factory to outcome factory.' })).toBeInTheDocument()
   })
 
   it('renders the Shift section', () => {
@@ -52,25 +52,15 @@ describe('App', () => {
     expect(container.innerHTML).not.toMatch(/superman|superpower|before-hero/i)
   })
 
-  it('plays the film at the top of the page, before the hero', () => {
+  it('opens on the hero, with no film above it', () => {
     render(<App />)
-    const film = screen.getByTestId('opening-film')
-    const hero = screen.getByRole('heading', { level: 1, name: /How is your AI?/i })
-    expect(film.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByTestId('opening-film')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 
-  it('opens the full-screen film on document.body, above the header and every section', async () => {
+  it('tells the story in order: hero, why now, approach, outcomes, contact', () => {
     const { container } = render(<App />)
-    await userEvent.click(screen.getByRole('button', { name: 'Watch full screen' }))
-    const dialog = screen.getByRole('dialog', { name: 'AI at work has one problem' })
-    expect(dialog.parentElement).toBe(document.body)
-    expect(container.contains(dialog)).toBe(false)
-  })
-
-  it('addresses senior executives and their teams; the CEO appears only in the timeline', () => {
-    const { container } = render(<App />)
-    const mentions = container.textContent?.match(/CEO/g) ?? []
-    expect(mentions).toHaveLength(1)
-    expect(screen.getByText(/The CEO or key executives are active AI role models/i)).toBeInTheDocument()
+    const ids = Array.from(container.querySelectorAll('section')).map((section) => section.id)
+    expect(ids).toEqual(['hero', 'why', 'approach', 'impact', 'contact'])
   })
 })

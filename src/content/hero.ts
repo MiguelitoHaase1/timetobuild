@@ -1,15 +1,15 @@
 export const hero = {
-  eyebrow: "AI enablement, done by people who build",
-  heading: "How is your AI?",
+  eyebrow: "The product partner for your software factory",
+  heading: "From feature factory to outcome factory.",
   paragraphs: [
-    "Your company probably has an AI mission statement. It has Copilot. It has made one big platform bet.",
-    "That is not enough. To win with AI, your whole organization has to think differently.",
+    "Your engineers can build the software factory.",
+    "We make sure it builds the right things, and turns into a business.",
   ],
-  punchline: "AI enablement of your workforce is not an IT project.",
-  callout: "Time To Build onboards your organization to AI. We start with senior executives and their management teams. We show what's possible, and help you prioritize the initiatives that actually change your company.",
+  punchline: "Building the factory is an engineering problem. Making it produce outcomes is a product problem.",
+  callout: "Time To Build is the product partner to your CTO and product leadership. We set up the product and design capability around your software factory.",
   primaryCta: "Talk to Michael",
   secondaryCta: "See how we work",
-  toolsLabel: "The tools your people will build with",
+  toolsLabel: "The AI tools software factories are built on",
 } as const;
 
 export const film = {

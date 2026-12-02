@@ -2,8 +2,8 @@ export const shift = {
   eyebrow: "Why now",
   heading: "Why it is 'Time To Build'",
   introduction: [
-    "Something happened in early 2026. The best AI tools got so powerful that they make everyone a builder. Executives and their teams can build new workflows, sharp presentations, deep data analysis and working apps.",
-    "Something bigger than efficiency follows. Engagement soars. With the right tools, a builder mentality takes hold. People who had grown apathetic burst with energy.",
-    "So we do not believe AI empowerment ends in cost-cutting. We believe it leads to increased creativity, employee retention, work quality, revenue and profit. That is why it is Time To Build.",
+    "Companies of every kind are building software factories: harnesses around AI coding tools that let them discover, prototype, build, deploy and operate software, faster than ever.",
+    "The next chapter is already visible. Leading companies will open parts of that factory to their customers' agents. Customers will build tailored software on top of the company's business logic, APIs and data.",
+    "Those that don't move will be outcompeted. Those that do have a unique advantage: nobody knows their customers better.",
   ],
 } as const;

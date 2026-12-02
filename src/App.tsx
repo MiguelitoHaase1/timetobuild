@@ -1,15 +1,14 @@
-import { Opening, Hero, Shift, Approach, Examples, Contact } from './components/sections'
+import { Hero, Shift, Approach, Examples, Contact } from './components/sections'
 import { SiteHeader } from './components/ui/SiteHeader'
 
 function App() {
   return (
     <div id="top" className="min-h-screen">
       <SiteHeader />
-      <Opening />
       <Hero />
+      <Shift />
       <Approach />
       <Examples />
-      <Shift />
       <Contact />
     </div>
   )

@@ -31,7 +31,7 @@ describe('TeamModal', () => {
   it('keeps Michael as the one human, with his photo and LinkedIn', () => {
     renderOpen()
     const card = cardFor('Michael Haase')
-    expect(within(card).getByText('Founder & AI Enablement Consultant')).toBeInTheDocument()
+    expect(within(card).getByText('Founder & Product Partner')).toBeInTheDocument()
     expect(within(card).getByAltText('Michael Haase')).toHaveAttribute('src', '/michael-haase.jpg')
     expect(screen.getAllByRole('link', { name: /LinkedIn profile/i })).toHaveLength(1)
   })

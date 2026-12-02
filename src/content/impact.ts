@@ -1,15 +1,14 @@
 export const impact = {
-  heading: "Impact",
+  heading: "Two outcomes",
   eyebrow: "What to expect",
   introduction: [
-    "A Time To Build transformation moves fast. It starts at the top, spreads to pilot teams in the second month, and reaches the whole company within the first quarter.",
-    "The leading indicator of a successful AI transformation is rising 'Employee Engagement'. Watch it closely.",
+    "Engagements run 3 to 18 months, in depth, with very few companies at a time.",
   ],
 
   milestones: [
-    { when: "Month 1", what: "The CEO or key executives are active AI role models, together with their teams." },
-    { when: "Month 2", what: "We engage more than 10 pilot teams." },
-    { when: "First quarter", what: "We roll out an AI adoption program across the company." },
+    { when: "Defend the core", what: "Stay ahead as AI-native competitors build faster and closer to customers." },
+    { when: "A new revenue line", what: "A services business on top of your factory that pays for itself." },
+    { when: "Then we step back", what: "We leave behind frameworks, tools, rituals and a team that runs without us. Then we coach. Partner consultancies join when you need scale." },
   ],
 
   capabilities: [

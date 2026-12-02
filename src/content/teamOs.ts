@@ -25,15 +25,15 @@ export interface TeamOsRow {
 }
 
 export const teamOs = {
-  eyebrow: 'Where we start',
-  heading: 'How do we start with senior executives and their management teams?',
+  eyebrow: 'The discovery model',
+  heading: 'How do you avoid shipping more features, faster, that nobody needed?',
   introduction:
-    "We start by building a 'Team OS'. It supports the three roles every executive has with a team: set direction, learn as a team and coach individuals.",
+    'With rituals. The product team has three jobs: understand customers, decide what to build and improve the factory.',
   closing:
-    'We build each of the nine products with AI, tailored together with the executives and their management teams. Each one lives in a concrete meeting or ritual, so it is part of how you work from week 1.',
+    'We co-design all nine with your team. Each one lives in a real meeting, so it is part of how the team works from week 1.',
   /** The scroll story: the three roles first, then one rhythm at a time. */
   steps: [
-    { label: 'Three roles', caption: 'Every executive has three roles with a team.' },
+    { label: 'Three jobs', caption: 'The product team has three jobs.' },
     { label: 'Every week', caption: 'Three rituals run every week.' },
     { label: 'Every quarter', caption: 'Three more come round every quarter.' },
     { label: 'Always on', caption: 'And three are always on.' },
@@ -45,30 +45,30 @@ export const teamOs = {
   ] as const,
   rows: [
     {
-      label: 'Set direction',
-      icon: 'compass',
-      products: [
-        { number: '01', title: 'Goal Setting', description: 'Monday stand-up: weekly goals, priorities and problems.', icon: 'target', cadence: 'week' },
-        { number: '05', title: 'Team Calendar', description: 'Capacity map: set quarterly, fine-tuned continuously.', icon: 'calendar', cadence: 'quarter' },
-        { number: '08', title: 'Decision Log', description: 'Every decision: owner, rationale, revisit date.', icon: 'checklist', cadence: 'always' },
-      ],
-    },
-    {
-      label: 'Learn as a team',
-      icon: 'cap',
-      products: [
-        { number: '02', title: 'Retro', description: 'Friday zoom-out: one success, one learning, one gratitude.', icon: 'retro', cadence: 'week' },
-        { number: '04', title: 'Performance Review', description: 'Quarterly goals, feedback and development in one place.', icon: 'trend', cadence: 'quarter' },
-        { number: '07', title: 'Team Problem Solving', description: 'Amazon-style: read and comment silently first.', icon: 'team', cadence: 'always' },
-      ],
-    },
-    {
-      label: 'Coach individuals',
+      label: 'Understand customers',
       icon: 'person',
       products: [
-        { number: '03', title: '1 On 1', description: 'Weekly topics, a shared agenda and follow-up actions.', icon: 'chat', cadence: 'week' },
-        { number: '06', title: '360', description: '360° feedback and an open Kudos wall that feeds the review.', icon: 'heart', cadence: 'quarter' },
-        { number: '09', title: 'Presentation Framework', description: 'Share across the team. Easy to coach, easy to personalize.', icon: 'presentation', cadence: 'always' },
+        { number: '01', title: 'Customer Interviews', description: 'Talk to customers every week. Hear the problem before the feature request.', icon: 'chat', cadence: 'week' },
+        { number: '05', title: 'Opportunity Map', description: 'The customer problems worth solving, ranked and refreshed each quarter.', icon: 'presentation', cadence: 'quarter' },
+        { number: '08', title: 'Build Signals', description: "What customers' agents build on you, and where they get stuck.", icon: 'trend', cadence: 'always' },
+      ],
+    },
+    {
+      label: 'Decide what to build',
+      icon: 'compass',
+      products: [
+        { number: '02', title: 'Weekly Priorities', description: 'Monday: the problems we solve this week, not the features we ship.', icon: 'calendar', cadence: 'week' },
+        { number: '04', title: 'Outcome Goals', description: 'Quarterly goals set as customer outcomes, not feature lists.', icon: 'target', cadence: 'quarter' },
+        { number: '07', title: 'Decision Log', description: 'Every decision: owner, reason, revisit date.', icon: 'checklist', cadence: 'always' },
+      ],
+    },
+    {
+      label: 'Improve the factory',
+      icon: 'cap',
+      products: [
+        { number: '03', title: 'Factory Retro', description: 'Friday: what the factory got wrong this week, and one fix.', icon: 'retro', cadence: 'week' },
+        { number: '06', title: 'Factory Review', description: 'Which customer builds worked, which failed, and why.', icon: 'team', cadence: 'quarter' },
+        { number: '09', title: 'Customer Health', description: 'Who builds, who stalls and who needs help. Always visible.', icon: 'heart', cadence: 'always' },
       ],
     },
   ] satisfies readonly TeamOsRow[],

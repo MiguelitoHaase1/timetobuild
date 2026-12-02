@@ -1,26 +1,25 @@
 export const approach = {
-  eyebrow: "How we work",
+  eyebrow: "What we do",
   heading: "Our Approach",
-  subheading: "We do not build our own AI products. We bring world class products into the work your people already do. We do it in three stages, inspired by the 'Lean Transformations' playbook McKinsey, BCG and Bain ran in the 2000s.",
+  subheading: "We set up the product and design capability around your software factory. We work alongside your CPO, not instead of them, and our job is to make your team look great.",
 
   cards: [
     {
       number: "1",
-      title: "Availability of World-Class Tools",
-      description: "We make the best tools broadly available inside your security and compliance rules. Claude Code, Codex, Lovable, Obsidian and Wispr Flow, to name a few.",
+      title: "A continuous discovery model",
+      description: "The processes, rituals and tools that keep you building with your customers, not on their behalf.",
     },
     {
       number: "2",
-      title: "Senior Executive Engagement",
-      description: "Senior executives own this and live it, together with their management teams. Treat it as \"another IT project\" and teams optimize for approval. When leaders build first, as role models, the game changes.",
+      title: "The team",
+      description: "We define and build the product and design team that runs your software factory as a product.",
     },
     {
       number: "3",
-      title: "Train-the-trainer",
-      description: "After the executives and their management teams, we move to pilot teams (5-20 people each). We coach them hands-on, in their own workflows. Then the skill spreads by demonstration: \"I saw what Sarah built and I want to do that.\"",
+      title: "A service model",
+      description: "Forward-deployed engineering and product management that turns tailoring into revenue. The software is close to free. The tailoring is where the value is.",
     },
   ],
 
-  toolsLabel: "Tools we roll out",
-  assessmentCta: "Identify Your Pilot Team",
+  toolsLabel: "Tools we work with",
 } as const;

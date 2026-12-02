@@ -3,7 +3,7 @@ import { render, screen, within } from '@/test/test-utils'
 import { stepForProgress } from '@/content'
 import { TeamOsGrid } from './TeamOsGrid'
 
-const titles = ['Goal Setting', 'Retro', '1 On 1', 'Team Calendar', 'Performance Review', '360', 'Decision Log', 'Team Problem Solving', 'Presentation Framework']
+const titles = ['Customer Interviews', 'Opportunity Map', 'Build Signals', 'Weekly Priorities', 'Outcome Goals', 'Decision Log', 'Factory Retro', 'Factory Review', 'Customer Health']
 
 /** Makes window.matchMedia answer yes to the listed queries only. */
 function mockMedia(matching: string[]) {
@@ -45,7 +45,7 @@ describe('TeamOsGrid', () => {
     expect(track.dataset.step).toBe('0')
     expect(track.style.height).toBe('240vh')
 
-    for (const role of ['Set direction', 'Learn as a team', 'Coach individuals']) {
+    for (const role of ['Understand customers', 'Decide what to build', 'Improve the factory']) {
       expect(screen.getByRole('heading', { level: 4, name: role })).toBeInTheDocument()
     }
     expect(screen.getAllByTestId('team-os-product')).toHaveLength(9)
@@ -82,15 +82,15 @@ describe('TeamOsGrid', () => {
     expect(track.dataset.mode).toBe('flow')
     expect(track.style.height).toBe('')
 
-    const direction = screen.getByRole('group', { name: 'Set direction' })
-    for (const title of ['Goal Setting', 'Team Calendar', 'Decision Log']) {
+    const direction = screen.getByRole('group', { name: 'Decide what to build' })
+    for (const title of ['Weekly Priorities', 'Outcome Goals', 'Decision Log']) {
       expect(within(direction).getByRole('heading', { name: title })).toBeInTheDocument()
     }
     // Stacked order follows the story: roles, then every week, every quarter, always on.
     const order = (title: string) =>
       Number((screen.getByRole('heading', { name: title }).closest('[data-testid="team-os-product"]') as HTMLElement).style.order)
-    expect(order('Retro')).toBeLessThan(order('Team Calendar'))
-    expect(order('360')).toBeLessThan(order('Decision Log'))
+    expect(order('Factory Retro')).toBeLessThan(order('Outcome Goals'))
+    expect(order('Customer Health')).toBeGreaterThan(order('Factory Review'))
   })
 
   it('names the three rhythms', () => {

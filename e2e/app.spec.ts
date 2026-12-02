@@ -4,8 +4,8 @@ test.describe('Homepage', () => {
   test('shows the hero message', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { level: 1, name: 'How is your AI?' })).toBeAttached()
-    await expect(page.getByText('AI enablement of your workforce is not an IT project.')).toBeAttached()
+    await expect(page.getByRole('heading', { level: 1, name: 'From feature factory to outcome factory.' })).toBeAttached()
+    await expect(page.getByText(/Making it produce outcomes is a product problem/)).toBeAttached()
   })
 
   test('keeps Lovable out of the main scroll and opens it from the logo', async ({ page }) => {

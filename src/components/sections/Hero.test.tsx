@@ -5,17 +5,17 @@ import { Hero } from './Hero'
 describe('Hero', () => {
   it('renders the main headline', () => {
     render(<Hero />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/How is your AI?/i)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From feature factory to outcome factory.')
   })
 
-  it('renders AI transformation messaging', () => {
+  it('splits the engineering problem from the product problem', () => {
     render(<Hero />)
-    expect(screen.getByText(/AI enablement of your workforce is not an IT project/i)).toBeInTheDocument()
+    expect(screen.getByText(/Making it produce outcomes is a product problem/i)).toBeInTheDocument()
   })
 
   it('renders consultancy callout', () => {
     render(<Hero />)
-    expect(screen.getByText(/onboards your organization to AI\. We start with senior executives and their management teams\./i)).toBeInTheDocument()
+    expect(screen.getByText(/product partner to your CTO and product leadership/i)).toBeInTheDocument()
     expect(screen.getAllByText(/Time To Build/i).length).toBeGreaterThan(0)
   })
 
@@ -34,7 +34,7 @@ describe('Hero', () => {
 
   it('shows Lovable as one tool in the row, without singling it out', () => {
     render(<Hero />)
-    const items = screen.getByRole('list', { name: /tools your people will build with/i }).querySelectorAll('li')
+    const items = screen.getByRole('list', { name: /AI tools software factories are built on/i }).querySelectorAll('li')
     expect(items).toHaveLength(6)
     expect(items[0]).not.toHaveTextContent('Lovable')
     expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')

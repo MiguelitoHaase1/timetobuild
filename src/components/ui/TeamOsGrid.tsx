@@ -153,7 +153,7 @@ function CadenceLabel({ cadence, index, label, shown, watch, onSeen, transition 
 /**
  * The nine Team OS products, told as a scroll story.
  *
- * It opens on the three roles an executive has with a team. Scrolling on adds what happens
+ * It opens on the product team's three jobs. Scrolling on adds what happens
  * every week, then every quarter, then what is always on.
  *
  * - Wide screens: the grid pins while the columns arrive (roles are rows, rhythms are columns).

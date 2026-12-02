@@ -24,8 +24,8 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   {
     name: 'Michael Haase',
-    role: 'Founder & AI Enablement Consultant',
-    description: 'VP Product at Jabra. Former Senior Director at Novo Nordisk, McKinsey Project Manager, and founder of Plant Jammer (AI food startup, €5mn raised). MSc Econometrics from LSE. Now helping companies unlock 10x productivity through AI empowerment.',
+    role: 'Founder & Product Partner',
+    description: 'Product leader across startups and enterprises: founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, VP of Product Software at Jabra, and most recently Country Head for Denmark at Lovable. His thesis: software for one, by one.',
     isHuman: true,
     image: '/michael-haase.jpg',
   },

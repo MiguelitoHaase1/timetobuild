@@ -1,15 +1,11 @@
-import { useState } from 'react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
-import { ADPResearchThumbnail } from '../ui/ADPResearchThumbnail'
-import { ADPResearchModal } from '../ui/ADPResearchModal'
 import { impact } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
 export function Examples() {
   const sectionRef = useSectionTracking('examples')
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
     <>
@@ -45,14 +41,9 @@ export function Examples() {
             ))}
           </ol>
 
-          <Reveal className="mt-14">
-            <ADPResearchThumbnail onClick={() => setIsModalOpen(true)} />
-          </Reveal>
-
         </div>
       </section>
 
-      <ADPResearchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   )
 }
