@@ -5,7 +5,7 @@ import { Hero } from './Hero'
 describe('Hero', () => {
   it('renders the main headline', () => {
     render(<Hero />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From feature factory to outcome factory.')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From software factory to outcome factory.')
   })
 
   it('splits the engineering problem from the product problem', () => {
@@ -34,9 +34,9 @@ describe('Hero', () => {
     expect(screen.getAllByText(/product partner/i)).toHaveLength(1)
   })
 
-  it('draws the headline as a line of features turning into outcomes', () => {
+  it('draws the headline as a line of software turning into outcomes', () => {
     render(<Hero />)
-    expect(screen.getByTestId('outcome-line')).toHaveTextContent('FeaturesOutcomes')
+    expect(screen.getByTestId('outcome-line')).toHaveTextContent('SoftwareOutcomes')
   })
 
   it('links the primary CTA to the hej-michael booking page', () => {
@@ -59,5 +59,15 @@ describe('Hero', () => {
     expect(items[0]).not.toHaveTextContent('Lovable')
     expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
     expect(screen.queryByText(/Lovable at the enterprise/i)).not.toBeInTheDocument()
+  })
+
+  it('names who leads the work, under the buttons', () => {
+    render(<Hero />)
+    expect(screen.getByText(/Led by Michael Haase, until recently Country Head for Denmark at Lovable/)).toBeInTheDocument()
+  })
+
+  it('keeps "feature factory" out of the headline', () => {
+    render(<Hero />)
+    expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent(/feature factory/i)
   })
 })

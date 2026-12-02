@@ -6,7 +6,7 @@ import App from './App'
 describe('App', () => {
   it('renders the Hero section', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'From feature factory to outcome factory.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'From software factory to outcome factory.' })).toBeInTheDocument()
   })
 
   it('renders the Shift section', () => {

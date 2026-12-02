@@ -3,11 +3,15 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ToolLogos } from '../ui/ToolLogos'
 import { OutcomeLine } from '../ui/OutcomeLine'
-import { contact, hero } from '@/content'
+import { contact, hero, michael } from '@/content'
 import { useAnalytics, useSectionTracking } from '@/hooks'
 
 // The heading ends on the words that carry the promise, so they get the coral underline.
 const headingLead = hero.heading.slice(0, hero.heading.length - hero.headingAccent.length)
+// On wide screens the headline breaks before " to ", so it reads as two halves: from one factory, to the other.
+const breakAt = headingLead.indexOf(' to ')
+const headingFrom = breakAt > 0 ? headingLead.slice(0, breakAt) : headingLead
+const headingTo = breakAt > 0 ? headingLead.slice(breakAt) : ''
 
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
@@ -28,9 +32,11 @@ export function Hero() {
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
           <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
-          <SectionHeading level={1} centered className="display-heading mb-8">
-            {headingLead}
-            <span className="heading-accent">{hero.headingAccent}</span>
+          <SectionHeading level={1} centered className="display-heading mb-8 text-[clamp(2.75rem,8vw,5.5rem)]">
+            {headingFrom}
+            <br className="hidden md:block" />
+            {headingTo}
+            <span className="heading-accent whitespace-nowrap">{hero.headingAccent}</span>
           </SectionHeading>
           <OutcomeLine from={hero.lineLabels.from} to={hero.lineLabels.to} className="mb-10" />
         </Reveal>
@@ -60,6 +66,11 @@ export function Hero() {
               {hero.secondaryCta}
             </a>
           </div>
+
+          <p className="mt-6 flex items-center justify-center gap-3 text-[15px] text-text-secondary">
+            <img src={michael.photo} alt="" className="h-8 w-8 rounded-full object-cover ring-2 ring-coral/30" />
+            <span>{hero.ledBy}</span>
+          </p>
 
           <ToolLogos label={hero.toolsLabel} limit={6} className="mt-16" />
         </Reveal>

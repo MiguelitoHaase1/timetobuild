@@ -54,4 +54,9 @@ describe('Approach', () => {
     const tools = screen.getByRole('list', { name: /Tools we work with/i })
     expect(rituals.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
+
+  it('names the downside: without product thinking, a software factory becomes a feature factory', () => {
+    render(<Approach />)
+    expect(screen.getByText(/software factory turns into a feature factory/i)).toBeInTheDocument()
+  })
 })

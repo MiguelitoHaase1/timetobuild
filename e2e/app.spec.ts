@@ -4,7 +4,7 @@ test.describe('Homepage', () => {
   test('shows the hero message', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { level: 1, name: 'From feature factory to outcome factory.' })).toBeAttached()
+    await expect(page.getByRole('heading', { level: 1, name: 'From software factory to outcome factory.' })).toBeAttached()
     await expect(page.getByText(/Making it produce outcomes is a product problem/)).toBeAttached()
   })
 

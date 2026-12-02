@@ -1,10 +1,12 @@
 export const hero = {
   eyebrow: "The product partner for your software factory",
-  heading: "From feature factory to outcome factory.",
+  heading: "From software factory to outcome factory.",
   /** The part of the heading that gets the coral underline. Must be the end of `heading`. */
   headingAccent: "outcome factory.",
   /** Tiny labels on the squares-to-dots line under the heading. */
-  lineLabels: { from: "Features", to: "Outcomes" },
+  lineLabels: { from: "Software", to: "Outcomes" },
+  /** The line under the buttons that says who leads the work. */
+  ledBy: "Led by Michael Haase, until recently Country Head for Denmark at Lovable",
   paragraphs: [
     "Your engineers can build the software factory.",
     "We make sure it builds the right things and turns into a business.",
