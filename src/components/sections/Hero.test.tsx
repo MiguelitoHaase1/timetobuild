@@ -63,7 +63,7 @@ describe('Hero', () => {
 
   it('names who leads the work, under the buttons', () => {
     render(<Hero />)
-    expect(screen.getByText(/Led by Michael Haase, until recently Country Head for Denmark at Lovable/)).toBeInTheDocument()
+    expect(screen.getByText(/Led by Michael Haase, Country Head for Denmark at Lovable/)).toBeInTheDocument()
   })
 
   it('keeps "feature factory" out of the headline', () => {

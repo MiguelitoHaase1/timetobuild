@@ -12,7 +12,7 @@ export const contact = {
 export const michael = {
   eyebrow: "Why Michael",
   photo: "/michael-haase-headshot.jpg",
-  lead: "Michael Haase was Country Head for Denmark at Lovable, one of the masters of the software factory. He saw from the inside what it takes to turn AI-built software into outcomes.",
+  lead: "Michael Haase: Country Head for Denmark at Lovable, one of the masters of the software factory. He has seen from the inside what it takes to turn AI-built software into outcomes.",
   career: "Before that: VP of Product Software at Jabra, Senior Director of Digital Health at Novo Nordisk, and founder of Plant Jammer.",
   thesis: "His thesis: software for one, by one.",
 } as const;
