@@ -26,7 +26,7 @@ export function Examples() {
           </Reveal>
 
           {/* What happens, and when */}
-          <ol className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-3">
+          <ol className="mx-auto mt-14 grid max-w-3xl gap-5 md:grid-cols-2">
             {impact.milestones.map((milestone, index) => (
               <li key={milestone.when}>
                 <Reveal delay={index * 0.08} className="h-full">

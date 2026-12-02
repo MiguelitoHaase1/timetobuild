@@ -10,13 +10,13 @@ describe('Examples', () => {
 
   it('says how long engagements run', () => {
     render(<Examples />)
-    expect(screen.getByText(/3 to 18 months/i)).toBeInTheDocument()
+    expect(screen.getByText(/3 to 18 months/i)).toHaveTextContent(/step back into coaching/i)
   })
 
-  it('names the two outcomes, then how we step back', () => {
+  it('shows exactly two boxes, one per outcome', () => {
     render(<Examples />)
     const steps = screen.getAllByRole('listitem').map((item) => item.querySelector('p')?.textContent)
-    expect(steps).toEqual(['Defend the core', 'A new revenue line', 'Then we step back'])
+    expect(steps).toEqual(['Defend the core', 'A new revenue line'])
   })
 
   it('no longer carries the ADP research or Lovable', () => {

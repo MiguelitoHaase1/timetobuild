@@ -2,13 +2,12 @@ export const impact = {
   heading: "Two outcomes",
   eyebrow: "What to expect",
   introduction: [
-    "Engagements run 3 to 18 months, in depth, with very few companies at a time.",
+    "Engagements run 3 to 18 months, in depth, with very few companies at a time. We leave behind a team that runs without us, then step back into coaching.",
   ],
 
   milestones: [
     { when: "Defend the core", what: "Stay ahead as AI-native competitors build faster and closer to customers." },
     { when: "A new revenue line", what: "A services business on top of your factory that pays for itself." },
-    { when: "Then we step back", what: "We leave behind frameworks, tools, rituals and a team that runs without us. Then we coach. Partner consultancies join when you need scale." },
   ],
 
   capabilities: [
