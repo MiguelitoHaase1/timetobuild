@@ -10,13 +10,13 @@ describe('Contact', () => {
     expect(screen.getByRole('dialog', { name: /Meet the Team/i })).toBeInTheDocument()
   })
 
-  it('pitches Michael above the call to action, leading with Lovable', () => {
+  it('pitches Michael above the call to action, without the old Lovable title', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why Michael' })
-    expect(block).toHaveTextContent(/Country Head for Denmark at Lovable, one of the masters of the software factory/)
+    expect(block).toHaveTextContent(/seen from the inside what it takes to turn AI-built software into outcomes/)
     expect(block).toHaveTextContent(/Jabra/)
-    // Michael's call: name the Lovable role, never say he left it.
-    expect(block).not.toHaveTextContent(/until recently|former|was Country Head/i)
+    // Michael's call, 5 Dec 2026: he has left Lovable, so the title goes.
+    expect(block).not.toHaveTextContent(/Country Head|at Lovable/i)
     expect(block).toHaveTextContent(/software for one, by one/)
     const cta = screen.getByRole('link', { name: /Book 15 minutes with Michael/i })
     expect(block.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

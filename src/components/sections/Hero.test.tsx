@@ -63,7 +63,9 @@ describe('Hero', () => {
 
   it('names who leads the work, under the buttons', () => {
     render(<Hero />)
-    expect(screen.getByText(/Led by Michael Haase, Country Head for Denmark at Lovable/)).toBeInTheDocument()
+    expect(screen.getByText(/Led by Michael Haase, founder of Time To Build/)).toBeInTheDocument()
+    // Michael left Lovable on 1 Dec 2026: the hero must not carry the old title.
+    expect(screen.queryByText(/Country Head/i)).not.toBeInTheDocument()
   })
 
   it('keeps "feature factory" out of the headline', () => {

@@ -6,7 +6,7 @@ export const hero = {
   /** Tiny labels on the squares-to-dots line under the heading. */
   lineLabels: { from: "Software", to: "Outcomes" },
   /** The line under the buttons that says who leads the work. */
-  ledBy: "Led by Michael Haase, Country Head for Denmark at Lovable",
+  ledBy: "Led by Michael Haase, founder of Time To Build",
   paragraphs: [
     "Your engineers can build the software factory.",
     "We make sure it builds the right things and turns into a business.",

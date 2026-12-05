@@ -9,6 +9,11 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'From software factory to outcome factory.' })).toBeInTheDocument()
   })
 
+  it('never calls Michael Country Head at Lovable, anywhere on the page', () => {
+    render(<App />)
+    expect(document.body).not.toHaveTextContent(/Country Head/i)
+  })
+
   it('renders the Shift section', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 2, name: /Why it is 'Time To Build'/i })).toBeInTheDocument()

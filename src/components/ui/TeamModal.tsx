@@ -25,7 +25,7 @@ const teamMembers: TeamMember[] = [
   {
     name: 'Michael Haase',
     role: 'Founder & Product Partner',
-    description: 'Product leader across startups and enterprises: founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, VP of Product Software at Jabra, and Country Head for Denmark at Lovable. His thesis: software for one, by one.',
+    description: 'Product leader across startups and enterprises: founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, and VP of Product Software at Jabra. His thesis: software for one, by one.',
     isHuman: true,
     image: '/michael-haase.jpg',
   },

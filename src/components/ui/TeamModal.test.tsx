@@ -36,6 +36,13 @@ describe('TeamModal', () => {
     expect(screen.getAllByRole('link', { name: /LinkedIn profile/i })).toHaveLength(1)
   })
 
+  it('keeps his career, but not the old Lovable title', () => {
+    renderOpen()
+    const card = cardFor('Michael Haase')
+    expect(card).toHaveTextContent(/Plant Jammer/)
+    expect(card).not.toHaveTextContent(/Country Head/i)
+  })
+
   it.each([
     ['Claude Code', 'Builder & Reviewer', '/logos/claude-code.png'],
     ['Codex', 'Second Coding Agent', '/logos/openai.png'],
