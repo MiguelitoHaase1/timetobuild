@@ -31,11 +31,11 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toContainElement(accent)
   })
 
-  it('says anyone can build the factory and what we add, in one short paragraph', () => {
+  it('says anyone can build the factory and what Michael adds, in one short paragraph', () => {
     render(<Hero />)
     expect(
       screen.getByText(
-        'Anyone can build a software factory. We make sure yours builds the right things and turns them into business value.'
+        'Anyone can build a software factory. I make sure yours builds the right things and turns them into business value.'
       )
     ).toBeInTheDocument()
   })
@@ -55,7 +55,7 @@ describe('Hero', () => {
 
   it('links to the approach section', () => {
     render(<Hero />)
-    expect(screen.getByRole('link', { name: /See how we work/i })).toHaveAttribute('href', '#approach')
+    expect(screen.getByRole('link', { name: /See how I work/i })).toHaveAttribute('href', '#approach')
   })
 
   it('shows Lovable as one tool in the row, without singling it out', () => {
@@ -83,7 +83,7 @@ describe('Hero', () => {
 
   it('names who leads the work, under the buttons', () => {
     render(<Hero />)
-    expect(screen.getByText(/Led by Michael Haase, founder of Time To Build/)).toBeInTheDocument()
+    expect(screen.getByText("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")).toBeInTheDocument()
     // Michael left Lovable on 1 Dec 2026: the hero must not carry the old title.
     expect(screen.queryByText(/Country Head/i)).not.toBeInTheDocument()
   })

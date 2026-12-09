@@ -11,7 +11,7 @@ describe('Examples', () => {
   it('says the deal under the heading: two business outcomes, paid on reaching them', () => {
     render(<Examples />)
     const deal = screen.getByText(
-      'Work with us and we help you reach two business outcomes. We aim to get paid only when you reach them.'
+      'Work with me and I help you reach two business outcomes. I aim to get paid only when you reach them.'
     )
     const heading = screen.getByRole('heading', { level: 2 })
     const firstBox = screen.getAllByRole('listitem')[0]
@@ -21,7 +21,7 @@ describe('Examples', () => {
 
   it('says how long engagements run', () => {
     render(<Examples />)
-    expect(screen.getByText(/3 to 18 months/i)).toHaveTextContent(/step back into coaching/i)
+    expect(screen.getByText(/3 to 18 months/i)).toHaveTextContent('I leave behind a team that runs without me, then step back into coaching.')
   })
 
   it('shows the outcomes first, then how an engagement runs', () => {

@@ -24,8 +24,8 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   {
     name: 'Michael Haase',
-    role: 'Founder & Product Partner',
-    description: 'Product leader across startups and enterprises: founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, and VP of Product Software at Jabra. His thesis: software for one, by one.',
+    role: 'Founder. The one human.',
+    description: 'I built Time To Build and I run it. Before this I was founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, and VP of Product Software at Jabra. My thesis: software for one, by one.',
     isHuman: true,
     image: '/michael-haase.jpg',
   },
@@ -68,7 +68,7 @@ const teamMembers: TeamMember[] = [
   {
     name: 'Wispr Flow',
     role: 'Dictation',
-    description: 'Turns speech into text, so Michael talks instead of types.',
+    description: 'Turns speech into text, so I talk instead of type.',
     isHuman: false,
     logo: '/logos/wispr-flow.svg',
   },
@@ -95,8 +95,8 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
         {/* Humorous disclaimer */}
         <div className="mb-8">
           <p className="text-small text-text-muted italic text-center max-w-2xl mx-auto">
-            We believe in the 'AI empowered employee', and we eat our own dog food. So the "Time To Build" team is
-            Michael and the AI tools he works with every day. It is the same setup we help your people get.
+            I believe in the 'AI empowered employee', and I eat my own dog food. So the "Time To Build" team is
+            me and the AI agents I work with every day. It is the same setup I help your people get.
           </p>
         </div>
 

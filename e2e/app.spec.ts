@@ -49,6 +49,6 @@ test.describe('Homepage', () => {
   test('keeps the Lovable independence line off the page itself (it lives in the Lovable pop-up)', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByText(/independent consultancy\. We are not Lovable/)).toHaveCount(0)
+    await expect(page.getByText(/I am not Lovable/)).toHaveCount(0)
   })
 })

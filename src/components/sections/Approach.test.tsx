@@ -13,13 +13,13 @@ const ritualTitles = [
 describe('Approach', () => {
   it('renders the section heading', () => {
     render(<Approach />)
-    expect(screen.getByRole('heading', { level: 2, name: /Our Approach/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'My approach' })).toBeInTheDocument()
   })
 
-  it('says we deliver three things, alongside the leadership and the team', () => {
+  it('says Michael delivers three things, alongside the leadership and the team', () => {
     render(<Approach />)
     expect(
-      screen.getByText('We deliver three things. Time To Build works alongside your leadership and your team to put them in place.')
+      screen.getByText('I deliver three things. I work alongside your leadership and your team to put them in place.')
     ).toBeInTheDocument()
     expect(screen.queryByText(/CPO|CTO|product partner|product leadership/)).not.toBeInTheDocument()
   })
@@ -50,12 +50,12 @@ describe('Approach', () => {
     ])
   })
 
-  it('describes each deliverable in the "we deliver" voice', () => {
+  it('describes each deliverable in the first person', () => {
     render(<Approach />)
     const [discovery, team, service] = screen.getAllByTestId('approach-deliverable')
-    expect(discovery).toHaveTextContent('We deliver the processes, rituals and tools that keep you building with your customers')
-    expect(team).toHaveTextContent('We define and build the team that runs your factory as a product.')
-    expect(service).toHaveTextContent('one you can monetize')
+    expect(discovery).toHaveTextContent('I deliver the processes, rituals and tools that keep you building with your customers')
+    expect(team).toHaveTextContent('I define and build the team that runs your factory as a product.')
+    expect(service).toHaveTextContent('I deliver the service model attached to your factory, one you can monetize.')
     expect(service).toHaveTextContent('That tailoring is what customers pay for.')
   })
 
@@ -116,6 +116,7 @@ describe('Approach', () => {
         expect(within(dialog).getByRole('heading', { level: 4, name: title })).toBeInTheDocument()
       }
       expect(within(dialog).getByText(teamOs.closing)).toBeInTheDocument()
+      expect(teamOs.closing).toMatch(/^I co-design all nine with your team\./)
       expect(within(dialog).getByText(/part of how the team works from week 1/i)).toBeInTheDocument()
     })
 

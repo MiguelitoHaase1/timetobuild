@@ -23,6 +23,7 @@ export function Contact() {
             <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-coral">{michael.eyebrow}</p>
             <p className="font-serif text-xl leading-snug text-white md:text-2xl">{michael.lead}</p>
             <p className="mt-4 text-[16px] leading-relaxed text-white/70">{michael.career}</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-white">{michael.solo}</p>
             <p className="mt-3 text-[16px] font-semibold text-coral">{michael.thesis}</p>
           </figcaption>
         </figure>

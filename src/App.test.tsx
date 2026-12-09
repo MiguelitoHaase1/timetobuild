@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import App from './App'
+import * as content from '@/content'
 
 describe('App', () => {
   it('renders the Hero section', () => {
@@ -21,7 +22,7 @@ describe('App', () => {
 
   it('renders the Approach section', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: /Our Approach/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'My approach' })).toBeInTheDocument()
   })
 
   it('keeps the Lovable write-up out of the main scroll and the top menu', () => {
@@ -41,12 +42,12 @@ describe('App', () => {
 
   it('keeps the independence line out of the page itself (it lives in the Lovable pop-up)', () => {
     render(<App />)
-    expect(screen.queryByText(/independent consultancy\. We are not Lovable/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/I am not Lovable/i)).not.toBeInTheDocument()
   })
 
   it('sends every contact button to the hej-michael booking page, not to mail', () => {
     render(<App />)
-    for (const name of [/Get in touch/i, /Talk to Michael/i, /Book 15 minutes with Michael/i]) {
+    for (const name of [/Get in touch/i, /Talk to Michael/i, /Book 15 minutes with me/i]) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', 'https://hej-michael.lovable.app')
     }
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
@@ -80,5 +81,52 @@ describe('App', () => {
     const { container } = render(<App />)
     const ids = Array.from(container.querySelectorAll('section')).map((section) => section.id)
     expect(ids).toEqual(['hero', 'why', 'approach', 'impact', 'contact'])
+  })
+
+  describe('first person: this is Michael and his agents, not a "we"', () => {
+    // Case-sensitive on purpose: "the US" is a place, "us" is the practice.
+    const PLURAL = /\b(We|we|Our|our|Ours|ours|Us|us|Ourselves|ourselves)\b/
+
+    it('has no we, our or us anywhere on the rendered page', () => {
+      render(<App />)
+      const text = document.body.textContent ?? ''
+      expect(text.match(new RegExp(PLURAL, 'g')) ?? []).toEqual([])
+      expect(text).not.toMatch(/We deliver|we help|Our approach|Work with us|Led by/i)
+    })
+
+    it('has none in the copy behind the modals either, outside quoted third parties', () => {
+      // Third-party quotes keep their own words: powerUserQuotes, additionalQuotes and proof are left out.
+      const { powerUserQuotes, additionalQuotes, ...ownImpact } = content.impact
+      expect(powerUserQuotes.length + additionalQuotes.length).toBeGreaterThan(0)
+      const own = {
+        hero: content.hero,
+        shift: content.shift,
+        factory: content.softwareFactory,
+        approach: content.approach,
+        teamOs: content.teamOs,
+        impact: ownImpact,
+        lovable: content.lovable,
+        contact: content.contact,
+        michael: content.michael,
+        site: content.site,
+      }
+      for (const [name, block] of Object.entries(own)) {
+        expect(JSON.stringify(block).match(new RegExp(PLURAL, 'g')) ?? [], name).toEqual([])
+      }
+    })
+
+    it('says in the hero and in the closing block that one person runs this, with his agents', () => {
+      render(<App />)
+      expect(screen.getByText("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")).toBeInTheDocument()
+      expect(screen.getByText('I run Time To Build myself. My AI agents do the heavy lifting.')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name: 'My approach' })).toBeInTheDocument()
+      expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
+    })
+
+    it('keeps Time To Build as the name of the practice', () => {
+      render(<App />)
+      expect(document.body).toHaveTextContent(/© \d{4} Time To Build · Michael Haase/)
+      expect(content.site.independence).toMatch(/^Time To Build is an independent one-person consultancy run by Michael Haase\. I am not Lovable/)
+    })
   })
 })

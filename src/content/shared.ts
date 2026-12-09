@@ -3,25 +3,27 @@ export const contact = {
   email: "michael@timetobuild.ai",
   domain: "timetobuild.ai",
   bookingUrl: "https://hej-michael.lovable.app",
-  bookingText: "Book 15 minutes with Michael",
+  bookingText: "Book 15 minutes with me",
   mainText: "Start with a short call.",
   expandedText: "For CTOs, CEOs and product leaders at companies already building their software factory, who can see the next chapter: customers building on top of it.",
 } as const;
 
-/** The "Why Michael" block above the closing call to action. */
+/** The "Why me" block above the closing call to action. First person throughout. */
 export const michael = {
-  eyebrow: "Why Michael",
+  eyebrow: "Why me",
   photo: "/michael-haase-headshot.jpg",
-  lead: "Michael Haase has seen from the inside what it takes to turn AI-built software into outcomes.",
-  career: "He has been VP of Product Software at Jabra, Senior Director of Digital Health at Novo Nordisk, and founder of Plant Jammer.",
-  thesis: "His thesis: software for one, by one.",
+  lead: "I'm Michael Haase. I have seen from the inside what it takes to turn AI-built software into outcomes.",
+  career: "I have been VP of Product Software at Jabra, Senior Director of Digital Health at Novo Nordisk, and founder of Plant Jammer.",
+  /** Says it plainly: one person and his agents. */
+  solo: "I run Time To Build myself. My AI agents do the heavy lifting.",
+  thesis: "My thesis: software for one, by one.",
 } as const;
 
 export const site = {
   name: "Time To Build",
   closingHeading: "Ready for an outcome factory?",
-  closingBody: "We work with a handful of companies at a time. Let's talk about what an outcome factory could mean for yours.",
-  independence: "Time To Build is an independent consultancy. We are not Lovable and we do not speak for Lovable. Product names and logos belong to their owners.",
+  closingBody: "I work with a handful of companies at a time. Let's talk about what an outcome factory could mean for yours.",
+  independence: "Time To Build is an independent one-person consultancy run by Michael Haase. I am not Lovable and I do not speak for Lovable. Product names and logos belong to their owners.",
   nav: [
     { label: "Why now", href: "#why" },
     { label: "Approach", href: "#approach" },

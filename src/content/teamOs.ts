@@ -32,7 +32,7 @@ export const teamOs = {
   introduction:
     'Without product thinking on top, a software factory turns into a feature factory. Rituals stop that. The product team has three jobs: understand customers, decide what to build and improve the factory.',
   closing:
-    'We co-design all nine with your team. Each one lives in a real meeting, so it is part of how the team works from week 1.',
+    'I co-design all nine with your team. Each one lives in a real meeting, so it is part of how the team works from week 1.',
   cadences: [
     { key: 'week', label: 'Every week' },
     { key: 'quarter', label: 'Every quarter' },
@@ -52,7 +52,7 @@ export const teamOs = {
       label: 'Decide what to build',
       icon: 'compass',
       products: [
-        { number: '02', title: 'Weekly Priorities', description: 'Monday: the problems we solve this week, not the features we ship.', icon: 'calendar', cadence: 'week' },
+        { number: '02', title: 'Weekly Priorities', description: 'Monday: the problems to solve this week, not the features to ship.', icon: 'calendar', cadence: 'week' },
         { number: '04', title: 'Outcome Goals', description: 'Quarterly goals set as customer outcomes, not feature lists.', icon: 'target', cadence: 'quarter' },
         { number: '07', title: 'Decision Log', description: 'Every decision: owner, reason, revisit date.', icon: 'checklist', cadence: 'always' },
       ],

@@ -2,9 +2,9 @@ export const impact = {
   heading: "Two outcomes",
   eyebrow: "What to expect",
   /** Sits under the heading: the deal in two sentences. */
-  introduction: "Work with us and we help you reach two business outcomes. We aim to get paid only when you reach them.",
+  introduction: "Work with me and I help you reach two business outcomes. I aim to get paid only when you reach them.",
   /** Sits under the two outcome cards: how an engagement runs. */
-  engagement: "Engagements run 3 to 18 months. We leave behind a team that runs without us, then step back into coaching.",
+  engagement: "Engagements run 3 to 18 months. I leave behind a team that runs without me, then step back into coaching.",
 
   milestones: [
     { icon: "shield", when: "Defend the core", what: "Stay ahead as AI-native competitors build faster and closer to customers." },

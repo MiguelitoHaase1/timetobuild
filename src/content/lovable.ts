@@ -14,7 +14,7 @@ export const lovable = {
   logo: "/logos/lovable-logo.svg",
   icon: "/logos/lovable-icon.svg",
 
-  eyebrow: "One of the tools we work with",
+  eyebrow: "One of the tools I work with",
   heading: "Lovable at the enterprise",
   lead: [
     "Lovable turns plain language into working software. Your people describe the app they need. Lovable builds it: frontend, backend, database and login.",
@@ -30,7 +30,7 @@ export const lovable = {
 
   demo: {
     promptLabel: "What an ops lead types",
-    prompt: "Build a request portal for facilities. Staff log in with our company sign-on. Managers approve each request.",
+    prompt: "Build a request portal for facilities. Staff log in with company sign-on. Managers approve each request.",
     appTitle: "Facilities requests",
     rows: [
       { title: "New desk, 3rd floor", owner: "Sarah", status: "Approved" },
@@ -38,7 +38,7 @@ export const lovable = {
       { title: "Extra bike racks", owner: "Mette", status: "New" },
     ],
     chips: ["Company sign-on", "Roles", "Audit log"],
-    caption: "Our own illustration. Not a Lovable screenshot.",
+    caption: "My own illustration. Not a Lovable screenshot.",
   },
 
   pillars: [
@@ -60,7 +60,7 @@ export const lovable = {
   ],
 
   controlsHeading: "What your security team will ask",
-  controlsIntro: "Lovable documents these controls in public. We help you switch them on.",
+  controlsIntro: "Lovable documents these controls in public. I help you switch them on.",
   controls: [
     {
       title: "Sign-in",
@@ -103,7 +103,7 @@ export const lovable = {
 
   bridge: {
     heading: "The licence is the easy part.",
-    body: "Tools do not change a company. People do. We set up the guardrails with your IT team. Then we coach your people until building is a habit.",
-    cta: "See how we roll it out",
+    body: "Tools do not change a company. People do. I set up the guardrails with your IT team. Then I coach your people until building is a habit.",
+    cta: "See how I roll it out",
   },
 } as const;

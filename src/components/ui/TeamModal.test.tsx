@@ -31,7 +31,7 @@ describe('TeamModal', () => {
   it('keeps Michael as the one human, with his photo and LinkedIn', () => {
     renderOpen()
     const card = cardFor('Michael Haase')
-    expect(within(card).getByText('Founder & Product Partner')).toBeInTheDocument()
+    expect(within(card).getByText('Founder. The one human.')).toBeInTheDocument()
     expect(within(card).getByAltText('Michael Haase')).toHaveAttribute('src', '/michael-haase.jpg')
     expect(screen.getAllByRole('link', { name: /LinkedIn profile/i })).toHaveLength(1)
   })
@@ -73,9 +73,11 @@ describe('TeamModal', () => {
     expect(screen.queryByText(/millions/i)).not.toBeInTheDocument()
   })
 
-  it('introduces the team as Michael and his everyday AI tools', () => {
+  it('introduces the team in the first person: Michael and his agents', () => {
     renderOpen()
-    expect(screen.getByText(/Michael and the AI tools he works with every day/i)).toBeInTheDocument()
+    expect(screen.getByText(/team is\s+me and the AI agents I work with every day/i)).toBeInTheDocument()
+    expect(cardFor('Michael Haase')).toHaveTextContent('I built Time To Build and I run it.')
+    expect(screen.getByRole('dialog')).not.toHaveTextContent(/\b(We|we|our|Our)\b/)
     expect(screen.queryByText(/professional disguises/i)).not.toBeInTheDocument()
   })
 

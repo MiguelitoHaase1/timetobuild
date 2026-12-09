@@ -19,7 +19,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
     <Modal isOpen={isOpen} onClose={handleClose} title="Video in progress">
       <div className="text-center py-6">
         <p className="text-lg text-text-primary mb-4">
-          We have an example product of this, and a video demo is in the pipeline.
+          I have an example product of this, and a video demo is in the pipeline.
         </p>
         <p className="text-body text-text-secondary">
           If you're impatient, reach out to{' '}
