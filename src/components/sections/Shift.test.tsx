@@ -16,11 +16,11 @@ describe('Shift', () => {
     ).toBeInTheDocument()
   })
 
-  it('ends on the unsolved problem, with "business outcomes" set apart', () => {
+  it('ends on Discovery, with "business outcomes" set apart', () => {
     render(<Shift />)
     const punch = screen.getByText('business outcomes.')
     expect(punch.parentElement).toHaveTextContent(
-      'Every part of this drawing can be built today. The unsolved problem is making the factory produce business outcomes.'
+      'Most factories are built for delivery. Discovery decides whether they produce business outcomes.'
     )
   })
 

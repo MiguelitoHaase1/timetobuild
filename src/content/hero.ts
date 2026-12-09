@@ -5,7 +5,7 @@ export const hero = {
   headingAccent: "outcome factory.",
   /** Tiny labels on the squares-to-dots line under the heading. */
   lineLabels: { from: "Software", to: "Outcomes" },
-  /** The line under the buttons that says who is behind the site: one person and his agents. */
+  /** The line under the avatar and button that says who is behind the site: one person and his agents. */
   ledBy: "I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.",
   paragraphs: [
     "Anyone can build a software factory.",
@@ -13,7 +13,6 @@ export const hero = {
   ],
   punchline: "Building the factory is a solved problem. Making it produce business outcomes is the unsolved one.",
   primaryCta: "Talk to Michael",
-  secondaryCta: "See how I work",
   toolsLabel: "The AI tools software factories are built on",
 } as const;
 

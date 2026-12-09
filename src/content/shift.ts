@@ -7,7 +7,7 @@ export const shift = {
     "That part is solved. The next chapter is already visible: customers' agents will build tailored software on top of the company's business logic, APIs and data.",
   ],
   /** Below the drawing. Must end with `punch`. */
-  closing: "Every part of this drawing can be built today. The unsolved problem is making the factory produce business outcomes.",
+  closing: "Most factories are built for delivery. Discovery decides whether they produce business outcomes.",
   /** The last words of `closing`, set in coral. */
   punch: "business outcomes.",
 } as const;

@@ -53,9 +53,21 @@ describe('Hero', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('links to the approach section', () => {
+  it('has one button only: no "See how I work"', () => {
     render(<Hero />)
-    expect(screen.getByRole('link', { name: /See how I work/i })).toHaveAttribute('href', '#approach')
+    expect(screen.queryByText(/See how I work/i)).not.toBeInTheDocument()
+    expect(document.querySelector('a[href="#approach"]')).toBeNull()
+    expect(document.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(1)
+  })
+
+  it('puts Talk to Michael right next to his avatar, with the one-person line under them', () => {
+    render(<Hero />)
+    const unit = screen.getByTestId('hero-cta')
+    const avatar = within(unit).getByAltText('Michael Haase')
+    const link = within(unit).getByRole('link', { name: 'Talk to Michael' })
+    expect(avatar).toHaveAttribute('src', '/michael-haase-headshot.jpg')
+    expect(avatar.nextElementSibling).toBe(link)
+    expect(unit.nextElementSibling).toHaveTextContent("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")
   })
 
   it('shows Lovable as one tool in the row, without singling it out', () => {
@@ -81,7 +93,7 @@ describe('Hero', () => {
     )
   })
 
-  it('names who leads the work, under the buttons', () => {
+  it('names who leads the work', () => {
     render(<Hero />)
     expect(screen.getByText("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")).toBeInTheDocument()
     // Michael left Lovable on 1 Dec 2026: the hero must not carry the old title.

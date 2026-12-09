@@ -7,115 +7,126 @@ import { softwareFactory } from '@/content'
 describe('SoftwareFactory', () => {
   it('is a figure with a one-sentence label', () => {
     render(<SoftwareFactory />)
-    const figure = screen.getByRole('figure', { name: softwareFactory.label })
-    expect(figure).toBeInTheDocument()
-    expect(softwareFactory.label).toMatch(/^The software factory: .+\.$/)
+    expect(screen.getByRole('figure', { name: softwareFactory.label })).toBeInTheDocument()
+    expect(softwareFactory.label).toMatch(/^The software factory: six stations in three zones, .+\.$/)
   })
 
-  it('carries the title and the lede of the original drawing', () => {
+  it('shows three zones, left to right: Discovery, Delivery, Govern', () => {
     render(<SoftwareFactory />)
-    expect(screen.getByRole('heading', { level: 3, name: 'The software factory' })).toBeInTheDocument()
-    expect(screen.getByText(/An AI coding tool with skills and hooks is one workstation/)).toBeInTheDocument()
+    const zones = screen.getAllByTestId('factory-zone')
+    expect(zones.map((zone) => within(zone).getByRole('heading', { level: 4 }).textContent)).toEqual([
+      'Discovery',
+      'Delivery',
+      'Govern',
+    ])
+    expect(zones.map((zone) => zone.dataset.zone)).toEqual(['discovery', 'delivery', 'govern'])
   })
 
-  it('renders six stations, in order', () => {
+  it('still names the six stations, in order, each under its zone', () => {
     render(<SoftwareFactory />)
     const stations = screen.getAllByTestId('factory-station')
-    expect(stations).toHaveLength(6)
-    expect(stations.map((station) => within(station).getByRole('heading', { level: 4 }).textContent)).toEqual([
-      'Intake',
-      'Spec',
-      'Build',
-      'Verify',
-      'Ship',
-      'Operate',
+    expect(stations.map((station) => station.textContent)).toEqual([
+      '01Intake',
+      '02Spec',
+      '03Build',
+      '04Verify',
+      '05Ship',
+      '06Operate',
     ])
-    expect(stations.map((station) => station.textContent?.slice(0, 2))).toEqual(['01', '02', '03', '04', '05', '06'])
+    const names = (zone: string) =>
+      within(screen.getByRole('region', { name: zone }))
+        .getAllByTestId('factory-station')
+        .map((station) => station.textContent?.slice(2))
+    expect(names('Discovery')).toEqual(['Intake', 'Spec'])
+    expect(names('Delivery')).toEqual(['Build', 'Verify', 'Ship'])
+    expect(names('Govern')).toEqual(['Operate'])
   })
 
-  it('gives every station its Claude Code parts', () => {
+  it('makes Discovery, and only Discovery, the loud zone', () => {
     render(<SoftwareFactory />)
-    const [intake, , build] = screen.getAllByTestId('factory-station')
-    expect(intake).toHaveTextContent('MCP connectors')
-    expect(intake).toHaveTextContent('/discover skill')
-    expect(build).toHaveTextContent('claude -p / Agent SDK')
+    const [discovery, delivery, govern] = screen.getAllByTestId('factory-zone')
+    expect(discovery.dataset.emphasis).toBe('true')
+    expect(delivery.dataset.emphasis).toBeUndefined()
+    expect(govern.dataset.emphasis).toBeUndefined()
+    expect(discovery.querySelector('.bg-coral')).not.toBeNull()
+    expect(delivery.querySelector('.bg-coral')).toBeNull()
+    expect(govern.querySelector('.bg-coral')).toBeNull()
   })
 
-  it('renders three gates, after Spec, Verify and Ship', () => {
+  it('calls Discovery the most neglected part, inside the Discovery zone', () => {
     render(<SoftwareFactory />)
-    const gates = screen.getAllByTestId('factory-gate')
-    expect(gates.map((gate) => gate.textContent)).toEqual([
-      'GATE: a person approves the spec',
-      'GATE: cannot be skipped',
-      'GATE: a person, by risk tier',
-    ])
-    const gated = screen
-      .getAllByTestId('factory-station')
-      .filter((station) => within(station).queryByTestId('factory-gate'))
-      .map((station) => within(station).getByRole('heading', { level: 4 }).textContent)
-    expect(gated).toEqual(['Spec', 'Verify', 'Ship'])
+    const callout = screen.getByTestId('factory-callout')
+    expect(callout).toHaveTextContent('The most neglected part of the factory')
+    expect(screen.getByRole('region', { name: 'Discovery' })).toContainElement(callout)
   })
 
-  it('puts Discovery over stations 01–02 and Delivery over 03–05', () => {
-    render(<SoftwareFactory />)
-    expect(softwareFactory.stations.map((station) => station.phase)).toEqual([
-      'discovery',
-      'discovery',
-      'delivery',
-      'delivery',
-      'delivery',
-      undefined,
-    ])
-    expect(screen.getByText('Decide what is worth building')).toBeInTheDocument()
-    expect(screen.getByText('Build it right, ship it safely')).toBeInTheDocument()
-  })
-
-  it('shows the control room with its five chips', () => {
-    render(<SoftwareFactory />)
-    const chips = within(screen.getByRole('list', { name: 'Control room' })).getAllByRole('listitem')
-    expect(chips.map((chip) => chip.textContent)).toEqual([
-      'Work queue',
-      'Dispatcher',
-      'Parallel sandboxes',
-      'WIP limit',
-      'Token budget',
-    ])
-  })
-
-  it('shows the loop, the three foundations and the six levers', () => {
-    render(<SoftwareFactory />)
-    expect(screen.getByText('The loop: production becomes new work orders')).toBeInTheDocument()
-    expect(screen.getAllByTestId('factory-foundation').map((item) => item.querySelector('b')?.textContent)).toEqual([
-      'Factory memory',
-      'Governance',
-      'Instruments',
-    ])
-    expect(screen.getByRole('heading', { level: 4, name: 'Six levers that make it fly' })).toBeInTheDocument()
-    expect(screen.getAllByTestId('factory-lever')).toHaveLength(6)
-  })
-
-  it('uses the site coral as its accent, not the red of the original', () => {
+  it('keeps the glow still for visitors who ask for less motion', () => {
     const { container } = render(<SoftwareFactory />)
-    expect(container.innerHTML).not.toMatch(/e4002b/i)
-    expect(screen.getAllByTestId('factory-gate')[0]).toHaveClass('bg-coral')
+    expect(container.querySelector('.motion-safe\\:animate-pulse')).not.toBeNull()
+    expect(container.innerHTML).not.toMatch(/(?<!motion-safe:)animate-/)
   })
 
-  describe('Operate modal', () => {
+  it('keeps the loop as one line', () => {
+    render(<SoftwareFactory />)
+    expect(screen.getByTestId('factory-loop')).toHaveTextContent('Production becomes new work')
+  })
+
+  it('says it all in under 30 words', () => {
+    render(<SoftwareFactory />)
+    const words = (screen.getByRole('figure').textContent ?? '').match(/[A-Za-z]+/g) ?? []
+    // The lone "i" of each info button is a glyph, not a word.
+    expect(words.filter((word) => word !== 'i').length).toBeLessThan(30)
+  })
+
+  it('has dropped the detail: no control room, parts, legend, gates, foundations or levers', () => {
+    const { container } = render(<SoftwareFactory />)
+    expect(container).not.toHaveTextContent(/Control room|MCP connectors|Claude Code|GATE|Factory memory|levers|Legend/i)
+    for (const key of ['lede', 'legend', 'controlRoom', 'foundations', 'levers', 'phases', 'stations']) {
+      expect(key in softwareFactory, key).toBe(false)
+    }
+  })
+
+  it('has exactly two buttons: the info buttons on Discovery and Govern', () => {
+    render(<SoftwareFactory />)
+    const buttons = within(screen.getByRole('figure')).getAllByRole('button')
+    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
+      'The nine discovery rituals',
+      'How governance works',
+    ])
+    expect(within(screen.getByRole('region', { name: 'Delivery' })).queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('opens the nine rituals from the Discovery info button, and Escape closes them', async () => {
+    const user = userEvent.setup()
+    render(<SoftwareFactory />)
+    const trigger = screen.getByRole('button', { name: 'The nine discovery rituals' })
+    await user.click(trigger)
+    const dialog = screen.getByRole('dialog', { name: /How do you avoid shipping more features/ })
+    expect(within(dialog).getAllByTestId('team-os-product')).toHaveLength(9)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+  })
+
+  describe('governance modal', () => {
     const open = async () => {
       const user = userEvent.setup()
       render(<SoftwareFactory />)
-      const trigger = screen.getByRole('button', { name: /Depends on the software/ })
+      const trigger = screen.getByRole('button', { name: 'How governance works' })
       await user.click(trigger)
       return { user, trigger, dialog: screen.getByRole('dialog') }
     }
     const detail = () => screen.getByTestId('operate-detail')
 
-    it('makes Operate, and only Operate, a button', () => {
+    it('puts a small info button beside the Govern label, in place of the old chip', () => {
       render(<SoftwareFactory />)
-      const buttons = within(screen.getByRole('figure')).getAllByRole('button')
-      expect(buttons).toHaveLength(1)
-      const stations = screen.getAllByTestId('factory-station')
-      expect(stations[5]).toContainElement(buttons[0])
+      const govern = screen.getByRole('region', { name: 'Govern' })
+      const button = within(govern).getByRole('button', { name: 'How governance works' })
+      expect(button).toHaveAttribute('aria-haspopup', 'dialog')
+      expect(button.parentElement).toContainElement(within(govern).getByRole('heading', { level: 4, name: 'Govern' }))
+      expect(screen.queryByText(/Depends on the software/)).not.toBeInTheDocument()
+      expect(screen.queryByTestId('factory-operate-trigger')).not.toBeInTheDocument()
+      expect(JSON.stringify(softwareFactory)).not.toMatch(/Depends on the software/)
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
 
@@ -132,7 +143,7 @@ describe('SoftwareFactory', () => {
     it('opens from the keyboard', async () => {
       const user = userEvent.setup()
       render(<SoftwareFactory />)
-      screen.getByRole('button', { name: /Depends on the software/ }).focus()
+      screen.getByRole('button', { name: 'How governance works' }).focus()
       await user.keyboard('{Enter}')
       expect(screen.getByRole('dialog')).toBeInTheDocument()
     })

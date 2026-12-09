@@ -52,25 +52,24 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          {/* Michael and the one thing to do: talk to him. */}
+          <div data-testid="hero-cta" className="mt-10 flex items-center justify-center gap-4">
+            <img
+              src={michael.photo}
+              alt={contact.name}
+              className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-coral/40"
+            />
             <a
               href={contact.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary w-full text-center sm:w-auto"
+              className="btn-primary text-center"
               onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'hero' })}
             >
               {hero.primaryCta}
             </a>
-            <a href="#approach" className="btn-secondary w-full text-center sm:w-auto">
-              {hero.secondaryCta}
-            </a>
           </div>
-
-          <p className="mt-6 flex items-center justify-center gap-3 text-[15px] text-text-secondary">
-            <img src={michael.photo} alt="" className="h-8 w-8 rounded-full object-cover ring-2 ring-coral/30" />
-            <span>{hero.ledBy}</span>
-          </p>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-text-secondary">{hero.ledBy}</p>
 
           <ToolLogos label={hero.toolsLabel} limit={6} className="mt-16" />
         </Reveal>
