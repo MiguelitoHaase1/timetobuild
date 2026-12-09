@@ -89,12 +89,20 @@ function InfoButton({ label, loud, onClick }: { label: string; loud: boolean; on
       aria-label={label}
       aria-haspopup="dialog"
       onClick={onClick}
-      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-serif text-[15px] italic leading-none transition-colors duration-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+      className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-serif text-[15px] italic leading-none transition-colors duration-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
         loud
           ? 'border-white/70 text-white hover:bg-white hover:text-coral'
           : 'border-coral text-coral hover:bg-coral hover:text-white'
       }`}
     >
+      {/* The loud zone asks to be opened: a slow ring around its button. Still for reduced motion. */}
+      {loud && (
+        <span
+          aria-hidden="true"
+          data-testid="factory-info-ring"
+          className="pointer-events-none absolute -inset-px hidden rounded-full border border-white/70 motion-safe:block motion-safe:animate-ping [animation-duration:2.4s]"
+        />
+      )}
       <span aria-hidden="true">i</span>
     </button>
   )
@@ -128,8 +136,10 @@ function Zone({ zone, onInfo }: { zone: FactoryZone; onInfo?: () => void }) {
         />
       )}
       <div
-        className={`relative flex h-full flex-col gap-4 rounded-panel p-4 md:p-5 ${
-          loud ? 'bg-coral text-white shadow-[0_18px_50px_rgba(217,119,87,0.45)]' : 'border border-white/15 bg-white/[0.03]'
+        className={`relative flex h-full flex-col gap-4 rounded-panel p-4 transition-all duration-300 motion-reduce:transform-none md:p-5 ${
+          loud
+            ? 'bg-coral text-white shadow-[0_18px_50px_rgba(217,119,87,0.45)] hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(217,119,87,0.6)]'
+            : 'border border-white/15 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.08]'
         }`}
       >
         <div className="flex items-center justify-between gap-3">

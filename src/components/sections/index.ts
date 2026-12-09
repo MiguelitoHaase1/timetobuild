@@ -1,6 +1,7 @@
 export { Opening } from './Opening'
 export { Hero } from './Hero'
 export { Shift } from './Shift'
+export { Problem } from './Problem'
 export { Proof } from './Proof'
 export { Approach } from './Approach'
 export { Examples } from './Examples'

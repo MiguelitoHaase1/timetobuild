@@ -17,6 +17,19 @@ export default {
           DEFAULT: '#FAF9F6',
           panel: '#F0EFEB',
         },
+        // Section backgrounds. The page runs cream, charcoal, ember, cream, sage, charcoal.
+        charcoal: '#141413',
+        // Coral turned up to a warning: the background of the problem. Cream text on it is 5.1:1.
+        ember: {
+          DEFAULT: '#B5482A',
+          deep: '#9C3A20',
+        },
+        // Sage from visual-identity.md. `tint` is the outcomes background, `deep` is for small text on it.
+        sage: {
+          DEFAULT: '#B8C4B8',
+          tint: '#E0E4DD',
+          deep: '#4A6144',
+        },
         text: {
           primary: '#1A1A1A',
           secondary: '#6B6B6B',

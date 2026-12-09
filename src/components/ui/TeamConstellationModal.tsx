@@ -1,43 +1,29 @@
+import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import { PortalDialog } from './PortalDialog'
-import { teamConstellation as copy, teamOs } from '@/content'
-import type { TeamOsRow, TeamPersona } from '@/content'
+import { teamConstellation as copy } from '@/content'
+import type { TeamRingKey, TeamRole } from '@/content'
 
-/** The team-wide rituals, read from the nine so the two never drift apart. */
-const rituals = (teamOs.rows as readonly TeamOsRow[])
-  .flatMap((row) => row.products)
-  .filter((product) => (copy.ritualNumbers as readonly string[]).includes(product.number))
-  .sort((a, b) => a.number.localeCompare(b.number))
-
-function Persona({ persona, className = '' }: { persona: TeamPersona; className?: string }) {
-  return (
-    <li
-      data-testid="team-persona"
-      className={`relative flex flex-col items-center rounded-panel border border-border-light bg-white p-5 text-center shadow-subtle ${className}`}
-    >
-      <span
-        aria-hidden="true"
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-coral font-serif text-[20px] font-semibold tracking-wide text-white ring-4 ring-coral/20"
-      >
-        {persona.initials}
-      </span>
-      <h3 className="mt-3 font-sans text-[19px] font-semibold leading-tight text-text-primary">{persona.role}</h3>
-      <p className="mt-2 text-[15px] leading-snug text-text-secondary">
-        <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">{copy.ownsLabel}</span>
-        {persona.owns}
-      </p>
-      <span
-        data-testid="team-builder-badge"
-        className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-coral"
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z" />
-          <path d="m15 5 4 4" />
-        </svg>
-        {copy.badge}
-      </span>
-    </li>
-  )
+/**
+ * Where things stand in the drawing, in percent of the square stage. Wide screens only:
+ * on phones the same markup is a plain stacked list.
+ */
+const RING_RADIUS: Record<TeamRingKey, number> = { factory: 27, customers: 44 }
+const AGENTS_RADIUS = 49
+const SPOTS: Record<string, { x: number; y: number }> = {
+  pm: { x: 26.6, y: 36.5 },
+  eng: { x: 73.4, y: 36.5 },
+  design: { x: 50, y: 77 },
+  fds: { x: 18.9, y: 81.1 },
+  fde: { x: 81.1, y: 81.1 },
 }
+/** Ring names sit on their ring, at the top. */
+const RING_LABEL_Y: Record<TeamRingKey, number> = { factory: 23, customers: 6 }
+
+const spot = (x: number, y: number) => ({ '--x': `${x}%`, '--y': `${y}%` }) as CSSProperties
+const placed = 'md:absolute md:left-[var(--x)] md:top-[var(--y)] md:-translate-x-1/2 md:-translate-y-1/2'
+
+const allRoles: readonly TeamRole[] = copy.rings.flatMap((ring) => ring.roles)
 
 interface TeamConstellationModalProps {
   isOpen: boolean
@@ -45,64 +31,157 @@ interface TeamConstellationModalProps {
 }
 
 /**
- * Deliverable 2: the team as a constellation. Three personas stand around the factory,
- * joined to it and to each other. Nobody sits above anybody. On phones it is a plain stack.
+ * Deliverable 2: the whole team, as roles around the factory.
+ * The inner ring runs the factory. The outer ring sits with customers. Every role builds, with its agents.
+ * Point at a role, tab to it or tap it: its ring lights up and the panel says what the role owns.
+ * What the forward-deployed roles do for each customer is deliverable 3, so it is only pointed at here.
  */
 export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationModalProps) {
-  const [pm, ux, eng] = copy.personas
+  const [activeKey, setActiveKey] = useState<string>(allRoles[0].key)
+  const activeRing = copy.rings.find((ring) => ring.roles.some((role) => role.key === activeKey)) ?? copy.rings[0]
+  const active = allRoles.find((role) => role.key === activeKey) ?? allRoles[0]
 
   return (
     <PortalDialog isOpen={isOpen} onClose={onClose} title={copy.title} testId="team-constellation">
-      <p className="mb-8 max-w-3xl text-[16px] leading-relaxed text-text-secondary sm:text-[17px]">{copy.intro}</p>
+      <p className="max-w-3xl text-[16px] leading-relaxed text-text-secondary sm:text-[17px]">{copy.intro}</p>
+      <p className="mb-6 mt-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-text-secondary md:mb-2">{copy.hint}</p>
 
-      <div data-testid="team-constellation" className="relative">
-        {/* The lines: solid to the factory, dashed between the three. Hidden when the layout stacks. */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 hidden h-full w-full text-coral md:block"
-          fill="none"
-          stroke="currentColor"
+      <div className="md:grid md:grid-cols-[minmax(0,1fr)_17.5rem] md:items-center md:gap-8">
+        <div
+          data-testid="team-constellation"
+          data-active-ring={activeRing.key}
+          className="relative mx-auto w-full md:aspect-square md:max-w-[500px]"
         >
-          <g vectorEffect="non-scaling-stroke" strokeWidth={1.5} opacity={0.55}>
-            <path d="M50 50 17 18M50 50 83 18M50 50 50 84" vectorEffect="non-scaling-stroke" />
-          </g>
-          <g strokeWidth={1} strokeDasharray="4 5" opacity={0.35}>
-            <path d="M17 18H83M17 18 50 84M83 18 50 84" vectorEffect="non-scaling-stroke" />
-          </g>
-        </svg>
+          {/* The rings. The one the picked role belongs to is drawn solid and coral. Not shown on phones. */}
+          <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 hidden h-full w-full overflow-visible md:block" fill="none">
+            <g className="origin-center motion-safe:animate-[spin_90s_linear_infinite]">
+              <circle cx={50} cy={50} r={AGENTS_RADIUS} stroke="#D97757" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="0.01 5.5" vectorEffect="non-scaling-stroke" opacity={0.7} />
+            </g>
+            {copy.rings.map((ring) => {
+              const lit = ring.key === activeRing.key
+              return (
+                <circle
+                  key={ring.key}
+                  data-testid="team-ring"
+                  data-ring={ring.key}
+                  data-lit={lit ? 'true' : undefined}
+                  cx={50}
+                  cy={50}
+                  r={RING_RADIUS[ring.key]}
+                  stroke={lit ? '#D97757' : '#D1D0CC'}
+                  strokeWidth={lit ? 2 : 1.25}
+                  strokeDasharray={lit ? undefined : '5 5'}
+                  vectorEffect="non-scaling-stroke"
+                  className="transition-[stroke] duration-300"
+                />
+              )
+            })}
+          </svg>
 
-        <ul className="relative grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-x-6 md:gap-y-8">
-          <Persona persona={pm} className="md:col-start-1 md:row-start-1" />
-          <li
+          <div
             data-testid="team-centre"
-            className="order-first flex flex-col items-center justify-center rounded-panel bg-text-primary px-5 py-6 text-center text-white md:order-none md:col-start-2 md:row-start-2 md:mx-auto md:aspect-square md:w-48 md:rounded-full md:p-5"
+            style={spot(50, 50)}
+            className={`mb-5 flex flex-col items-center justify-center rounded-panel bg-text-primary px-5 py-5 text-center text-white md:mb-0 md:aspect-square md:w-[23%] md:rounded-full md:p-2 ${placed}`}
           >
-            <span className="font-serif text-[19px] font-semibold leading-tight">{copy.centre.name}</span>
-            <span className="mt-1.5 text-[13px] leading-snug text-white/70">{copy.centre.line}</span>
-          </li>
-          <Persona persona={ux} className="md:col-start-3 md:row-start-1" />
-          <Persona persona={eng} className="md:col-start-2 md:row-start-3" />
-        </ul>
+            <span className="font-serif text-[18px] font-semibold leading-tight md:text-[14px]">{copy.centre.name}</span>
+            <span className="mt-1 text-[13px] leading-snug text-white/75 md:hidden">{copy.centre.line}</span>
+          </div>
+
+          {copy.rings.map((ring) => {
+            const lit = ring.key === activeRing.key
+            return (
+              <div key={ring.key} role="group" aria-label={ring.name} data-testid="team-group" className="mb-6 last:mb-0 md:mb-0">
+                <h3
+                  style={spot(50, RING_LABEL_Y[ring.key])}
+                  className={`mb-1 font-sans text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 md:mb-0 md:whitespace-nowrap md:rounded-full md:bg-cream md:px-3 md:py-1 ${
+                    lit ? 'text-ember' : 'text-text-secondary'
+                  } ${placed}`}
+                >
+                  {ring.name}
+                </h3>
+                <p className="mb-3 text-[14px] leading-snug text-text-secondary md:hidden">{ring.line}</p>
+                <ul className="grid gap-2 md:block">
+                  {ring.roles.map((role) => {
+                    const picked = role.key === active.key
+                    const at = SPOTS[role.key]
+                    return (
+                      <li key={role.key} style={spot(at.x, at.y)} className={`md:w-[7.5rem] ${placed}`}>
+                        <button
+                          type="button"
+                          data-testid="team-role"
+                          aria-pressed={picked}
+                          onClick={() => setActiveKey(role.key)}
+                          onMouseEnter={() => setActiveKey(role.key)}
+                          onFocus={() => setActiveKey(role.key)}
+                          className={`group flex w-full items-center gap-3 rounded-panel border p-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 md:flex-col md:gap-1.5 md:border-transparent md:bg-transparent md:p-1 md:text-center ${
+                            picked ? 'border-coral bg-white shadow-subtle md:shadow-none' : 'border-border-light bg-white'
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-serif text-[15px] font-semibold tracking-wide transition-all duration-200 motion-reduce:transform-none md:h-14 md:w-14 ${
+                              picked
+                                ? 'bg-coral text-white ring-4 ring-coral/25 md:scale-110'
+                                : 'border border-border-medium bg-white text-text-primary group-hover:border-coral'
+                            }`}
+                          >
+                            {role.initials}
+                          </span>
+                          <span className="min-w-0">
+                            <span
+                              className={`block font-sans text-[16px] font-semibold leading-tight md:text-[13.5px] ${
+                                picked ? 'text-text-primary' : 'text-text-primary md:text-text-secondary'
+                              }`}
+                            >
+                              {role.name}
+                            </span>
+                            <span className="mt-0.5 block text-[14px] leading-snug text-text-secondary md:hidden">{role.owns}</span>
+                          </span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            )
+          })}
+
+          <p
+            aria-hidden="true"
+            style={spot(50, 50 + AGENTS_RADIUS)}
+            className={`hidden whitespace-nowrap rounded-full bg-cream px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-ember md:block ${placed}`}
+          >
+            {copy.agents}
+          </p>
+        </div>
+
+        {/* What the picked role owns. Announced to screen readers when it changes. */}
+        <div
+          data-testid="team-detail"
+          aria-live="polite"
+          className="mt-6 rounded-panel border border-border-light border-t-4 border-t-coral bg-white p-5 shadow-subtle md:mt-0 md:p-6"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ember">{activeRing.name}</p>
+          <h3 className="mt-1.5 font-serif text-[23px] font-semibold leading-tight text-text-primary">{active.name}</h3>
+          <p className="mt-3 text-[15px] leading-snug text-text-primary">
+            <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary">{copy.ownsLabel}</span>
+            {active.owns}
+          </p>
+          <p className="mt-3 border-t border-border-light pt-3 text-[15px] leading-relaxed text-text-secondary">{active.detail}</p>
+          <p className="mt-3 text-[14px] leading-snug text-text-secondary">{activeRing.line}</p>
+          <span data-testid="team-builder-badge" className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ember">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z" />
+              <path d="m15 5 4 4" />
+            </svg>
+            {copy.badge}
+          </span>
+        </div>
       </div>
 
-      <div className="mt-10 border-t border-border-light pt-8">
-        <h3 className="font-serif text-[22px] font-semibold leading-tight text-text-primary">{copy.ritualsHeading}</h3>
-        <p className="mt-1 text-[15px] text-text-secondary">{copy.ritualsIntro}</p>
-        <ol className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          {rituals.map((ritual) => (
-            <li key={ritual.number} data-testid="team-ritual" className="flex gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-panel text-[12px] font-semibold tabular-nums text-text-primary">
-                {ritual.number}
-              </span>
-              <p className="text-[15px] leading-snug text-text-secondary">
-                <b className="block font-semibold text-text-primary">{ritual.title}</b>
-                {ritual.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+      <div data-testid="team-scale" className="mt-8 rounded-panel bg-text-primary px-5 py-5 text-center md:px-8">
+        <p className="font-serif text-[18px] font-semibold leading-snug text-white md:text-[20px]">{copy.scale}</p>
+        <p className="mt-1.5 text-[14px] leading-snug text-white/75">{copy.serviceNote}</p>
       </div>
     </PortalDialog>
   )

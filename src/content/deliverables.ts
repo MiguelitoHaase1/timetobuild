@@ -3,32 +3,94 @@
  * Deliverable 1 opens the nine rituals in teamOs.ts.
  */
 
-export interface TeamPersona {
-  /** Two or three letters for the avatar circle. */
+export type TeamRingKey = "factory" | "customers"
+
+export interface TeamRole {
+  key: string
+  /** Two or three letters for the disc. */
   initials: string
-  role: string
-  /** What this persona owns, in a few words. */
+  /** Plural on purpose: a role, not one person. */
+  name: string
+  /** What the role owns, in a few words. */
   owns: string
+  /** One line of detail, shown when the role is picked. */
+  detail: string
+}
+
+export interface TeamRing {
+  key: TeamRingKey
+  name: string
+  line: string
+  roles: readonly TeamRole[]
 }
 
 export const teamConstellation = {
   title: "The team that runs the factory",
   intro:
-    "You need product managers, UX designers and engineers. All of them work as builders. All of them treat the factory as a product they keep improving as they learn with customers.",
-  /** What the three personas stand around. */
+    "Your factory needs a full product team. Everyone on it builds, with their own agents. Everyone treats the factory as a product that gets better with every customer.",
+  /** What the roles stand around. */
   centre: { name: "The factory, as a product", line: "Better with every customer" },
+  hint: "Pick a role to see what it owns.",
   ownsLabel: "Owns",
-  /** Every persona carries it: nobody only writes tickets. */
-  badge: "Builder",
-  personas: [
-    { initials: "PM", role: "Product manager", owns: "The problem worth solving" },
-    { initials: "UX", role: "UX designer", owns: "How it works for the customer" },
-    { initials: "ENG", role: "Engineer", owns: "The factory line and what ships" },
-  ] satisfies readonly TeamPersona[],
-  ritualsHeading: "What makes the team work",
-  ritualsIntro: "Five of the nine rituals need the whole team in the room.",
-  /** Numbers of the team-wide rituals in teamOs.ts. Titles and lines are read from there. */
-  ritualNumbers: ["01", "02", "03", "04", "06"],
+  /** Every role carries it: nobody only writes tickets. */
+  badge: "Builder, with agents",
+  /** The faint outer layer of the drawing. */
+  agents: "And their agents",
+  rings: [
+    {
+      key: "factory",
+      name: "Runs the factory",
+      line: "The core team. It builds the factory and keeps improving it.",
+      roles: [
+        {
+          key: "pm",
+          initials: "PM",
+          name: "Product managers",
+          owns: "The problem worth solving",
+          detail: "They decide what the factory builds next, from what customers say and do.",
+        },
+        {
+          key: "design",
+          initials: "DES",
+          name: "Designers",
+          owns: "How it works for the customer",
+          detail: "They prototype in the real product, so customers react to something they can use.",
+        },
+        {
+          key: "eng",
+          initials: "ENG",
+          name: "Engineers",
+          owns: "The factory line and what ships",
+          detail: "They build the harness, the gates and the agents that do the work.",
+        },
+      ],
+    },
+    {
+      key: "customers",
+      name: "Sits with customers",
+      line: "The forward-deployed team. It makes the factory pay off for each customer.",
+      roles: [
+        {
+          key: "fds",
+          initials: "FDS",
+          name: "Forward-deployed strategists",
+          owns: "The right thing to build, for each customer",
+          detail: "They find each customer's real problem and agree what to build first.",
+        },
+        {
+          key: "fde",
+          initials: "FDE",
+          name: "Forward-deployed engineers",
+          owns: "The factory, working in each customer's world",
+          detail: "They connect the factory to each customer's systems, data and agents.",
+        },
+      ],
+    },
+  ] satisfies readonly TeamRing[],
+  /** Says it plainly: this is a full team, sized to the factory. */
+  scale: "How many of each depends on your factory. I help you define the roles and build the team.",
+  /** Points at deliverable 3, so the two modals do not repeat each other. */
+  serviceNote: "How the forward-deployed roles serve each customer is the service model, deliverable 3.",
 } as const
 
 export interface ServiceRole {

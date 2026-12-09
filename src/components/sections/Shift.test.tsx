@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import { Shift } from './Shift'
@@ -7,23 +7,7 @@ import { shift } from '@/content'
 const follows = (first: Element, second: Element) =>
   Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
 
-function preferReducedMotion(reduce: boolean) {
-  vi.mocked(window.matchMedia).mockImplementation(
-    (query: string) =>
-      ({
-        matches: reduce && query.includes('prefers-reduced-motion'),
-        media: query,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-      }) as unknown as MediaQueryList
-  )
-}
-
 describe('Shift ("Why now")', () => {
-  afterEach(() => preferReducedMotion(false))
-
   it('is headed "Everyone wants a software factory." under the Why now eyebrow', () => {
     const { container } = render(<Shift />)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Everyone wants a software factory.')
@@ -75,38 +59,12 @@ describe('Shift ("Why now")', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('states the problem as one big statement after the drawing, ending on "business outcomes." in coral', () => {
-    render(<Shift />)
-    const statement = screen.getByTestId('shift-statement')
-    expect(statement).toHaveTextContent(
-      'Most factories are built for delivery. Discovery decides whether they produce business outcomes.'
-    )
-    expect(statement.className).toMatch(/font-serif/)
-    expect(statement.className).toMatch(/clamp\(2rem,5\.6vw,4\.25rem\)/)
-    const punch = within(statement).getByTestId('shift-punch')
-    expect(punch).toHaveTextContent(/^business outcomes\.$/)
-    expect(punch).toHaveClass('text-coral')
-    expect(screen.getByText('The problem')).toBeInTheDocument()
-    expect(follows(screen.getByRole('list', { name: /AI tools/ }), statement)).toBe(true)
-  })
-
-  it('closes on what Michael does about it, with a link to the deliverables', () => {
-    render(<Shift />)
-    const promise = screen.getByText('At Time To Build, I make sure your software factory has great, fast discovery built in.')
-    expect(follows(screen.getByTestId('shift-statement'), promise)).toBe(true)
-    const link = screen.getByRole('link', { name: 'See what I deliver' })
-    expect(link).toHaveAttribute('href', '#approach')
-    expect(follows(promise, link)).toBe(true)
-  })
-
-  it('shows the whole statement at once for reduced motion', () => {
-    preferReducedMotion(true)
-    render(<Shift />)
-    const statement = screen.getByTestId('shift-statement')
-    expect(statement).toHaveTextContent(
-      'Most factories are built for delivery. Discovery decides whether they produce business outcomes.'
-    )
-    expect(statement.innerHTML).not.toMatch(/opacity:\s*0/)
+  it('stops at the tools row: the problem is a section of its own now', () => {
+    const { container } = render(<Shift />)
+    expect(screen.queryByTestId('problem-statement')).not.toBeInTheDocument()
+    expect(container).not.toHaveTextContent(/The problem|Most factories are built for delivery|See what I deliver/)
+    expect(screen.getByTestId('why-section')).toHaveClass('bg-charcoal')
+    for (const key of ['statement', 'punch', 'promise', 'problemEyebrow']) expect(key in shift, key).toBe(false)
   })
 
   it('no longer says nobody knows their customers better', () => {

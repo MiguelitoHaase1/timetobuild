@@ -76,7 +76,7 @@ export function Hero() {
       <a
         href="#why"
         data-testid="hero-scroll-cue"
-        className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-text-muted transition-colors duration-hover hover:text-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4"
+        className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-text-secondary transition-colors duration-hover hover:text-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4"
       >
         {hero.scrollCue}
         <svg

@@ -1,4 +1,4 @@
-import { Hero, Shift, Approach, Examples, Contact } from './components/sections'
+import { Hero, Shift, Problem, Approach, Examples, Contact } from './components/sections'
 import { SiteHeader } from './components/ui/SiteHeader'
 
 function App() {
@@ -7,6 +7,7 @@ function App() {
       <SiteHeader />
       <Hero />
       <Shift />
+      <Problem />
       <Approach />
       <Examples />
       <Contact />

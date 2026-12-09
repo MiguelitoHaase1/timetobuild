@@ -113,10 +113,30 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 
-  it('tells the story in order: hero, why now, approach, outcomes, contact', () => {
+  it('tells the story in order: hero, why now, the problem, deliverables, outcomes, contact', () => {
     const { container } = render(<App />)
     const ids = Array.from(container.querySelectorAll('section')).map((section) => section.id)
-    expect(ids).toEqual(['hero', 'why', 'approach', 'impact', 'contact'])
+    expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'contact'])
+  })
+
+  it('gives each chapter its own colour, and no two neighbours share one', () => {
+    const { container } = render(<App />)
+    const backgrounds = Array.from(container.querySelectorAll('section')).map(
+      (section) => section.className.split(/\s+/).find((name) => name.startsWith('bg-')) ?? 'none'
+    )
+    expect(backgrounds).toEqual(['bg-cream', 'bg-charcoal', 'bg-ember', 'bg-cream', 'bg-sage-tint', 'bg-text-primary'])
+    backgrounds.forEach((background, index) => {
+      if (index > 0) expect(background, `section ${index}`).not.toBe(backgrounds[index - 1])
+    })
+    // The problem is told apart from the software factory: different section, different colour.
+    const factory = screen.getByRole('figure', { name: /^The software factory: six stations/i })
+    expect(screen.getByTestId('why-section')).toContainElement(factory)
+    expect(screen.getByTestId('problem-section')).not.toContainElement(factory)
+    expect(screen.getByTestId('problem-section')).toContainElement(screen.getByTestId('problem-statement'))
+    // Every section after "Why now" slides over the one before it.
+    for (const id of ['problem-section', 'deliverables-section', 'outcomes-section', 'contact-section']) {
+      expect(screen.getByTestId(id), id).toHaveClass('sheet')
+    }
   })
 
   describe('first person: this is Michael and his agents, not a "we"', () => {
@@ -137,6 +157,7 @@ describe('App', () => {
       const own = {
         hero: content.hero,
         shift: content.shift,
+        problem: content.problem,
         factory: content.softwareFactory,
         factoryDetailed: content.factoryDetailed,
         approach: content.approach,

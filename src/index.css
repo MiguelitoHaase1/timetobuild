@@ -47,6 +47,22 @@
 }
 
 @layer components {
+  /* A section that slides over the one before it, like a sheet of paper. The one before needs spare bottom padding. */
+  .sheet {
+    position: relative;
+    margin-top: -28px;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+  }
+
+  @media (min-width: 768px) {
+    .sheet {
+      margin-top: -48px;
+      border-top-left-radius: 48px;
+      border-top-right-radius: 48px;
+    }
+  }
+
   /* Display sizes: larger than the 36/24px base so headings carry the page */
   .display-heading {
     @apply font-serif font-semibold tracking-tight text-text-primary;

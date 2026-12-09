@@ -8,7 +8,7 @@ export function Contact() {
   const sectionRef = useSectionTracking('contact')
 
   return (
-    <section ref={sectionRef} id="contact" className="scroll-mt-16 rounded-t-[28px] bg-text-primary px-6 pt-24 md:rounded-t-[48px] md:pt-32">
+    <section ref={sectionRef} id="contact" data-testid="contact-section" className="sheet scroll-mt-16 bg-text-primary px-6 pt-24 md:pt-32">
       <Reveal className="mx-auto mb-20 max-w-3xl">
         <figure
           aria-label={michael.eyebrow}

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { userEvent } from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import { Approach } from './Approach'
-import { approach, teamOs } from '@/content'
+import { approach, serviceModel, teamConstellation, teamOs } from '@/content'
 
 const ritualTitles = [
   'Customer Interviews', 'Opportunity Map', 'Build Signals',
@@ -129,47 +129,97 @@ describe('Approach', () => {
       return { user, dialog: screen.getByRole('dialog', { name: 'The team that runs the factory' }) }
     }
 
-    it('says who is on the team and how they work', async () => {
+    it('says it is a full product team of builders, with their agents', async () => {
       const { dialog } = await open()
-      expect(dialog).toHaveTextContent('You need product managers, UX designers and engineers. All of them work as builders.')
-      expect(dialog).toHaveTextContent('treat the factory as a product they keep improving as they learn with customers')
+      expect(dialog).toHaveTextContent('Your factory needs a full product team. Everyone on it builds, with their own agents.')
+      expect(dialog).toHaveTextContent('Everyone treats the factory as a product that gets better with every customer.')
+      expect(within(dialog).getByTestId('team-centre')).toHaveTextContent('The factory, as a product')
     })
 
-    it('shows three personas around the factory, each one a builder', async () => {
+    it('shows five roles in two rings: three run the factory, two sit with customers', async () => {
       const { dialog } = await open()
-      const personas = within(dialog).getAllByTestId('team-persona')
-      expect(personas.map((persona) => within(persona).getByRole('heading', { level: 3 }).textContent)).toEqual([
-        'Product manager',
-        'UX designer',
-        'Engineer',
+      const roles = within(dialog).getAllByTestId('team-role')
+      expect(roles.map((role) => role.querySelector('span span')?.textContent)).toEqual([
+        'Product managers',
+        'Designers',
+        'Engineers',
+        'Forward-deployed strategists',
+        'Forward-deployed engineers',
       ])
-      for (const persona of personas) {
-        expect(within(persona).getByTestId('team-builder-badge')).toHaveTextContent('Builder')
-        expect(persona).toHaveTextContent(/Owns/)
-      }
-      expect(within(dialog).getByTestId('team-centre')).toHaveTextContent('The factory, as a product')
-      // A constellation, not an org chart: the three are siblings in one list around the centre.
-      const list = personas[0].parentElement as HTMLElement
-      expect(personas.every((persona) => persona.parentElement === list)).toBe(true)
-      expect(list).toContainElement(within(dialog).getByTestId('team-centre'))
+      const inner = within(dialog).getByRole('group', { name: 'Runs the factory' })
+      const outer = within(dialog).getByRole('group', { name: 'Sits with customers' })
+      expect(within(inner).getAllByTestId('team-role')).toHaveLength(3)
+      expect(within(outer).getAllByTestId('team-role')).toHaveLength(2)
+      for (const role of roles) expect(role).toHaveTextContent(/\S/)
       expect(dialog).not.toHaveTextContent(/reports to|manager of|head of/i)
     })
 
-    it('lists the five team-wide rituals, in the words of the nine', async () => {
+    it('does not imply a team of three: plural roles, sized to the factory', async () => {
       const { dialog } = await open()
-      expect(within(dialog).getByRole('heading', { level: 3, name: 'What makes the team work' })).toBeInTheDocument()
-      const rituals = within(dialog).getAllByTestId('team-ritual')
-      expect(rituals.map((ritual) => ritual.querySelector('b')?.textContent)).toEqual([
-        'Customer Interviews',
-        'Weekly Priorities',
-        'Factory Retro',
-        'Outcome Goals',
-        'Factory Review',
-      ])
-      const all = teamOs.rows.flatMap((row) => [...row.products])
-      for (const ritual of rituals) {
-        const source = all.find((product) => product.title === ritual.querySelector('b')?.textContent)
-        expect(ritual).toHaveTextContent(source?.description ?? 'missing')
+      for (const single of ['Product manager', 'UX designer', 'Engineer']) {
+        expect(within(dialog).queryByText(single, { exact: true })).not.toBeInTheDocument()
+      }
+      expect(within(dialog).queryByTestId('team-persona')).not.toBeInTheDocument()
+      expect(within(dialog).getByTestId('team-scale')).toHaveTextContent(
+        'How many of each depends on your factory. I help you define the roles and build the team.'
+      )
+      expect(teamConstellation.rings.flatMap((ring) => ring.roles.map((role) => role.name)).every((name) => name.endsWith('s'))).toBe(true)
+    })
+
+    it('no longer repeats the rituals: those live in the discovery modal', async () => {
+      const { dialog } = await open()
+      expect(within(dialog).queryByTestId('team-ritual')).not.toBeInTheDocument()
+      expect(dialog).not.toHaveTextContent(/What makes the team work|Customer Interviews|Weekly Priorities|Factory Retro|rituals/i)
+      for (const key of ['ritualsHeading', 'ritualsIntro', 'ritualNumbers', 'personas']) {
+        expect(key in teamConstellation, key).toBe(false)
+      }
+    })
+
+    it('opens on the first role, with its ring lit and what it owns in the panel', async () => {
+      const { dialog } = await open()
+      const [pm] = within(dialog).getAllByTestId('team-role')
+      expect(pm).toHaveAttribute('aria-pressed', 'true')
+      const detail = within(dialog).getByTestId('team-detail')
+      expect(within(detail).getByRole('heading', { level: 3 })).toHaveTextContent('Product managers')
+      expect(detail).toHaveTextContent('Owns')
+      expect(detail).toHaveTextContent('The problem worth solving')
+      expect(within(detail).getByTestId('team-builder-badge')).toHaveTextContent('Builder, with agents')
+      expect(within(dialog).getByTestId('team-constellation')).toHaveAttribute('data-active-ring', 'factory')
+    })
+
+    it('highlights a role on click, and lights the ring it belongs to', async () => {
+      const { user, dialog } = await open()
+      const roles = within(dialog).getAllByTestId('team-role')
+      await user.click(roles[3])
+      expect(roles[3]).toHaveAttribute('aria-pressed', 'true')
+      expect(roles.filter((role) => role.getAttribute('aria-pressed') === 'true')).toHaveLength(1)
+      const detail = within(dialog).getByTestId('team-detail')
+      expect(within(detail).getByRole('heading', { level: 3 })).toHaveTextContent('Forward-deployed strategists')
+      expect(detail).toHaveTextContent("They find each customer's real problem and agree what to build first.")
+      expect(detail).toHaveTextContent('Sits with customers')
+      expect(within(dialog).getByTestId('team-constellation')).toHaveAttribute('data-active-ring', 'customers')
+      const lit = within(dialog).getAllByTestId('team-ring').filter((ring) => ring.getAttribute('data-lit') === 'true')
+      expect(lit).toHaveLength(1)
+      expect(lit[0]).toHaveAttribute('data-ring', 'customers')
+    })
+
+    it('answers to the pointer and to the keyboard too', async () => {
+      const { user, dialog } = await open()
+      const roles = within(dialog).getAllByTestId('team-role')
+      const detail = within(dialog).getByTestId('team-detail')
+      await user.hover(roles[2])
+      expect(within(detail).getByRole('heading', { level: 3 })).toHaveTextContent('Engineers')
+      expect(detail).toHaveTextContent('They build the harness, the gates and the agents that do the work.')
+      roles[4].focus()
+      expect(await within(detail).findByText('Forward-deployed engineers')).toBeInTheDocument()
+      expect(detail).toHaveAttribute('aria-live', 'polite')
+    })
+
+    it('points at the service model for how the forward-deployed roles serve a customer, without repeating it', async () => {
+      const { dialog } = await open()
+      expect(dialog).toHaveTextContent('How the forward-deployed roles serve each customer is the service model, deliverable 3.')
+      for (const line of serviceModel.roles.flatMap((role) => [role.purpose, ...role.does])) {
+        expect(dialog).not.toHaveTextContent(line)
       }
     })
   })

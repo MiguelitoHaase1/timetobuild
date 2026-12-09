@@ -17,7 +17,7 @@ export function Approach() {
   const close = () => setOpen(null)
 
   return (
-    <section ref={sectionRef} id="approach" className="scroll-mt-16 bg-cream-panel px-6 py-24 md:py-32">
+    <section ref={sectionRef} id="approach" data-testid="deliverables-section" className="sheet scroll-mt-16 bg-cream px-6 pb-36 pt-24 md:pb-48 md:pt-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
           <Eyebrow className="mb-4">{approach.eyebrow}</Eyebrow>
@@ -31,7 +31,7 @@ export function Approach() {
           {approach.cards.map((card, index) => (
             <li key={card.number} data-testid="approach-deliverable">
               <Reveal delay={index * 0.08} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-light bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-coral/60 hover:shadow-subtle md:p-8">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-light bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-coral/60 hover:shadow-[0_22px_44px_-18px_rgba(26,26,26,0.28)] focus-within:-translate-y-1.5 focus-within:border-coral/60 motion-reduce:transform-none md:p-8">
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-coral transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100 motion-reduce:transition-none"
@@ -64,7 +64,7 @@ export function Approach() {
                   <p
                     id={`deliverable-${card.number}-open`}
                     data-testid="approach-open-hint"
-                    className="mt-auto flex items-center justify-between pt-7 text-[13px] font-semibold uppercase tracking-[0.14em] text-text-muted transition-colors duration-300 group-hover:text-coral group-focus-within:text-coral"
+                    className="mt-auto flex items-center justify-between pt-7 text-[13px] font-semibold uppercase tracking-[0.14em] text-text-secondary transition-colors duration-300 group-hover:text-coral group-focus-within:text-coral"
                   >
                     {card.open}
                     <svg
