@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, within } from '@/test/test-utils'
-import { Hero } from './Hero'
+import { render, screen } from '@/test/test-utils'
+import { Hero, HeroVideo } from './Hero'
+import { hero, heroVideo } from '@/content'
 
 describe('Hero', () => {
   it('renders the main headline', () => {
@@ -61,59 +62,46 @@ describe('Hero', () => {
     expect(screen.queryByText('Outcomes')).not.toBeInTheDocument()
   })
 
-  it('links the primary CTA to the hej-michael booking page', () => {
-    render(<Hero />)
-    const link = screen.getByRole('link', { name: /Talk to Michael/i })
-    expect(link).toHaveAttribute('href', 'https://hej-michael.lovable.app')
-    expect(link).toHaveAttribute('target', '_blank')
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  it('has no Talk to Michael button, avatar or one-person line: the header and the closing block carry those', () => {
+    const { container } = render(<Hero />)
+    expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
+    expect(screen.queryByTestId('hero-cta')).not.toBeInTheDocument()
+    expect(container.querySelector('img')).toBeNull()
+    expect(container).not.toHaveTextContent(/I'm Michael Haase/)
+    expect(container.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(0)
+    expect(container.querySelector('a[href^="https://hej-michael"]')).toBeNull()
+    for (const key of ['ledBy', 'primaryCta', 'toolsLabel']) expect(key in hero, key).toBe(false)
   })
 
-  it('has one button only: no "See how I work"', () => {
+  it('has no tools row: it moved to "Why now"', () => {
     render(<Hero />)
-    expect(screen.queryByText(/See how I work/i)).not.toBeInTheDocument()
-    expect(document.querySelector('a[href="#approach"]')).toBeNull()
-    expect(document.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(1)
+    expect(screen.queryByRole('list')).not.toBeInTheDocument()
+    expect(screen.queryByText(/AI tools software factories are built on/i)).not.toBeInTheDocument()
+    expect(screen.queryByAltText('Lovable logo')).not.toBeInTheDocument()
   })
 
-  it('puts Talk to Michael right next to his avatar, with the one-person line under them', () => {
+  it('ends on one quiet link into "Why now"', () => {
     render(<Hero />)
-    const unit = screen.getByTestId('hero-cta')
-    const avatar = within(unit).getByAltText('Michael Haase')
-    const link = within(unit).getByRole('link', { name: 'Talk to Michael' })
-    expect(avatar).toHaveAttribute('src', '/michael-haase-headshot.jpg')
-    expect(avatar.nextElementSibling).toBe(link)
-    expect(unit.nextElementSibling).toHaveTextContent("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")
+    const links = screen.getAllByRole('link')
+    expect(links).toHaveLength(1)
+    expect(links[0]).toHaveAccessibleName('Why now')
+    expect(links[0]).toHaveAttribute('href', '#why')
   })
 
-  it('shows Lovable as one tool in the row, without singling it out', () => {
-    render(<Hero />)
-    const items = screen.getByRole('list', { name: /AI tools software factories are built on/i }).querySelectorAll('li')
-    expect(items).toHaveLength(6)
-    expect(items[0]).not.toHaveTextContent('Lovable')
-    expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
-    expect(screen.queryByText(/Lovable at the enterprise/i)).not.toBeInTheDocument()
+  it('keeps a slot for the video that shows nothing until a video is set', () => {
+    const { container } = render(<Hero />)
+    expect(heroVideo).toBeNull()
+    expect(screen.queryByTestId('hero-video')).not.toBeInTheDocument()
+    expect(container.querySelector('video')).toBeNull()
   })
 
-  it('shows the six coding tools, Antigravity and GitHub Copilot among them', () => {
-    render(<Hero />)
-    const row = screen.getByRole('list', { name: /AI tools software factories are built on/i })
-    const names = within(row)
-      .getAllByRole('listitem')
-      .map((item) => item.querySelector('span:last-child')?.textContent)
-    expect(names).toEqual(['Claude Code', 'Codex', 'Cursor', 'Antigravity', 'GitHub Copilot', 'Lovable'])
-    expect(within(row).getByRole('link', { name: /Antigravity/ })).toHaveAttribute('href', 'https://antigravity.google/')
-    expect(within(row).getByRole('link', { name: /GitHub Copilot/ })).toHaveAttribute(
-      'href',
-      'https://github.com/features/copilot'
-    )
-  })
-
-  it('names who leads the work', () => {
-    render(<Hero />)
-    expect(screen.getByText("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")).toBeInTheDocument()
-    // Michael left Lovable on 1 Dec 2026: the hero must not carry the old title.
-    expect(screen.queryByText(/Country Head/i)).not.toBeInTheDocument()
+  it('renders the video once it is given one', () => {
+    render(<HeroVideo video={{ src: '/videos/hero.mp4', poster: '/videos/hero.jpg', title: 'How an outcome factory works' }} />)
+    const video = screen.getByTestId('hero-video')
+    expect(video).toHaveAttribute('src', '/videos/hero.mp4')
+    expect(video).toHaveAttribute('poster', '/videos/hero.jpg')
+    expect(video).toHaveAttribute('aria-label', 'How an outcome factory works')
+    expect(video).toHaveAttribute('controls')
   })
 
   it('keeps "feature factory" out of the headline', () => {

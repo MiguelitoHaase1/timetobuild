@@ -13,13 +13,13 @@ const ritualTitles = [
 describe('Approach', () => {
   it('renders the section heading', () => {
     render(<Approach />)
-    expect(screen.getByRole('heading', { level: 2, name: 'My approach' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
   })
 
   it('says Michael delivers three things, alongside the leadership and the team', () => {
     render(<Approach />)
     expect(
-      screen.getByText('I deliver three things. I work alongside your leadership and your team to put them in place.')
+      screen.getByText('Three things. I put them in place alongside your leadership and your team.')
     ).toBeInTheDocument()
     expect(screen.queryByText(/CPO|CTO|product partner|product leadership/)).not.toBeInTheDocument()
   })
@@ -59,7 +59,7 @@ describe('Approach', () => {
     expect(service).toHaveTextContent('That tailoring is what customers pay for.')
   })
 
-  it('has no tools row: the hero already names the tools', () => {
+  it('has no tools row: "Why now" names the tools', () => {
     render(<Approach />)
     expect(screen.queryByRole('list', { name: /tools/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/Tools we work with/i)).not.toBeInTheDocument()

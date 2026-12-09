@@ -21,7 +21,7 @@ export function Examples() {
           </Reveal>
 
           {/* One box per outcome. The heading counts them, so keep the two in step. */}
-          <ol className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
+          <ol aria-label={impact.heading} className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
             {impact.milestones.map((milestone, index) => (
               <li key={milestone.when}>
                 <Reveal delay={index * 0.12} className="h-full">
@@ -46,8 +46,26 @@ export function Examples() {
             ))}
           </ol>
 
-          <Reveal className="mx-auto mt-12 max-w-2xl text-center">
-            <p className="text-lg leading-relaxed text-text-secondary md:text-xl">{impact.engagement}</p>
+          {/* How an engagement runs: three steps on one line. Down the side on phones, across on wider screens. */}
+          <Reveal className="relative mx-auto mt-14 max-w-4xl md:mt-16">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-3 left-[7px] top-2 w-px bg-border-medium md:bottom-auto md:left-0 md:right-0 md:top-[7px] md:h-px md:w-auto"
+            />
+            <ol aria-label={impact.engagementLabel} className="grid gap-7 md:grid-cols-3 md:gap-8">
+              {impact.engagement.map((item, index) => (
+                <li key={item.step} data-testid="engagement-step" className="relative pl-9 md:pl-0 md:pt-8">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-1 h-[15px] w-[15px] rounded-full border-2 border-coral md:top-0 ${
+                      index === 0 ? 'bg-coral' : 'bg-cream'
+                    }`}
+                  />
+                  <p className="font-serif text-[22px] font-semibold leading-tight text-text-primary">{item.step}</p>
+                  <p className="mt-1.5 text-[16px] leading-relaxed text-text-secondary">{item.line}</p>
+                </li>
+              ))}
+            </ol>
           </Reveal>
 
         </div>

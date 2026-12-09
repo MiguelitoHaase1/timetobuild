@@ -18,6 +18,11 @@ describe('Contact', () => {
     expect(block).toHaveTextContent('I was the founding GTM lead for Lovable in Denmark. Before that I was VP of Product Software at Jabra')
     expect(block).toHaveTextContent("I'm Michael Haase.")
     expect(block).toHaveTextContent('I run Time To Build myself. My AI agents do the heavy lifting.')
+    // The hero no longer says it, so it sits right under the opening line here, set large.
+    const solo = screen.getByTestId('why-me-solo')
+    expect(solo).toHaveTextContent('I run Time To Build myself. My AI agents do the heavy lifting.')
+    expect(solo.previousElementSibling).toHaveTextContent(/^I'm Michael Haase\./)
+    expect(solo.className).toMatch(/font-serif/)
     expect(block).toHaveTextContent('My thesis: software for one, by one.')
     expect(block).not.toHaveTextContent(/\b(He|His)\b/)
     // Michael's call, 5 Dec 2026: he has left Lovable, so the title goes.

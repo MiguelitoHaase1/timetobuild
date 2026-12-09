@@ -20,7 +20,7 @@ test.describe('Homepage', () => {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 
-  test('lists Antigravity and GitHub Copilot in the hero tools row', async ({ page }) => {
+  test('lists Antigravity and GitHub Copilot in the Why now tools row', async ({ page }) => {
     await page.goto('/')
 
     const row = page.getByRole('list', { name: 'The AI tools software factories are built on' })

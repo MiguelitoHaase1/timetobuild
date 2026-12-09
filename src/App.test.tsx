@@ -17,12 +17,48 @@ describe('App', () => {
 
   it('renders the Shift section', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: /Why it is 'Time To Build'/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Everyone wants a software factory.' })).toBeInTheDocument()
   })
 
-  it('renders the Approach section', () => {
+  it('renders the deliverables section', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: 'My approach' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
+    expect(document.body).not.toHaveTextContent(/My approach|What I do/)
+  })
+
+  it('labels the menu Why now, Deliverables, Outcomes, and every in-page link lands on a section', () => {
+    const { container } = render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const labels = within(nav)
+      .getAllByRole('link')
+      .map((link) => link.textContent)
+    expect(labels).toEqual(['Why now', 'Deliverables', 'Outcomes', 'Get in touch'])
+    expect(within(nav).getByRole('link', { name: 'Deliverables' })).toHaveAttribute('href', '#approach')
+
+    const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+    expect(anchors.length).toBeGreaterThanOrEqual(6)
+    for (const anchor of anchors) {
+      const target = anchor.getAttribute('href') as string
+      expect(container.querySelector(target), target).not.toBeNull()
+    }
+    expect(container.querySelector('#approach')?.tagName).toBe('SECTION')
+  })
+
+  it('keeps one way to book at the top and one at the bottom, and none in the hero', () => {
+    const { container } = render(<App />)
+    expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
+    expect(container.querySelector('#hero a[href^="https://hej-michael"]')).toBeNull()
+    expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Get in touch' })).toBeInTheDocument()
+    expect(container.querySelector('#contact a[href="https://hej-michael.lovable.app"]')).not.toBeNull()
+  })
+
+  it('names the tools in "Why now", below the detailed-view button, not in the hero', () => {
+    const { container } = render(<App />)
+    const row = screen.getByRole('list', { name: 'The AI tools software factories are built on' })
+    expect(container.querySelector('#why')).toContainElement(row)
+    expect(container.querySelector('#hero')).not.toContainElement(row)
+    const detail = screen.getByRole('button', { name: 'See the detailed view' })
+    expect(detail.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('keeps the Lovable write-up out of the main scroll and the top menu', () => {
@@ -47,7 +83,7 @@ describe('App', () => {
 
   it('sends every contact button to the hej-michael booking page, not to mail', () => {
     render(<App />)
-    for (const name of [/Get in touch/i, /Talk to Michael/i, /Book 15 minutes with me/i]) {
+    for (const name of [/Get in touch/i, /Book 15 minutes with me/i]) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', 'https://hej-michael.lovable.app')
     }
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
@@ -118,11 +154,12 @@ describe('App', () => {
       }
     })
 
-    it('says in the hero and in the closing block that one person runs this, with his agents', () => {
+    it('says in the closing block that one person runs this, with his agents', () => {
       render(<App />)
-      expect(screen.getByText("I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.")).toBeInTheDocument()
-      expect(screen.getByText('I run Time To Build myself. My AI agents do the heavy lifting.')).toBeInTheDocument()
-      expect(screen.getByRole('heading', { level: 2, name: 'My approach' })).toBeInTheDocument()
+      const whyMe = screen.getByRole('figure', { name: 'Why me' })
+      expect(within(whyMe).getByText('I run Time To Build myself. My AI agents do the heavy lifting.')).toBeInTheDocument()
+      expect(screen.getByText('At Time To Build, I make sure your software factory has great, fast discovery built in.')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
     })
 

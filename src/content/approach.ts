@@ -1,7 +1,7 @@
 export const approach = {
-  eyebrow: "What I do",
-  heading: "My approach",
-  subheading: "I deliver three things. I work alongside your leadership and your team to put them in place.",
+  eyebrow: "Deliverables",
+  heading: "What I deliver",
+  subheading: "Three things. I put them in place alongside your leadership and your team.",
   cardEyebrow: "Deliverable",
 
   cards: [

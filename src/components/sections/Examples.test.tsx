@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@/test/test-utils'
+import { render, screen, within } from '@/test/test-utils'
 import { Examples } from './Examples'
 
 describe('Examples', () => {
@@ -14,28 +14,33 @@ describe('Examples', () => {
       'Work with me and I help you reach two business outcomes. I aim to get paid only when you reach them.'
     )
     const heading = screen.getByRole('heading', { level: 2 })
-    const firstBox = screen.getAllByRole('listitem')[0]
+    const firstBox = within(screen.getByRole('list', { name: 'Two outcomes' })).getAllByRole('listitem')[0]
     expect(heading.compareDocumentPosition(deal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(deal.compareDocumentPosition(firstBox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('says how long engagements run', () => {
+  it('draws how an engagement runs as three steps on a line', () => {
     render(<Examples />)
-    expect(screen.getByText(/3 to 18 months/i)).toHaveTextContent('I leave behind a team that runs without me, then step back into coaching.')
+    const steps = within(screen.getByRole('list', { name: 'How an engagement runs' })).getAllByRole('listitem')
+    expect(steps.map((step) => step.textContent)).toEqual([
+      '3 to 18 monthsI work alongside your team.',
+      'HandoverI leave behind a team that runs without me.',
+      'CoachingI step back and coach.',
+    ])
   })
 
   it('shows the outcomes first, then how an engagement runs', () => {
     render(<Examples />)
-    const lastBox = screen.getAllByRole('listitem')[1]
-    const engagement = screen.getByText(/3 to 18 months/i)
+    const lastBox = within(screen.getByRole('list', { name: 'Two outcomes' })).getAllByRole('listitem')[1]
+    const engagement = screen.getByRole('list', { name: 'How an engagement runs' })
     expect(lastBox.compareDocumentPosition(engagement) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('shows exactly two boxes, one per outcome', () => {
     render(<Examples />)
-    const steps = screen.getAllByRole('listitem').map((item) => item.querySelector('p')?.textContent)
-    expect(steps).toEqual(['Defend the core', 'A new revenue line'])
-    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    const boxes = within(screen.getByRole('list', { name: 'Two outcomes' })).getAllByRole('listitem')
+    expect(boxes.map((item) => item.querySelector('p')?.textContent)).toEqual(['Defend the core', 'A new revenue line'])
+    expect(boxes).toHaveLength(2)
   })
 
   it('no longer carries the ADP research or Lovable', () => {

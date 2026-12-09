@@ -22,9 +22,12 @@ export function Contact() {
           <figcaption>
             <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-coral">{michael.eyebrow}</p>
             <p className="font-serif text-xl leading-snug text-white md:text-2xl">{michael.lead}</p>
+            {/* One person and his agents: said right under the opening line, where it is hard to miss. */}
+            <p data-testid="why-me-solo" className="mt-3 font-serif text-xl leading-snug text-coral md:text-2xl">
+              {michael.solo}
+            </p>
             <p className="mt-4 text-[16px] leading-relaxed text-white/70">{michael.career}</p>
-            <p className="mt-3 text-[16px] leading-relaxed text-white">{michael.solo}</p>
-            <p className="mt-3 text-[16px] font-semibold text-coral">{michael.thesis}</p>
+            <p className="mt-3 text-[16px] font-semibold text-white">{michael.thesis}</p>
           </figcaption>
         </figure>
       </Reveal>
