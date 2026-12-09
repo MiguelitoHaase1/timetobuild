@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { softwareFactory as factory } from '@/content'
+import { softwareFactory as factory, factoryDetailed } from '@/content'
 import type { FactoryIcon, FactoryStation, FactoryZone, FactoryZoneKey } from '@/content'
 import { OperateModal } from './OperateModal'
 import { DiscoveryModal } from './DiscoveryModal'
+import { PortalDialog } from './PortalDialog'
+import { SoftwareFactoryDetailed } from './SoftwareFactoryDetailed'
 
 const icons: Record<FactoryIcon, ReactNode> = {
   intake: (
@@ -166,8 +168,14 @@ function Zone({ zone, onInfo }: { zone: FactoryZone; onInfo?: () => void }) {
  * It sits on the dark "Why now" backdrop. Zones stand side by side from tablets up and stack on phones.
  */
 export function SoftwareFactory({ className = '' }: { className?: string }) {
-  const [open, setOpen] = useState<FactoryZoneKey | null>(null)
+  const [open, setOpen] = useState<FactoryZoneKey | 'detailed' | null>(null)
+  // Governance can open from inside the detailed view. One modal shows at a time, and closing governance goes back.
+  const [backToDetailed, setBackToDetailed] = useState(false)
   const close = () => setOpen(null)
+  const closeGovern = () => {
+    setOpen(backToDetailed ? 'detailed' : null)
+    setBackToDetailed(false)
+  }
 
   return (
     <figure
@@ -205,8 +213,32 @@ export function SoftwareFactory({ className = '' }: { className?: string }) {
         </div>
       </div>
 
+      <div className="mt-5 flex justify-center md:mt-6">
+        <button
+          type="button"
+          data-testid="factory-detail-trigger"
+          aria-haspopup="dialog"
+          onClick={() => setOpen('detailed')}
+          className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[14px] font-medium text-white/80 transition-colors duration-hover hover:border-white/60 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M12.8 12.8 17.5 17.5M6.5 8.5h4M8.5 6.5v4" />
+          </svg>
+          {factoryDetailed.trigger}
+        </button>
+      </div>
+
       <DiscoveryModal isOpen={open === 'discovery'} onClose={close} />
-      <OperateModal isOpen={open === 'govern'} onClose={close} />
+      <OperateModal isOpen={open === 'govern'} onClose={closeGovern} />
+      <PortalDialog isOpen={open === 'detailed'} onClose={close} title={factoryDetailed.title} testId="factory-detailed" size="wide">
+        <SoftwareFactoryDetailed
+          onOperateInfo={() => {
+            setBackToDetailed(true)
+            setOpen('govern')
+          }}
+        />
+      </PortalDialog>
     </figure>
   )
 }

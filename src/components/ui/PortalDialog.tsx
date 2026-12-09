@@ -9,6 +9,8 @@ interface PortalDialogProps {
   title: string
   /** Prefix for the test ids: `<testId>-modal` and `<testId>-backdrop`. */
   testId: string
+  /** `wide` is for drawings that need six columns. */
+  size?: 'default' | 'wide'
   children: ReactNode
 }
 
@@ -19,7 +21,7 @@ interface PortalDialogProps {
  * inside a framer-motion Reveal, and a transform traps `position: fixed` children (see FilmDialog).
  * Focus moves in on open, stays inside on Tab, and returns to the trigger on close.
  */
-export function PortalDialog({ isOpen, onClose, title, testId, children }: PortalDialogProps) {
+export function PortalDialog({ isOpen, onClose, title, testId, size = 'default', children }: PortalDialogProps) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -79,7 +81,9 @@ export function PortalDialog({ isOpen, onClose, title, testId, children }: Porta
 
       <div
         ref={panelRef}
-        className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto overflow-x-hidden rounded-panel bg-cream text-left shadow-xl"
+        className={`relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-panel bg-cream text-left shadow-xl ${
+          size === 'wide' ? 'max-w-7xl' : 'max-w-5xl'
+        }`}
       >
         <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-border-light bg-cream px-4 py-4 sm:px-8">
           <h2 id={titleId} className="font-serif text-[22px] font-semibold leading-tight text-text-primary sm:text-[28px]">

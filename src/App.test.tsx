@@ -102,6 +102,7 @@ describe('App', () => {
         hero: content.hero,
         shift: content.shift,
         factory: content.softwareFactory,
+        factoryDetailed: content.factoryDetailed,
         approach: content.approach,
         teamOs: content.teamOs,
         teamConstellation: content.teamConstellation,

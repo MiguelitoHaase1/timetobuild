@@ -121,25 +121,69 @@
     }
   }
 
-  /* Hero line: squares travel in, dots travel out. Distances are in the SVG's own units. */
-  @keyframes outcome-travel {
+  /*
+   * Hero conveyor (OutcomeConveyor.tsx). Distances are in the SVG's own units.
+   * One loop is 10s. The outcome marks reset together in the last 8%, so the loop has no jump.
+   */
+  @keyframes conveyor-travel {
     from { transform: translateX(0); }
-    to { transform: translateX(560px); }
+    to { transform: translateX(330px); }
   }
 
-  @keyframes outcome-square {
-    0%, 46% { opacity: 1; }
-    50%, 100% { opacity: 0; }
+  @keyframes conveyor-belt {
+    to { stroke-dashoffset: -24; }
   }
 
-  @keyframes outcome-dot {
-    0%, 50% { opacity: 0; }
-    54%, 100% { opacity: 1; }
+  @keyframes conveyor-roll {
+    to { transform: rotate(360deg); }
   }
 
-  @keyframes outcome-halo {
-    0%, 100% { transform: scale(1); opacity: 0.14; }
-    50% { transform: scale(1.35); opacity: 0.05; }
+  @keyframes conveyor-halo {
+    0%, 100% { transform: scale(1); opacity: 0.16; }
+    50% { transform: scale(1.06); opacity: 0.06; }
+  }
+
+  @keyframes conveyor-bubble {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  @keyframes conveyor-dot {
+    0%, 60%, 100% { opacity: 0.3; }
+    30% { opacity: 1; }
+  }
+
+  @keyframes conveyor-check {
+    0%, 12% { transform: scale(0); opacity: 0; }
+    18% { transform: scale(1.2); opacity: 1; }
+    23%, 92% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.6); opacity: 0; }
+  }
+
+  @keyframes conveyor-arrow {
+    0%, 34% { transform: translate(70px, -63px); opacity: 0; }
+    37% { transform: translate(52px, -47px); opacity: 1; }
+    44% { transform: translate(-3px, 3px); opacity: 1; }
+    47%, 92% { transform: translate(0, 0); opacity: 1; }
+    100% { transform: translate(0, 0); opacity: 0; }
+  }
+
+  @keyframes conveyor-bar-1 {
+    0%, 54% { transform: scaleY(0); opacity: 1; }
+    64%, 92% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  @keyframes conveyor-bar-2 {
+    0%, 60% { transform: scaleY(0); opacity: 1; }
+    71%, 92% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  @keyframes conveyor-bar-3 {
+    0%, 66% { transform: scaleY(0); opacity: 1; }
+    79%, 92% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
   }
 
   @keyframes bloom-twinkle {
@@ -162,10 +206,20 @@
 
   /* Everything that moves on its own stops for people who ask for less motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .outcome-item { animation: outcome-travel 16s linear infinite; }
-    .outcome-square { animation: outcome-square 16s linear infinite; }
-    .outcome-dot { animation: outcome-dot 16s linear infinite; }
-    .outcome-halo { animation: outcome-halo 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .conveyor-window { animation: conveyor-travel 10s linear infinite; }
+    .conveyor-belt { animation: conveyor-belt 0.7273s linear infinite; }
+    .conveyor-roller { animation: conveyor-roll 1.6s linear infinite; transform-origin: center; transform-box: fill-box; }
+    .conveyor-halo { animation: conveyor-halo 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .conveyor-bubble { animation: conveyor-bubble 2.4s ease-in-out infinite; }
+    .conveyor-dot { animation: conveyor-dot 1.5s ease-in-out infinite; }
+    .conveyor-dot-2 { animation-delay: 0.25s; }
+    .conveyor-dot-3 { animation-delay: 0.5s; }
+    .conveyor-check { animation: conveyor-check 10s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+    .conveyor-arrow { animation: conveyor-arrow 10s ease-in infinite; }
+    .conveyor-bar { transform-origin: center bottom; transform-box: fill-box; }
+    .conveyor-bar-1 { animation: conveyor-bar-1 10s ease-out infinite; }
+    .conveyor-bar-2 { animation: conveyor-bar-2 10s ease-out infinite; }
+    .conveyor-bar-3 { animation: conveyor-bar-3 10s ease-out infinite; }
     .bloom-twinkle { animation: bloom-twinkle 6s ease-in-out infinite; }
     .heading-accent { animation: accent-in 0.9s ease 0.5s both; }
   }

@@ -3,8 +3,9 @@ export const hero = {
   heading: "From software factory to outcome factory.",
   /** The part of the heading that gets the coral underline. Must be the end of `heading`. */
   headingAccent: "outcome factory.",
-  /** Tiny labels on the squares-to-dots line under the heading. */
-  lineLabels: { from: "Software", to: "Outcomes" },
+  /** What the moving picture under the heading shows, for screen readers. */
+  illustrationLabel:
+    "Code rolls out of the software factory, passes through discovery with customers, and comes out as happy customers, hit targets and growth.",
   /** The line under the avatar and button that says who is behind the site: one person and his agents. */
   ledBy: "I'm Michael Haase. I built Time To Build and I run it myself, with my AI agents.",
   paragraphs: [

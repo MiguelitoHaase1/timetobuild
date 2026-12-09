@@ -3,6 +3,7 @@ export * from './hero';
 export * from './lovable';
 export * from './shift';
 export * from './factory';
+export * from './factoryDetailed';
 export * from './approach';
 export * from './proof';
 export * from './assessment';

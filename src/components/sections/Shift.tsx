@@ -6,7 +6,7 @@ import { SoftwareFactory } from '../ui/SoftwareFactory'
 import { shift } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
-const [lead, next] = shift.introduction
+const [lead] = shift.introduction
 // The section ends on its strongest words, so they are set apart.
 const closingLead = shift.closing.slice(0, shift.closing.length - shift.punch.length)
 
@@ -35,7 +35,6 @@ export function Shift() {
           <Reveal delay={0.1}>
             <div className="mx-auto max-w-3xl space-y-6 text-center">
               <p className="font-serif text-2xl leading-snug text-white md:text-[28px]">{lead}</p>
-              <p className="text-lg leading-relaxed text-white/85 md:text-xl">{next}</p>
             </div>
           </Reveal>
 

@@ -40,9 +40,25 @@ describe('Hero', () => {
     ).toBeInTheDocument()
   })
 
-  it('draws the headline as a line of software turning into outcomes', () => {
+  it('draws the headline as a moving picture: factory, discovery, outcomes', () => {
     render(<Hero />)
-    expect(screen.getByTestId('outcome-line')).toHaveTextContent('SoftwareOutcomes')
+    const picture = screen.getByRole('img', {
+      name: 'Code rolls out of the software factory, passes through discovery with customers, and comes out as happy customers, hit targets and growth.',
+    })
+    expect(picture).toHaveAttribute('data-testid', 'outcome-conveyor')
+    // Between the heading and the paragraph.
+    const heading = screen.getByRole('heading', { level: 1 })
+    const paragraph = screen.getByText(/Anyone can build a software factory/)
+    expect(heading.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(picture.compareDocumentPosition(paragraph) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('has dropped the old squares-to-dots line and its labels', () => {
+    const { container } = render(<Hero />)
+    expect(screen.queryByTestId('outcome-line')).not.toBeInTheDocument()
+    expect(container.querySelector('.outcome-item')).toBeNull()
+    expect(screen.queryByText('Software')).not.toBeInTheDocument()
+    expect(screen.queryByText('Outcomes')).not.toBeInTheDocument()
   })
 
   it('links the primary CTA to the hej-michael booking page', () => {

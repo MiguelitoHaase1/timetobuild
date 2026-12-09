@@ -2,7 +2,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { ToolLogos } from '../ui/ToolLogos'
-import { OutcomeLine } from '../ui/OutcomeLine'
+import { OutcomeConveyor } from '../ui/OutcomeConveyor'
 import { contact, hero, michael } from '@/content'
 import { useAnalytics, useSectionTracking } from '@/hooks'
 
@@ -21,7 +21,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-6 py-24"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-6 pb-24 pt-20"
     >
       {/* Soft coral glow behind the headline */}
       <div
@@ -31,14 +31,14 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
-          <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
-          <SectionHeading level={1} centered className="display-heading mb-8 text-[clamp(2.75rem,8vw,5.5rem)]">
+          <Eyebrow className="mb-5">{hero.eyebrow}</Eyebrow>
+          <SectionHeading level={1} centered className="display-heading mb-5 text-[clamp(2.75rem,8vw,5.5rem)]">
             {headingFrom}
             <br className="hidden md:block" />
             {headingTo}
             <span className="heading-accent whitespace-nowrap">{hero.headingAccent}</span>
           </SectionHeading>
-          <OutcomeLine from={hero.lineLabels.from} to={hero.lineLabels.to} className="mb-10" />
+          <OutcomeConveyor label={hero.illustrationLabel} className="mb-5 max-w-[760px]" />
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -46,14 +46,14 @@ export function Hero() {
             {hero.paragraphs.join(' ')}
           </p>
 
-          <p className="mx-auto mt-8 max-w-3xl font-serif text-2xl font-semibold leading-snug text-text-primary md:text-[32px]">
+          <p className="mx-auto mt-6 max-w-3xl font-serif text-2xl font-semibold leading-snug text-text-primary md:text-[32px]">
             {hero.punchline}
           </p>
         </Reveal>
 
         <Reveal delay={0.2}>
           {/* Michael and the one thing to do: talk to him. */}
-          <div data-testid="hero-cta" className="mt-10 flex items-center justify-center gap-4">
+          <div data-testid="hero-cta" className="mt-8 flex items-center justify-center gap-4">
             <img
               src={michael.photo}
               alt={contact.name}

@@ -86,12 +86,13 @@ describe('SoftwareFactory', () => {
     }
   })
 
-  it('has exactly two buttons: the info buttons on Discovery and Govern', () => {
+  it('has exactly three buttons: the info buttons on Discovery and Govern, and the detailed view', () => {
     render(<SoftwareFactory />)
     const buttons = within(screen.getByRole('figure')).getAllByRole('button')
-    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
+    expect(buttons.map((button) => button.getAttribute('aria-label') ?? button.textContent)).toEqual([
       'The nine discovery rituals',
       'How governance works',
+      'See the detailed view',
     ])
     expect(within(screen.getByRole('region', { name: 'Delivery' })).queryByRole('button')).not.toBeInTheDocument()
   })
