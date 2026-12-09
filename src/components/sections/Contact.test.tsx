@@ -15,6 +15,7 @@ describe('Contact', () => {
     const block = screen.getByRole('figure', { name: 'Why me' })
     expect(block).toHaveTextContent(/seen from the inside what it takes to turn AI-built software into outcomes/)
     expect(block).toHaveTextContent(/Jabra/)
+    expect(block).toHaveTextContent('I was the founding GTM lead for Lovable in Denmark. Before that I was VP of Product Software at Jabra')
     expect(block).toHaveTextContent("I'm Michael Haase.")
     expect(block).toHaveTextContent('I run Time To Build myself. My AI agents do the heavy lifting.')
     expect(block).toHaveTextContent('My thesis: software for one, by one.')

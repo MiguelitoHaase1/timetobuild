@@ -8,3 +8,4 @@ export * from './proof';
 export * from './assessment';
 export * from './impact';
 export * from './teamOs';
+export * from './deliverables';

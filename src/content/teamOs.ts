@@ -26,8 +26,6 @@ export interface TeamOsRow {
 
 export const teamOs = {
   eyebrow: 'The discovery model',
-  /** The chip on deliverable 1 that opens the modal. */
-  trigger: 'See the nine rituals',
   heading: 'How do you avoid shipping more features, faster, that nobody needed?',
   introduction:
     'Without product thinking on top, a software factory turns into a feature factory. Rituals stop that. The product team has three jobs: understand customers, decide what to build and improve the factory.',

@@ -53,7 +53,7 @@ describe('App', () => {
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 
-  it('has dropped the old lines: no engineering-versus-product split, no forward-deployed offer', () => {
+  it('has dropped the old lines: no engineering-versus-product split, no forward-deployed offer on the page itself', () => {
     render(<App />)
     for (const gone of [/nobody knows their customers better/i, /Forward-deployed/i, /engineering problem/i, /product problem/i, /your CPO/i]) {
       expect(document.body).not.toHaveTextContent(gone)
@@ -104,6 +104,8 @@ describe('App', () => {
         factory: content.softwareFactory,
         approach: content.approach,
         teamOs: content.teamOs,
+        teamConstellation: content.teamConstellation,
+        serviceModel: content.serviceModel,
         impact: ownImpact,
         lovable: content.lovable,
         contact: content.contact,

@@ -13,7 +13,7 @@ export const michael = {
   eyebrow: "Why me",
   photo: "/michael-haase-headshot.jpg",
   lead: "I'm Michael Haase. I have seen from the inside what it takes to turn AI-built software into outcomes.",
-  career: "I have been VP of Product Software at Jabra, Senior Director of Digital Health at Novo Nordisk, and founder of Plant Jammer.",
+  career: "I was the founding GTM lead for Lovable in Denmark. Before that I was VP of Product Software at Jabra, Senior Director of Digital Health at Novo Nordisk, and founder of Plant Jammer.",
   /** Says it plainly: one person and his agents. */
   solo: "I run Time To Build myself. My AI agents do the heavy lifting.",
   thesis: "My thesis: software for one, by one.",

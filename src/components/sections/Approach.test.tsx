@@ -24,7 +24,7 @@ describe('Approach', () => {
     expect(screen.queryByText(/CPO|CTO|product partner|product leadership/)).not.toBeInTheDocument()
   })
 
-  it('does not offer forward-deployed engineering or product management', () => {
+  it('does not offer forward-deployed engineering or product management on the page itself', () => {
     const { container } = render(<Approach />)
     expect(container).not.toHaveTextContent(/forward-deployed/i)
     expect(container).not.toHaveTextContent(/product management/i)
@@ -74,19 +74,149 @@ describe('Approach', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('makes deliverable 1, and only deliverable 1, open something', () => {
+  it('makes each card itself the button, named by its title', () => {
     render(<Approach />)
+    const cards = screen.getAllByTestId('approach-deliverable')
     const buttons = screen.getAllByRole('button')
-    expect(buttons).toHaveLength(1)
-    expect(buttons[0]).toHaveAccessibleName(/See the nine rituals/)
-    expect(screen.getAllByTestId('approach-deliverable')[0]).toContainElement(buttons[0])
+    expect(buttons.map((button) => button.textContent)).toEqual(['A continuous discovery model', 'The team', 'A service model'])
+    buttons.forEach((button, index) => {
+      expect(cards[index]).toContainElement(button)
+      expect(button).toHaveAttribute('aria-haspopup', 'dialog')
+      // The button's ::after is stretched over the whole card.
+      expect(button.className).toMatch(/after:absolute/)
+      expect(button.className).toMatch(/after:inset-0/)
+      expect(button.closest('article')).toHaveClass('relative')
+    })
+  })
+
+  it('hints quietly that each card opens, without a pill', () => {
+    render(<Approach />)
+    const hints = screen.getAllByTestId('approach-open-hint')
+    expect(hints.map((hint) => hint.textContent)).toEqual(['Open the nine rituals', 'Open the team', 'Open the two roles'])
+    for (const hint of hints) {
+      expect(hint.className).not.toMatch(/rounded-full|border-2/)
+      expect(hint.querySelector('svg')).not.toBeNull()
+    }
+    expect(screen.queryByRole('button', { name: /See the nine rituals/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/See the nine rituals/)).not.toBeInTheDocument()
+    expect(screen.getAllByRole('button')[0]).toHaveAccessibleDescription('Open the nine rituals')
+  })
+
+  it.each([
+    ['A continuous discovery model', 'How do you avoid shipping more features, faster, that nobody needed?'],
+    ['The team', 'The team that runs the factory'],
+    ['A service model', 'The service model you can monetize'],
+  ])('opens the right modal from "%s", and Escape closes it', async (card, title) => {
+    const user = userEvent.setup()
+    render(<Approach />)
+    const trigger = screen.getByRole('button', { name: card })
+    trigger.focus()
+    await user.keyboard('{Enter}')
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveAccessibleName(title)
+    expect(dialog).toHaveAttribute('aria-modal', 'true')
+    expect(dialog.parentElement).toBe(document.body)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+  })
+
+  describe('team constellation modal', () => {
+    const open = async () => {
+      const user = userEvent.setup()
+      render(<Approach />)
+      await user.click(screen.getByRole('button', { name: 'The team' }))
+      return { user, dialog: screen.getByRole('dialog', { name: 'The team that runs the factory' }) }
+    }
+
+    it('says who is on the team and how they work', async () => {
+      const { dialog } = await open()
+      expect(dialog).toHaveTextContent('You need product managers, UX designers and engineers. All of them work as builders.')
+      expect(dialog).toHaveTextContent('treat the factory as a product they keep improving as they learn with customers')
+    })
+
+    it('shows three personas around the factory, each one a builder', async () => {
+      const { dialog } = await open()
+      const personas = within(dialog).getAllByTestId('team-persona')
+      expect(personas.map((persona) => within(persona).getByRole('heading', { level: 3 }).textContent)).toEqual([
+        'Product manager',
+        'UX designer',
+        'Engineer',
+      ])
+      for (const persona of personas) {
+        expect(within(persona).getByTestId('team-builder-badge')).toHaveTextContent('Builder')
+        expect(persona).toHaveTextContent(/Owns/)
+      }
+      expect(within(dialog).getByTestId('team-centre')).toHaveTextContent('The factory, as a product')
+      // A constellation, not an org chart: the three are siblings in one list around the centre.
+      const list = personas[0].parentElement as HTMLElement
+      expect(personas.every((persona) => persona.parentElement === list)).toBe(true)
+      expect(list).toContainElement(within(dialog).getByTestId('team-centre'))
+      expect(dialog).not.toHaveTextContent(/reports to|manager of|head of/i)
+    })
+
+    it('lists the five team-wide rituals, in the words of the nine', async () => {
+      const { dialog } = await open()
+      expect(within(dialog).getByRole('heading', { level: 3, name: 'What makes the team work' })).toBeInTheDocument()
+      const rituals = within(dialog).getAllByTestId('team-ritual')
+      expect(rituals.map((ritual) => ritual.querySelector('b')?.textContent)).toEqual([
+        'Customer Interviews',
+        'Weekly Priorities',
+        'Factory Retro',
+        'Outcome Goals',
+        'Factory Review',
+      ])
+      const all = teamOs.rows.flatMap((row) => [...row.products])
+      for (const ritual of rituals) {
+        const source = all.find((product) => product.title === ritual.querySelector('b')?.textContent)
+        expect(ritual).toHaveTextContent(source?.description ?? 'missing')
+      }
+    })
+  })
+
+  describe('service model modal', () => {
+    const open = async () => {
+      const user = userEvent.setup()
+      render(<Approach />)
+      await user.click(screen.getByRole('button', { name: 'A service model' }))
+      return { user, dialog: screen.getByRole('dialog', { name: 'The service model you can monetize' }) }
+    }
+
+    it('ties back to tailoring', async () => {
+      const { dialog } = await open()
+      expect(dialog).toHaveTextContent('Software is close to free, so customers pay for tailoring.')
+    })
+
+    it('shows both roles, each with a purpose and three things they do', async () => {
+      const { dialog } = await open()
+      const [strategist, engineer] = within(dialog).getAllByTestId('service-role')
+      expect(within(strategist).getByRole('heading', { level: 3 })).toHaveTextContent('Forward-deployed strategist')
+      expect(strategist).toHaveTextContent('Makes sure the right thing gets built.')
+      expect(strategist).toHaveTextContent("Finds the customer's real problem.")
+      expect(strategist).toHaveTextContent('good discovery')
+      expect(within(engineer).getByRole('heading', { level: 3 })).toHaveTextContent('Forward-deployed engineer')
+      expect(engineer).toHaveTextContent('Sets up the pipes and integrations.')
+      expect(engineer).toHaveTextContent("Connects the factory to the customer's agents and data.")
+      expect(within(strategist).getAllByRole('listitem')).toHaveLength(3)
+      expect(within(engineer).getAllByRole('listitem')).toHaveLength(3)
+    })
+
+    it('frames them as roles in the client\'s service model, not staff Michael brings', async () => {
+      const { dialog } = await open()
+      expect(within(dialog).getByTestId('service-together')).toHaveTextContent(
+        'Together: tailored software for each customer, on top of your factory.'
+      )
+      expect(dialog).toHaveTextContent('Both are roles in your service model. Your people fill them.')
+      expect(dialog).toHaveTextContent('I help you define them and build the team.')
+      expect(dialog).not.toHaveTextContent(/my engineers|my strategists|I provide|I bring/i)
+    })
   })
 
   describe('discovery modal', () => {
     const open = async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      const trigger = screen.getByRole('button', { name: /See the nine rituals/ })
+      const trigger = screen.getByRole('button', { name: 'A continuous discovery model' })
       await user.click(trigger)
       return { user, trigger, dialog: screen.getByRole('dialog') }
     }
@@ -103,7 +233,7 @@ describe('Approach', () => {
     it('opens from the keyboard', async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      screen.getByRole('button', { name: /See the nine rituals/ }).focus()
+      screen.getByRole('button', { name: 'A continuous discovery model' }).focus()
       await user.keyboard('{Enter}')
       expect(screen.getByRole('dialog')).toBeInTheDocument()
     })

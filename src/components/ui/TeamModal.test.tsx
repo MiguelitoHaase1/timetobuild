@@ -40,6 +40,7 @@ describe('TeamModal', () => {
     renderOpen()
     const card = cardFor('Michael Haase')
     expect(card).toHaveTextContent(/Plant Jammer/)
+    expect(card).toHaveTextContent('Before this I was the founding GTM lead for Lovable in Denmark.')
     expect(card).not.toHaveTextContent(/Country Head/i)
   })
 

@@ -4,12 +4,17 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { LineIcon } from '../ui/LineIcon'
 import { DiscoveryModal } from '../ui/DiscoveryModal'
-import { approach, teamOs } from '@/content'
+import { TeamConstellationModal } from '../ui/TeamConstellationModal'
+import { ServiceModelModal } from '../ui/ServiceModelModal'
+import { approach } from '@/content'
 import { useSectionTracking } from '@/hooks'
+
+type Deliverable = (typeof approach.cards)[number]['icon']
 
 export function Approach() {
   const sectionRef = useSectionTracking('approach')
-  const [discoveryOpen, setDiscoveryOpen] = useState(false)
+  const [open, setOpen] = useState<Deliverable | null>(null)
+  const close = () => setOpen(null)
 
   return (
     <section ref={sectionRef} id="approach" className="scroll-mt-16 bg-cream-panel px-6 py-24 md:py-32">
@@ -29,7 +34,7 @@ export function Approach() {
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-light bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-coral/60 hover:shadow-subtle md:p-8">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-coral transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-coral transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100 motion-reduce:transition-none"
                   />
                   <div className="flex items-start justify-between">
                     <p>
@@ -43,23 +48,38 @@ export function Approach() {
                     </span>
                   </div>
                   <h3 className="mb-3 mt-6 text-[22px] font-semibold leading-tight text-text-primary">
-                    {card.title}
-                  </h3>
-                  <p className="text-[16px] leading-relaxed text-text-secondary">{card.description}</p>
-                  {/* Only deliverable 1 opens something: the nine rituals behind the discovery model. */}
-                  {card.icon === 'discovery' && (
-                    <div className="mt-auto pt-6">
+                    {/* The whole card is the button: its ::after covers the card. */}
                     <button
                       type="button"
                       aria-haspopup="dialog"
-                      onClick={() => setDiscoveryOpen(true)}
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-coral px-4 py-2 text-[14px] font-semibold text-coral transition-colors duration-hover hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+                      aria-describedby={`deliverable-${card.number}-open`}
+                      onClick={() => setOpen(card.icon)}
+                      className="text-left font-[inherit] after:absolute after:inset-0 after:rounded-panel after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-coral"
                     >
-                      {teamOs.trigger}
-                      <span aria-hidden="true">→</span>
+                      {card.title}
                     </button>
-                    </div>
-                  )}
+                  </h3>
+                  <p className="text-[16px] leading-relaxed text-text-secondary">{card.description}</p>
+                  {/* The quiet hint that the card opens: a line of text and an arrow that moves on hover. */}
+                  <p
+                    id={`deliverable-${card.number}-open`}
+                    data-testid="approach-open-hint"
+                    className="mt-auto flex items-center justify-between pt-7 text-[13px] font-semibold uppercase tracking-[0.14em] text-text-muted transition-colors duration-300 group-hover:text-coral group-focus-within:text-coral"
+                  >
+                    {card.open}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-5 w-5 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-focus-within:translate-x-1.5 motion-reduce:transition-none"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 12h16M14 6l6 6-6 6" />
+                    </svg>
+                  </p>
                 </article>
               </Reveal>
             </li>
@@ -67,7 +87,9 @@ export function Approach() {
         </ol>
       </div>
 
-      <DiscoveryModal isOpen={discoveryOpen} onClose={() => setDiscoveryOpen(false)} />
+      <DiscoveryModal isOpen={open === 'discovery'} onClose={close} />
+      <TeamConstellationModal isOpen={open === 'team'} onClose={close} />
+      <ServiceModelModal isOpen={open === 'service'} onClose={close} />
     </section>
   )
 }

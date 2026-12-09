@@ -25,7 +25,7 @@ const teamMembers: TeamMember[] = [
   {
     name: 'Michael Haase',
     role: 'Founder. The one human.',
-    description: 'I built Time To Build and I run it. Before this I was founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, and VP of Product Software at Jabra. My thesis: software for one, by one.',
+    description: 'I built Time To Build and I run it. Before this I was the founding GTM lead for Lovable in Denmark. Earlier I was founder of Plant Jammer, Senior Director of Digital Health at Novo Nordisk, and VP of Product Software at Jabra. My thesis: software for one, by one.',
     isHuman: true,
     image: '/michael-haase.jpg',
   },
