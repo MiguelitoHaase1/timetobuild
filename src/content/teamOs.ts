@@ -26,18 +26,13 @@ export interface TeamOsRow {
 
 export const teamOs = {
   eyebrow: 'The discovery model',
+  /** The chip on deliverable 1 that opens the modal. */
+  trigger: 'See the nine rituals',
   heading: 'How do you avoid shipping more features, faster, that nobody needed?',
   introduction:
     'Without product thinking on top, a software factory turns into a feature factory. Rituals stop that. The product team has three jobs: understand customers, decide what to build and improve the factory.',
   closing:
     'We co-design all nine with your team. Each one lives in a real meeting, so it is part of how the team works from week 1.',
-  /** The scroll story: the three roles first, then one rhythm at a time. */
-  steps: [
-    { label: 'Three jobs', caption: 'The product team has three jobs.' },
-    { label: 'Every week', caption: 'Three rituals run every week.' },
-    { label: 'Every quarter', caption: 'Three more come round every quarter.' },
-    { label: 'Always on', caption: 'And three are always on.' },
-  ] as const,
   cadences: [
     { key: 'week', label: 'Every week' },
     { key: 'quarter', label: 'Every quarter' },
@@ -72,12 +67,4 @@ export const teamOs = {
       ],
     },
   ] satisfies readonly TeamOsRow[],
-}
-
-/** How far the pinned story has come: 0 = the three roles, then one more rhythm per step. */
-export function stepForProgress(progress: number): number {
-  if (progress < 0.04) return 0
-  if (progress < 0.36) return 1
-  if (progress < 0.68) return 2
-  return 3
 }

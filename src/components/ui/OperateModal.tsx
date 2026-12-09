@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useState } from 'react'
+import { PortalDialog } from './PortalDialog'
 import { softwareFactory } from '@/content'
 import type { OperateTier } from '@/content'
 
@@ -14,8 +14,6 @@ const tierColor: Record<OperateTier, string | undefined> = {
   governed: '#CFC3F2',
   it: '#F5A3C7',
 }
-
-const FOCUSABLE = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
 
 /** The triage matrix: mission criticality against reach, with the tier's rules beside it. */
 export function OperateMatrix() {
@@ -142,90 +140,12 @@ interface OperateModalProps {
   onClose: () => void
 }
 
-/**
- * Opens from the Operate station of the software factory.
- *
- * It looks like the site's Modal but renders through a portal on document.body: the drawing sits
- * inside a framer-motion Reveal, and a transform traps `position: fixed` children (see FilmDialog).
- * Focus moves in on open, stays inside on Tab, and returns to the trigger on close.
- */
+/** Opens from the Operate station of the software factory. */
 export function OperateModal({ isOpen, onClose }: OperateModalProps) {
-  const titleId = useId()
-  const panelRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  // Kept in a ref so a new onClose from a parent re-render does not re-run the focus effect.
-  const onCloseRef = useRef(onClose)
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
-
-  useEffect(() => {
-    if (!isOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onCloseRef.current()
-        return
-      }
-      if (e.key !== 'Tab' || !panelRef.current) return
-      const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
-      if (items.length === 0) return
-      const first = items[0]
-      const last = items[items.length - 1]
-      const active = document.activeElement
-      if (!panelRef.current.contains(active)) {
-        e.preventDefault()
-        first.focus()
-      } else if (e.shiftKey && active === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    const previousOverflow = document.body.style.overflow
-    const previousFocus = document.activeElement as HTMLElement | null
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previousOverflow
-      previousFocus?.focus?.()
-    }
-  }, [isOpen])
-
-  if (!isOpen) return null
-
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      data-testid="operate-modal"
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-3 font-sans sm:p-4"
-    >
-      <div data-testid="operate-backdrop" aria-hidden="true" className="absolute inset-0 bg-black/50" onClick={onClose} />
-
-      <div
-        ref={panelRef}
-        className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto overflow-x-hidden rounded-panel bg-cream text-left shadow-xl"
-      >
-        <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-border-light bg-cream px-4 py-4 sm:px-8">
-          <h2 id={titleId} className="font-serif text-[22px] font-semibold leading-tight text-text-primary sm:text-[28px]">
-            {copy.title}
-          </h2>
-          <button ref={closeRef} type="button" onClick={onClose} className="btn-secondary shrink-0">
-            Close
-          </button>
-        </div>
-
-        <div className="px-4 py-6 sm:px-8 sm:py-8">
-          <p className="mb-6 max-w-3xl text-[16px] leading-relaxed text-text-secondary sm:text-[17px]">{copy.intro}</p>
-          <OperateMatrix />
-        </div>
-      </div>
-    </div>,
-    document.body
+  return (
+    <PortalDialog isOpen={isOpen} onClose={onClose} title={copy.title} testId="operate">
+      <p className="mb-6 max-w-3xl text-[16px] leading-relaxed text-text-secondary sm:text-[17px]">{copy.intro}</p>
+      <OperateMatrix />
+    </PortalDialog>
   )
 }

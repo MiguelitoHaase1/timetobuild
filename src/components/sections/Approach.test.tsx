@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@/test/test-utils'
+import { userEvent } from '@testing-library/user-event'
+import { render, screen, within } from '@/test/test-utils'
 import { Approach } from './Approach'
+import { approach, teamOs } from '@/content'
+
+const ritualTitles = [
+  'Customer Interviews', 'Opportunity Map', 'Build Signals',
+  'Weekly Priorities', 'Outcome Goals', 'Decision Log',
+  'Factory Retro', 'Factory Review', 'Customer Health',
+]
 
 describe('Approach', () => {
   it('renders the section heading', () => {
@@ -8,10 +16,10 @@ describe('Approach', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Our Approach/i })).toBeInTheDocument()
   })
 
-  it('says we work alongside the leadership and the team, not a product function', () => {
+  it('says we deliver three things, alongside the leadership and the team', () => {
     render(<Approach />)
     expect(
-      screen.getByText('Time To Build works alongside your leadership and your team. Our job is to make your team look great.')
+      screen.getByText('We deliver three things. Time To Build works alongside your leadership and your team to put them in place.')
     ).toBeInTheDocument()
     expect(screen.queryByText(/CPO|CTO|product partner|product leadership/)).not.toBeInTheDocument()
   })
@@ -28,43 +36,117 @@ describe('Approach', () => {
     expect(icons).toEqual(['discovery', 'team', 'service'])
   })
 
-  it('renders the three things we set up', () => {
+  it('labels the three cards as deliverables 1 to 3', () => {
     render(<Approach />)
-    for (const title of ['A continuous discovery model', 'The team', 'A service model']) {
-      expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument()
+    const cards = screen.getAllByTestId('approach-deliverable')
+    expect(cards).toHaveLength(3)
+    cards.forEach((card, index) => {
+      expect(card).toHaveTextContent(new RegExp(`^Deliverable ${index + 1}`))
+    })
+    expect(cards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual([
+      'A continuous discovery model',
+      'The team',
+      'A service model',
+    ])
+  })
+
+  it('describes each deliverable in the "we deliver" voice', () => {
+    render(<Approach />)
+    const [discovery, team, service] = screen.getAllByTestId('approach-deliverable')
+    expect(discovery).toHaveTextContent('We deliver the processes, rituals and tools that keep you building with your customers')
+    expect(team).toHaveTextContent('We define and build the team that runs your factory as a product.')
+    expect(service).toHaveTextContent('one you can monetize')
+    expect(service).toHaveTextContent('That tailoring is what customers pay for.')
+  })
+
+  it('has no tools row: the hero already names the tools', () => {
+    render(<Approach />)
+    expect(screen.queryByRole('list', { name: /tools/i })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Tools we work with/i)).not.toBeInTheDocument()
+    expect(screen.queryByAltText('Lovable logo')).not.toBeInTheDocument()
+    expect('toolsLabel' in approach).toBe(false)
+  })
+
+  it('no longer shows the rituals as a section of their own', () => {
+    render(<Approach />)
+    expect(screen.queryByRole('heading', { name: /How do you avoid shipping more features/i })).not.toBeInTheDocument()
+    expect(screen.queryAllByTestId('team-os-product')).toHaveLength(0)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('makes deliverable 1, and only deliverable 1, open something', () => {
+    render(<Approach />)
+    const buttons = screen.getAllByRole('button')
+    expect(buttons).toHaveLength(1)
+    expect(buttons[0]).toHaveAccessibleName(/See the nine rituals/)
+    expect(screen.getAllByTestId('approach-deliverable')[0]).toContainElement(buttons[0])
+  })
+
+  describe('discovery modal', () => {
+    const open = async () => {
+      const user = userEvent.setup()
+      render(<Approach />)
+      const trigger = screen.getByRole('button', { name: /See the nine rituals/ })
+      await user.click(trigger)
+      return { user, trigger, dialog: screen.getByRole('dialog') }
     }
-    expect(
-      screen.getByText(
-        'Software is now close to free. That lets you tailor your offering to each customer. You start building a service model dedicated to that tailoring, and we help you build it.'
-      )
-    ).toBeInTheDocument()
-  })
 
-  it('keeps Lovable among the tools and shows its logo', () => {
-    render(<Approach />)
-    expect(screen.getByRole('list', { name: /Tools we work with/i })).toBeInTheDocument()
-    expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
-  })
+    it('opens from deliverable 1 with the question as its title', async () => {
+      const { dialog } = await open()
+      expect(dialog).toHaveAttribute('aria-modal', 'true')
+      expect(dialog).toHaveAccessibleName('How do you avoid shipping more features, faster, that nobody needed?')
+      expect(dialog.parentElement).toBe(document.body)
+      expect(dialog).toContainElement(document.activeElement as HTMLElement)
+      expect(document.body.style.overflow).toBe('hidden')
+    })
 
-  it('shows the discovery rituals as a subsection, in three rows of three', () => {
-    render(<Approach />)
-    expect(screen.getByRole('heading', { name: /How do you avoid shipping more features, faster, that nobody needed\?/i })).toBeInTheDocument()
-    for (const row of ['Understand customers', 'Decide what to build', 'Improve the factory']) {
-      expect(screen.getByRole('group', { name: row })).toBeInTheDocument()
-    }
-    expect(screen.getAllByTestId('team-os-product')).toHaveLength(9)
-    expect(screen.getByText(/part of how the team works from week 1/i)).toBeInTheDocument()
-  })
+    it('opens from the keyboard', async () => {
+      const user = userEvent.setup()
+      render(<Approach />)
+      screen.getByRole('button', { name: /See the nine rituals/ }).focus()
+      await user.keyboard('{Enter}')
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
 
-  it('puts the rituals before the tools', () => {
-    render(<Approach />)
-    const rituals = screen.getByRole('heading', { name: /How do you avoid shipping more features/i })
-    const tools = screen.getByRole('list', { name: /Tools we work with/i })
-    expect(rituals.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-  })
+    it('shows the intro, all nine rituals and the closing line', async () => {
+      const { dialog } = await open()
+      expect(within(dialog).getByText(/software factory turns into a feature factory/i)).toBeInTheDocument()
+      expect(within(dialog).getAllByTestId('team-os-product')).toHaveLength(9)
+      for (const title of ritualTitles) {
+        expect(within(dialog).getByRole('heading', { level: 4, name: title })).toBeInTheDocument()
+      }
+      expect(within(dialog).getByText(teamOs.closing)).toBeInTheDocument()
+      expect(within(dialog).getByText(/part of how the team works from week 1/i)).toBeInTheDocument()
+    })
 
-  it('names the downside: without product thinking, a software factory becomes a feature factory', () => {
-    render(<Approach />)
-    expect(screen.getByText(/software factory turns into a feature factory/i)).toBeInTheDocument()
+    it('groups the rituals by job, three per job', async () => {
+      const { dialog } = await open()
+      for (const job of ['Understand customers', 'Decide what to build', 'Improve the factory']) {
+        const group = within(dialog).getByRole('group', { name: job })
+        expect(within(group).getAllByTestId('team-os-product')).toHaveLength(3)
+      }
+    })
+
+    it('does not mention the tools', async () => {
+      const { dialog } = await open()
+      expect(dialog).not.toHaveTextContent(/Tools we work with|Lovable|Claude/i)
+    })
+
+    it('closes on Escape and returns focus to the card button', async () => {
+      const { user, trigger } = await open()
+      await user.keyboard('{Escape}')
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      expect(trigger).toHaveFocus()
+      expect(document.body.style.overflow).not.toBe('hidden')
+    })
+
+    it('closes on the backdrop and on the Close button', async () => {
+      const { user, trigger } = await open()
+      await user.click(screen.getByTestId('discovery-backdrop'))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      await user.click(trigger)
+      await user.click(screen.getByRole('button', { name: 'Close' }))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
   })
 })
