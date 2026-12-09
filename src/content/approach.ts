@@ -1,7 +1,7 @@
 export const approach = {
   eyebrow: "What we do",
   heading: "Our Approach",
-  subheading: "Time To Build is the product partner to your CTO and product leadership. We work alongside your CPO, not instead of them. Our job is to make your team look great.",
+  subheading: "Time To Build works alongside your leadership and your team. Our job is to make your team look great.",
 
   cards: [
     {
@@ -14,13 +14,13 @@ export const approach = {
       number: "2",
       title: "The team",
       icon: "team",
-      description: "We define and build the product and design team that runs your factory as a product.",
+      description: "We help you define and build the team that runs your factory as a product.",
     },
     {
       number: "3",
       title: "A service model",
       icon: "service",
-      description: "Forward-deployed engineering and product management that turns tailoring into revenue. The software is close to free. The tailoring is where the value is.",
+      description: "Software is now close to free. That lets you tailor your offering to each customer. You start building a service model dedicated to that tailoring, and we help you build it.",
     },
   ],
 

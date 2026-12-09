@@ -17,6 +17,7 @@ export function Examples() {
             <SectionHeading level={2} centered className="section-heading">
               {impact.heading}
             </SectionHeading>
+            <p className="mt-6 text-lg leading-relaxed text-text-secondary md:text-xl">{impact.introduction}</p>
           </Reveal>
 
           {/* One box per outcome. The heading counts them, so keep the two in step. */}

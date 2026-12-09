@@ -1,6 +1,8 @@
 export const impact = {
   heading: "Two outcomes",
   eyebrow: "What to expect",
+  /** Sits under the heading: the deal in two sentences. */
+  introduction: "Work with us and we help you reach two business outcomes. We aim to get paid only when you reach them.",
   /** Sits under the two outcome cards: how an engagement runs. */
   engagement: "Engagements run 3 to 18 months. We leave behind a team that runs without us, then step back into coaching.",
 

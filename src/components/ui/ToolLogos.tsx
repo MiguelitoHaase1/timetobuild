@@ -10,17 +10,21 @@ interface Tool {
   logo?: string
 }
 
-/** Logos are the vendors' own files. Lovable is one tool among the others. */
+/**
+ * Logos are the vendors' own files. Lovable is one tool among the others.
+ * The first six are the coding tools a factory is built on: the hero shows only those.
+ */
 const tools: Tool[] = [
   { name: 'Claude Code', url: 'https://claude.ai/code', logo: '/logos/claude-code.png' },
   { name: 'Codex', url: 'https://openai.com/index/openai-codex/', logo: '/logos/openai.png' },
   { name: 'Cursor', url: 'https://www.cursor.com/', logo: '/logos/cursor.png' },
+  // No logo for Antigravity: the file we had was Google's "G", not the Antigravity mark. It gets the letter fallback.
+  { name: 'Antigravity', url: 'https://antigravity.google/' },
+  { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', logo: '/logos/github.png' },
   { name: lovable.name, url: lovable.url, logo: lovable.icon },
   { name: 'Obsidian', url: 'https://obsidian.md/', logo: '/logos/obsidian.png' },
   { name: 'Wispr Flow', url: 'https://www.wisprflow.com/', logo: '/logos/wispr-flow.svg' },
   { name: 'Granola', url: 'https://www.granola.ai/', logo: '/logos/granola.svg' },
-  { name: 'GitHub', url: 'https://github.com/', logo: '/logos/github.png' },
-  { name: 'AntiGravity', url: 'https://www.antigravity.com/', logo: '/logos/antigravity.png' },
 ]
 
 const chipClass =

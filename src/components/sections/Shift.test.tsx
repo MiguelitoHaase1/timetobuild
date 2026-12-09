@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@/test/test-utils'
+import { render, screen, within } from '@/test/test-utils'
 import { Shift } from './Shift'
 
 describe('Shift', () => {
@@ -8,26 +8,34 @@ describe('Shift', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/Why it is 'Time To Build'/i)
   })
 
-  it('tells the shift: factories today, customers building on them next', () => {
+  it('tells the shift: factories are solved, customers building on them comes next', () => {
     render(<Shift />)
     expect(screen.getByText(/Companies of every kind are building software factories/i)).toBeInTheDocument()
-    expect(screen.getByText(/open parts of that factory to their customers' agents/i)).toBeInTheDocument()
-    expect(screen.getByText(/nobody knows their customers better/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/That part is solved\. The next chapter is already visible: customers' agents will build tailored software/i)
+    ).toBeInTheDocument()
   })
 
-  it('ends on the advantage, set apart from the sentence before it', () => {
+  it('ends on the unsolved problem, with "business outcomes" set apart', () => {
     render(<Shift />)
-    const punch = screen.getByText('nobody knows their customers better.')
+    const punch = screen.getByText('business outcomes.')
     expect(punch.parentElement).toHaveTextContent(
-      "Those that don't move will be outcompeted. Those that do have a unique advantage: nobody knows their customers better."
+      'Every part of this drawing can be built today. The unsolved problem is making the factory produce business outcomes.'
     )
   })
 
-  it('draws the story as one picture, between the next chapter and the advantage', () => {
+  it('no longer says nobody knows their customers better', () => {
+    const { container } = render(<Shift />)
+    expect(container).not.toHaveTextContent(/nobody knows their customers better/i)
+    expect(container).not.toHaveTextContent(/unique advantage/i)
+  })
+
+  it('shows the software factory drawing, between the next chapter and the unsolved problem', () => {
     render(<Shift />)
-    const picture = screen.getByRole('img', { name: /customers' agents build tailored software on top of/i })
-    const before = screen.getByText(/open parts of that factory to their customers' agents/i)
-    const after = screen.getByText(/nobody knows their customers better/i)
+    const picture = screen.getByRole('figure', { name: /^The software factory: six stations/i })
+    expect(within(picture).getAllByTestId('factory-station')).toHaveLength(6)
+    const before = screen.getByText(/The next chapter is already visible/i)
+    const after = screen.getByText('business outcomes.')
     expect(before.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(picture.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })

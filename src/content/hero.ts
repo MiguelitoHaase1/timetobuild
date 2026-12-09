@@ -1,5 +1,5 @@
 export const hero = {
-  eyebrow: "The product partner for your software factory",
+  eyebrow: "The partner for your software factory",
   heading: "From software factory to outcome factory.",
   /** The part of the heading that gets the coral underline. Must be the end of `heading`. */
   headingAccent: "outcome factory.",
@@ -8,10 +8,10 @@ export const hero = {
   /** The line under the buttons that says who leads the work. */
   ledBy: "Led by Michael Haase, founder of Time To Build",
   paragraphs: [
-    "Your engineers can build the software factory.",
-    "We make sure it builds the right things and turns into a business.",
+    "Anyone can build a software factory.",
+    "We make sure yours builds the right things and turns them into business value.",
   ],
-  punchline: "Building the factory is an engineering problem. Making it produce outcomes is a product problem.",
+  punchline: "Building the factory is a solved problem. Making it produce business outcomes is the unsolved one.",
   primaryCta: "Talk to Michael",
   secondaryCta: "See how we work",
   toolsLabel: "The AI tools software factories are built on",

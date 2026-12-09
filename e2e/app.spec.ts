@@ -5,7 +5,27 @@ test.describe('Homepage', () => {
     await page.goto('/')
 
     await expect(page.getByRole('heading', { level: 1, name: 'From software factory to outcome factory.' })).toBeAttached()
-    await expect(page.getByText(/Making it produce outcomes is a product problem/)).toBeAttached()
+    await expect(page.getByText(/Making it produce business outcomes is the unsolved one/)).toBeAttached()
+    await expect(page.getByText(/nobody knows their customers better|Forward-deployed/)).toHaveCount(0)
+  })
+
+  test('shows the software factory drawing without sideways scroll on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 })
+    await page.goto('/')
+
+    const figure = page.getByRole('figure', { name: /^The software factory: six stations/ })
+    await expect(figure.getByTestId('factory-station')).toHaveCount(6)
+    await expect(figure.getByTestId('factory-gate')).toHaveCount(3)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+  })
+
+  test('lists Antigravity and GitHub Copilot in the hero tools row', async ({ page }) => {
+    await page.goto('/')
+
+    const row = page.getByRole('list', { name: 'The AI tools software factories are built on' })
+    await expect(row.getByRole('link', { name: /Antigravity/ })).toHaveAttribute('href', 'https://antigravity.google/')
+    await expect(row.getByRole('link', { name: /GitHub Copilot/ })).toHaveAttribute('href', 'https://github.com/features/copilot')
   })
 
   test('keeps Lovable out of the main scroll and opens it from the logo', async ({ page }) => {

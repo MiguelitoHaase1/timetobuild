@@ -52,6 +52,19 @@ describe('App', () => {
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 
+  it('has dropped the old lines: no engineering-versus-product split, no forward-deployed offer', () => {
+    render(<App />)
+    for (const gone of [/nobody knows their customers better/i, /Forward-deployed/i, /engineering problem/i, /product problem/i, /your CPO/i]) {
+      expect(document.body).not.toHaveTextContent(gone)
+    }
+  })
+
+  it('names business value and business outcomes', () => {
+    render(<App />)
+    expect(document.body).toHaveTextContent(/turns them into business value/)
+    expect(document.body).toHaveTextContent(/Making it produce business outcomes is the unsolved one/)
+  })
+
   it('has no Superman anywhere on the page', () => {
     const { container } = render(<App />)
     expect(container.innerHTML).not.toMatch(/superman|superpower|before-hero/i)

@@ -8,14 +8,18 @@ describe('Approach', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Our Approach/i })).toBeInTheDocument()
   })
 
-  it('says we work alongside the CPO, not instead of them', () => {
+  it('says we work alongside the leadership and the team, not a product function', () => {
     render(<Approach />)
-    expect(screen.getByText(/alongside your CPO, not instead of them/i)).toBeInTheDocument()
+    expect(
+      screen.getByText('Time To Build works alongside your leadership and your team. Our job is to make your team look great.')
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/CPO|CTO|product partner|product leadership/)).not.toBeInTheDocument()
   })
 
-  it('says who we are a partner to', () => {
-    render(<Approach />)
-    expect(screen.getByText(/product partner to your CTO and product leadership/i)).toBeInTheDocument()
+  it('does not offer forward-deployed engineering or product management', () => {
+    const { container } = render(<Approach />)
+    expect(container).not.toHaveTextContent(/forward-deployed/i)
+    expect(container).not.toHaveTextContent(/product management/i)
   })
 
   it('gives each of the three cards its own icon', () => {
@@ -29,7 +33,11 @@ describe('Approach', () => {
     for (const title of ['A continuous discovery model', 'The team', 'A service model']) {
       expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument()
     }
-    expect(screen.getByText(/The tailoring is where the value is/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Software is now close to free. That lets you tailor your offering to each customer. You start building a service model dedicated to that tailoring, and we help you build it.'
+      )
+    ).toBeInTheDocument()
   })
 
   it('keeps Lovable among the tools and shows its logo', () => {

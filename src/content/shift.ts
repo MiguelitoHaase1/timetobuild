@@ -1,22 +1,13 @@
 export const shift = {
   eyebrow: "Why now",
   heading: "Why it is 'Time To Build'",
+  /** Above the drawing: what is solved, and the next chapter. */
   introduction: [
-    "Companies of every kind are building software factories: harnesses around AI coding tools that let them discover, prototype, build, deploy and operate software, faster than ever.",
-    "The next chapter is already visible. Leading companies will open parts of that factory to their customers' agents. Customers will build tailored software on top of the company's business logic, APIs and data.",
-    "Those that don't move will be outcompeted. Those that do have a unique advantage: nobody knows their customers better.",
+    "Companies of every kind are building software factories: harnesses around AI coding tools that let them discover, build, ship and operate software faster than ever.",
+    "That part is solved. The next chapter is already visible: customers' agents will build tailored software on top of the company's business logic, APIs and data.",
   ],
-  /** The last words of the last paragraph, set in coral. */
-  punch: "nobody knows their customers better.",
-  /** Labels for the diagram. They repeat words from the paragraphs, so the picture adds no new claims. */
-  diagram: {
-    label: "Customers' agents build tailored software on top of the company's software factory and its business logic, APIs and data.",
-    today: "Today",
-    next: "Next",
-    agents: "Your customers' agents",
-    tailored: "Tailored software",
-    factory: "Your software factory",
-    stages: ["Discover", "Prototype", "Build", "Deploy", "Operate"],
-    core: ["Business logic", "APIs", "Data"],
-  },
+  /** Below the drawing. Must end with `punch`. */
+  closing: "Every part of this drawing can be built today. The unsolved problem is making the factory produce business outcomes.",
+  /** The last words of `closing`, set in coral. */
+  punch: "business outcomes.",
 } as const;

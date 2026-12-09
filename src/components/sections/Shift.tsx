@@ -2,13 +2,13 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { BloomField } from '../ui/BloomField'
-import { FactoryStack } from '../ui/FactoryStack'
+import { SoftwareFactory } from '../ui/SoftwareFactory'
 import { shift } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
-const [lead, next, last] = shift.introduction
+const [lead, next] = shift.introduction
 // The section ends on its strongest words, so they are set apart.
-const lastLead = last.slice(0, last.length - shift.punch.length)
+const closingLead = shift.closing.slice(0, shift.closing.length - shift.punch.length)
 
 export function Shift() {
   const sectionRef = useSectionTracking('shift')
@@ -39,11 +39,18 @@ export function Shift() {
             </div>
           </Reveal>
 
-          <FactoryStack className="mt-14 md:mt-16" />
+        </div>
+
+        {/* The drawing needs more room than the text: six stations side by side on wide screens. */}
+        <Reveal delay={0.15} className="relative z-10 mx-auto mt-14 max-w-7xl md:mt-16">
+          <SoftwareFactory />
+        </Reveal>
+
+        <div className="relative z-10 mx-auto max-w-4xl">
 
           <Reveal className="mx-auto mt-14 max-w-3xl text-center md:mt-16">
             <p className="text-lg leading-relaxed text-white/85 md:text-xl">
-              {lastLead}
+              {closingLead}
               <span className="mt-3 block font-serif text-[28px] font-semibold leading-tight text-coral md:text-[40px]">
                 {shift.punch}
               </span>

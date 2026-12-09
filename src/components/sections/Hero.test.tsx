@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@/test/test-utils'
+import { render, screen, within } from '@/test/test-utils'
 import { Hero } from './Hero'
 
 describe('Hero', () => {
@@ -8,9 +8,20 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From software factory to outcome factory.')
   })
 
-  it('splits the engineering problem from the product problem', () => {
+  it('says what is solved and what is not', () => {
     render(<Hero />)
-    expect(screen.getByText(/Making it produce outcomes is a product problem/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Building the factory is a solved problem. Making it produce business outcomes is the unsolved one.'
+      )
+    ).toBeInTheDocument()
+  })
+
+  it('does not set engineering against product', () => {
+    const { container } = render(<Hero />)
+    expect(container).not.toHaveTextContent(/engineer/i)
+    expect(container).not.toHaveTextContent(/product problem/i)
+    expect(container).not.toHaveTextContent(/product partner/i)
   })
 
   it('underlines the promise in the headline', () => {
@@ -20,18 +31,13 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toContainElement(accent)
   })
 
-  it('says who builds the factory and what we add, in one short paragraph', () => {
+  it('says anyone can build the factory and what we add, in one short paragraph', () => {
     render(<Hero />)
     expect(
       screen.getByText(
-        'Your engineers can build the software factory. We make sure it builds the right things and turns into a business.'
+        'Anyone can build a software factory. We make sure yours builds the right things and turns them into business value.'
       )
     ).toBeInTheDocument()
-  })
-
-  it('names the product partner once, in the eyebrow', () => {
-    render(<Hero />)
-    expect(screen.getAllByText(/product partner/i)).toHaveLength(1)
   })
 
   it('draws the headline as a line of software turning into outcomes', () => {
@@ -59,6 +65,20 @@ describe('Hero', () => {
     expect(items[0]).not.toHaveTextContent('Lovable')
     expect(screen.getByAltText('Lovable logo')).toHaveAttribute('src', '/logos/lovable-icon.svg')
     expect(screen.queryByText(/Lovable at the enterprise/i)).not.toBeInTheDocument()
+  })
+
+  it('shows the six coding tools, Antigravity and GitHub Copilot among them', () => {
+    render(<Hero />)
+    const row = screen.getByRole('list', { name: /AI tools software factories are built on/i })
+    const names = within(row)
+      .getAllByRole('listitem')
+      .map((item) => item.querySelector('span:last-child')?.textContent)
+    expect(names).toEqual(['Claude Code', 'Codex', 'Cursor', 'Antigravity', 'GitHub Copilot', 'Lovable'])
+    expect(within(row).getByRole('link', { name: /Antigravity/ })).toHaveAttribute('href', 'https://antigravity.google/')
+    expect(within(row).getByRole('link', { name: /GitHub Copilot/ })).toHaveAttribute(
+      'href',
+      'https://github.com/features/copilot'
+    )
   })
 
   it('names who leads the work, under the buttons', () => {

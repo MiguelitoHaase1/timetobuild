@@ -142,26 +142,6 @@
     50% { transform: scale(1.35); opacity: 0.05; }
   }
 
-  /* Why-now diagram */
-  @keyframes stack-flow {
-    to { background-position-y: 10px; }
-  }
-
-  @keyframes stack-stage {
-    0%, 24%, 100% { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.2); }
-    5%, 16% { background-color: #D97757; border-color: #D97757; }
-  }
-
-  @keyframes stack-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
-
-  @keyframes stack-ping {
-    0% { transform: scale(1); opacity: 0.6; }
-    70%, 100% { transform: scale(2.4); opacity: 0; }
-  }
-
   @keyframes bloom-twinkle {
     0%, 100% { opacity: var(--bloom-opacity); }
     50% { opacity: calc(var(--bloom-opacity) * 0.3); }
@@ -170,11 +150,6 @@
   @keyframes accent-in {
     from { text-decoration-color: transparent; }
     to { text-decoration-color: #D97757; }
-  }
-
-  .stack-flow {
-    background-image: linear-gradient(to bottom, #D97757 50%, transparent 50%);
-    background-size: 1px 10px;
   }
 
   .heading-accent {
@@ -191,10 +166,6 @@
     .outcome-square { animation: outcome-square 16s linear infinite; }
     .outcome-dot { animation: outcome-dot 16s linear infinite; }
     .outcome-halo { animation: outcome-halo 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-    .stack-flow { animation: stack-flow 0.9s linear infinite; }
-    .stack-stage { animation: stack-stage 5s ease-in-out infinite; }
-    .stack-float { animation: stack-float 5.2s ease-in-out infinite; }
-    .stack-ping { animation: stack-ping 2.4s ease-out infinite; }
     .bloom-twinkle { animation: bloom-twinkle 6s ease-in-out infinite; }
     .heading-accent { animation: accent-in 0.9s ease 0.5s both; }
   }

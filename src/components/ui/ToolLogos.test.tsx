@@ -65,6 +65,30 @@ describe('ToolLogos', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('leads with the six coding tools, so a limit of six shows only those', () => {
+    render(<ToolLogos label="Tools" limit={6} />)
+    const names = within(screen.getByRole('list', { name: 'Tools' }))
+      .getAllByRole('listitem')
+      .map((item) => item.querySelector('span:last-child')?.textContent)
+    expect(names).toEqual(['Claude Code', 'Codex', 'Cursor', 'Antigravity', 'GitHub Copilot', 'Lovable'])
+  })
+
+  it('links Antigravity to Google and GitHub to Copilot', () => {
+    render(<ToolLogos label="Tools" />)
+    expect(screen.getByRole('link', { name: /Antigravity/ })).toHaveAttribute('href', 'https://antigravity.google/')
+    expect(screen.getByRole('link', { name: /GitHub Copilot/ })).toHaveAttribute('href', 'https://github.com/features/copilot')
+    expect(screen.queryByText('AntiGravity')).not.toBeInTheDocument()
+    expect(screen.queryByText('GitHub')).not.toBeInTheDocument()
+  })
+
+  it('keeps the other tools in the full row', () => {
+    render(<ToolLogos label="Tools" />)
+    const names = within(screen.getByRole('list', { name: 'Tools' }))
+      .getAllByRole('listitem')
+      .map((item) => item.textContent)
+    for (const kept of ['Obsidian', 'Wispr Flow', 'Granola']) expect(names).toContain(kept)
+  })
+
   it('respects the limit', () => {
     render(<ToolLogos label="Tools" limit={3} />)
     expect(within(screen.getByRole('list', { name: 'Tools' })).getAllByRole('listitem')).toHaveLength(3)
