@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { softwareFactory as factory } from '@/content'
 import type { FactoryIcon, FactoryStation } from '@/content'
+import { OperateModal } from './OperateModal'
 
 /** The original's ink. The accent is the site's coral, so the drawing sits in the site palette. */
 const INK = '#111111'
@@ -43,7 +45,8 @@ const icons: Record<FactoryIcon, ReactNode> = {
   operate: <path d="M3 21h8l4-11 7 22 5-15 2 4h8" />,
 }
 
-function Station({ station }: { station: FactoryStation }) {
+/** `onOpen` makes the station carry a link-chip where the others carry a gate tag. Only Operate gets one. */
+function Station({ station, onOpen }: { station: FactoryStation; onOpen?: () => void }) {
   const phase = station.phase ? factory.phases[station.phase] : null
 
   return (
@@ -93,6 +96,18 @@ function Station({ station }: { station: FactoryStation }) {
           {station.gate}
         </p>
       )}
+      {onOpen && (
+        <button
+          type="button"
+          data-testid="factory-operate-trigger"
+          aria-haspopup="dialog"
+          onClick={onOpen}
+          className="mt-auto flex items-center justify-between gap-2 border-2 border-coral px-2 py-1.5 text-left text-[12px] font-bold leading-tight text-coral transition-colors duration-hover hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+        >
+          {factory.operate.trigger}
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
     </li>
   )
 }
@@ -105,6 +120,7 @@ function Station({ station }: { station: FactoryStation }) {
  */
 export function SoftwareFactory({ className = '' }: { className?: string }) {
   const { discovery, delivery } = factory.phases
+  const [operateOpen, setOperateOpen] = useState(false)
 
   return (
     <figure
@@ -176,7 +192,11 @@ export function SoftwareFactory({ className = '' }: { className?: string }) {
           {/* The line: six stations. The 1px gaps show the grey behind as dividers. */}
           <ol className="grid grid-cols-1 gap-px bg-[#d4d4d4] sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
             {factory.stations.map((station) => (
-              <Station key={station.number} station={station} />
+              <Station
+                key={station.number}
+                station={station}
+                onOpen={station.icon === 'operate' ? () => setOperateOpen(true) : undefined}
+              />
             ))}
           </ol>
 
@@ -225,6 +245,8 @@ export function SoftwareFactory({ className = '' }: { className?: string }) {
           ))}
         </ol>
       </div>
+
+      <OperateModal isOpen={operateOpen} onClose={() => setOperateOpen(false)} />
     </figure>
   )
 }
