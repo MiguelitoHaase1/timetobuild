@@ -113,6 +113,24 @@ describe('Hero', () => {
     expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
   })
 
+  // Michael, 10 Dec 2026: the still was too dominating. Smaller, so the words lead.
+  it('keeps the video still small next to the paragraph', () => {
+    render(<Hero />)
+    const play = screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })
+    expect(play).toHaveClass('w-[84px]', 'md:w-[112px]')
+    expect(play.className).not.toMatch(/w-\[148px\]/)
+  })
+
+  // Michael, 10 Dec 2026: more room before Shakespeare, so the quote reads as its own section.
+  it('sets the Shakespeare quote apart with a rule and room above it', () => {
+    render(<Hero />)
+    const figure = screen.getByTestId('hero-quote')
+    const rule = screen.getByTestId('hero-quote-rule')
+    expect(rule.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(rule).toHaveClass('mt-14', 'md:mt-20')
+    expect(figure).toHaveClass('mt-14', 'md:mt-20')
+  })
+
   it('grows the still into the player on a tap, keeps the paragraph, and closes again', () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     render(<Hero />)

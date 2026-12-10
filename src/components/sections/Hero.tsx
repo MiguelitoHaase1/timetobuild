@@ -81,7 +81,7 @@ function HeroVideoLine({ video, text }: { video: SiteVideo | null; text: string 
           aria-controls={playerId}
           aria-label={`Play video: ${video.label}`}
           onClick={toggle}
-          className="group relative w-[112px] shrink-0 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4 md:w-[148px]"
+          className="group relative w-[84px] shrink-0 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4 md:w-[112px]"
         >
           {/* The video's first picture of Michael, cropped to a portrait so it stands as tall as the words beside it. */}
           <motion.div {...shared} style={{ borderRadius: 12 }} className="aspect-[4/5] overflow-hidden shadow-subtle ring-1 ring-black/5">
@@ -90,15 +90,15 @@ function HeroVideoLine({ video, text }: { video: SiteVideo | null; text: string 
               data-testid="hero-video-still"
               src={video.poster}
               alt=""
-              width={148}
-              height={185}
+              width={112}
+              height={140}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
             />
           </motion.div>
-          <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white">
+          <span className="absolute bottom-1.5 left-1.5 rounded bg-black/60 px-1 py-0.5 text-[10px] font-semibold leading-none text-white">
             {video.length}
           </span>
-          <span className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full bg-coral text-white ring-2 ring-white transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+          <span className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-coral text-white ring-2 ring-white transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 h-4 w-4" fill="currentColor">
               <path d="M7 4.5v15l13-7.5z" />
             </svg>
@@ -138,10 +138,13 @@ export function Hero() {
         <Reveal delay={0.1}>
           <HeroVideoLine video={heroVideo} text={hero.paragraphs.join(' ')} />
 
+          {/* A short rule and room on both sides, so the quote reads as its own section. */}
+          <div aria-hidden="true" data-testid="hero-quote-rule" className="mx-auto mt-14 h-px w-16 bg-border-medium md:mt-20" />
+
           {/* Set as a quote, and pinned on someone who never shipped code. His portrait makes the joke plain. */}
           <figure
             data-testid="hero-quote"
-            className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-5 px-6 md:mt-10 md:flex-row md:items-center md:gap-8 md:text-left"
+            className="mx-auto mt-14 flex max-w-3xl flex-col items-center gap-5 px-6 md:mt-20 md:flex-row md:items-center md:gap-8 md:text-left"
           >
             <img
               src={hero.punchlinePortrait.src}
