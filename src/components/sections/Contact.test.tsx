@@ -30,87 +30,80 @@ describe('Contact', () => {
     expect(block.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('draws the career as a path: one logo per employer, oldest first, Lovable in the past', () => {
+  // Michael, 10 Dec 2026: no staircase, no promotions. A wall of fame with the most senior role per employer.
+  it('shows a wall of fame: one logo per employer, most recent first, with the most senior role there', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why me' })
-    const path = within(block).getByRole('list', { name: 'The path here' })
-    const stops = within(path).getAllByRole('heading', { level: 4 }).map((heading) => heading.textContent)
-    expect(stops).toEqual([
-      'Bank of America',
-      'McKinsey & Company',
-      'Novozymes',
-      'Plant Jammer',
-      'Novo Nordisk',
-      'Jabra (GN)',
-      'Lovable',
-    ])
-    // Every employer and school shows its logo, and every logo has a name for screen readers.
-    for (const name of [...stops, 'London School of Economics', 'University of Copenhagen', 'Dartmouth College']) {
-      expect(within(block).getByRole('img', { name: `${name} logo` })).toHaveAttribute('src', expect.stringMatching(/^\/logos\//))
-    }
-    expect(path).toHaveTextContent('Founding GTM lead, Denmark')
-    expect(path).toHaveTextContent('VP, Product Management & Design')
-    expect(path).toHaveTextContent('Senior Director, Product Management & Discovery')
-    expect(path).toHaveTextContent('I opened the Danish market from zero.')
+    const employers = within(within(block).getByRole('list', { name: 'Where I have worked' })).getAllByRole('listitem')
+    const expected = [
+      ['Lovable', 'Founding GTM lead, Denmark'],
+      ['Jabra (GN)', 'VP, Product Management & Design'],
+      ['Novo Nordisk', 'Senior Director, Product Management & Discovery'],
+      ['Plant Jammer', 'Founder & CEO'],
+      ['Novozymes', 'Senior Business Development Manager'],
+      ['McKinsey & Company', 'Engagement Manager'],
+      ['Bank of America', 'Commodity Strategist'],
+    ]
+    expect(employers).toHaveLength(expected.length)
+    expected.forEach(([name, role], index) => {
+      const logo = within(employers[index]).getByRole('img', { name: `${name} logo` })
+      expect(logo).toHaveAttribute('src', expect.stringMatching(/^\/logos\//))
+      expect(employers[index]).toHaveTextContent(role)
+    })
+    // Lovable is in the past tense.
+    expect(employers[0]).toHaveTextContent('I opened the Danish market from zero.')
   })
 
-  it('shows McKinsey, with the promotion from Associate to Engagement Manager as its own step', () => {
-    render(<Contact />)
-    const path = screen.getByRole('list', { name: 'The path here' })
-    const mckinsey = within(path).getByRole('heading', { name: 'McKinsey & Company' }).closest('li') as HTMLElement
-    const roles = within(mckinsey).getAllByRole('listitem')
-    expect(roles).toHaveLength(2)
-    expect(roles[0]).toHaveTextContent(/^Associate2010–2012Step 2 of 8\.$/)
-    expect(roles[1]).toHaveTextContent(/Promoted 2012.*Engagement Manager2012–2013Step 3 of 8\./)
-    expect(mckinsey).toHaveTextContent('I led project teams in Indonesia, Australia, the UK and Denmark.')
-  })
-
-  // Michael, 10 Dec 2026: Novo starts level with Plant Jammer, then a promotion.
-  it('puts the first Novo Nordisk role level with Plant Jammer, then shows the promotion', () => {
-    render(<Contact />)
-    const path = screen.getByRole('list', { name: 'The path here' })
-    const stop = (name: string) => within(path).getByRole('heading', { name }).closest('li') as HTMLElement
-    expect(within(stop('Plant Jammer')).getByRole('listitem')).toHaveTextContent(/Step 5 of 8\./)
-    const novo = within(stop('Novo Nordisk')).getAllByRole('listitem')
-    expect(novo[0]).toHaveTextContent(/^Head of Digital Discovery & Portfolio Management2022–2024Step 5 of 8\.$/)
-    expect(novo[1]).toHaveTextContent(/Promoted 2024.*Senior Director, Product Management & Discovery2024–2025Step 6 of 8\./)
-    expect(within(stop('Lovable')).getByRole('listitem')).toHaveTextContent(/Step 8 of 8\./)
-  })
-
-  // Michael, 10 Dec 2026: "First I got a Novo Nordisk job and then I got promoted."
-  // So the logo marks where the job started and the promotion label sits on the step after it.
-  it.each([
-    ['Novo Nordisk', 'Promoted 2024'],
-    ['McKinsey & Company', 'Promoted 2012'],
-  ])('draws %s as the job first, then %s', (name, label) => {
-    render(<Contact />)
-    const path = screen.getByRole('list', { name: 'The path here' })
-    const employer = within(path).getByRole('heading', { name }).closest('li') as HTMLElement
-    const tile = within(employer).getByAltText(`${name} logo`).parentElement as HTMLElement
-    expect(tile.style.getPropertyValue('--tile-left')).toBe('25%')
-    const steps = employer.querySelector('div[aria-hidden="true"]')!.children
-    expect(steps[0]).not.toHaveTextContent(/Promoted/)
-    expect(steps[1]).toHaveTextContent(label)
-  })
-
-  it('backs the path with the numbers, the schools and the awards from the CV', () => {
+  it('puts the team size in the text of the role, not in a row of numbers', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why me' })
-    // Plant Jammer, as raised, used and staffed.
-    expect(block).toHaveTextContent('€5Mraised for Plant Jammer')
-    expect(block).toHaveTextContent('150,000active users and 30,000 customers there')
-    // Michael, 10 Dec 2026: 40 reports at Jabra, 18 at Novo Nordisk.
-    expect(block).toHaveTextContent('40people reporting to me at Jabra')
-    expect(block).toHaveTextContent('18people reporting to me at Novo Nordisk')
-    expect(block).toHaveTextContent('40 people reported to me')
-    expect(block).toHaveTextContent('Then 18 people reported to me')
-    expect(block).toHaveTextContent('4countries where I led McKinsey teams')
-    expect(block).toHaveTextContent('MSc Econometrics & Mathematical Economics')
-    expect(block).toHaveTextContent('GPA 3.96')
-    for (const award of ['IBM Watson AI Prize', 'Creative Business Cup', 'Green Entrepreneur of the Year', 'Foodtech500']) {
-      expect(block).toHaveTextContent(award)
+    const tile = (name: string) => within(block).getByRole('img', { name: `${name} logo` }).closest('li') as HTMLElement
+    expect(tile('Jabra (GN)')).toHaveTextContent('40 people reported to me')
+    expect(tile('Novo Nordisk')).toHaveTextContent('18 people reported to me')
+    expect(tile('Plant Jammer')).toHaveTextContent('Raised €5M, 150,000 active users.')
+    expect(tile('McKinsey & Company')).toHaveTextContent('I led teams in Indonesia, Australia, the UK and Denmark.')
+    expect(block).not.toHaveTextContent(/In numbers|people reporting to me|raised for Plant Jammer/)
+  })
+
+  it('has no staircase and no promotions', () => {
+    render(<Contact />)
+    const block = screen.getByRole('figure', { name: 'Why me' })
+    expect(block).not.toHaveTextContent(/Promoted|Seniority|The path here|Step \d of \d/i)
+    // Only the most senior role per employer: the earlier ones are gone.
+    expect(block).not.toHaveTextContent(/Associate|Head of Digital Discovery/)
+  })
+
+  it('keeps the schools, each with its logo', () => {
+    render(<Contact />)
+    const block = screen.getByRole('figure', { name: 'Why me' })
+    const schools = within(block).getByRole('list', { name: 'Education' })
+    for (const name of ['London School of Economics', 'University of Copenhagen', 'Dartmouth College']) {
+      expect(within(schools).getByRole('img', { name: `${name} logo` })).toHaveAttribute('src', expect.stringMatching(/^\/logos\//))
     }
-    // At most one em dash in the whole block.
+    expect(schools).toHaveTextContent('MSc Econometrics & Mathematical Economics')
+    expect(schools).toHaveTextContent('BSc & MSc Economics · 95th percentile')
+    expect(schools).toHaveTextContent('GPA 3.96')
+  })
+
+  it('shows the stack as a row of tool logos, each with alt text', () => {
+    render(<Contact />)
+    const block = screen.getByRole('figure', { name: 'Why me' })
+    const stack = within(block).getByRole('list', { name: 'The tools I work with every day' })
+    const tools = within(stack).getAllByRole('listitem')
+    expect(tools.length).toBeGreaterThanOrEqual(10)
+    for (const tool of tools) {
+      const logo = within(tool).getByRole('img')
+      expect(logo).toHaveAttribute('alt', `${tool.textContent} logo`)
+      expect(logo).toHaveAttribute('src', expect.stringMatching(/^\/logos\//))
+    }
+    for (const name of ['Claude Code', 'Codex', 'Cursor', 'Lovable', 'GitHub', 'Vercel', 'Supabase']) {
+      expect(within(stack).getByRole('img', { name: `${name} logo` })).toBeInTheDocument()
+    }
+  })
+
+  it('keeps the block quiet: at most one em dash', () => {
+    render(<Contact />)
+    const block = screen.getByRole('figure', { name: 'Why me' })
     expect((block.textContent ?? '').split('—').length - 1).toBeLessThanOrEqual(1)
   })
 })
