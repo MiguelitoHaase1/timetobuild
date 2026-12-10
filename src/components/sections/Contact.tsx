@@ -134,10 +134,6 @@ export function Contact() {
 
           <Employers />
           <Education />
-
-          <p className="mt-12 border-t border-white/10 pt-8 text-balance text-center font-serif text-xl text-white md:text-2xl lg:mt-14">
-            {michael.thesis}
-          </p>
         </figure>
       </Reveal>
 

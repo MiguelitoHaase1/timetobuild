@@ -28,11 +28,11 @@ describe('Contact', () => {
     expect(solo).toHaveTextContent('I run Time To Build myself. My AI agents do the heavy lifting.')
     expect(solo.previousElementSibling).toHaveTextContent(/^I'm Michael Haase\./)
     expect(solo.className).toMatch(/font-serif/)
-    expect(block).toHaveTextContent('My thesis: software for one, by one.')
+    // Michael, 10 Dec 2026: the thesis line goes from this block.
+    expect(block).not.toHaveTextContent(/My thesis/)
     expect(block).not.toHaveTextContent(/\b(He|His)\b/)
     // Michael's call, 5 Dec 2026: he has left Lovable, so the title goes.
     expect(block).not.toHaveTextContent(/Country Head|at Lovable/i)
-    expect(block).toHaveTextContent(/software for one, by one/)
     const cta = screen.getByRole('link', { name: /Book 15 minutes with me/i })
     expect(block.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
