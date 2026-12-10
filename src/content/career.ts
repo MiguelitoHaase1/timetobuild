@@ -35,7 +35,7 @@ interface Career {
 
 export const career: Career = {
   employersLabel: "Where I have worked",
-  /** Most recent first. */
+  /** Most impressive brands first, Michael's order (10 Dec 2026). Lovable leads, Novozymes closes. */
   employers: [
     {
       name: "Lovable",
@@ -43,6 +43,12 @@ export const career: Career = {
       logoScale: 0.92,
       role: "Founding GTM lead, Denmark",
       line: "I opened the Danish market from zero.",
+    },
+    {
+      name: "McKinsey & Company",
+      logo: "/logos/career/mckinsey.svg",
+      role: "Engagement Manager",
+      line: "Management consultant. I led teams in Indonesia, Australia, the UK and Denmark.",
     },
     {
       name: "Jabra (GN)",
@@ -60,6 +66,13 @@ export const career: Career = {
       line: "18 people reported to me.",
     },
     {
+      name: "Bank of America",
+      logo: "/logos/career/bank-of-america.svg",
+      logoScale: 1.35,
+      role: "Commodity Strategist",
+      line: "Bank of America, London. Energy and agricultural commodities.",
+    },
+    {
       name: "Plant Jammer",
       logo: "/logos/career/plant-jammer.svg",
       role: "Founder & CEO",
@@ -70,19 +83,6 @@ export const career: Career = {
       logo: "/logos/career/novozymes.svg",
       role: "Senior Business Development Manager",
       line: "I built two new businesses.",
-    },
-    {
-      name: "McKinsey & Company",
-      logo: "/logos/career/mckinsey.svg",
-      role: "Engagement Manager",
-      line: "Management consultant. I led teams in Indonesia, Australia, the UK and Denmark.",
-    },
-    {
-      name: "Bank of America",
-      logo: "/logos/career/bank-of-america.svg",
-      logoScale: 1.35,
-      role: "Commodity Strategist",
-      line: "Bank of America, London. Energy and agricultural commodities.",
     },
   ],
   educationLabel: "Education",

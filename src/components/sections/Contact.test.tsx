@@ -31,18 +31,19 @@ describe('Contact', () => {
   })
 
   // Michael, 10 Dec 2026: no staircase, no promotions. A wall of fame with the most senior role per employer.
-  it('shows a wall of fame: one logo per employer, most recent first, with the most senior role there', () => {
+  it('shows a wall of fame: one logo per employer, biggest brands first, with the most senior role there', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why me' })
     const employers = within(within(block).getByRole('list', { name: 'Where I have worked' })).getAllByRole('listitem')
     const expected = [
+      // Michael, 10 Dec 2026: the most impressive brands first. McKinsey right under Lovable, Novozymes last.
       ['Lovable', 'Founding GTM lead, Denmark'],
+      ['McKinsey & Company', 'Engagement Manager'],
       ['Jabra (GN)', 'VP, Product Management & Design'],
       ['Novo Nordisk', 'Senior Director, Product Management & Discovery'],
+      ['Bank of America', 'Commodity Strategist'],
       ['Plant Jammer', 'Founder & CEO'],
       ['Novozymes', 'Senior Business Development Manager'],
-      ['McKinsey & Company', 'Engagement Manager'],
-      ['Bank of America', 'Commodity Strategist'],
     ]
     expect(employers).toHaveLength(expected.length)
     expected.forEach(([name, role], index) => {
