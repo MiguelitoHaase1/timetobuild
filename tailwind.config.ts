@@ -42,8 +42,8 @@ export default {
         },
       },
       fontFamily: {
-        // Fraunces is Michael's signature display face: the hero headline and his own words only.
-        display: ['Fraunces', 'Georgia', 'serif'],
+        // Newsreader: a calm serif for his own words only (the hero quote, the Why me line). Plain f, no swash.
+        display: ['Newsreader', 'Georgia', 'serif'],
         heading: ['"Schibsted Grotesk"', 'Inter', '-apple-system', 'sans-serif'],
         serif: ['"Source Serif 4"', 'Georgia', 'serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],

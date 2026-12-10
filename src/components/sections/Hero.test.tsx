@@ -9,7 +9,7 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From software factory to outcome factory.')
   })
 
-  it('says what is solved and what is not, as an upright quote pinned on Shakespeare (italic Fraunces curls its f and b)', () => {
+  it('says what is solved and what is not, as an upright quote pinned on Shakespeare', () => {
     render(<Hero />)
     const line = screen.getByText('Deploying code fast is a solved problem. Producing business outcomes is not.')
     const quote = line.closest('blockquote')
