@@ -60,9 +60,9 @@ describe('SoftwareFactory', () => {
     expect(screen.getByRole('region', { name: 'Discovery' })).toContainElement(callout)
   })
 
-  it('keeps the glow still for visitors who ask for less motion', () => {
+  it('has no pulsing glow behind the drawing', () => {
     const { container } = render(<SoftwareFactory />)
-    expect(container.querySelector('.motion-safe\\:animate-pulse')).not.toBeNull()
+    expect(container.querySelector('.motion-safe\\:animate-pulse')).toBeNull()
     expect(container.innerHTML).not.toMatch(/(?<!motion-safe:)animate-/)
   })
 

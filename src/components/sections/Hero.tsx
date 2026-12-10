@@ -1,5 +1,4 @@
 import { SectionHeading } from '../ui/SectionHeading'
-import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { OutcomeConveyor } from '../ui/OutcomeConveyor'
 import { hero, heroVideo } from '@/content'
@@ -42,15 +41,8 @@ export function Hero() {
       id="hero"
       className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-6 pb-20 pt-[72px] md:pb-16"
     >
-      {/* Soft coral glow behind the headline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[820px] max-w-none -translate-x-1/2 rounded-full bg-coral/10 blur-3xl"
-      />
-
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
-          <Eyebrow className="mb-5">{hero.eyebrow}</Eyebrow>
           <SectionHeading level={1} centered className="display-heading mb-5 text-[clamp(2.75rem,7.4vw,5rem)]">
             {headingFrom}
             <br className="hidden md:block" />

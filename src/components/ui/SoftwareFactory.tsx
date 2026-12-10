@@ -128,13 +128,6 @@ function Zone({ zone, onInfo }: { zone: FactoryZone; onInfo?: () => void }) {
       data-emphasis={loud ? 'true' : undefined}
       className={`relative flex min-w-0 flex-col ${zoneWidth[zone.key]} ${loud ? 'md:-my-5' : ''}`}
     >
-      {/* A slow coral glow behind the zone the drawing is about. Still for visitors who ask for less motion. */}
-      {loud && (
-        <div
-          aria-hidden="true"
-          className="absolute -inset-3 rounded-[28px] bg-coral/40 blur-2xl motion-safe:animate-pulse [animation-duration:4s]"
-        />
-      )}
       <div
         className={`relative flex h-full flex-col gap-4 rounded-panel p-4 transition-all duration-300 motion-reduce:transform-none md:p-5 ${
           loud
@@ -210,7 +203,7 @@ export function SoftwareFactory({ className = '' }: { className?: string }) {
         </div>
 
         {/* The loop back: one thin dashed line */}
-        <div className="mt-5 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-coral md:mt-10 md:text-[13px]">
+        <div className="mt-5 flex items-center gap-3 text-[14px] font-semibold text-coral md:mt-10 md:text-[15px]">
           <svg aria-hidden="true" viewBox="0 0 12 14" className="h-3 w-2.5 shrink-0">
             <path fill="currentColor" d="M12 0L0 7l12 7z" />
           </svg>

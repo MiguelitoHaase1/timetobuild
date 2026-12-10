@@ -14,7 +14,7 @@ export const approach = {
     },
     {
       number: "2",
-      title: "AI-empowered product team",
+      title: "AI-assisted product team",
       icon: "team",
       open: "Team setup and tooling",
       description: "I help you staff and train the team that runs your software factory as a product.",

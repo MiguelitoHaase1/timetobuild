@@ -1,7 +1,6 @@
 import { useId, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
-import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { BloomField } from '../ui/BloomField'
 import { SoftwareFactory } from '../ui/SoftwareFactory'
@@ -37,20 +36,14 @@ export function Shift() {
       ref={sectionRef}
       id="why"
       data-testid="why-section"
-      // Spare bottom padding: the problem section slides over the end of this one.
-      className="relative scroll-mt-16 overflow-hidden rounded-t-[28px] bg-charcoal px-6 pb-36 pt-24 md:rounded-t-[48px] md:pb-48 md:pt-32"
+      className="relative scroll-mt-16 overflow-hidden bg-charcoal px-6 pb-24 pt-24 md:pb-32 md:pt-32"
     >
       {/* Backdrop: the film's "a thousand flowers bloom" dot field */}
       <div className="absolute inset-0 z-0">
         <BloomField className="h-full w-full" />
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-0 h-[420px] w-[820px] max-w-none -translate-x-1/2 rounded-full bg-coral/15 blur-3xl"
-        />
       </div>
 
       <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
-        <Eyebrow className="mb-4">{shift.eyebrow}</Eyebrow>
         <SectionHeading level={2} centered className="section-heading mb-5 text-white">
           {shift.heading}
         </SectionHeading>

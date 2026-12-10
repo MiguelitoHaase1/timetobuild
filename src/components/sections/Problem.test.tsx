@@ -34,11 +34,9 @@ describe('Problem', () => {
     expect(screen.queryByTestId('bloom-field')).not.toBeInTheDocument()
   })
 
-  it('names itself "The problem" in cream, not coral: coral is too faint on ember', () => {
+  it('has no small uppercase label over the statement: the statement says what the section is', () => {
     render(<Problem />)
-    const eyebrow = screen.getByText('The problem')
-    expect(eyebrow).toHaveClass('text-cream')
-    expect(eyebrow).not.toHaveClass('text-coral')
+    expect(screen.queryByText('The problem')).not.toBeInTheDocument()
   })
 
   it('states the problem as one big statement, ending on "business outcomes." as a cream mark', () => {

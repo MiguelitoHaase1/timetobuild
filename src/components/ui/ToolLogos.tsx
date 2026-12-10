@@ -89,7 +89,7 @@ export function ToolLogos({ label, limit, tone = 'light', className = '' }: Tool
   return (
     <div className={className}>
       <p
-        className={`mb-4 text-center text-[12px] font-semibold uppercase tracking-[0.18em] ${
+        className={`mb-4 text-center text-[15px] font-semibold ${
           tone === 'dark' ? 'text-white/50' : 'text-text-muted'
         }`}
       >

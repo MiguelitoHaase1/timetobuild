@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { SlideDeck } from '../ui/SlideDeck'
 import { problem } from '@/content'
@@ -192,20 +191,9 @@ export function Problem() {
       ref={sectionRef}
       id="problem"
       data-testid="problem-section"
-      className="sheet scroll-mt-16 overflow-hidden bg-ember px-6 pb-36 pt-24 text-cream md:pb-52 md:pt-36"
+      className="sheet scroll-mt-16 overflow-hidden bg-ember px-6 pb-24 pt-24 text-cream md:pb-32 md:pt-32"
     >
-      {/* Darker towards the edges, so the words sit in the hottest part. It only ever adds contrast. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#9C3A20_100%)]"
-      />
-
       <div className="relative mx-auto max-w-5xl text-center">
-        <Reveal>
-          <Eyebrow tone="cream" className="mb-5 md:mb-7">
-            {problem.eyebrow}
-          </Eyebrow>
-        </Reveal>
         <ProblemStatement />
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">

@@ -132,8 +132,8 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
                     className="w-20 h-20 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl bg-gradient-to-br from-coral to-orange-400 text-white">
-                    🤖
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-semibold bg-cream-panel text-text-secondary">
+                    {member.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
                   </div>
                 )}
               </div>

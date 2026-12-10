@@ -69,16 +69,17 @@ describe('Approach', () => {
     restore()
   })
 
-  it('labels the three cards as deliverables 1 to 3', () => {
+  it('numbers the three cards 1 to 3, with no "Deliverable" label over each number', () => {
     render(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     expect(cards).toHaveLength(3)
     cards.forEach((card, index) => {
-      expect(card).toHaveTextContent(new RegExp(`^Deliverable ${index + 1}`))
+      expect(card).toHaveTextContent(new RegExp(`^${index + 1}`))
+      expect(card).not.toHaveTextContent(/Deliverable/)
     })
     expect(cards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual([
       'Continuous discovery habits',
-      'AI-empowered product team',
+      'AI-assisted product team',
       'A service business model',
     ])
   })
@@ -113,7 +114,7 @@ describe('Approach', () => {
     render(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     const buttons = screen.getAllByRole('button')
-    expect(buttons.map((button) => button.textContent)).toEqual(['Continuous discovery habits', 'AI-empowered product team', 'A service business model'])
+    expect(buttons.map((button) => button.textContent)).toEqual(['Continuous discovery habits', 'AI-assisted product team', 'A service business model'])
     buttons.forEach((button, index) => {
       expect(cards[index]).toContainElement(button)
       expect(button).toHaveAttribute('aria-haspopup', 'dialog')
@@ -139,7 +140,7 @@ describe('Approach', () => {
 
   it.each([
     ['Continuous discovery habits', 'How do you avoid shipping more features, faster, that nobody needed?'],
-    ['AI-empowered product team', 'The team that runs the factory'],
+    ['AI-assisted product team', 'The team that runs the factory'],
     ['A service business model', 'The service model you can monetize'],
   ])('opens the right modal from "%s", and Escape closes it', async (card, title) => {
     const user = userEvent.setup()
@@ -160,7 +161,7 @@ describe('Approach', () => {
     const open = async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      await user.click(screen.getByRole('button', { name: 'AI-empowered product team' }))
+      await user.click(screen.getByRole('button', { name: 'AI-assisted product team' }))
       return { user, dialog: screen.getByRole('dialog', { name: 'The team that runs the factory' }) }
     }
 

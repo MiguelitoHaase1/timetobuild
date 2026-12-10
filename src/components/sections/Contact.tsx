@@ -7,7 +7,7 @@ import { useAnalytics, useSectionTracking } from '@/hooks'
 
 function SmallLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-6 text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-text-secondary">{children}</p>
+    <p className="mb-6 text-center text-[15px] font-semibold text-text-secondary">{children}</p>
   )
 }
 
@@ -40,14 +40,11 @@ function Employers() {
             variants={reduceMotion ? still : plaque}
             className="grid grid-cols-[104px_1fr] items-center gap-x-4 lg:block lg:w-[calc(25%-18px)] lg:text-center"
           >
-            <span
-              className="flex h-[68px] items-center justify-center rounded-xl ring-1 ring-black/5 px-4 py-3.5 lg:h-28 lg:rounded-2xl lg:px-9 lg:py-7"
-              style={{ backgroundColor: employer.tile ?? '#FFFFFF' }}
-            >
+            <span className="flex h-[52px] items-center justify-center px-2 lg:h-16 lg:px-6">
               <img
                 src={employer.logo}
                 alt={`${employer.name} logo`}
-                className="max-h-full max-w-full object-contain"
+                className="max-h-full max-w-full object-contain opacity-70 grayscale"
                 style={employer.logoScale ? { transform: `scale(${employer.logoScale})` } : undefined}
                 loading="lazy"
               />
@@ -94,11 +91,10 @@ export function Contact() {
 
   return (
     <section ref={sectionRef} id="contact" data-testid="contact-section" className="sheet scroll-mt-16 bg-text-primary px-6 pt-24 md:pt-32">
-      <Reveal className="mx-auto mb-20 max-w-6xl">
-        <figure
-          aria-label={michael.eyebrow}
-          className="rounded-panel bg-cream px-6 py-8 md:px-10 md:py-11 lg:px-14 lg:py-14"
-        >
+      {/* Why me sits straight on the page, on cream, with no card around it. */}
+      <div className="-mx-6 -mt-24 mb-20 border-t border-border-light bg-cream px-6 pb-20 pt-24 md:-mt-32 md:pt-32">
+      <Reveal className="mx-auto max-w-6xl">
+        <figure aria-label={michael.eyebrow}>
           <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:gap-8 md:text-left">
             <img
               src={michael.photo}
@@ -106,7 +102,6 @@ export function Contact() {
               className="h-28 w-28 flex-shrink-0 rounded-full object-cover ring-4 ring-coral/40"
             />
             <figcaption className="max-w-2xl">
-              <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-coral">{michael.eyebrow}</p>
               <p className="font-serif text-xl leading-snug text-text-primary md:text-2xl">{michael.lead}</p>
               <a
                 href={michael.linkedin.url}
@@ -132,6 +127,7 @@ export function Contact() {
           <Education />
         </figure>
       </Reveal>
+      </div>
 
       <Reveal className="mx-auto max-w-4xl text-center">
         <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-white/70">{site.closingBody}</p>

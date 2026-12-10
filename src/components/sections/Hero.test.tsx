@@ -37,7 +37,7 @@ describe('Hero', () => {
 
   it('says what Michael does for the engineers, in one short paragraph', () => {
     render(<Hero />)
-    expect(screen.getByText('I help your AI-empowered software engineers go from “create code fast” to “build business value”.')).toBeInTheDocument()
+    expect(screen.getByText('I help your AI-assisted software engineers go from “create code fast” to “build business value”.')).toBeInTheDocument()
     expect(screen.queryByText(/Anyone can build a software factory/)).not.toBeInTheDocument()
   })
 
@@ -49,7 +49,7 @@ describe('Hero', () => {
     expect(picture).toHaveAttribute('data-testid', 'outcome-conveyor')
     // Between the heading and the paragraph.
     const heading = screen.getByRole('heading', { level: 1 })
-    const paragraph = screen.getByText(/I help your AI-empowered software engineers/)
+    const paragraph = screen.getByText(/I help your AI-assisted software engineers/)
     expect(heading.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(picture.compareDocumentPosition(paragraph) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })

@@ -166,7 +166,6 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
       <g data-testid="conveyor-discovery">
         <rect x={412} y={281} width={136} height={16} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         <rect x={396} y={297} width={168} height={24} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-        <circle cx={480} cy={165} r={124} fill={CORAL} opacity={0.16} className="conveyor-halo" />
         <circle cx={480} cy={165} r={108} fill="#FBF1EC" stroke={CORAL} strokeWidth={20} />
         <circle cx={480} cy={165} r={118} fill="none" stroke={INK} strokeWidth={1.6} />
         <circle cx={480} cy={165} r={98} fill="none" stroke={INK} strokeWidth={1.6} />

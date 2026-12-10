@@ -15,10 +15,10 @@ async function renderOpen() {
 }
 
 describe('Shift ("Why now")', () => {
-  it('is headed "Everyone wants a software factory." under the Why now eyebrow', () => {
+  it('is headed "Everyone wants a software factory." with no eyebrow above it', () => {
     const { container } = render(<Shift />)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Everyone wants a software factory.')
-    expect(screen.getByText('Why now')).toBeInTheDocument()
+    expect(screen.queryByText('Why now')).not.toBeInTheDocument()
     expect(container).not.toHaveTextContent(/Why it is 'Time To Build'/)
   })
 

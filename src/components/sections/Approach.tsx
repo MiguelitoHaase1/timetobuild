@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
-import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
 import { DeliverableArt } from '../ui/DeliverableArt'
 import { DiscoveryModal } from '../ui/DiscoveryModal'
@@ -27,10 +26,9 @@ export function Approach() {
   const reduceMotion = usePrefersReducedMotion()
 
   return (
-    <section ref={sectionRef} id="approach" data-testid="deliverables-section" className="sheet scroll-mt-16 bg-cream px-6 pb-36 pt-24 md:pb-48 md:pt-32">
+    <section ref={sectionRef} id="approach" data-testid="deliverables-section" className="sheet scroll-mt-16 bg-cream px-6 pb-24 pt-24 md:pb-32 md:pt-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <Eyebrow className="mb-4">{approach.eyebrow}</Eyebrow>
           <SectionHeading level={2} centered className="section-heading mb-6">
             {approach.heading}
           </SectionHeading>
@@ -44,9 +42,6 @@ export function Approach() {
               <Reveal delay={index * 0.1} className="h-full">
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-light bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-coral/60 hover:shadow-[0_22px_44px_-18px_rgba(26,26,26,0.28)] focus-within:-translate-y-1.5 focus-within:border-coral/60 motion-reduce:transform-none">
                   <p className="absolute left-6 top-5 z-10 md:left-7">
-                    <span className="mb-1 block text-[12px] font-semibold uppercase tracking-[0.18em] text-coral">
-                      {approach.cardEyebrow}{' '}
-                    </span>
                     <span className="block font-serif text-5xl font-semibold leading-none text-coral">{card.number}</span>
                   </p>
                   <div className="bg-cream-panel px-3 pb-2 pt-4 transition-colors duration-300 group-hover:bg-[#F6EDE6] group-focus-within:bg-[#F6EDE6]">
@@ -70,7 +65,7 @@ export function Approach() {
                     <p
                       id={`deliverable-${card.number}-open`}
                       data-testid="approach-open-hint"
-                      className="mt-auto flex items-center justify-between pt-7 text-[13px] font-semibold uppercase tracking-[0.14em] text-text-secondary transition-colors duration-300 group-hover:text-coral group-focus-within:text-coral"
+                      className="mt-auto flex items-center justify-between pt-7 text-[15px] font-semibold text-text-secondary transition-colors duration-300 group-hover:text-coral group-focus-within:text-coral"
                     >
                       {card.open}
                       <Arrow className="h-5 w-5 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-focus-within:translate-x-1.5 motion-reduce:transition-none" />

@@ -8,7 +8,7 @@ export const hero = {
     "Code rolls out of the software factory, passes through discovery with customers, and comes out as happy customers, hit targets and growth.",
   paragraphs: [
     // Non-breaking spaces keep each quoted phrase on one line.
-    "I help your AI-empowered software engineers go from “create\u00a0code\u00a0fast” to “build\u00a0business\u00a0value”.",
+    "I help your AI-assisted software engineers go from “create\u00a0code\u00a0fast” to “build\u00a0business\u00a0value”.",
   ],
   punchline: "Deploying code fast is a solved problem. Producing business outcomes is not.",
   /** Who the punchline is pinned on. A joke: he never shipped code. */
