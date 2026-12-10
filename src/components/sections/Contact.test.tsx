@@ -60,9 +60,20 @@ describe('Contact', () => {
     const tile = (name: string) => within(block).getByRole('img', { name: `${name} logo` }).closest('li') as HTMLElement
     expect(tile('Jabra (GN)')).toHaveTextContent('40 people reported to me')
     expect(tile('Novo Nordisk')).toHaveTextContent('18 people reported to me')
-    expect(tile('Plant Jammer')).toHaveTextContent('Raised €5M, 150,000 active users.')
+    expect(tile('Plant Jammer')).toHaveTextContent('18 people reported to me. Raised €5M, 150,000 active users.')
     expect(tile('McKinsey & Company')).toHaveTextContent('I led teams in Indonesia, Australia, the UK and Denmark.')
     expect(block).not.toHaveTextContent(/In numbers|people reporting to me|raised for Plant Jammer/)
+  })
+
+  // Michael, 10 Dec 2026: the LinkedIn link is a natural part of the profile.
+  it('links to Michael\'s LinkedIn profile from the profile, in a new tab', () => {
+    render(<Contact />)
+    const block = screen.getByRole('figure', { name: 'Why me' })
+    const link = within(block).getByRole('link', { name: /My LinkedIn profile/ })
+    expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/%F0%9F%8C%B1-michael-haase-5722b46/')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
+    expect(link.compareDocumentPosition(screen.getByTestId('why-me-solo')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
   })
 
   it('has no staircase and no promotions', () => {

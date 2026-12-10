@@ -4,7 +4,7 @@ import { ContactCTA } from '../ui/ContactCTA'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { career, contact, michael, site } from '@/content'
-import { useSectionTracking } from '@/hooks'
+import { useAnalytics, useSectionTracking } from '@/hooks'
 
 function SmallLabel({ children }: { children: ReactNode }) {
   return (
@@ -110,6 +110,7 @@ function Stack() {
 
 export function Contact() {
   const sectionRef = useSectionTracking('contact')
+  const { trackEvent, EVENTS } = useAnalytics()
 
   return (
     <section ref={sectionRef} id="contact" data-testid="contact-section" className="sheet scroll-mt-16 bg-text-primary px-6 pt-24 md:pt-32">
@@ -131,6 +132,23 @@ export function Contact() {
               <p data-testid="why-me-solo" className="mt-3 font-serif text-xl leading-snug text-coral md:text-2xl">
                 {michael.solo}
               </p>
+              <a
+                href={michael.linkedin.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent(EVENTS.TEAM_CLICK_LINKEDIN, { team_member: contact.name, linkedin_url: michael.linkedin.url })
+                }
+                className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-[14px] font-medium text-white transition-colors hover:border-coral hover:bg-white/10"
+              >
+                <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0A66C2]">
+                  <svg className="h-3.5 w-3.5" fill="#FFFFFF" viewBox="0 0 24 24">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+                  </svg>
+                </span>
+                {michael.linkedin.label}
+                <span aria-hidden="true" className="text-white/50">↗</span>
+              </a>
             </figcaption>
           </div>
 

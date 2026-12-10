@@ -16,6 +16,10 @@ export const michael = {
   /** Says it plainly: one person and his agents. */
   solo: "I run Time To Build myself. My AI agents do the heavy lifting.",
   thesis: "My thesis: software for one, by one.",
+  linkedin: {
+    label: "My LinkedIn profile",
+    url: "https://www.linkedin.com/in/%F0%9F%8C%B1-michael-haase-5722b46/",
+  },
 } as const;
 
 export const site = {

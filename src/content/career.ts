@@ -70,7 +70,7 @@ export const career: Career = {
       name: "Plant Jammer",
       logo: "/logos/career/plant-jammer.svg",
       role: "Founder & CEO",
-      line: "My own VC-backed AI startup. Raised €5M, 150,000 active users.",
+      line: "My own VC-backed AI startup. 18 people reported to me. Raised €5M, 150,000 active users.",
     },
     {
       name: "Novozymes",
