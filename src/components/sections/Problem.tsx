@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
+import { PortalDialog } from '../ui/PortalDialog'
+import { SlideDeck } from '../ui/SlideDeck'
 import { problem } from '@/content'
 import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
 
@@ -80,11 +83,47 @@ function ProblemStatement() {
 }
 
 /**
+ * Opens the eight slides. It shows a small slide 1 on top of two more, fanned out like a deck.
+ * On hover the deck spreads a little. Still for reduced motion.
+ */
+function SlidesButton({ onOpen }: { onOpen: () => void }) {
+  const { slides } = problem
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onOpen}
+      className="group mt-9 inline-flex items-center gap-4 rounded-card border border-cream/40 bg-white/[0.06] py-3 pl-3 pr-5 text-left transition-colors duration-hover hover:border-cream hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ember md:mt-11"
+    >
+      <span aria-hidden="true" className="relative h-[75px] w-[60px] shrink-0">
+        <span className="absolute inset-0 rotate-[9deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[14deg] motion-reduce:transition-none" />
+        <span className="absolute inset-0 rotate-[4deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[7deg] motion-reduce:transition-none" />
+        <img
+          src={slides.items[0].src}
+          alt=""
+          width={60}
+          height={75}
+          className="absolute inset-0 h-full w-full -rotate-[3deg] rounded-md object-cover shadow-[0_6px_16px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:-rotate-[5deg] group-hover:scale-105 motion-reduce:transition-none"
+        />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[15px] font-semibold leading-tight text-cream md:text-[16px]">{slides.open}</span>
+        <span className="mt-1 block text-[13px] leading-snug text-cream/70">{slides.hint}</span>
+      </span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-cream transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 12h16M14 6l6 6-6 6" />
+      </svg>
+    </button>
+  )
+}
+
+/**
  * The problem gets a section and a colour of its own: ember, coral turned up to a warning.
  * It slides over the charcoal of "Why now" and gives way to the cream of the answer.
  */
 export function Problem() {
   const sectionRef = useSectionTracking('problem')
+  const [slidesOpen, setSlidesOpen] = useState(false)
 
   return (
     <section
@@ -109,8 +148,13 @@ export function Problem() {
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
           <p className="text-lg leading-relaxed text-cream md:text-[22px]">{problem.promise}</p>
+          <SlidesButton onOpen={() => setSlidesOpen(true)} />
         </Reveal>
       </div>
+
+      <PortalDialog isOpen={slidesOpen} onClose={() => setSlidesOpen(false)} title={problem.slides.title} testId="problem-slides">
+        <SlideDeck slides={problem.slides.items} />
+      </PortalDialog>
     </section>
   )
 }

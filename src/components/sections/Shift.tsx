@@ -51,9 +51,12 @@ export function Shift() {
 
       <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
         <Eyebrow className="mb-4">{shift.eyebrow}</Eyebrow>
-        <SectionHeading level={2} centered className="section-heading mb-8 text-white">
+        <SectionHeading level={2} centered className="section-heading mb-5 text-white">
           {shift.heading}
         </SectionHeading>
+        <p data-testid="why-teaser" className="mx-auto mb-8 max-w-xl text-lg leading-relaxed text-white/75 md:text-xl">
+          {shift.teaser}
+        </p>
         <button
           type="button"
           aria-expanded={open}

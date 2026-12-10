@@ -4,6 +4,13 @@ import { render, screen, within } from '@/test/test-utils'
 import { Contact } from './Contact'
 
 describe('Contact', () => {
+  it('has no "Ready for an outcome factory?" heading, but keeps the closing line and the booking button', () => {
+    render(<Contact />)
+    expect(screen.queryByText('Ready for an outcome factory?')).not.toBeInTheDocument()
+    expect(screen.getByText(/I work with a handful of companies at a time/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Book 15 minutes with me/i })).toHaveAttribute('href', 'https://hej-michael.lovable.app')
+  })
+
   it('keeps the Meet the team link, and it opens the team', async () => {
     render(<Contact />)
     await userEvent.click(screen.getByRole('button', { name: /Meet the team/i }))

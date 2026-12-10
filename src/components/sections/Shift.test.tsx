@@ -33,6 +33,14 @@ describe('Shift ("Why now")', () => {
     expect(screen.queryByRole('list', { name: 'The AI tools software factories are built on' })).not.toBeInTheDocument()
   })
 
+  it('has a short teaser line between the heading and the button, to make people open it', () => {
+    render(<Shift />)
+    const teaser = screen.getByTestId('why-teaser')
+    expect(teaser).toHaveTextContent(shift.teaser)
+    expect(follows(screen.getByRole('heading', { level: 2 }), teaser)).toBe(true)
+    expect(follows(teaser, screen.getByRole('button', { name: 'What is a software factory?' }))).toBe(true)
+  })
+
   it('opens and closes again from the same button', async () => {
     await renderOpen()
     const toggle = screen.getByRole('button', { name: 'What is a software factory?' })
