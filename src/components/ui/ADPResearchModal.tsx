@@ -18,7 +18,7 @@ export function ADPResearchModal({ isOpen, onClose }: ADPResearchModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-cream border-b border-border-light p-4 flex justify-between items-center">
-          <h3 className="font-serif text-xl font-semibold">ADP Research on AI & Engagement</h3>
+          <h3 className="font-heading text-xl font-semibold">ADP Research on AI & Engagement</h3>
           <button
             onClick={onClose}
             className="text-text-muted hover:text-text-primary transition-colors"

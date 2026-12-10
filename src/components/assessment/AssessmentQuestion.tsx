@@ -13,7 +13,7 @@ export function AssessmentQuestion({
 }: AssessmentQuestionProps) {
   return (
     <div className="space-y-6">
-      <h3 className="text-xl font-serif text-text-primary">{question.question}</h3>
+      <h3 className="text-xl font-heading text-text-primary">{question.question}</h3>
 
       <div className="space-y-4">
         {question.options.map((option, index) => (

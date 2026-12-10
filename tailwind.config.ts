@@ -8,39 +8,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand colors from visual-identity.md
+        // "Nordic workshop" restyle, 10 Dec 2026: white paper, deep navy ink, one rust accent.
+        // Token names are kept from the cream/coral house style so components did not need renaming.
         coral: {
-          DEFAULT: '#D97757',
-          light: 'rgba(217, 119, 87, 0.1)',
+          DEFAULT: '#C4532F',
+          light: 'rgba(196, 83, 47, 0.1)',
         },
+        // Page paper (white) and the stone band that alternates with it.
         cream: {
-          DEFAULT: '#FAF9F6',
-          panel: '#F0EFEB',
+          DEFAULT: '#FFFFFF',
+          panel: '#F3F2EF',
         },
-        // Section backgrounds. The page runs cream, charcoal, ember, cream, sage, charcoal.
-        charcoal: '#141413',
-        // Coral turned up to a warning: the background of the problem. Cream text on it is 5.1:1.
+        // The dark bands: deep navy, not black.
+        charcoal: '#13213A',
         ember: {
-          DEFAULT: '#B5482A',
-          deep: '#9C3A20',
+          DEFAULT: '#C4532F',
+          deep: '#9E3F22',
         },
-        // Sage from visual-identity.md. `tint` is the outcomes background, `deep` is for small text on it.
+        // Michael's signature sage, used once: the dot on the MH mark.
         sage: {
-          DEFAULT: '#B8C4B8',
-          tint: '#E0E4DD',
+          DEFAULT: '#7E9A76',
+          tint: '#F3F2EF',
           deep: '#4A6144',
         },
         text: {
-          primary: '#1A1A1A',
-          secondary: '#6B6B6B',
-          muted: '#9B9B9B',
+          primary: '#14171C',
+          secondary: '#565B63',
+          muted: '#8B8F96',
         },
         border: {
-          light: '#E5E4E0',
-          medium: '#D1D0CC',
+          light: '#E6E4DF',
+          medium: '#D0CDC6',
         },
       },
       fontFamily: {
+        // Fraunces is Michael's signature display face: the hero headline and his own words only.
+        display: ['Fraunces', 'Georgia', 'serif'],
+        heading: ['"Schibsted Grotesk"', 'Inter', '-apple-system', 'sans-serif'],
         serif: ['"Source Serif 4"', 'Georgia', 'serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
@@ -51,9 +55,9 @@ export default {
         'small': '13px',
       },
       borderRadius: {
-        'button': '8px',
-        'card': '12px',
-        'panel': '16px',
+        'button': '6px',
+        'card': '8px',
+        'panel': '10px',
       },
       boxShadow: {
         'subtle': '0 4px 12px rgba(0, 0, 0, 0.08)',

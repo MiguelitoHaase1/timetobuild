@@ -44,7 +44,7 @@ export function ServiceModelModal({ isOpen, onClose }: ServiceModelModalProps) {
                 {icons[role.key]}
               </svg>
             </span>
-            <h3 className="mt-4 font-serif text-[22px] font-semibold leading-tight text-text-primary">{role.name}</h3>
+            <h3 className="mt-4 font-heading text-[22px] font-semibold leading-tight text-text-primary">{role.name}</h3>
             <p className="mt-1.5 text-[16px] font-medium leading-snug text-coral">{role.purpose}</p>
             <ul className="mt-4 space-y-2.5 border-t border-border-light pt-4">
               {role.does.map((line) => (
@@ -59,7 +59,7 @@ export function ServiceModelModal({ isOpen, onClose }: ServiceModelModalProps) {
       </ul>
 
       <div data-testid="service-together" className="mt-4 rounded-panel bg-text-primary px-5 py-5 text-center md:mt-6 md:px-8">
-        <p className="font-serif text-[19px] font-semibold leading-snug text-white md:text-[22px]">{copy.together}</p>
+        <p className="font-heading text-[19px] font-semibold leading-snug text-white md:text-[22px]">{copy.together}</p>
         <p className="mt-1.5 text-[14px] leading-snug text-white/70">{copy.note}</p>
       </div>
     </PortalDialog>

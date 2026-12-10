@@ -55,14 +55,14 @@ export function AssessmentResults({ result, onEmailSubmit, onReset }: Assessment
         <div className={`text-6xl font-bold ${getLevelColor()} mb-4`}>
           {result.percentage}%
         </div>
-        <h2 className="text-h2 font-serif mb-4">{getLevelTitle()}</h2>
+        <h2 className="text-h2 font-heading mb-4">{getLevelTitle()}</h2>
         <p className="text-text-secondary">{result.recommendation}</p>
       </Card>
 
       {/* Email Capture */}
       {!isSubmitted ? (
         <Card>
-          <h3 className="text-xl font-serif mb-4">Discuss Running a Pilot</h3>
+          <h3 className="text-xl font-heading mb-4">Discuss Running a Pilot</h3>
           <p className="text-text-secondary mb-6">
             Send your results to Michael Haase at timetobuild.ai to discuss the prospect of running a pilot transformation with your team.
           </p>
@@ -88,7 +88,7 @@ export function AssessmentResults({ result, onEmailSubmit, onReset }: Assessment
         </Card>
       ) : (
         <Card className="text-center bg-coral-light">
-          <h3 className="text-xl font-serif text-coral mb-2">Report Sent to Michael!</h3>
+          <h3 className="text-xl font-heading text-coral mb-2">Report Sent to Michael!</h3>
           <p className="text-text-secondary">
             Michael will review your pilot team profile and reach out to discuss next steps.
           </p>

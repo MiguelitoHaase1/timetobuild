@@ -106,7 +106,7 @@ export function LovableModal({ isOpen, onClose }: LovableModalProps) {
           </div>
 
           <div className="mt-6 flex items-baseline gap-3 border-l-2 border-coral pl-4">
-            <span className="whitespace-nowrap font-serif text-3xl font-semibold text-text-primary">
+            <span className="whitespace-nowrap font-heading text-3xl font-semibold text-text-primary">
               {lovable.stat.value}
             </span>
             <span className="text-[14px] leading-snug text-text-secondary">
@@ -123,7 +123,7 @@ export function LovableModal({ isOpen, onClose }: LovableModalProps) {
         <div className="grid gap-4 md:grid-cols-3">
           {lovable.pillars.map((pillar, index) => (
             <article key={pillar.title} className="rounded-panel border border-border-light bg-cream p-5">
-              <p className="mb-3 font-serif text-sm font-semibold text-coral">0{index + 1}</p>
+              <p className="mb-3 font-heading text-sm font-semibold text-coral">0{index + 1}</p>
               <h3 className="mb-2 text-[19px] font-semibold leading-tight text-text-primary">{pillar.title}</h3>
               <p className="text-[14px] leading-relaxed text-text-secondary">{pillar.description}</p>
             </article>

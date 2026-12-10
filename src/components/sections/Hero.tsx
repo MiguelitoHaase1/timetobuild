@@ -62,15 +62,15 @@ export function Hero() {
           <figure className="relative mx-auto mt-8 max-w-3xl px-6 md:mt-10">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-7 left-0 select-none font-serif text-[88px] leading-none text-coral/30 md:-left-4 md:-top-10 md:text-[120px]"
+              className="pointer-events-none absolute -top-7 left-0 select-none font-display text-[88px] leading-none text-coral/30 md:-left-4 md:-top-10 md:text-[120px]"
             >
               “
             </span>
             {/* The type sits on the <p>: the base styles give every <p> the body size. */}
             <blockquote className="relative">
-              <p className="font-serif text-2xl font-normal italic leading-snug text-text-primary md:text-[32px]">{hero.punchline}</p>
+              <p className="font-display text-2xl font-normal italic leading-snug text-text-primary md:text-[32px]">{hero.punchline}</p>
             </blockquote>
-            <figcaption className="mt-4 font-serif text-[17px] italic text-text-secondary md:text-[19px]">
+            <figcaption className="mt-4 font-display text-[17px] italic text-text-secondary md:text-[19px]">
               — {hero.punchlineBy}
             </figcaption>
           </figure>

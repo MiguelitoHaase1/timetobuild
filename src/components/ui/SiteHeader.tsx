@@ -25,9 +25,14 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
         <a
           href="#top"
-          className="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-text-primary"
+          className="flex items-center gap-2.5 font-heading text-lg font-semibold tracking-tight text-text-primary"
         >
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-coral" />
+          {/* Michael's maker's mark: MH in a rust ring, with the one sage dot on the page. */}
+          <svg aria-hidden="true" data-testid="maker-mark" viewBox="0 0 46 46" className="h-8 w-8">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#C4532F" strokeWidth="2" />
+            <text x="23" y="29.5" textAnchor="middle" fontFamily="Fraunces, Georgia, serif" fontWeight="600" fontSize="19" fill="#14171C">MH</text>
+            <circle cx="41" cy="10" r="2.6" fill="#7E9A76" />
+          </svg>
           {site.name}
         </a>
 

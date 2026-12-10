@@ -26,7 +26,7 @@ export function Approach() {
   const reduceMotion = usePrefersReducedMotion()
 
   return (
-    <section ref={sectionRef} id="approach" data-testid="deliverables-section" className="sheet scroll-mt-16 bg-cream px-6 pb-24 pt-24 md:pb-32 md:pt-32">
+    <section ref={sectionRef} id="approach" data-testid="deliverables-section" className="sheet scroll-mt-16 bg-cream-panel px-6 pb-24 pt-24 md:pb-32 md:pt-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
           <SectionHeading level={2} centered className="section-heading mb-6">
@@ -42,9 +42,9 @@ export function Approach() {
               <Reveal delay={index * 0.1} className="h-full">
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-light bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-coral/60 hover:shadow-[0_22px_44px_-18px_rgba(26,26,26,0.28)] focus-within:-translate-y-1.5 focus-within:border-coral/60 motion-reduce:transform-none">
                   <p className="absolute left-6 top-5 z-10 md:left-7">
-                    <span className="block font-serif text-5xl font-semibold leading-none text-coral">{card.number}</span>
+                    <span className="block font-heading text-5xl font-semibold leading-none text-coral">{card.number}</span>
                   </p>
-                  <div className="bg-cream-panel px-3 pb-2 pt-4 transition-colors duration-300 group-hover:bg-[#F6EDE6] group-focus-within:bg-[#F6EDE6]">
+                  <div className="border-b border-border-light bg-white px-3 pb-2 pt-4 transition-colors duration-300 group-hover:bg-coral-light group-focus-within:bg-coral-light">
                     <DeliverableArt name={card.icon} />
                   </div>
                   <div className="flex flex-1 flex-col p-6 md:p-7">

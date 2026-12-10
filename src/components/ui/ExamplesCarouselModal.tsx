@@ -93,7 +93,7 @@ export function ExamplesCarouselModal({ isOpen, onClose }: ExamplesCarouselModal
 
           {/* Carousel content */}
           <div className="p-4 md:p-8">
-            <h2 className="text-lg md:text-2xl font-serif font-semibold text-text-primary text-center mb-4 md:mb-6 pr-8">
+            <h2 className="text-lg md:text-2xl font-heading font-semibold text-text-primary text-center mb-4 md:mb-6 pr-8">
               AI Empowered Employee Behavior
             </h2>
 
@@ -119,7 +119,7 @@ export function ExamplesCarouselModal({ isOpen, onClose }: ExamplesCarouselModal
             </div>
 
             {/* Quote */}
-            <blockquote className="text-base md:text-xl lg:text-2xl font-serif text-text-primary leading-relaxed text-center mb-4 md:mb-6">
+            <blockquote className="text-base md:text-xl lg:text-2xl font-heading text-text-primary leading-relaxed text-center mb-4 md:mb-6">
               "{currentQuote.quote}"
             </blockquote>
             <div className="text-center text-text-secondary mb-4 md:mb-8">

@@ -55,7 +55,7 @@ function Station({ station, loud }: { station: FactoryStation; loud: boolean }) 
     >
       <div className="flex items-start justify-between gap-2">
         <span
-          className={`font-serif font-semibold leading-none tabular-nums ${
+          className={`font-heading font-semibold leading-none tabular-nums ${
             loud ? 'text-[34px] md:text-[44px]' : 'text-[22px] text-white/45 md:text-[26px]'
           }`}
         >
@@ -89,7 +89,7 @@ function InfoButton({ label, loud, onClick }: { label: string; loud: boolean; on
       aria-label={label}
       aria-haspopup="dialog"
       onClick={onClick}
-      className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-serif text-[15px] italic leading-none transition-colors duration-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+      className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-heading text-[15px] italic leading-none transition-colors duration-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
         loud
           ? 'border-white/70 text-white hover:bg-white hover:text-coral'
           : 'border-coral text-coral hover:bg-coral hover:text-white'
@@ -131,7 +131,7 @@ function Zone({ zone, onInfo }: { zone: FactoryZone; onInfo?: () => void }) {
       <div
         className={`relative flex h-full flex-col gap-4 rounded-panel p-4 transition-all duration-300 motion-reduce:transform-none md:p-5 ${
           loud
-            ? 'bg-coral text-white shadow-[0_18px_50px_rgba(217,119,87,0.45)] hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(217,119,87,0.6)]'
+            ? 'bg-coral text-white shadow-[0_18px_50px_rgba(196,83,47,0.45)] hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(196,83,47,0.6)]'
             : 'border border-white/15 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.08]'
         }`}
       >
@@ -186,7 +186,7 @@ export function SoftwareFactory({ className = '' }: { className?: string }) {
       data-testid="software-factory"
       className={`text-left font-sans text-white ${className}`.trim()}
     >
-      <h3 className="mb-5 text-center font-serif text-[22px] font-semibold leading-none text-white/90 md:mb-6 md:text-[26px]">
+      <h3 className="mb-5 text-center font-heading text-[22px] font-semibold leading-none text-white/90 md:mb-6 md:text-[26px]">
         {factory.title}
       </h3>
 

@@ -49,7 +49,7 @@ export function BloomField({ className = '' }: { className?: string }) {
           cx={dot.x.toFixed(1)}
           cy={dot.y.toFixed(1)}
           r={dot.r.toFixed(1)}
-          fill={dot.coral ? '#D97757' : '#FAF9F6'}
+          fill={dot.coral ? '#C4532F' : '#FAF9F6'}
           opacity={(dot.coral ? dot.opacity : dot.opacity * 0.55).toFixed(2)}
           {...(dot.coral && {
             // The coral ones breathe, each on its own beat. CSS switches this off for reduced motion.

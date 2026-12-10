@@ -86,7 +86,7 @@ export function PortalDialog({ isOpen, onClose, title, testId, size = 'default',
         }`}
       >
         <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-border-light bg-cream px-4 py-4 sm:px-8">
-          <h2 id={titleId} className="font-serif text-[22px] font-semibold leading-tight text-text-primary sm:text-[28px]">
+          <h2 id={titleId} className="font-heading text-[22px] font-semibold leading-tight text-text-primary sm:text-[28px]">
             {title}
           </h2>
           <button ref={closeRef} type="button" onClick={onClose} className="btn-secondary shrink-0">
