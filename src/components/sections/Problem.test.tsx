@@ -119,7 +119,7 @@ describe('Problem', () => {
     const video = within(box).getByTestId('video-box')
     expect(follows(within(box).getByRole('region', { name: 'Slides' }), video)).toBe(true)
     const watch = within(video).getByRole('button', { name: 'Play video: Rather see this as a video?' })
-    expect(within(video).getByText('4:06 · Michael Haase')).toBeInTheDocument()
+    expect(within(video).getByText('2:14 · Michael Haase')).toBeInTheDocument()
     await userEvent.click(within(box).getByRole('button', { name: 'Go to slide 5' }))
     expect(within(box).getByTestId('video-box')).toBe(video)
     // Escape in the video closes the video, and leaves the slides open.

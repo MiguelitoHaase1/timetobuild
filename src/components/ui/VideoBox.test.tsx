@@ -72,6 +72,6 @@ describe('VideoBox', () => {
   it('points the two site videos at the files Michael recorded', () => {
     // Both open on a blank title card; Michael appears at 0.43s. The poster is the frame at 0.5s.
     expect(heroVideo).toMatchObject({ src: '/videos/ttb-intro-short.mp4', poster: '/videos/ttb-intro-short-poster.jpg', startAt: 0.5, length: '1:29' })
-    expect(fullStoryVideo).toMatchObject({ src: '/videos/ttb-intro-long.mp4', poster: '/videos/ttb-intro-long-poster.jpg', startAt: 0.5, length: '4:06' })
+    expect(fullStoryVideo).toMatchObject({ src: '/videos/ttb-the-problem.mp4', poster: '/videos/ttb-the-problem-poster.jpg', startAt: 0.4, length: '2:14' })
   })
 })

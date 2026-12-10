@@ -45,14 +45,15 @@ export const heroVideo: SiteVideo | null = {
   length: "1:29",
 };
 
-/** The full version: the problem, the three habits, the service model. The spoken version of the slides: it shows under the deck once it is open. */
+/** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It shows under the deck once it is open (Michael, 10 Dec 2026: replaces the 4-minute full story). */
 export const fullStoryVideo: SiteVideo = {
-  src: "/videos/ttb-intro-long.mp4",
-  poster: "/videos/ttb-intro-long-poster.jpg",
-  startAt: 0.5,
-  title: "The whole story in four minutes: from software factory to outcome factory",
+  src: "/videos/ttb-the-problem.mp4",
+  poster: "/videos/ttb-the-problem-poster.jpg",
+  // Michael starts talking at 0.43s; the poster is the title card at 1s, once it has faded in.
+  startAt: 0.4,
+  title: "Why most software factories disappoint: the problem in two minutes",
   label: "Rather see this as a video?",
-  length: "4:06",
+  length: "2:14",
 };
 
 export const film = {
