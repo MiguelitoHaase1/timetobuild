@@ -70,8 +70,8 @@ describe('Approach', () => {
     expect(discovery).not.toHaveTextContent(/not on their behalf/)
     expect(team).toHaveTextContent('I help you staff and train the team that runs your software factory as a product.')
     expect(team).not.toHaveTextContent(/I define and build/)
-    expect(service).toHaveTextContent('I deliver the service model attached to your factory, one you can monetize.')
-    expect(service).toHaveTextContent('That tailoring is what customers pay for.')
+    expect(service).toHaveTextContent('Software is close to free, so the value will gravitate to complementary services. I help you build the service model attached to your software factory, one you can monetize.')
+    expect(service).not.toHaveTextContent(/tailoring/)
   })
 
   it('has no tools row: "Why now" names the tools', () => {
