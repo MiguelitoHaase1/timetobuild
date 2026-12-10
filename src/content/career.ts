@@ -83,7 +83,7 @@ export const career: Career = {
     {
       name: "Novo Nordisk",
       logo: "/logos/career/novo-nordisk.svg",
-      note: "I built a design-thinking team, then led a 12-person product team from SAFe towards empowered product teams.",
+      note: "I built a design-thinking team. Then 18 people reported to me, and I moved the team from SAFe towards empowered product teams.",
       roles: [
         { title: "Head of Digital Discovery & Portfolio Management", years: "2022–2024", level: 4 },
         { title: "Senior Director, Product Management & Discovery", years: "2024–2025", level: 5, promoted: "Promoted 2024" },
@@ -93,7 +93,7 @@ export const career: Career = {
       name: "Jabra (GN)",
       logo: "/logos/career/jabra.svg",
       tile: "#FFD100",
-      note: "Copenhagen. Software for Jabra's headsets and video conferencing.",
+      note: "Copenhagen. 40 people reported to me, building the software for Jabra's headsets and video conferencing.",
       roles: [{ title: "VP, Product Management & Design", years: "2025", level: 6 }],
     },
     {
@@ -107,8 +107,8 @@ export const career: Career = {
   proof: [
     { value: 5, prefix: "€", suffix: "M", label: "raised for Plant Jammer" },
     { value: 150000, label: "active users and 30,000 customers there" },
-    { value: 18, label: "people on my Plant Jammer team" },
-    { value: 12, label: "person product team at Novo Nordisk" },
+    { value: 40, label: "people reporting to me at Jabra" },
+    { value: 18, label: "people reporting to me at Novo Nordisk" },
     { value: 4, label: "countries where I led McKinsey teams" },
     { value: 2, label: "new businesses built at Novozymes" },
   ],

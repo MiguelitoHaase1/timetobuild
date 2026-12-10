@@ -83,8 +83,11 @@ describe('Contact', () => {
     // Plant Jammer, as raised, used and staffed.
     expect(block).toHaveTextContent('€5Mraised for Plant Jammer')
     expect(block).toHaveTextContent('150,000active users and 30,000 customers there')
-    expect(block).toHaveTextContent('18people on my Plant Jammer team')
-    expect(block).toHaveTextContent('12person product team at Novo Nordisk')
+    // Michael, 10 Dec 2026: 40 reports at Jabra, 18 at Novo Nordisk.
+    expect(block).toHaveTextContent('40people reporting to me at Jabra')
+    expect(block).toHaveTextContent('18people reporting to me at Novo Nordisk')
+    expect(block).toHaveTextContent('40 people reported to me')
+    expect(block).toHaveTextContent('Then 18 people reported to me')
     expect(block).toHaveTextContent('4countries where I led McKinsey teams')
     expect(block).toHaveTextContent('MSc Econometrics & Mathematical Economics')
     expect(block).toHaveTextContent('GPA 3.96')
