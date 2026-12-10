@@ -1,0 +1,382 @@
+// The #improve overlay. Phone first: a pill bottom-right, a bottom sheet, and a
+// tap-to-select mode that swallows taps so links and modals don't fire.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  GOOGLE_CLIENT_ID,
+  buildRequest,
+  checkToken,
+  decodeJwt,
+  describe,
+  isSelectable,
+  label,
+  sameText,
+  type ImproveItem,
+  type Target,
+} from './core'
+import { loadGoogle, sendRequest } from './net'
+
+const TOKEN_KEY = 'improve.idToken'
+const ITEMS_KEY = 'improve.items'
+
+type Mode = 'idle' | 'panel' | 'select' | 'target' | 'editing' | 'sending' | 'sent'
+
+function loadItems(): ImproveItem[] {
+  try {
+    return JSON.parse(localStorage.getItem(ITEMS_KEY) ?? '[]') as ImproveItem[]
+  } catch {
+    return []
+  }
+}
+
+// innerText keeps line breaks the way the reader sees them; jsdom lacks it.
+const textOf = (el: HTMLElement) => el.innerText ?? el.textContent ?? ''
+
+const btn =
+  'rounded-full px-4 py-2.5 text-[15px] font-medium transition active:scale-[0.98] disabled:opacity-40'
+const primary = `${btn} bg-[#D97757] text-white`
+const ghost = `${btn} border border-black/15 bg-white text-[#141413]`
+
+export default function ImproveApp({ onExit }: { onExit: () => void }) {
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY))
+  const [items, setItems] = useState<ImproveItem[]>(loadItems)
+  const [mode, setMode] = useState<Mode>('panel')
+  const [target, setTarget] = useState<{ el: Element; info: Target } | null>(null)
+  const [prompt, setPrompt] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [, setTick] = useState(0)
+  const beforeText = useRef('')
+
+  const tokenState = checkToken(token, Date.now())
+  const who = token ? decodeJwt(token) : null
+
+  useEffect(() => localStorage.setItem(ITEMS_KEY, JSON.stringify(items)), [items])
+
+  const saveToken = useCallback((t: string | null) => {
+    if (t) localStorage.setItem(TOKEN_KEY, t)
+    else localStorage.removeItem(TOKEN_KEY)
+    setToken(t)
+  }, [])
+
+  // Select mode: the first tap anywhere on the page picks an element.
+  useEffect(() => {
+    if (mode !== 'select') return
+    const onTap = (e: Event) => {
+      const el = e.target as Element | null
+      if (!isSelectable(el)) return
+      e.preventDefault()
+      e.stopPropagation()
+      setTarget({ el, info: describe(el) })
+      setPrompt('')
+      setMode('target')
+    }
+    window.addEventListener('click', onTap, true)
+    return () => window.removeEventListener('click', onTap, true)
+  }, [mode])
+
+  // Editing: keep links inside the edited element from navigating. The
+  // cleanup also ends editing, however we leave it (Done, ✕, unmount).
+  useEffect(() => {
+    if (mode !== 'editing' || !target) return
+    const el = target.el as HTMLElement
+    const block = (e: Event) => {
+      if (el.contains(e.target as Node)) e.preventDefault()
+    }
+    window.addEventListener('click', block, true)
+    return () => {
+      window.removeEventListener('click', block, true)
+      el.removeAttribute('contenteditable')
+    }
+  }, [mode, target])
+
+  // Keep the highlight box glued to the element while the page scrolls.
+  // Only while the box is on screen: this re-renders every frame.
+  const highlighted = !!target && (mode === 'target' || mode === 'editing')
+  useLayoutEffect(() => {
+    if (!highlighted) return
+    let raf = 0
+    const loop = () => {
+      setTick((n) => n + 1)
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [highlighted])
+
+  const add = (item: ImproveItem) => {
+    setItems((xs) => [...xs, item])
+    setTarget(null)
+    setPrompt('')
+    setMode('panel')
+  }
+
+  const startEdit = () => {
+    if (!target) return
+    const el = target.el as HTMLElement
+    beforeText.current = textOf(el)
+    el.setAttribute('contenteditable', 'true')
+    el.focus()
+    setMode('editing')
+  }
+
+  const finishEdit = () => {
+    if (!target) return
+    const el = target.el as HTMLElement
+    el.removeAttribute('contenteditable')
+    const after = textOf(el)
+    if (sameText(beforeText.current, after)) {
+      setMode('target')
+      return
+    }
+    add({ kind: 'text', target: target.info, before: beforeText.current.trim(), after: after.trim() })
+  }
+
+  const bigger = () => {
+    const parent = target?.el.parentElement ?? null
+    if (isSelectable(parent)) setTarget({ el: parent, info: describe(parent) })
+  }
+
+  const send = async () => {
+    // The panel may have sat open past the login's life. Re-check now, so an
+    // expired batch is never "sent" and then dropped by the poller.
+    if (checkToken(token, Date.now()) !== 'ok') {
+      setTick((n) => n + 1) // re-render: the sign-in sheet takes over, items stay
+      return
+    }
+    if (!token) return
+    setError(null)
+    setMode('sending')
+    try {
+      const req = buildRequest(
+        items,
+        token,
+        location.href,
+        { w: innerWidth, h: innerHeight },
+        navigator.userAgent,
+      )
+      await sendRequest(req)
+      setItems([])
+      setMode('sent')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+      setMode('panel')
+    }
+  }
+
+  const rect = target?.el.getBoundingClientRect()
+
+  return (
+    <div data-improve-ui className="font-sans text-[#141413]" style={{ position: 'relative', zIndex: 2147483000 }}>
+      {rect && (mode === 'target' || mode === 'editing') && (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed rounded-md border-2 border-[#D97757] bg-[#D97757]/10"
+          style={{ left: rect.left - 4, top: rect.top - 4, width: rect.width + 8, height: rect.height + 8, zIndex: 2147483000 }}
+        />
+      )}
+
+      {mode === 'select' && (
+        <Bar at="bottom">
+          <span className="flex-1 text-[15px]">Tap what you want to change</span>
+          <button className={ghost} onClick={() => setMode('panel')}>Cancel</button>
+        </Bar>
+      )}
+
+      {mode === 'editing' && (
+        <Bar at="top">
+          <span className="flex-1 text-[15px]">Type in the page. Tap Done when ready.</span>
+          <button className={primary} onClick={finishEdit}>Done</button>
+        </Bar>
+      )}
+
+      {mode === 'idle' && (
+        <button
+          className={`${primary} fixed bottom-5 right-5 shadow-lg`}
+          style={{ zIndex: 2147483001 }}
+          onClick={() => setMode('panel')}
+        >
+          ✎ Improve{items.length ? ` · ${items.length}` : ''}
+        </button>
+      )}
+
+      {tokenState !== 'ok' && mode !== 'idle' && (
+        <Sheet onClose={() => setMode('idle')}>
+          <SignIn expired={tokenState === 'expired' && !!token} onToken={saveToken} onExit={onExit} />
+        </Sheet>
+      )}
+
+      {tokenState === 'ok' && mode === 'panel' && (
+        <Sheet onClose={() => setMode('idle')}>
+          <h2 className="font-serif text-[22px]">Improve this page</h2>
+          <p className="mt-1 text-[14px] text-black/60">
+            Tap an element, change its text or say what should change. Send when you have a few.
+          </p>
+          {items.length > 0 && (
+            <ul className="mt-4 max-h-[38vh] space-y-2 overflow-y-auto">
+              {items.map((it, i) => (
+                <li key={i} className="flex items-start gap-2 rounded-xl bg-[#F0EFEB] p-3 text-[14px]">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-black/50">{label(it.target)}</div>
+                    <div className="mt-0.5 break-words">
+                      {it.kind === 'text' ? `“${it.after.slice(0, 140)}”` : it.prompt}
+                    </div>
+                  </div>
+                  <button
+                    aria-label="Remove"
+                    className="px-2 text-black/40"
+                    onClick={() => setItems((xs) => xs.filter((_, j) => j !== i))}
+                  >
+                    ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {error && <p className="mt-3 rounded-lg bg-red-50 p-2 text-[14px] text-red-700">{error}</p>}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button className={items.length ? ghost : primary} onClick={() => setMode('select')}>
+              Select an element
+            </button>
+            {items.length > 0 && (
+              <button className={primary} onClick={send}>
+                Send {items.length} to Claude
+              </button>
+            )}
+          </div>
+          <div className="mt-4 flex justify-between text-[13px] text-black/45">
+            <span className="truncate">{who?.email}</span>
+            <button className="underline" onClick={onExit}>Leave improve mode</button>
+          </div>
+        </Sheet>
+      )}
+
+      {tokenState === 'ok' && mode === 'target' && target && (
+        <Sheet onClose={() => { setTarget(null); setMode('panel') }}>
+          <div className="truncate text-[13px] text-black/50">{label(target.info)}</div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {target.info.text && <button className={ghost} onClick={startEdit}>Edit text</button>}
+            <button className={ghost} onClick={bigger}>Bigger area</button>
+            <button className={ghost} onClick={() => setMode('select')}>Pick again</button>
+          </div>
+          <textarea
+            className="mt-3 w-full rounded-xl border border-black/15 p-3 text-[16px]"
+            rows={3}
+            placeholder="Or describe the change, e.g. make this shorter and punchier"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+          />
+          <button
+            className={`${primary} mt-2 w-full`}
+            disabled={!prompt.trim()}
+            onClick={() => add({ kind: 'prompt', target: target.info, prompt: prompt.trim() })}
+          >
+            Add to list
+          </button>
+        </Sheet>
+      )}
+
+      {mode === 'sending' && (
+        <Sheet>
+          <p className="text-[16px]">Sending…</p>
+        </Sheet>
+      )}
+
+      {mode === 'sent' && (
+        <Sheet onClose={() => setMode('idle')}>
+          <h2 className="font-serif text-[22px]">Sent to Claude</h2>
+          <p className="mt-1 text-[15px] text-black/70">
+            Claude is on it in the background. You get a Discord ping when the change is live.
+          </p>
+          <button className={`${primary} mt-4 w-full`} onClick={() => setMode('panel')}>Keep improving</button>
+        </Sheet>
+      )}
+    </div>
+  )
+}
+
+// Select mode sits at the bottom so the site header stays tappable. Editing
+// sits at the top, because the phone keyboard covers the bottom.
+function Bar({ children, at }: { children: React.ReactNode; at: 'top' | 'bottom' }) {
+  return (
+    <div
+      className={`fixed inset-x-3 ${at === 'top' ? 'top-3' : 'bottom-[max(12px,env(safe-area-inset-bottom))]'} flex items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-xl ring-1 ring-black/10 backdrop-blur`}
+      style={{ zIndex: 2147483001 }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function Sheet({ children, onClose }: { children: React.ReactNode; onClose?: () => void }) {
+  return (
+    <div
+      className="fixed inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-[#FAF9F6] p-5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_-8px_40px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
+      style={{ zIndex: 2147483001 }}
+    >
+      {onClose && (
+        <button aria-label="Close" className="absolute right-4 top-3 p-2 text-black/40" onClick={onClose}>
+          ✕
+        </button>
+      )}
+      {children}
+    </div>
+  )
+}
+
+function SignIn({
+  expired,
+  onToken,
+  onExit,
+}: {
+  expired: boolean
+  onToken: (t: string) => void
+  onExit: () => void
+}) {
+  const slot = useRef<HTMLDivElement>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return
+    let live = true
+    loadGoogle()
+      .then((g) => {
+        if (!live || !slot.current) return
+        g.initialize({ client_id: GOOGLE_CLIENT_ID, callback: (r) => onToken(r.credential), auto_select: true })
+        g.renderButton(slot.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with' })
+      })
+      .catch((e: Error) => live && setError(e.message))
+    return () => {
+      live = false
+    }
+  }, [onToken])
+
+  return (
+    <div>
+      <h2 className="font-serif text-[22px]">{expired ? 'Sign in again' : 'Improve mode'}</h2>
+      <p className="mt-1 text-[14px] text-black/60">
+        {expired ? 'Your login ran out. One tap and you are back.' : 'Sign in with Google to edit this page.'}
+      </p>
+      <div className="mt-4 min-h-[44px]" ref={slot} />
+      {!GOOGLE_CLIENT_ID && (
+        <p className="text-[14px] text-black/60">Google login isn't switched on for this site yet.</p>
+      )}
+      {import.meta.env.DEV && (
+        <button
+          className={`${ghost} mt-2`}
+          onClick={() => onToken(devToken())}
+        >
+          Dev sign-in (local only)
+        </button>
+      )}
+      {error && <p className="mt-2 text-[14px] text-red-700">{error}</p>}
+      <button className="mt-4 text-[13px] text-black/45 underline" onClick={onExit}>
+        Leave improve mode
+      </button>
+    </div>
+  )
+}
+
+// Unsigned, so the poller rejects it. Lets the overlay be clicked through locally.
+function devToken(): string {
+  const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, '')
+  return `${b64({ alg: 'none' })}.${b64({ email: 'dev@localhost', exp: Math.floor(Date.now() / 1000) + 3600 })}.x`
+}
