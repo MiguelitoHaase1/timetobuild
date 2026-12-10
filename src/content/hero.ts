@@ -33,6 +33,21 @@ export interface HeroVideo {
  */
 export const heroVideo: HeroVideo | null = null;
 
+export interface HeroAudio {
+  src: string
+  /** The button text. */
+  label: string
+  /** Shown before it plays. */
+  length: string
+}
+
+/** The idea, spoken, in about 30 seconds. Audio only (Michael, 10 Dec 2026), so it plays from a pill, not a video frame. */
+export const heroAudio: HeroAudio | null = {
+  src: "/audio/ttb-in-30-seconds.mp3",
+  label: "Hear it in 30 seconds",
+  length: "0:32",
+};
+
 export const film = {
   eyebrow: "A one-minute film",
   heading: "AI at work has one problem.",
