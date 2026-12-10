@@ -77,6 +77,22 @@ describe('Contact', () => {
     expect(within(stop('Lovable')).getByRole('listitem')).toHaveTextContent(/Step 8 of 8\./)
   })
 
+  // Michael, 10 Dec 2026: "First I got a Novo Nordisk job and then I got promoted."
+  // So the logo marks where the job started and the promotion label sits on the step after it.
+  it.each([
+    ['Novo Nordisk', 'Promoted 2024'],
+    ['McKinsey & Company', 'Promoted 2012'],
+  ])('draws %s as the job first, then %s', (name, label) => {
+    render(<Contact />)
+    const path = screen.getByRole('list', { name: 'The path here' })
+    const employer = within(path).getByRole('heading', { name }).closest('li') as HTMLElement
+    const tile = within(employer).getByAltText(`${name} logo`).parentElement as HTMLElement
+    expect(tile.style.getPropertyValue('--tile-left')).toBe('25%')
+    const steps = employer.querySelector('div[aria-hidden="true"]')!.children
+    expect(steps[0]).not.toHaveTextContent(/Promoted/)
+    expect(steps[1]).toHaveTextContent(label)
+  })
+
   it('backs the path with the numbers, the schools and the awards from the CV', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why me' })

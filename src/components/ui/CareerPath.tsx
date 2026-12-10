@@ -41,10 +41,11 @@ function Stop({ stop, previousLevel, reduceMotion }: { stop: CareerStop; previou
   const top = lastRole(stop)
   const riser = reduceMotion ? still : riserVariants
   const land = reduceMotion ? still : landVariants
-  // The logo stands on the stop's highest step. With two roles that is the right-hand one.
+  // The logo stands on the step where the job started. A promotion inside the firm comes after it.
+  const first = stop.roles[0]
   const tilePosition = {
-    '--tile-top': `${STAIRS_HEIGHT - stepHeight(top.level) - TILE_GAP - TILE_HEIGHT}px`,
-    '--tile-left': `${100 - 50 / stop.roles.length}%`,
+    '--tile-top': `${STAIRS_HEIGHT - stepHeight(first.level) - TILE_GAP - TILE_HEIGHT}px`,
+    '--tile-left': `${50 / stop.roles.length}%`,
     backgroundColor: stop.tile ?? '#FFFFFF',
   } as CSSProperties
 
@@ -58,7 +59,7 @@ function Stop({ stop, previousLevel, reduceMotion }: { stop: CareerStop; previou
 
       <motion.span
         variants={land}
-        custom={top.level}
+        custom={first.level}
         style={tilePosition}
         className="relative z-10 flex h-[50px] w-[88px] items-center justify-center self-start rounded-lg px-2.5 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.35)] lg:absolute lg:left-[var(--tile-left)] lg:top-[var(--tile-top)] lg:-ml-[44px]"
       >
@@ -79,10 +80,10 @@ function Stop({ stop, previousLevel, reduceMotion }: { stop: CareerStop; previou
             {role.level > (index === 0 ? previousLevel : stop.roles[index - 1].level) && (
               <span className="absolute left-0 top-0 w-0.5 bg-coral" style={{ height: RISER }} />
             )}
-            {/* A promotion is called out on the step below it, pointing up at the next one. */}
-            {stop.roles[index + 1]?.promoted && (
+            {/* A promotion is called out on the step it led to, after the logo where the job started. */}
+            {role.promoted && (
               <span className="absolute inset-x-0 bottom-full mb-2.5 text-center text-[10px] font-semibold uppercase leading-tight tracking-[0.1em] text-coral">
-                {stop.roles[index + 1].promoted} ↗
+                ↗ {role.promoted}
               </span>
             )}
           </motion.div>
