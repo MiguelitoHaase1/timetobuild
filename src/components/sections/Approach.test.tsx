@@ -23,11 +23,9 @@ describe('Approach', () => {
     expect('engagement' in approach).toBe(false)
   })
 
-  it('says Michael delivers three things, alongside the leadership and the team', () => {
+  it('says Michael works 3-18 months alongside leadership and the product team, to deliver three things', () => {
     render(<Approach />)
-    expect(
-      screen.getByText('Three things. I put them in place alongside your leadership and your team.')
-    ).toBeInTheDocument()
+    expect(screen.getByText('I work with you for 3-18 months alongside your leadership and product team, to deliver 3 things:')).toBeInTheDocument()
     expect(screen.queryByText(/CPO|CTO|product partner|product leadership/)).not.toBeInTheDocument()
   })
 
@@ -51,7 +49,7 @@ describe('Approach', () => {
       expect(card).toHaveTextContent(new RegExp(`^Deliverable ${index + 1}`))
     })
     expect(cards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual([
-      'A continuous discovery model',
+      'Continuous discovery habits',
       'The team',
       'A service model',
     ])
@@ -87,7 +85,7 @@ describe('Approach', () => {
     render(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     const buttons = screen.getAllByRole('button')
-    expect(buttons.map((button) => button.textContent)).toEqual(['A continuous discovery model', 'The team', 'A service model'])
+    expect(buttons.map((button) => button.textContent)).toEqual(['Continuous discovery habits', 'The team', 'A service model'])
     buttons.forEach((button, index) => {
       expect(cards[index]).toContainElement(button)
       expect(button).toHaveAttribute('aria-haspopup', 'dialog')
@@ -112,7 +110,7 @@ describe('Approach', () => {
   })
 
   it.each([
-    ['A continuous discovery model', 'How do you avoid shipping more features, faster, that nobody needed?'],
+    ['Continuous discovery habits', 'How do you avoid shipping more features, faster, that nobody needed?'],
     ['The team', 'The team that runs the factory'],
     ['A service model', 'The service model you can monetize'],
   ])('opens the right modal from "%s", and Escape closes it', async (card, title) => {
@@ -291,7 +289,7 @@ describe('Approach', () => {
     const open = async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      const trigger = screen.getByRole('button', { name: 'A continuous discovery model' })
+      const trigger = screen.getByRole('button', { name: 'Continuous discovery habits' })
       await user.click(trigger)
       return { user, trigger, dialog: screen.getByRole('dialog') }
     }
@@ -308,7 +306,7 @@ describe('Approach', () => {
     it('opens from the keyboard', async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      screen.getByRole('button', { name: 'A continuous discovery model' }).focus()
+      screen.getByRole('button', { name: 'Continuous discovery habits' }).focus()
       await user.keyboard('{Enter}')
       expect(screen.getByRole('dialog')).toBeInTheDocument()
     })

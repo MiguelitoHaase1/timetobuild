@@ -1,13 +1,13 @@
 export const approach = {
   eyebrow: "Deliverables",
   heading: "What I deliver",
-  subheading: "Three things. I put them in place alongside your leadership and your team.",
+  subheading: "I work with you for 3-18 months alongside your leadership and product team, to deliver 3 things:",
   cardEyebrow: "Deliverable",
 
   cards: [
     {
       number: "1",
-      title: "A continuous discovery model",
+      title: "Continuous discovery habits",
       icon: "discovery",
       open: "Open the nine rituals",
       description: "I train your team in the processes, rituals, and tools that ensure that your software captures business value with AI.",
