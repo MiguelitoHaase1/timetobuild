@@ -118,6 +118,29 @@ export function isSelectable(el: Element | null): el is Element {
   return !['HTML', 'BODY'].includes(el.tagName) && el.id !== 'root'
 }
 
+// Things a person can mean when they tap with no text under the finger.
+const MEDIA = 'img,svg,video,picture,canvas,iframe,input,button,textarea,select'
+
+// A background glow or empty spacer: no text and nothing visual inside.
+// Michael's first real tap landed on one of these, not on the section's copy.
+export function isDecorative(el: Element): boolean {
+  if ((el.textContent ?? '').trim()) return false
+  return !(el.matches(MEDIA) || el.querySelector(MEDIA))
+}
+
+// From the elements under the finger, top first, take the first one that is
+// real content. Null when the tap was on the overlay or on nothing.
+export function pickTarget(stack: Element[]): Element | null {
+  if (stack[0]?.closest('[data-improve-ui]')) return null
+  return stack.find((el) => isSelectable(el) && !isDecorative(el)) ?? null
+}
+
+export function ancestors(el: Element | null): Element[] {
+  const out: Element[] = []
+  for (let cur = el; cur; cur = cur.parentElement) out.push(cur)
+  return out
+}
+
 export function sameText(a: string, b: string): boolean {
   return a.replace(/\s+/g, ' ').trim() === b.replace(/\s+/g, ' ').trim()
 }

@@ -7,8 +7,10 @@ import {
   checkToken,
   decodeJwt,
   describe,
+  ancestors,
   isSelectable,
   label,
+  pickTarget,
   sameText,
   type ImproveItem,
   type Target,
@@ -60,9 +62,12 @@ export default function ImproveApp({ onExit }: { onExit: () => void }) {
   // Select mode: the first tap anywhere on the page picks an element.
   useEffect(() => {
     if (mode !== 'select') return
-    const onTap = (e: Event) => {
-      const el = e.target as Element | null
-      if (!isSelectable(el)) return
+    const onTap = (e: MouseEvent) => {
+      // Everything under the finger, top first, so a glow layered over the
+      // copy doesn't win. jsdom has no elementsFromPoint; walk up instead.
+      const stack = document.elementsFromPoint?.(e.clientX, e.clientY) ?? ancestors(e.target as Element | null)
+      const el = pickTarget(stack)
+      if (!el) return
       e.preventDefault()
       e.stopPropagation()
       setTarget({ el, info: describe(el) })
@@ -378,5 +383,5 @@ function SignIn({
 // Unsigned, so the poller rejects it. Lets the overlay be clicked through locally.
 function devToken(): string {
   const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, '')
-  return `${b64({ alg: 'none' })}.${b64({ email: 'dev@localhost', exp: Math.floor(Date.now() / 1000) + 3600 })}.x`
+  return `${b64({ alg: 'none' })}.${b64({ aud: GOOGLE_CLIENT_ID, email: 'dev@localhost', exp: Math.floor(Date.now() / 1000) + 3600 })}.x`
 }

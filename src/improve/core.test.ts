@@ -1,5 +1,5 @@
 import { describe as suite, expect, it } from 'vitest'
-import { buildRequest, checkToken, cssPath, decodeJwt, describe, isImproveHash, isImprovePath, isSelectable, sameText } from './core'
+import { ancestors, buildRequest, isDecorative, pickTarget, checkToken, cssPath, decodeJwt, describe, isImproveHash, isImprovePath, isSelectable, sameText } from './core'
 
 const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')
 const jwt = (claims: object) => `${b64({ alg: 'RS256' })}.${b64(claims)}.sig`
@@ -88,5 +88,30 @@ suite('buildRequest', () => {
   it('treats whitespace-only differences as the same text', () => {
     expect(sameText('a  b\n', 'a b')).toBe(true)
     expect(sameText('a b', 'a c')).toBe(false)
+  })
+})
+
+suite('pickTarget', () => {
+  it('skips an empty background glow and takes the copy beneath it', () => {
+    document.body.innerHTML = `<div id="root"><section id="why">
+      <div aria-hidden="true" class="glow"></div>
+      <p>Building the factory is a solved problem.</p></section></div>`
+    const glow = document.querySelector('.glow')!
+    const p = document.querySelector('p')!
+    expect(isDecorative(glow)).toBe(true)
+    expect(pickTarget([glow, p, document.querySelector('section')!])).toBe(p)
+  })
+  it('keeps pictures and icons tappable even without text', () => {
+    document.body.innerHTML = '<div id="root"><figure><svg aria-hidden="true"></svg></figure></div>'
+    expect(isDecorative(document.querySelector('figure')!)).toBe(false)
+    expect(isDecorative(document.querySelector('svg')!)).toBe(false)
+  })
+  it('lets taps on the overlay through', () => {
+    document.body.innerHTML = '<div data-improve-ui><button>Send</button></div><p>x</p>'
+    expect(pickTarget([document.querySelector('button')!, document.querySelector('p')!])).toBeNull()
+  })
+  it('walking up from a glow reaches its section', () => {
+    document.body.innerHTML = '<div id="root"><section id="why"><h2>Why now</h2><div class="glow"></div></section></div>'
+    expect(pickTarget(ancestors(document.querySelector('.glow')))?.id).toBe('why')
   })
 })
