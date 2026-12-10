@@ -1,9 +1,10 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import ImproveApp from './ImproveApp'
+import { GOOGLE_CLIENT_ID } from './core'
 
 const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, '')
-const token = `${b64({ alg: 'RS256' })}.${b64({ email: 'me@x.y', exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`
+const token = `${b64({ alg: 'RS256' })}.${b64({ aud: GOOGLE_CLIENT_ID, email: 'me@x.y', exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`
 
 // Node's own experimental localStorage shadows jsdom's here, without clear().
 function memoryStorage(): Storage {

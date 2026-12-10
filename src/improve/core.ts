@@ -6,7 +6,8 @@ export const APP_ID = 'timetobuild'
 // sit in browser code. The real gate is the poller on the Mac mini: it verifies
 // the Google token with Google and checks the account against its own allowlist
 // before anything reaches Claude. The browser never learns who is allowed.
-export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''
+export const GOOGLE_CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '146580154171-r9aqte17ar2uq3t8gdk4sr4jlrp6bd05.apps.googleusercontent.com'
 export const SUPABASE_URL = 'https://xwxsrsybllifbivhgojl.supabase.co'
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fcZRHJWzxFYrwfQVmTy0GQ_6DVu0Byk'
 
