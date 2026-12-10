@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { userEvent } from '@testing-library/user-event'
-import { render, screen, within } from '@/test/test-utils'
+import { mockReducedMotion, render, screen, within } from '@/test/test-utils'
 import { Approach } from './Approach'
 import { approach, serviceModel, teamConstellation, teamOs } from '@/content'
 
@@ -35,10 +35,38 @@ describe('Approach', () => {
     expect(container).not.toHaveTextContent(/product management/i)
   })
 
-  it('gives each of the three cards its own icon', () => {
-    const { container } = render(<Approach />)
-    const icons = Array.from(container.querySelectorAll('ol > li [data-icon]')).map((icon) => icon.getAttribute('data-icon'))
-    expect(icons).toEqual(['discovery', 'team', 'service'])
+  it('gives each of the three cards its own drawing, in place of the small icon', () => {
+    render(<Approach />)
+    const cards = screen.getAllByTestId('approach-deliverable')
+    const drawings = cards.map((card) => within(card).getByTestId('deliverable-art'))
+    expect(drawings.map((drawing) => drawing.getAttribute('data-art'))).toEqual(['discovery', 'team', 'service'])
+    // The drawings decorate; the words carry the meaning.
+    for (const drawing of drawings) expect(drawing).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('links the three cards into one sequence: an arrow from 1 to 2 and from 2 to 3', () => {
+    render(<Approach />)
+    const [first, second, third] = screen.getAllByTestId('approach-deliverable')
+    expect(screen.getAllByTestId('approach-link')).toHaveLength(2)
+    expect(within(first).getByTestId('approach-link')).toHaveAttribute('aria-hidden', 'true')
+    expect(within(second).getByTestId('approach-link')).toHaveAttribute('aria-hidden', 'true')
+    expect(within(third).queryByTestId('approach-link')).not.toBeInTheDocument()
+  })
+
+  it('shows every card and drawing, still, for reduced motion', () => {
+    const restore = mockReducedMotion(true)
+    render(<Approach />)
+    const cards = screen.getAllByTestId('approach-deliverable')
+    expect(cards).toHaveLength(3)
+    for (const card of cards) {
+      expect(within(card).getByTestId('deliverable-art')).toHaveAttribute('data-motion', 'static')
+      expect(within(card).getByRole('button')).toBeInTheDocument()
+    }
+    // The arrows are simply there: nothing starts hidden and waits to pop in.
+    const links = screen.getAllByTestId('approach-link')
+    expect(links).toHaveLength(2)
+    for (const link of links) expect((link.firstElementChild as HTMLElement).style.opacity).not.toBe('0')
+    restore()
   })
 
   it('labels the three cards as deliverables 1 to 3', () => {
