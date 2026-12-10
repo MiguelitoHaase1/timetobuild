@@ -13,6 +13,11 @@ export const hero = {
   punchline: "Deploying code fast is a solved problem. Producing business outcomes is not.",
   /** Who the punchline is pinned on. A joke: he never shipped code. */
   punchlineBy: "William Shakespeare, 1601",
+  /** The First Folio engraving by Martin Droeshout, 1623. Public domain, via Wikimedia Commons. */
+  punchlinePortrait: {
+    src: "/shakespeare-droeshout.jpg",
+    alt: "William Shakespeare, engraved by Martin Droeshout for the First Folio, 1623",
+  },
 } as const;
 
 export interface HeroVideo {

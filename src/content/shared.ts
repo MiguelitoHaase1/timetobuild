@@ -11,7 +11,7 @@ export const contact = {
 /** The "Why me" block above the closing call to action. First person throughout. The career itself is in career.ts. */
 export const michael = {
   eyebrow: "Why me",
-  photo: "/michael-haase-headshot.jpg",
+  photo: "/michael-haase-pink.jpg",
   lead: "I'm Michael Haase. I have seen from the inside what it takes to turn AI-built software into outcomes.",
   linkedin: {
     label: "My LinkedIn profile",

@@ -11,13 +11,20 @@ describe('Hero', () => {
 
   it('says what is solved and what is not, as an upright quote pinned on Shakespeare', () => {
     render(<Hero />)
-    const line = screen.getByText('Deploying code fast is a solved problem. Producing business outcomes is not.')
+    const line = screen.getByText('“Deploying code fast is a solved problem. Producing business outcomes is not.”')
     const quote = line.closest('blockquote')
     expect(quote).not.toBeNull()
     expect(line.className).not.toMatch(/\bitalic\b/)
     const figure = quote?.closest('figure') as HTMLElement
     expect(within(figure).getByText('— William Shakespeare, 1601')).toBeInTheDocument()
     expect(figure.querySelector('figcaption')).toHaveTextContent('William Shakespeare')
+  })
+
+  it('shows Shakespeare himself next to the quote, so the joke reads as a joke', () => {
+    render(<Hero />)
+    const figure = screen.getByTestId('hero-quote')
+    const portrait = within(figure).getByRole('img', { name: /William Shakespeare/ })
+    expect(portrait).toHaveAttribute('src', '/shakespeare-droeshout.jpg')
   })
 
   it('does not set engineering against product', () => {
@@ -66,7 +73,8 @@ describe('Hero', () => {
     const { container } = render(<Hero />)
     expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
     expect(screen.queryByTestId('hero-cta')).not.toBeInTheDocument()
-    expect(container.querySelector('img')).toBeNull()
+    // The only picture in the hero is Shakespeare's, next to his quote. No photo of Michael here.
+    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/shakespeare-droeshout.jpg'])
     expect(container).not.toHaveTextContent(/I'm Michael Haase/)
     expect(container.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(0)
     expect(container.querySelector('a[href^="https://hej-michael"]')).toBeNull()

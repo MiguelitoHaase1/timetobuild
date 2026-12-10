@@ -27,7 +27,7 @@ const teamMembers: TeamMember[] = [
     role: 'Founder. The one human.',
     description: 'I built Time To Build and I run it. Before this I was the founding GTM lead for Lovable in Denmark. Earlier I was VP of Product Management & Design at Jabra, Senior Director of Product at Novo Nordisk, founder and CEO of Plant Jammer, and a management consultant at McKinsey. My thesis: software for one, by one.',
     isHuman: true,
-    image: '/michael-haase.jpg',
+    image: '/michael-haase-pink.jpg',
   },
   {
     name: 'Claude Code',

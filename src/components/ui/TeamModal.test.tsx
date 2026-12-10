@@ -32,7 +32,7 @@ describe('TeamModal', () => {
     renderOpen()
     const card = cardFor('Michael Haase')
     expect(within(card).getByText('Founder. The one human.')).toBeInTheDocument()
-    expect(within(card).getByAltText('Michael Haase')).toHaveAttribute('src', '/michael-haase.jpg')
+    expect(within(card).getByAltText('Michael Haase')).toHaveAttribute('src', '/michael-haase-pink.jpg')
     expect(screen.getAllByRole('link', { name: /LinkedIn profile/i })).toHaveLength(1)
   })
 

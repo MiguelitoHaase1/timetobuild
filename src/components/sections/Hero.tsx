@@ -58,21 +58,28 @@ export function Hero() {
             {hero.paragraphs.join(' ')}
           </p>
 
-          {/* Set as a quote, and pinned on someone who never shipped code. */}
-          <figure className="relative mx-auto mt-8 max-w-3xl px-6 md:mt-10">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-7 left-0 select-none font-display text-[88px] leading-none text-coral/30 md:-left-4 md:-top-10 md:text-[120px]"
-            >
-              “
-            </span>
-            {/* The type sits on the <p>: the base styles give every <p> the body size. */}
-            <blockquote className="relative">
-              <p className="font-display text-2xl font-normal leading-snug text-text-primary md:text-[32px]">{hero.punchline}</p>
-            </blockquote>
-            <figcaption className="mt-4 font-sans text-[15px] text-text-secondary md:text-[19px]">
-              — {hero.punchlineBy}
-            </figcaption>
+          {/* Set as a quote, and pinned on someone who never shipped code. His portrait makes the joke plain. */}
+          <figure
+            data-testid="hero-quote"
+            className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-5 px-6 md:mt-10 md:flex-row md:items-center md:gap-8 md:text-left"
+          >
+            <img
+              src={hero.punchlinePortrait.src}
+              alt={hero.punchlinePortrait.alt}
+              width={112}
+              height={112}
+              loading="lazy"
+              className="h-24 w-24 shrink-0 rounded-full object-cover ring-1 ring-border-medium md:h-28 md:w-28"
+            />
+            <div>
+              {/* The type sits on the <p>: the base styles give every <p> the body size. */}
+              <blockquote>
+                <p className="font-display text-2xl font-normal leading-snug text-text-primary md:text-[30px]">“{hero.punchline}”</p>
+              </blockquote>
+              <figcaption className="mt-3 font-sans text-[15px] text-text-secondary md:text-[17px]">
+                — {hero.punchlineBy}
+              </figcaption>
+            </div>
           </figure>
         </Reveal>
       </div>
