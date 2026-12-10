@@ -22,6 +22,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <PageViewTracker />
         <Routes>
           <Route path="/" element={<App />} />
+          {/* The home page in improve mode; see src/improve/ImproveEasterEgg.tsx */}
+          <Route path="/improve" element={<App />} />
           <Route path="/prototype-impact" element={<ImpactPrototypes />} />
         </Routes>
         <ImproveEasterEgg />

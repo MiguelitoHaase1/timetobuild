@@ -1,44 +1,34 @@
-// Mounts the improve overlay when someone opens /improve (or any page with
-// #improve). Ordinary visitors never download it: it's a separate lazy chunk.
+// Mounts the improve overlay only while the URL asks for it: /improve, or any
+// page with #improve. A plain page view never shows it, even in a tab that
+// used improve mode before. Ordinary visitors never download the overlay: it's
+// a separate lazy chunk.
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { isImproveHash, isImprovePath } from './core'
 
 const ImproveApp = lazy(() => import('./ImproveApp'))
-const ACTIVE_KEY = 'improve.active'
 
 export function ImproveEasterEgg() {
-  // Once unlocked it stays on for the tab, so in-page anchors (#contact)
-  // don't switch it off.
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
-  const [active, setActive] = useState(
-    () => isImprovePath(pathname) || isImproveHash(location.hash) || sessionStorage.getItem(ACTIVE_KEY) === '1',
-  )
-
-  // /improve is only the door: show the home page underneath.
-  useEffect(() => {
-    if (!isImprovePath(pathname)) return
-    setActive(true)
-    navigate(`/${search}`, { replace: true })
-  }, [pathname, search, navigate])
+  // In memory only: #improve keeps it on through in-page anchors (#contact),
+  // and the next full page load starts clean.
+  const [hashUnlocked, setHashUnlocked] = useState(() => isImproveHash(location.hash))
 
   useEffect(() => {
-    const onHash = () => isImproveHash(location.hash) && setActive(true)
+    // Older builds remembered improve mode per tab. Forget it.
+    sessionStorage.removeItem('improve.active')
+    const onHash = () => isImproveHash(location.hash) && setHashUnlocked(true)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  useEffect(() => {
-    if (active) sessionStorage.setItem(ACTIVE_KEY, '1')
-  }, [active])
-
-  if (!active) return null
+  if (!isImprovePath(pathname) && !hashUnlocked) return null
 
   const exit = () => {
-    sessionStorage.removeItem(ACTIVE_KEY)
-    if (isImproveHash(location.hash)) history.replaceState(null, '', location.pathname + location.search)
-    setActive(false)
+    setHashUnlocked(false)
+    if (isImprovePath(pathname)) navigate('/', { replace: true })
+    else if (isImproveHash(location.hash)) history.replaceState(null, '', location.pathname + location.search)
   }
 
   return (
