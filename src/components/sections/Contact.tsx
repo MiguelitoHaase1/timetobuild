@@ -40,11 +40,14 @@ function Employers() {
             variants={reduceMotion ? still : plaque}
             className="grid grid-cols-[104px_1fr] items-center gap-x-4 lg:block lg:w-[calc(25%-18px)] lg:text-center"
           >
-            <span className="flex h-[52px] items-center justify-center px-2 lg:h-16 lg:px-6">
+            <span
+              className="flex h-[68px] items-center justify-center rounded-xl ring-1 ring-black/5 px-4 py-3.5 lg:h-28 lg:rounded-2xl lg:px-9 lg:py-7"
+              style={{ backgroundColor: employer.tile ?? '#FFFFFF' }}
+            >
               <img
                 src={employer.logo}
                 alt={`${employer.name} logo`}
-                className="max-h-full max-w-full object-contain opacity-70 grayscale"
+                className="max-h-full max-w-full object-contain"
                 style={employer.logoScale ? { transform: `scale(${employer.logoScale})` } : undefined}
                 loading="lazy"
               />

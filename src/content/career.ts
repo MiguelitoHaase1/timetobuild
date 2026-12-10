@@ -10,6 +10,7 @@ export interface CareerEmployer {
   /** Optical correction for the logo inside its plaque. 1 unless the mark reads small or large next to the others. */
   logoScale?: number
   /** Plaque colour behind the logo. White unless the mark needs its own. */
+  tile?: string
   /** The most senior role held there. Earlier roles are left out on purpose. */
   role: string
   /** One line. Team size goes here, not in a number row. */
@@ -53,6 +54,7 @@ export const career: Career = {
       name: "Jabra (GN)",
       logo: "/logos/career/jabra.svg",
       logoScale: 1.2,
+      tile: "#FFD100",
       role: "VP, Product Management & Design",
       line: "40 people reported to me. Software for Jabra's headsets and video conferencing.",
     },
