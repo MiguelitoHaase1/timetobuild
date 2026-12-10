@@ -125,4 +125,13 @@ describe('Contact', () => {
     )
     expect(white.map((el) => el.outerHTML.slice(0, 80))).toEqual([])
   })
+
+  it('shows the employer logos in their real brand colours, Jabra on its yellow plaque', () => {
+    render(<Contact />)
+    const logos = screen.getAllByRole('img', { name: / logo$/ })
+    expect(logos.length).toBeGreaterThan(0)
+    logos.forEach((logo) => expect(logo.className).not.toMatch(/grayscale|opacity-/))
+    const jabra = screen.getByRole('img', { name: 'Jabra (GN) logo' })
+    expect(jabra.parentElement).toHaveStyle({ backgroundColor: '#FFD100' })
+  })
 })
