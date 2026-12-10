@@ -3,13 +3,6 @@ export const approach = {
   heading: "What I deliver",
   subheading: "Three things. I put them in place alongside your leadership and your team.",
   cardEyebrow: "Deliverable",
-  /** Sits under the three cards: how an engagement runs, as three steps on a line. */
-  engagementLabel: "How an engagement runs",
-  engagement: [
-    { step: "3 to 18 months", line: "I work alongside your team." },
-    { step: "Handover", line: "I leave behind a team that runs without me." },
-    { step: "Coaching", line: "I step back and coach." },
-  ],
 
   cards: [
     {

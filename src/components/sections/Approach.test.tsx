@@ -16,17 +16,11 @@ describe('Approach', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
   })
 
-  it('ends on how an engagement runs, as three steps on a line under the cards', () => {
+  it('ends on the three cards: the engagement timeline is gone', () => {
     render(<Approach />)
-    const engagement = screen.getByRole('list', { name: 'How an engagement runs' })
-    const steps = within(engagement).getAllByRole('listitem')
-    expect(steps.map((step) => step.textContent)).toEqual([
-      '3 to 18 monthsI work alongside your team.',
-      'HandoverI leave behind a team that runs without me.',
-      'CoachingI step back and coach.',
-    ])
-    const lastCard = screen.getAllByTestId('approach-deliverable')[2]
-    expect(lastCard.compareDocumentPosition(engagement) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByRole('list', { name: 'How an engagement runs' })).not.toBeInTheDocument()
+    expect(screen.queryByText('3 to 18 months')).not.toBeInTheDocument()
+    expect('engagement' in approach).toBe(false)
   })
 
   it('says Michael delivers three things, alongside the leadership and the team', () => {
