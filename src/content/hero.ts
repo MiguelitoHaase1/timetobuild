@@ -7,8 +7,8 @@ export const hero = {
   illustrationLabel:
     "Code rolls out of the software factory, passes through discovery with customers, and comes out as happy customers, hit targets and growth.",
   paragraphs: [
-    "Anyone can build a software factory.",
-    "I make sure yours builds the right things and turns them into business value.",
+    // Non-breaking spaces keep each quoted phrase on one line.
+    "I help your AI-empowered software engineers go from “create\u00a0code\u00a0fast” to “build\u00a0business\u00a0value”.",
   ],
   punchline: "Deploying code fast is a solved problem. Producing business outcomes is not.",
   /** The small link at the foot of the hero that leads into the next section. */

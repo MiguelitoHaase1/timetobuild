@@ -20,7 +20,8 @@ describe('Hero', () => {
 
   it('does not set engineering against product', () => {
     const { container } = render(<Hero />)
-    expect(container).not.toHaveTextContent(/engineer/i)
+    // Engineers may be named (they are who Michael helps), but not as the problem.
+    expect(container).not.toHaveTextContent(/engineering problem/i)
     expect(container).not.toHaveTextContent(/product problem/i)
     expect(container).not.toHaveTextContent(/product partner/i)
   })
@@ -32,13 +33,10 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toContainElement(accent)
   })
 
-  it('says anyone can build the factory and what Michael adds, in one short paragraph', () => {
+  it('says what Michael does for the engineers, in one short paragraph', () => {
     render(<Hero />)
-    expect(
-      screen.getByText(
-        'Anyone can build a software factory. I make sure yours builds the right things and turns them into business value.'
-      )
-    ).toBeInTheDocument()
+    expect(screen.getByText('I help your AI-empowered software engineers go from “create code fast” to “build business value”.')).toBeInTheDocument()
+    expect(screen.queryByText(/Anyone can build a software factory/)).not.toBeInTheDocument()
   })
 
   it('draws the headline as a moving picture: factory, discovery, outcomes', () => {
@@ -49,7 +47,7 @@ describe('Hero', () => {
     expect(picture).toHaveAttribute('data-testid', 'outcome-conveyor')
     // Between the heading and the paragraph.
     const heading = screen.getByRole('heading', { level: 1 })
-    const paragraph = screen.getByText(/Anyone can build a software factory/)
+    const paragraph = screen.getByText(/I help your AI-empowered software engineers/)
     expect(heading.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(picture.compareDocumentPosition(paragraph) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
