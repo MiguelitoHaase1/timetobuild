@@ -321,6 +321,7 @@ describe('Approach', () => {
     it('shows the intro, all nine rituals and the closing line', async () => {
       const { dialog } = await open()
       expect(within(dialog).getByText(/software factory turns into a feature factory/i)).toBeInTheDocument()
+      expect(within(dialog).getByText(/All of this is facilitated by AI, and largely done asynchronously via interactive docs\./)).toBeInTheDocument()
       expect(within(dialog).getAllByTestId('team-os-product')).toHaveLength(9)
       for (const title of ritualTitles) {
         expect(within(dialog).getByRole('heading', { level: 4, name: title })).toBeInTheDocument()

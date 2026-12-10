@@ -29,7 +29,7 @@ export const teamOs = {
   eyebrow: 'The discovery model',
   heading: 'How do you avoid shipping more features, faster, that nobody needed?',
   introduction:
-    'Without product thinking on top, a software factory turns into a feature factory. Rituals stop that. The product team has three jobs: understand customers, decide what to build and improve the factory.',
+    'Without product thinking on top, a software factory turns into a feature factory. Rituals stop that. The product team has three jobs: understand customers, decide what to build and improve the factory. All of this is facilitated by AI, and largely done asynchronously via interactive docs.',
   closing:
     'I co-design all nine with your team. Each one lives in a real meeting, so it is part of how the team works from week 1.',
   cadences: [
