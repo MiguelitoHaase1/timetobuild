@@ -17,7 +17,7 @@ export const approach = {
       title: "A continuous discovery model",
       icon: "discovery",
       open: "Open the nine rituals",
-      description: "I deliver the processes, rituals and tools that keep you building with your customers, not on their behalf.",
+      description: "I train your team in the processes, rituals, and tools that ensure that your software captures business value with AI.",
     },
     {
       number: "2",

@@ -66,7 +66,8 @@ describe('Approach', () => {
   it('describes each deliverable in the first person', () => {
     render(<Approach />)
     const [discovery, team, service] = screen.getAllByTestId('approach-deliverable')
-    expect(discovery).toHaveTextContent('I deliver the processes, rituals and tools that keep you building with your customers')
+    expect(discovery).toHaveTextContent('I train your team in the processes, rituals, and tools that ensure that your software captures business value with AI.')
+    expect(discovery).not.toHaveTextContent(/not on their behalf/)
     expect(team).toHaveTextContent('I define and build the team that runs your factory as a product.')
     expect(team).toHaveTextContent("Then I train each person until they hold an AI driver's licence.")
     expect(service).toHaveTextContent('I deliver the service model attached to your factory, one you can monetize.')
