@@ -1,7 +1,7 @@
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { OutcomeConveyor } from '../ui/OutcomeConveyor'
-import { HeroListen } from '../ui/HeroListen'
+import { ListenPill } from '../ui/ListenPill'
 import { hero, heroAudio, heroVideo } from '@/content'
 import type { HeroVideo as HeroVideoContent } from '@/content'
 import { useSectionTracking } from '@/hooks'
@@ -52,7 +52,7 @@ export function Hero() {
           </SectionHeading>
           <OutcomeConveyor label={hero.illustrationLabel} className="mb-4 max-w-[720px]" />
           <HeroVideo video={heroVideo} className="mb-8" />
-          <HeroListen audio={heroAudio} className="mb-7" />
+          <ListenPill audio={heroAudio} className="mb-7" />
         </Reveal>
 
         <Reveal delay={0.1}>

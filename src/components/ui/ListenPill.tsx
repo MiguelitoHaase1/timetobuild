@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAnalytics } from '@/hooks'
-import type { HeroAudio } from '@/content'
+import type { ListenAudio } from '@/content'
 
 function formatTime(seconds: number) {
   const s = Math.max(0, Math.round(seconds))
@@ -8,10 +8,11 @@ function formatTime(seconds: number) {
 }
 
 /**
- * A small play pill under the hero drawing: the whole idea, spoken, in about 30 seconds.
- * Audio only, so it is a listen button, not a video frame. Nothing loads until it is pressed.
+ * A small play pill for a spoken version of the page: the 30-second one under the hero drawing,
+ * the full story in the problem section. Audio only, so it is a listen button, not a video frame.
+ * Nothing loads until it is pressed.
  */
-export function HeroListen({ audio, className = '' }: { audio: HeroAudio | null; className?: string }) {
+export function ListenPill({ audio, className = '' }: { audio: ListenAudio | null; className?: string }) {
   const ref = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -50,13 +51,13 @@ export function HeroListen({ audio, className = '' }: { audio: HeroAudio | null;
     } else {
       void el.play()?.catch(() => setPlaying(false))
       setPlaying(true)
-      trackEvent(EVENTS.HERO_AUDIO_PLAY, { src: audio.src })
+      trackEvent(EVENTS.LISTEN_PLAY, { src: audio.src })
     }
   }
 
   return (
     <div className={`flex justify-center ${className}`.trim()}>
-      <audio ref={ref} data-testid="hero-audio" src={audio.src} preload="none" />
+      <audio ref={ref} data-testid="listen-audio" src={audio.src} preload="none" />
       <button
         type="button"
         onClick={toggle}

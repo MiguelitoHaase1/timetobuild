@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Reveal } from '../ui/Reveal'
 import { SlideDeck } from '../ui/SlideDeck'
-import { problem } from '@/content'
+import { ListenPill } from '../ui/ListenPill'
+import { fullStoryAudio, problem } from '@/content'
 import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
 
 const [delivery, discovery] = problem.statement
@@ -199,6 +200,7 @@ export function Problem() {
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
           <p className="text-lg leading-relaxed text-text-secondary md:text-[22px]">{problem.promise}</p>
           <SlidesBox />
+          <ListenPill audio={fullStoryAudio} className="mt-5" />
         </Reveal>
       </div>
     </section>

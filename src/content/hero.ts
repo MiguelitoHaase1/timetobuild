@@ -33,7 +33,7 @@ export interface HeroVideo {
  */
 export const heroVideo: HeroVideo | null = null;
 
-export interface HeroAudio {
+export interface ListenAudio {
   src: string
   /** The button text. */
   label: string
@@ -42,10 +42,17 @@ export interface HeroAudio {
 }
 
 /** The idea, spoken, in about 30 seconds. Audio only (Michael, 10 Dec 2026), so it plays from a pill, not a video frame. */
-export const heroAudio: HeroAudio | null = {
+export const heroAudio: ListenAudio | null = {
   src: "/audio/ttb-in-30-seconds.mp3",
   label: "Hear it in 30 seconds",
   length: "0:32",
+};
+
+/** The full argument, spoken: problem, the three habits, the service model. 98 s. It sits in the problem section. */
+export const fullStoryAudio: ListenAudio | null = {
+  src: "/audio/ttb-full-story.mp3",
+  label: "Hear the whole story",
+  length: "1:38",
 };
 
 export const film = {

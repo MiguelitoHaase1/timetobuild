@@ -64,8 +64,8 @@ export const ANALYTICS_EVENTS = {
   FILM_CLOSE: 'film_close',
   FILM_SOUND_ON: 'film_sound_on',
 
-  // Hero listen pill
-  HERO_AUDIO_PLAY: 'hero_audio_play',
+  // Listen pills (hero 30 s, problem full story)
+  LISTEN_PLAY: 'listen_play',
 
   // Section tracking
   SECTION_VIEW: 'section_view',
