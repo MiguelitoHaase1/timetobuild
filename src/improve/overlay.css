@@ -1,0 +1,8 @@
+/* Styles for the drop-in overlay only, inside its shadow root. Built by
+   vite.overlay.config.ts with tailwind.improve.config.ts, rem pinned to px. */
+@tailwind base;
+@tailwind utilities;
+
+:host {
+  all: initial;
+}

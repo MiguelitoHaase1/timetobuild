@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Improve mode · sign in</title>
+<style>
+  body { margin: 0; background: #FAF9F6; color: #141413; font: 15px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 380px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font: 500 24px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 6px; }
+  p { color: rgba(0,0,0,.6); margin: 0 0 20px; }
+  b { color: #141413; font-weight: 600; word-break: break-all; }
+  button { border: 0; border-radius: 999px; background: #D97757; color: #fff; font: 500 15px Inter, system-ui, sans-serif; padding: 10px 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Improve mode</h1>
+  <p id="msg">Checking this site…</p>
+  <div id="g"></div>
+</main>
+<script>
+/* Shared sign-in for the drop-in overlay. Google trusts only this origin, so
+ * every app signs in here. The token goes back to the opener ONLY when its
+ * origin is registered (improve_origins, written by ~/AI/bin/improve/discover.ts).
+ * A token sent anywhere else could submit batches that Claude deploys. */
+(async function () {
+  var CLIENT_ID = '146580154171-r9aqte17ar2uq3t8gdk4sr4jlrp6bd05.apps.googleusercontent.com'
+  var SB = 'https://xwxsrsybllifbivhgojl.supabase.co'
+  var KEY = 'sb_publishable_fcZRHJWzxFYrwfQVmTy0GQ_6DVu0Byk'
+  var msg = function (t) { document.getElementById('msg').textContent = t }
+  var origin = new URLSearchParams(location.search).get('origin') || ''
+  var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+
+  var exact = false
+  try { exact = new URL(origin).origin === origin } catch (e) {}
+  if (!exact) return msg('Open this from improve mode on one of your apps.')
+  if (!window.opener) return msg('This window lost its link to the app. Close it and tap sign in again.')
+
+  // On a local dev server only, local apps are allowed and a fake token is
+  // offered for testing. The poller rejects that token: it isn't signed.
+  var devOrigin = local && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+  var allowed = devOrigin
+  if (!allowed) {
+    try {
+      var r = await fetch(SB + '/rest/v1/improve_origins?select=origin&origin=eq.' + encodeURIComponent(origin),
+        { headers: { apikey: KEY }, cache: 'no-store' })
+      allowed = r.ok && (await r.json()).length === 1
+    } catch (e) { return msg('Could not check this site. Try again in a moment.') }
+  }
+  if (!allowed) return msg(origin + ' is not registered for improve mode yet.')
+
+  var send = function (token) {
+    window.opener.postMessage({ type: 'improve-token', token: token }, origin)
+    msg('Signed in. Going back…')
+    setTimeout(function () { window.close() }, 300)
+  }
+
+  document.getElementById('msg').innerHTML = 'Sign in to edit <b></b>.'
+  document.querySelector('#msg b').textContent = origin
+
+  if (devOrigin) {
+    var b = document.createElement('button')
+    b.textContent = 'Dev sign-in (local only)'
+    b.onclick = function () {
+      var enc = function (o) { return btoa(JSON.stringify(o)).replace(/=+$/, '') }
+      send(enc({ alg: 'none' }) + '.' + enc({ aud: CLIENT_ID, email: 'dev@localhost', exp: Math.floor(Date.now() / 1000) + 3600 }) + '.x')
+    }
+    document.getElementById('g').appendChild(b)
+    return
+  }
+
+  var gsi = document.createElement('script')
+  gsi.src = 'https://accounts.google.com/gsi/client'
+  gsi.onload = function () {
+    google.accounts.id.initialize({ client_id: CLIENT_ID, auto_select: true, callback: function (r) { send(r.credential) } })
+    google.accounts.id.renderButton(document.getElementById('g'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with' })
+  }
+  gsi.onerror = function () { msg('Could not reach Google sign-in.') }
+  document.head.appendChild(gsi)
+})()
+</script>
+</body>
+</html>

@@ -35,6 +35,10 @@
     {
       "source": "/improve",
       "destination": "/index.html"
+    },
+    {
+      "source": "/improve/login",
+      "destination": "/improve/login.html"
     }
   ]
 }

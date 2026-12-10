@@ -16,6 +16,22 @@ const MIN_TOKEN_LIFE_MS = 5 * 60 * 1000
 const MAX_TEXT = 400
 const MAX_HTML = 1500
 
+// Where the shared sign-in page lives. Google trusts this one origin, so apps
+// that load the drop-in overlay never need their own Google setup.
+export const LOGIN_PATH = '/improve/login.html'
+
+export function loginUrl(hub: string, pageOrigin: string): string {
+  return `${hub}${LOGIN_PATH}?origin=${encodeURIComponent(pageOrigin)}`
+}
+
+// A message from the sign-in popup is trusted only if it comes from the hub
+// and carries a token.
+export function tokenFromMessage(e: { origin: string; data: unknown }, hub: string): string | null {
+  if (e.origin !== hub) return null
+  const d = e.data as { type?: unknown; token?: unknown } | null
+  return d && d.type === 'improve-token' && typeof d.token === 'string' ? d.token : null
+}
+
 export function isImprovePath(pathname: string): boolean {
   return /^\/improve\/?$/i.test(pathname)
 }
@@ -159,11 +175,12 @@ export function buildRequest(
   pageUrl: string,
   viewport: { w: number; h: number },
   ua: string,
+  app: string = APP_ID,
 ): ImproveRequest {
   if (items.length === 0) throw new Error('Nothing to send yet')
   if (items.length > 30) throw new Error('Max 30 changes per send')
   return {
-    app: APP_ID,
+    app,
     page_url: pageUrl.split('#')[0],
     id_token: idToken,
     items,

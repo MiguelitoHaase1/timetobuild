@@ -2,7 +2,10 @@
 // tap-to-select mode that swallows taps so links and modals don't fire.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
+  APP_ID,
   GOOGLE_CLIENT_ID,
+  loginUrl,
+  tokenFromMessage,
   buildRequest,
   checkToken,
   decodeJwt,
@@ -38,7 +41,17 @@ const btn =
 const primary = `${btn} bg-[#D97757] text-white`
 const ghost = `${btn} border border-black/15 bg-white text-[#141413]`
 
-export default function ImproveApp({ onExit }: { onExit: () => void }) {
+// hub set: the drop-in overlay on another site. Sign-in then happens in a
+// popup on the hub (timetobuild.ai), the one origin Google trusts.
+export default function ImproveApp({
+  onExit,
+  app = APP_ID,
+  hub,
+}: {
+  onExit: () => void
+  app?: string
+  hub?: string
+}) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY))
   const [items, setItems] = useState<ImproveItem[]>(loadItems)
   const [mode, setMode] = useState<Mode>('panel')
@@ -157,6 +170,7 @@ export default function ImproveApp({ onExit }: { onExit: () => void }) {
         location.href,
         { w: innerWidth, h: innerHeight },
         navigator.userAgent,
+        app,
       )
       await sendRequest(req)
       setItems([])
@@ -205,7 +219,7 @@ export default function ImproveApp({ onExit }: { onExit: () => void }) {
 
       {tokenState !== 'ok' && mode !== 'idle' && (
         <Sheet onClose={() => setMode('idle')}>
-          <SignIn expired={tokenState === 'expired' && !!token} onToken={saveToken} onExit={onExit} />
+          <SignIn expired={tokenState === 'expired' && !!token} onToken={saveToken} onExit={onExit} hub={hub} />
         </Sheet>
       )}
 
@@ -331,16 +345,29 @@ function SignIn({
   expired,
   onToken,
   onExit,
+  hub,
 }: {
   expired: boolean
   onToken: (t: string) => void
   onExit: () => void
+  hub?: string
 }) {
   const slot = useRef<HTMLDivElement>(null)
   const [error, setError] = useState<string | null>(null)
 
+  // Popup sign-in: the hub page posts the Google token back to this origin.
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) return
+    if (!hub) return
+    const onMessage = (e: MessageEvent) => {
+      const t = tokenFromMessage(e, hub)
+      if (t) onToken(t)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [hub, onToken])
+
+  useEffect(() => {
+    if (hub || !GOOGLE_CLIENT_ID) return
     let live = true
     loadGoogle()
       .then((g) => {
@@ -352,7 +379,12 @@ function SignIn({
     return () => {
       live = false
     }
-  }, [onToken])
+  }, [hub, onToken])
+
+  const openPopup = () => {
+    const w = hub && window.open(loginUrl(hub, location.origin), 'improve-login', 'popup,width=460,height=620')
+    if (!w) setError('The sign-in window was blocked. Allow pop-ups for this site and try again.')
+  }
 
   return (
     <div>
@@ -360,8 +392,14 @@ function SignIn({
       <p className="mt-1 text-[14px] text-black/60">
         {expired ? 'Your login ran out. One tap and you are back.' : 'Sign in with Google to edit this page.'}
       </p>
-      <div className="mt-4 min-h-[44px]" ref={slot} />
-      {!GOOGLE_CLIENT_ID && (
+      {hub ? (
+        <button className={`${primary} mt-4`} onClick={openPopup}>
+          Continue with Google
+        </button>
+      ) : (
+        <div className="mt-4 min-h-[44px]" ref={slot} />
+      )}
+      {!hub && !GOOGLE_CLIENT_ID && (
         <p className="text-[14px] text-black/60">Google login isn't switched on for this site yet.</p>
       )}
       {import.meta.env.DEV && (
@@ -373,7 +411,7 @@ function SignIn({
         </button>
       )}
       {error && <p className="mt-2 text-[14px] text-red-700">{error}</p>}
-      <button className="mt-4 text-[13px] text-black/45 underline" onClick={onExit}>
+      <button className="mt-4 block text-[13px] text-black/45 underline" onClick={onExit}>
         Leave improve mode
       </button>
     </div>
