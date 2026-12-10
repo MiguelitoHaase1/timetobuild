@@ -19,21 +19,9 @@ describe('Examples', () => {
     expect(deal.compareDocumentPosition(firstBox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('draws how an engagement runs as three steps on a line', () => {
+  it('no longer shows how an engagement runs: that moved up to "What I deliver"', () => {
     render(<Examples />)
-    const steps = within(screen.getByRole('list', { name: 'How an engagement runs' })).getAllByRole('listitem')
-    expect(steps.map((step) => step.textContent)).toEqual([
-      '3 to 18 monthsI work alongside your team.',
-      'HandoverI leave behind a team that runs without me.',
-      'CoachingI step back and coach.',
-    ])
-  })
-
-  it('shows the outcomes first, then how an engagement runs', () => {
-    render(<Examples />)
-    const lastBox = within(screen.getByRole('list', { name: 'Two outcomes' })).getAllByRole('listitem')[1]
-    const engagement = screen.getByRole('list', { name: 'How an engagement runs' })
-    expect(lastBox.compareDocumentPosition(engagement) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByRole('list', { name: 'How an engagement runs' })).not.toBeInTheDocument()
   })
 
   it('shows exactly two boxes, one per outcome', () => {

@@ -109,24 +109,6 @@ export function Problem() {
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
           <p className="text-lg leading-relaxed text-cream md:text-[22px]">{problem.promise}</p>
-          <a
-            href={problem.promiseLink.href}
-            className="group mt-7 inline-flex items-center gap-2 rounded-full border border-cream/60 px-5 py-2.5 text-[14px] font-medium text-cream transition-colors duration-hover hover:border-cream hover:bg-cream hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ember"
-          >
-            {problem.promiseLink.label}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-y-0.5 motion-reduce:transition-none"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.75}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 5v14M6 13l6 6 6-6" />
-            </svg>
-          </a>
         </Reveal>
       </div>
     </section>

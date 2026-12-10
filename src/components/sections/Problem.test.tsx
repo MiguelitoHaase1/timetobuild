@@ -53,13 +53,11 @@ describe('Problem', () => {
     expect(punch).toHaveClass('bg-cream', 'text-ember', 'whitespace-nowrap')
   })
 
-  it('closes on what Michael does about it, with a link to the deliverables', () => {
+  it('closes on what Michael does about it, with no button after it', () => {
     render(<Problem />)
     const promise = screen.getByText('At Time To Build, I make sure your software factory has great, fast discovery built in.')
     expect(follows(screen.getByTestId('problem-statement'), promise)).toBe(true)
-    const link = screen.getByRole('link', { name: 'See what I deliver' })
-    expect(link).toHaveAttribute('href', '#approach')
-    expect(follows(promise, link)).toBe(true)
+    expect(screen.queryByRole('link')).toBeNull()
   })
 
   it('arrives word by word, and shows the whole statement at once for reduced motion', () => {

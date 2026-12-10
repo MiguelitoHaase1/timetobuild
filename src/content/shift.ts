@@ -1,6 +1,8 @@
 export const shift = {
   eyebrow: "Why now",
   heading: "Everyone wants a software factory.",
+  /** The section opens closed. This button opens the line, the drawing and the tools. */
+  expand: "What is a software factory?",
   /** One line above the drawing. */
   introduction: "Companies of every kind are building one: a harness around AI coding tools that lets them discover, build, ship and operate software faster than ever.",
   /** The label over the tools row, under the drawing. */
@@ -19,5 +21,4 @@ export const problem = {
   punch: "business outcomes.",
   /** What Michael does about it, under the statement. */
   promise: "At Time To Build, I make sure your software factory has great, fast discovery built in.",
-  promiseLink: { label: "See what I deliver", href: "#approach" },
 } as const;

@@ -36,7 +36,7 @@ describe('App', () => {
     expect(within(nav).getByRole('link', { name: 'Deliverables' })).toHaveAttribute('href', '#approach')
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
-    expect(anchors.length).toBeGreaterThanOrEqual(6)
+    expect(anchors.length).toBeGreaterThanOrEqual(5)
     for (const anchor of anchors) {
       const target = anchor.getAttribute('href') as string
       expect(container.querySelector(target), target).not.toBeNull()
@@ -52,8 +52,9 @@ describe('App', () => {
     expect(container.querySelector('#contact a[href="https://hej-michael.lovable.app"]')).not.toBeNull()
   })
 
-  it('names the tools in "Why now", below the detailed-view button, not in the hero', () => {
+  it('names the tools in "Why now", below the detailed-view button, not in the hero', async () => {
     const { container } = render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'What is a software factory?' }))
     const row = screen.getByRole('list', { name: 'The AI tools software factories are built on' })
     expect(container.querySelector('#why')).toContainElement(row)
     expect(container.querySelector('#hero')).not.toContainElement(row)
@@ -71,6 +72,7 @@ describe('App', () => {
 
   it('opens the Lovable write-up when a Lovable logo is clicked', async () => {
     render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'What is a software factory?' }))
     const [firstLovableChip] = screen.getAllByRole('button', { name: /Lovable: read how it works/i })
     await userEvent.click(firstLovableChip)
     expect(screen.getByRole('dialog', { name: /Lovable at the enterprise/i })).toBeInTheDocument()
@@ -119,7 +121,7 @@ describe('App', () => {
     expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'contact'])
   })
 
-  it('gives each chapter its own colour, and no two neighbours share one', () => {
+  it('gives each chapter its own colour, and no two neighbours share one', async () => {
     const { container } = render(<App />)
     const backgrounds = Array.from(container.querySelectorAll('section')).map(
       (section) => section.className.split(/\s+/).find((name) => name.startsWith('bg-')) ?? 'none'
@@ -129,6 +131,7 @@ describe('App', () => {
       if (index > 0) expect(background, `section ${index}`).not.toBe(backgrounds[index - 1])
     })
     // The problem is told apart from the software factory: different section, different colour.
+    await userEvent.click(screen.getByRole('button', { name: 'What is a software factory?' }))
     const factory = screen.getByRole('figure', { name: /^The software factory: six stations/i })
     expect(screen.getByTestId('why-section')).toContainElement(factory)
     expect(screen.getByTestId('problem-section')).not.toContainElement(factory)

@@ -13,6 +13,7 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.goto('/')
 
+    await page.getByRole('button', { name: 'What is a software factory?' }).click()
     const figure = page.getByRole('figure', { name: /^The software factory: six stations/ })
     await expect(figure.getByTestId('factory-station')).toHaveCount(6)
     await expect(figure.getByTestId('factory-gate')).toHaveCount(3)
@@ -23,6 +24,7 @@ test.describe('Homepage', () => {
   test('lists Antigravity and GitHub Copilot in the Why now tools row', async ({ page }) => {
     await page.goto('/')
 
+    await page.getByRole('button', { name: 'What is a software factory?' }).click()
     const row = page.getByRole('list', { name: 'The AI tools software factories are built on' })
     await expect(row.getByRole('link', { name: /Antigravity/ })).toHaveAttribute('href', 'https://antigravity.google/')
     await expect(row.getByRole('link', { name: /GitHub Copilot/ })).toHaveAttribute('href', 'https://github.com/features/copilot')

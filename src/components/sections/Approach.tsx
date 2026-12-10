@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
@@ -7,12 +8,13 @@ import { DiscoveryModal } from '../ui/DiscoveryModal'
 import { TeamConstellationModal } from '../ui/TeamConstellationModal'
 import { ServiceModelModal } from '../ui/ServiceModelModal'
 import { approach } from '@/content'
-import { useSectionTracking } from '@/hooks'
+import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
 
 type Deliverable = (typeof approach.cards)[number]['icon']
 
 export function Approach() {
   const sectionRef = useSectionTracking('approach')
+  const reduceMotion = usePrefersReducedMotion()
   const [open, setOpen] = useState<Deliverable | null>(null)
   const close = () => setOpen(null)
 
@@ -85,6 +87,36 @@ export function Approach() {
             </li>
           ))}
         </ol>
+
+        {/* How an engagement runs: three steps on one line. Down the side on phones, across on wider screens. */}
+        <div className="relative mx-auto mt-16 max-w-4xl md:mt-20">
+          {/* The line draws itself once, from the first step to the last. */}
+          <motion.span
+            aria-hidden="true"
+            data-testid="engagement-line"
+            initial={reduceMotion ? false : { scaleX: 0, scaleY: 0 }}
+            whileInView={{ scaleX: 1, scaleY: 1 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute bottom-3 left-[7px] top-2 w-px origin-top-left bg-coral/40 md:bottom-auto md:left-0 md:right-0 md:top-[7px] md:h-px md:w-auto"
+          />
+          <ol aria-label={approach.engagementLabel} className="grid gap-7 md:grid-cols-3 md:gap-8">
+            {approach.engagement.map((item, index) => (
+              <li key={item.step} data-testid="engagement-step" className="group relative pl-9 md:pl-0 md:pt-8">
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-1 h-[15px] w-[15px] rounded-full border-2 border-coral transition-all duration-300 group-hover:scale-125 motion-reduce:transform-none md:top-0 ${
+                    index === 0 ? 'bg-coral' : 'bg-white group-hover:bg-coral'
+                  }`}
+                />
+                <Reveal delay={0.25 + index * 0.25}>
+                  <p className="font-serif text-[22px] font-semibold leading-tight text-text-primary">{item.step}</p>
+                  <p className="mt-1.5 text-[16px] leading-relaxed text-text-primary/75">{item.line}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
       <DiscoveryModal isOpen={open === 'discovery'} onClose={close} />
