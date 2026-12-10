@@ -1,9 +1,8 @@
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { OutcomeConveyor } from '../ui/OutcomeConveyor'
-import { ListenPill } from '../ui/ListenPill'
-import { hero, heroAudio, heroVideo } from '@/content'
-import type { HeroVideo as HeroVideoContent } from '@/content'
+import { VideoBox } from '../ui/VideoBox'
+import { hero, heroVideo } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
 // The heading ends on the words that carry the promise, so they get the coral underline.
@@ -12,26 +11,6 @@ const headingLead = hero.heading.slice(0, hero.heading.length - hero.headingAcce
 const breakAt = headingLead.indexOf(' to ')
 const headingFrom = breakAt > 0 ? headingLead.slice(0, breakAt) : headingLead
 const headingTo = breakAt > 0 ? headingLead.slice(breakAt) : ''
-
-/**
- * The slot for the hero video. It renders nothing until `heroVideo` is set in content/hero.ts.
- * It sits under the conveyor drawing. To let the video take the drawing's place, render it there instead.
- */
-export function HeroVideo({ video, className = '' }: { video: HeroVideoContent | null; className?: string }) {
-  if (!video) return null
-  return (
-    <video
-      data-testid="hero-video"
-      aria-label={video.title}
-      src={video.src}
-      poster={video.poster}
-      controls
-      playsInline
-      preload="none"
-      className={`mx-auto block aspect-video w-full max-w-3xl rounded-panel bg-text-primary shadow-subtle ${className}`.trim()}
-    />
-  )
-}
 
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
@@ -51,8 +30,7 @@ export function Hero() {
             <span className="heading-accent whitespace-nowrap">{hero.headingAccent}</span>
           </SectionHeading>
           <OutcomeConveyor label={hero.illustrationLabel} className="mb-4 max-w-[720px]" />
-          <HeroVideo video={heroVideo} className="mb-8" />
-          <ListenPill audio={heroAudio} className="mb-7" />
+          <VideoBox video={heroVideo} className="mb-8" />
         </Reveal>
 
         <Reveal delay={0.1}>

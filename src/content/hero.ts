@@ -20,39 +20,34 @@ export const hero = {
   },
 } as const;
 
-export interface HeroVideo {
+/** One of Michael's own videos. It opens in place from a small box with his photo (see VideoBox). */
+export interface SiteVideo {
   src: string
   poster: string
   /** What the video is, for screen readers. */
   title: string
-}
-
-/**
- * The hero video. Unset for now, and the hero renders nothing for it.
- * Set it to { src, poster, title } and it appears under the conveyor drawing.
- */
-export const heroVideo: HeroVideo | null = null;
-
-export interface ListenAudio {
-  src: string
-  /** The button text. */
+  /** The words on the closed box. */
   label: string
-  /** Shown before it plays. */
+  /** Running time, shown on the closed box. */
   length: string
 }
 
-/** The idea, spoken, in about 30 seconds. Audio only (Michael, 10 Dec 2026), so it plays from a pill, not a video frame. */
-export const heroAudio: ListenAudio | null = {
-  src: "/audio/ttb-in-30-seconds.mp3",
-  label: "Hear it in 30 seconds",
-  length: "0:32",
+/** Michael on camera: where the AI speed went, and what the best teams do instead. On the first screen. */
+export const heroVideo: SiteVideo | null = {
+  src: "/videos/ttb-intro-short.mp4",
+  poster: "/videos/ttb-intro-short-poster.jpg",
+  title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
+  label: "Watch me explain it in 90 seconds",
+  length: "1:29",
 };
 
-/** The full argument, spoken: problem, the three habits, the service model. 98 s. It sits in the problem section. */
-export const fullStoryAudio: ListenAudio | null = {
-  src: "/audio/ttb-full-story.mp3",
-  label: "Hear the whole story",
-  length: "1:38",
+/** The full version: the problem, the three habits, the service model. In the problem section, beside the slides. */
+export const fullStoryVideo: SiteVideo = {
+  src: "/videos/ttb-intro-long.mp4",
+  poster: "/videos/ttb-intro-long-poster.jpg",
+  title: "The whole story in four minutes: from software factory to outcome factory",
+  label: "Watch the whole story",
+  length: "4:06",
 };
 
 export const film = {

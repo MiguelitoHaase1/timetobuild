@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@/test/test-utils'
-import { Hero, HeroVideo } from './Hero'
+import { Hero } from './Hero'
 import { hero, heroVideo } from '@/content'
 
 describe('Hero', () => {
@@ -73,8 +73,9 @@ describe('Hero', () => {
     const { container } = render(<Hero />)
     expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
     expect(screen.queryByTestId('hero-cta')).not.toBeInTheDocument()
-    // The only picture in the hero is Shakespeare's, next to his quote. No photo of Michael here.
-    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/shakespeare-droeshout.jpg'])
+    // Two pictures: Michael's photo only as the play button of his video, and Shakespeare's next to his quote.
+    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/michael-haase-pink.jpg', '/shakespeare-droeshout.jpg'])
+    expect(screen.getByTestId('video-box')).toContainElement(container.querySelector('img[src="/michael-haase-pink.jpg"]') as HTMLElement)
     expect(container).not.toHaveTextContent(/I'm Michael Haase/)
     expect(container.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(0)
     expect(container.querySelector('a[href^="https://hej-michael"]')).toBeNull()
@@ -95,20 +96,11 @@ describe('Hero', () => {
     expect('scrollCue' in hero).toBe(false)
   })
 
-  it('keeps a slot for the video that shows nothing until a video is set', () => {
-    const { container } = render(<Hero />)
-    expect(heroVideo).toBeNull()
-    expect(screen.queryByTestId('hero-video')).not.toBeInTheDocument()
-    expect(container.querySelector('video')).toBeNull()
-  })
-
-  it('renders the video once it is given one', () => {
-    render(<HeroVideo video={{ src: '/videos/hero.mp4', poster: '/videos/hero.jpg', title: 'How an outcome factory works' }} />)
-    const video = screen.getByTestId('hero-video')
-    expect(video).toHaveAttribute('src', '/videos/hero.mp4')
-    expect(video).toHaveAttribute('poster', '/videos/hero.jpg')
-    expect(video).toHaveAttribute('aria-label', 'How an outcome factory works')
-    expect(video).toHaveAttribute('controls')
+  it("puts Michael's short video on the first screen, closed until tapped", () => {
+    render(<Hero />)
+    expect(heroVideo).not.toBeNull()
+    expect(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByTestId('video-box-player')).not.toBeInTheDocument()
   })
 
   it('keeps "feature factory" out of the headline', () => {

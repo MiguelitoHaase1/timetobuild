@@ -61,11 +61,10 @@ export const ANALYTICS_EVENTS = {
 
   // Opening film
   FILM_OPEN: 'film_open',
+  // Michael's videos that open in place (hero 1:29, problem 4:06)
+  VIDEO_PLAY: 'video_play',
   FILM_CLOSE: 'film_close',
   FILM_SOUND_ON: 'film_sound_on',
-
-  // Listen pills (hero 30 s, problem full story)
-  LISTEN_PLAY: 'listen_play',
 
   // Section tracking
   SECTION_VIEW: 'section_view',
