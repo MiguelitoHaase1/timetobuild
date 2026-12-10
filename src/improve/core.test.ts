@@ -115,3 +115,20 @@ suite('pickTarget', () => {
     expect(pickTarget(ancestors(document.querySelector('.glow')))?.id).toBe('why')
   })
 })
+
+suite('pickTarget with a tap point', () => {
+  const box = (el: Element, left: number, top: number, w: number, h: number) =>
+    (el.getBoundingClientRect = () => ({ left, top, right: left + w, bottom: top + h, width: w, height: h, x: left, y: top, toJSON: () => ({}) }))
+  it('skips a stretched card button and takes the body text under the finger', () => {
+    document.body.innerHTML = `<div id="root"><article>
+      <h3><button>Continuous discovery</button></h3>
+      <p>Weekly interviews with real users.</p></article></div>`
+    const button = document.querySelector('button')!
+    const p = document.querySelector('p')!
+    box(button, 0, 0, 300, 30) // the title line; its ::after covers the card
+    box(p, 0, 40, 300, 60)
+    // elementsFromPoint lists the button first: its ::after is on top.
+    expect(pickTarget([button, p], { x: 50, y: 60 })).toBe(p)
+    expect(pickTarget([button, p], { x: 50, y: 10 })).toBe(button)
+  })
+})

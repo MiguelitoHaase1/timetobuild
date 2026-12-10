@@ -99,7 +99,7 @@ export default function ImproveApp({
       // Everything under the finger, top first, so a glow layered over the
       // copy doesn't win. jsdom has no elementsFromPoint; walk up instead.
       const stack = document.elementsFromPoint?.(e.clientX, e.clientY) ?? ancestors(e.target as Element | null)
-      const el = pickTarget(stack)
+      const el = pickTarget(stack, { x: e.clientX, y: e.clientY })
       if (!el) return
       e.preventDefault()
       e.stopPropagation()
@@ -130,12 +130,19 @@ export default function ImproveApp({
       e.preventDefault()
       if (e.type === 'keydown') insertAtCaret(e.key === ' ' ? ' ' : '\n')
     }
+    // No click on the page does anything while editing; only the overlay's
+    // own buttons work. A card's stretched ::after button would otherwise
+    // catch the tap meant for placing the caret and open the card.
     const onClick = (e: Event) => {
-      const t = e.target as Node
-      if (!el.contains(t) && !t.contains(el)) return
+      if ((e.target as Element).closest?.('[data-improve-ui]')) return
       e.preventDefault()
       e.stopPropagation()
     }
+    // Lift the edited text above any layer stretched over it, so taps place
+    // the caret in it. Restored on cleanup.
+    const prev = { position: el.style.position, zIndex: el.style.zIndex }
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative'
+    el.style.zIndex = '2147482000'
     const keyEvents = ['keydown', 'keypress', 'keyup'] as const
     keyEvents.forEach((k) => window.addEventListener(k, onKey, true))
     window.addEventListener('click', onClick, true)
@@ -143,6 +150,8 @@ export default function ImproveApp({
       keyEvents.forEach((k) => window.removeEventListener(k, onKey, true))
       window.removeEventListener('click', onClick, true)
       el.removeAttribute('contenteditable')
+      el.style.position = prev.position
+      el.style.zIndex = prev.zIndex
     }
   }, [mode, target])
 

@@ -146,9 +146,23 @@ export function isDecorative(el: Element): boolean {
 
 // From the elements under the finger, top first, take the first one that is
 // real content. Null when the tap was on the overlay or on nothing.
-export function pickTarget(stack: Element[]): Element | null {
+// With a tap point, prefer elements whose own box is under the finger. Cards
+// often stretch one button over the whole card with an ::after layer, so the
+// button is "hit" everywhere though its text is only the title. Skipping it
+// lets a tap on the card's body text select that text.
+export function pickTarget(stack: Element[], point?: { x: number; y: number }): Element | null {
   if (stack[0]?.closest('[data-improve-ui]')) return null
-  return stack.find((el) => isSelectable(el) && !isDecorative(el)) ?? null
+  const ok = (el: Element) => isSelectable(el) && !isDecorative(el)
+  if (point) {
+    const own = stack.find((el) => ok(el) && boxHas(el, point))
+    if (own) return own
+  }
+  return stack.find(ok) ?? null
+}
+
+function boxHas(el: Element, { x, y }: { x: number; y: number }): boolean {
+  const r = el.getBoundingClientRect()
+  return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
 }
 
 export function ancestors(el: Element | null): Element[] {

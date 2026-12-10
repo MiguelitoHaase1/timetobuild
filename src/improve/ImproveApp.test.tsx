@@ -178,3 +178,30 @@ it('signed in, it starts as a small pill so the page stays visible', () => {
   expect(screen.getByText(/✎ Improve/)).toBeInTheDocument()
   expect(screen.queryByText('Improve this page')).not.toBeInTheDocument()
 })
+
+it('while editing, a tap elsewhere on the page opens nothing', () => {
+  const opened = vi.fn()
+  render(
+    <>
+      <article>
+        <button onClick={opened}>Card title</button>
+        <p>Card body text</p>
+      </article>
+      <ImproveApp onExit={() => {}} />
+    </>,
+  )
+  fireEvent.click(screen.getByText(/✎ Improve/))
+  fireEvent.click(screen.getByText('Select an element'))
+  const p = screen.getByText('Card body text')
+  act(() => {
+    p.click()
+  })
+  fireEvent.click(screen.getByText('Edit text'))
+  expect(p.style.zIndex).toBe('2147482000')
+  act(() => {
+    screen.getByText('Card title').click()
+  })
+  expect(opened).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByText('Done'))
+  expect(p.style.zIndex).toBe('')
+})
