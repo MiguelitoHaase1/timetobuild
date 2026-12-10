@@ -138,7 +138,7 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
                 )}
               </div>
 
-              <h3 className="text-lg font-serif font-semibold text-text-primary text-center mb-1">
+              <h3 className="text-lg font-heading font-semibold text-text-primary text-center mb-1">
                 {member.name}
               </h3>
               <p className="text-small font-semibold text-coral text-center mb-3">

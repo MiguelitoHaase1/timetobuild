@@ -121,12 +121,12 @@ describe('App', () => {
     expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'contact'])
   })
 
-  it('gives each chapter its own colour, and no two neighbours share one', async () => {
+  it('alternates white, navy and stone, and no two neighbours share a colour', async () => {
     const { container } = render(<App />)
     const backgrounds = Array.from(container.querySelectorAll('section')).map(
       (section) => section.className.split(/\s+/).find((name) => name.startsWith('bg-')) ?? 'none'
     )
-    expect(backgrounds).toEqual(['bg-cream', 'bg-charcoal', 'bg-ember', 'bg-cream', 'bg-sage-tint', 'bg-text-primary'])
+    expect(backgrounds).toEqual(['bg-cream', 'bg-charcoal', 'bg-cream', 'bg-cream-panel', 'bg-cream', 'bg-charcoal'])
     backgrounds.forEach((background, index) => {
       if (index > 0) expect(background, `section ${index}`).not.toBe(backgrounds[index - 1])
     })
@@ -136,7 +136,7 @@ describe('App', () => {
     expect(screen.getByTestId('why-section')).toContainElement(factory)
     expect(screen.getByTestId('problem-section')).not.toContainElement(factory)
     expect(screen.getByTestId('problem-section')).toContainElement(screen.getByTestId('problem-statement'))
-    // Every section after "Why now" slides over the one before it.
+    // Every section after "Why now" carries the plain section boundary.
     for (const id of ['problem-section', 'deliverables-section', 'outcomes-section', 'contact-section']) {
       expect(screen.getByTestId(id), id).toHaveClass('sheet')
     }

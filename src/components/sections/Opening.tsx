@@ -11,7 +11,7 @@ export function Opening() {
     <section ref={sectionRef} id="film" className="bg-cream px-4 pb-14 pt-24 sm:px-6 md:pb-16">
       <div className="mx-auto max-w-3xl text-center">
         <Eyebrow className="mb-3">{film.eyebrow}</Eyebrow>
-        <h1 className="font-serif text-[34px] font-semibold leading-[1.08] tracking-tight text-text-primary md:text-5xl">
+        <h1 className="font-heading text-[34px] font-semibold leading-[1.08] tracking-tight text-text-primary md:text-5xl">
           {film.heading}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-secondary">{film.introduction}</p>

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400;1,8..60,600;1,8..60,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -17,11 +19,11 @@
   }
 
   ::selection {
-    background: rgba(217, 119, 87, 0.25);
+    background: rgba(196, 83, 47, 0.25);
   }
 
   :focus-visible {
-    outline: 2px solid #D97757;
+    outline: 2px solid #C4532F;
     outline-offset: 3px;
   }
 
@@ -30,7 +32,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-heading;
   }
 
   h1 {
@@ -52,15 +54,18 @@
     position: relative;
   }
 
-  /* Display sizes: larger than the 36/24px base so headings carry the page */
+  /* The hero headline: the same plain grotesk as every heading, just bigger. Fraunces was dropped on
+     10 Dec 2026 because its f pulled all the attention (Michael). */
   .display-heading {
-    @apply font-serif font-semibold tracking-tight text-text-primary;
+    @apply font-heading font-semibold text-text-primary;
+    letter-spacing: -0.03em;
     font-size: clamp(3.25rem, 9vw, 6.5rem);
     line-height: 1.02;
   }
 
   .section-heading {
-    @apply font-serif font-semibold tracking-tight;
+    @apply font-heading font-semibold;
+    letter-spacing: -0.025em;
     font-size: clamp(2.125rem, 4.5vw, 3.5rem);
     line-height: 1.1;
   }
@@ -85,6 +90,7 @@
 }
 
 @layer utilities {
+
   /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;
@@ -230,12 +236,12 @@
 
   @keyframes accent-in {
     from { text-decoration-color: transparent; }
-    to { text-decoration-color: #D97757; }
+    to { text-decoration-color: #C4532F; }
   }
 
   .heading-accent {
     text-decoration: underline;
-    text-decoration-color: #D97757;
+    text-decoration-color: #C4532F;
     text-decoration-thickness: 0.07em;
     text-underline-offset: 0.14em;
     text-decoration-skip-ink: none;

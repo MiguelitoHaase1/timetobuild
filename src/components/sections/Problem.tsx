@@ -53,16 +53,16 @@ function ProblemStatement() {
       initial={reduceMotion ? false : 'hidden'}
       whileInView="shown"
       viewport={{ once: true, amount: 0.5 }}
-      className="font-serif text-[clamp(2rem,5.6vw,4.25rem)] font-semibold leading-[1.1] tracking-tight"
+      className="font-heading text-[clamp(2rem,5.6vw,4.25rem)] font-semibold leading-[1.1] tracking-tight"
     >
-      <span className="block text-cream/70">
+      <span className="block text-text-muted">
         {deliveryWords.map((word, index) => (
           <Word key={index} index={index}>
             {word}
           </Word>
         ))}
       </span>
-      <span className="mt-2 block text-white md:mt-3">
+      <span className="mt-2 block text-text-primary md:mt-3">
         {discoveryWords.map((word, index) => (
           <Word key={index} index={deliveryWords.length + index}>
             {word}
@@ -71,7 +71,7 @@ function ProblemStatement() {
         <motion.span
           data-testid="problem-punch"
           variants={markMotion}
-          className="inline-block whitespace-nowrap rounded-[0.14em] bg-cream px-[0.2em] pb-[0.06em] text-ember"
+          className="inline-block whitespace-nowrap rounded-[0.14em] bg-coral px-[0.2em] pb-[0.06em] text-white"
         >
           {problem.punch}
         </motion.span>
@@ -117,8 +117,8 @@ function SlidesBox() {
       onKeyDown={(event) => {
         if (open && event.key === 'Escape') close()
       }}
-      className={`mt-9 border bg-white/[0.06] text-left md:mt-11 ${
-        open ? 'mx-auto block w-full max-w-[440px] border-cream/60 p-3 sm:p-4' : 'inline-block border-cream/40 hover:border-cream hover:bg-white/[0.12]'
+      className={`mt-9 border bg-white text-left md:mt-11 ${
+        open ? 'mx-auto block w-full max-w-[440px] border-border-medium p-3 sm:p-4' : 'inline-block border-border-medium hover:border-coral'
       } transition-colors duration-hover`}
     >
       <motion.button
@@ -128,14 +128,14 @@ function SlidesBox() {
         aria-controls={deckId}
         onClick={() => (open ? close() : setOpen(true))}
         layout={reduceMotion ? undefined : 'position'}
-        className={`group flex w-full items-center gap-4 rounded-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ember ${
+        className={`group flex w-full items-center gap-4 rounded-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
           open ? 'px-1 pb-3' : 'py-3 pl-3 pr-5'
         }`}
       >
         {!open && (
           <span aria-hidden="true" className="relative h-[75px] w-[60px] shrink-0">
-            <span className="absolute inset-0 rotate-[9deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[14deg] motion-reduce:transition-none" />
-            <span className="absolute inset-0 rotate-[4deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[7deg] motion-reduce:transition-none" />
+            <span className="absolute inset-0 rotate-[9deg] rounded-md border border-border-medium bg-[#111] transition-transform duration-300 group-hover:rotate-[14deg] motion-reduce:transition-none" />
+            <span className="absolute inset-0 rotate-[4deg] rounded-md border border-border-medium bg-[#111] transition-transform duration-300 group-hover:rotate-[7deg] motion-reduce:transition-none" />
             <img
               src={slides.items[0].src}
               alt=""
@@ -146,14 +146,14 @@ function SlidesBox() {
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold leading-tight text-cream md:text-[16px]">{slides.open}</span>
-          <span className="mt-1 block text-[13px] leading-snug text-cream/70">{open ? slides.close : slides.hint}</span>
+          <span className="block text-[15px] font-semibold leading-tight text-text-primary md:text-[16px]">{slides.open}</span>
+          <span className="mt-1 block text-[13px] leading-snug text-text-secondary">{open ? slides.close : slides.hint}</span>
         </span>
         {/* An arrow that turns into a cross when the box is open. */}
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="h-5 w-5 shrink-0 text-cream transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+          className="h-5 w-5 shrink-0 text-coral transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
           fill="none"
           stroke="currentColor"
           strokeWidth={1.75}
@@ -171,7 +171,7 @@ function SlidesBox() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15, ease: EASE }}
           >
-            <SlideDeck slides={slides.items} tone="dark" trackRef={trackRef} />
+            <SlideDeck slides={slides.items} tone="light" trackRef={trackRef} />
           </motion.div>
         )}
       </div>
@@ -191,13 +191,13 @@ export function Problem() {
       ref={sectionRef}
       id="problem"
       data-testid="problem-section"
-      className="sheet scroll-mt-16 overflow-hidden bg-ember px-6 pb-24 pt-24 text-cream md:pb-32 md:pt-32"
+      className="sheet scroll-mt-16 overflow-hidden bg-cream px-6 pb-24 pt-24 text-text-primary md:pb-32 md:pt-32"
     >
       <div className="relative mx-auto max-w-5xl text-center">
         <ProblemStatement />
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
-          <p className="text-lg leading-relaxed text-cream md:text-[22px]">{problem.promise}</p>
+          <p className="text-lg leading-relaxed text-text-secondary md:text-[22px]">{problem.promise}</p>
           <SlidesBox />
         </Reveal>
       </div>

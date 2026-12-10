@@ -43,7 +43,7 @@ function StatCard({ label, number, description, multiplier, color, animationDela
       {/* Left side */}
       <div className="flex flex-col gap-4">
         <div className="text-sm font-medium text-text-muted uppercase tracking-wider">{label}</div>
-        <div className={`font-serif text-[56px] leading-none tracking-tight font-bold ${colors.number}`}>
+        <div className={`font-heading text-[56px] leading-none tracking-tight font-bold ${colors.number}`}>
           {number}
           <span className="text-4xl opacity-70">×</span>
         </div>

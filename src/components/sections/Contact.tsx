@@ -93,9 +93,9 @@ export function Contact() {
   const { trackEvent, EVENTS } = useAnalytics()
 
   return (
-    <section ref={sectionRef} id="contact" data-testid="contact-section" className="sheet scroll-mt-16 bg-text-primary px-6 pt-24 md:pt-32">
+    <section ref={sectionRef} id="contact" data-testid="contact-section" className="sheet scroll-mt-16 bg-charcoal px-6 pt-24 md:pt-32">
       {/* Why me sits straight on the page, on cream, with no card around it. */}
-      <div className="-mx-6 -mt-24 mb-20 border-t border-border-light bg-cream px-6 pb-20 pt-24 md:-mt-32 md:pt-32">
+      <div id="about" className="-mx-6 -mt-24 mb-20 scroll-mt-16 bg-cream-panel px-6 pb-20 pt-24 md:-mt-32 md:pt-32">
       <Reveal className="mx-auto max-w-6xl">
         <figure aria-label={michael.eyebrow}>
           <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:gap-8 md:text-left">
@@ -105,7 +105,7 @@ export function Contact() {
               className="h-28 w-28 flex-shrink-0 rounded-full object-cover ring-4 ring-coral/40"
             />
             <figcaption className="max-w-2xl">
-              <p className="font-serif text-xl leading-snug text-text-primary md:text-2xl">{michael.lead}</p>
+              <p className="font-display text-xl leading-snug text-text-primary md:text-2xl">{michael.lead}</p>
               <a
                 href={michael.linkedin.url}
                 target="_blank"

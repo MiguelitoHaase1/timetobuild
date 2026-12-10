@@ -19,19 +19,19 @@ export function ADPResearchThumbnail({ onClick }: ADPResearchThumbnailProps) {
         <div className="grid grid-cols-3 gap-4 mb-3">
           {/* Stat 1 */}
           <div className="text-center">
-            <div className="text-3xl font-serif font-bold text-[#2563EB] mb-1">3×</div>
+            <div className="text-3xl font-heading font-bold text-[#2563EB] mb-1">3×</div>
             <div className="text-xs text-text-muted">Employee engagement</div>
           </div>
 
           {/* Stat 2 */}
           <div className="text-center">
-            <div className="text-3xl font-serif font-bold text-coral mb-1">3.4×</div>
+            <div className="text-3xl font-heading font-bold text-coral mb-1">3.4×</div>
             <div className="text-xs text-text-muted">Employee motivation</div>
           </div>
 
           {/* Stat 3 */}
           <div className="text-center">
-            <div className="text-3xl font-serif font-bold text-[#D97706] mb-1">5.4×</div>
+            <div className="text-3xl font-heading font-bold text-[#D97706] mb-1">5.4×</div>
             <div className="text-xs text-text-muted">Employee optimism</div>
           </div>
         </div>

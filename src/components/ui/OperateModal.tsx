@@ -119,7 +119,7 @@ export function OperateMatrix() {
           className="border-t-4 pt-4"
           style={{ borderTopColor: tierColor[pick] ?? INK, borderTopStyle: sunset ? 'dashed' : 'solid' }}
         >
-          <h3 className="font-serif text-[24px] font-semibold leading-tight text-text-primary">{tier.name}</h3>
+          <h3 className="font-heading text-[24px] font-semibold leading-tight text-text-primary">{tier.name}</h3>
           <p className="mt-1 text-[15px] text-text-secondary">{tier.sub}</p>
           <dl className="mt-4">
             {(['secure', 'release', 'support'] as const).map((key) => (

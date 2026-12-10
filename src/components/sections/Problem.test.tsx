@@ -23,12 +23,12 @@ function preferReducedMotion(reduce: boolean) {
 describe('Problem', () => {
   afterEach(() => preferReducedMotion(false))
 
-  it('is a section of its own, on ember, sliding over the section before it', () => {
+  it('is a section of its own, on white after the navy of Why now', () => {
     const { container } = render(<Problem />)
     const section = screen.getByTestId('problem-section')
     expect(section.tagName).toBe('SECTION')
     expect(section).toHaveAttribute('id', 'problem')
-    expect(section).toHaveClass('bg-ember', 'text-cream', 'sheet')
+    expect(section).toHaveClass('bg-cream', 'text-text-primary', 'sheet')
     expect(section).not.toHaveClass('bg-charcoal')
     expect(container.querySelectorAll('section')).toHaveLength(1)
     expect(screen.queryByTestId('bloom-field')).not.toBeInTheDocument()
@@ -39,17 +39,17 @@ describe('Problem', () => {
     expect(screen.queryByText('The problem')).not.toBeInTheDocument()
   })
 
-  it('states the problem as one big statement, ending on "business outcomes." as a cream mark', () => {
+  it('states the problem as one big statement, ending on "business outcomes." as a rust mark', () => {
     render(<Problem />)
     const statement = screen.getByTestId('problem-statement')
     expect(statement).toHaveTextContent(
       'Most factories are built for delivery. Discovery decides whether they produce business outcomes.'
     )
-    expect(statement.className).toMatch(/font-serif/)
+    expect(statement.className).toMatch(/font-heading/)
     expect(statement.className).toMatch(/clamp\(2rem,5\.6vw,4\.25rem\)/)
     const punch = within(statement).getByTestId('problem-punch')
     expect(punch).toHaveTextContent(/^business outcomes\.$/)
-    expect(punch).toHaveClass('bg-cream', 'text-ember', 'whitespace-nowrap')
+    expect(punch).toHaveClass('bg-coral', 'text-white', 'whitespace-nowrap')
   })
 
   it('closes on what Michael does about it, then a small closed box that shows slide 1 of the eight slides', () => {

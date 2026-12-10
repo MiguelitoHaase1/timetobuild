@@ -8,7 +8,7 @@ export function Examples() {
 
   return (
     <>
-      <section ref={sectionRef} id="impact" data-testid="outcomes-section" className="sheet scroll-mt-16 bg-sage-tint px-6 pb-24 pt-24 md:pb-32 md:pt-32">
+      <section ref={sectionRef} id="impact" data-testid="outcomes-section" className="sheet scroll-mt-16 bg-cream px-6 pb-24 pt-24 md:pb-32 md:pt-32">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-3xl text-center">
             <SectionHeading level={2} centered className="section-heading">
@@ -23,7 +23,7 @@ export function Examples() {
               <li key={milestone.when}>
                 <Reveal delay={index * 0.12} className="h-full">
                   <div className="h-full border-t border-text-primary/20 pt-6">
-                    <p className="relative font-serif text-[30px] font-semibold leading-[1.1] text-text-primary md:text-[34px]">
+                    <p className="relative font-heading text-[30px] font-semibold leading-[1.1] text-text-primary md:text-[34px]">
                       {milestone.when}
                     </p>
                     <p className="relative mt-3 text-[17px] leading-relaxed text-text-secondary">{milestone.what}</p>

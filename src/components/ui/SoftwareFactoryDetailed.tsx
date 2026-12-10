@@ -52,7 +52,7 @@ function Station({ station, onInfo }: { station: DetailedStation; onInfo?: () =>
       data-testid="detailed-station"
       // A gate is a thick coral edge after the station: under it when stacked, to its right in a row.
       className={`flex flex-col gap-2 bg-white px-4 py-5 ${
-        station.gate ? 'shadow-[inset_0_-5px_0_#D97757] sm:shadow-[inset_-5px_0_0_#D97757]' : ''
+        station.gate ? 'shadow-[inset_0_-5px_0_#C4532F] sm:shadow-[inset_-5px_0_0_#C4532F]' : ''
       }`}
     >
       <div className="flex items-start justify-between">
@@ -78,7 +78,7 @@ function Station({ station, onInfo }: { station: DetailedStation; onInfo?: () =>
             aria-label={factory.operateInfo}
             aria-haspopup="dialog"
             onClick={onInfo}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-coral font-serif text-[15px] italic leading-none text-coral transition-colors duration-hover hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-coral font-heading text-[15px] italic leading-none text-coral transition-colors duration-hover hover:bg-coral hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
           >
             <span aria-hidden="true">i</span>
           </button>

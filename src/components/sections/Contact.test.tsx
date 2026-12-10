@@ -113,13 +113,13 @@ describe('Contact', () => {
     const block = screen.getByRole('figure', { name: 'Why me' })
     expect((block.textContent ?? '').split('—').length - 1).toBeLessThanOrEqual(1)
   })
-  it('sets "Why me" straight on cream, with no card around it and no white text in it', () => {
+  it('sets "Why me" straight on the stone band, with no card around it and no white text in it', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why me' })
     expect(block.className).not.toMatch(/rounded|bg-/)
-    expect(block.closest('.bg-cream')).not.toBeNull()
+    expect(block.closest('.bg-cream-panel')).not.toBeNull()
     expect(block.className).not.toMatch(/bg-white\/|border-white/)
-    expect(screen.getByTestId('contact-section')).toHaveClass('bg-text-primary')
+    expect(screen.getByTestId('contact-section')).toHaveClass('bg-charcoal')
     const white = Array.from(block.querySelectorAll('*')).filter((el) =>
       (el.getAttribute('class') ?? '').split(/\s+/).some((name) => /^(text|border)-white/.test(name))
     )
@@ -133,5 +133,12 @@ describe('Contact', () => {
     logos.forEach((logo) => expect(logo.className).not.toMatch(/grayscale|opacity-/))
     const jabra = screen.getByRole('img', { name: 'Jabra (GN) logo' })
     expect(jabra.parentElement).toHaveStyle({ backgroundColor: '#FFD100' })
+  })
+
+  it('gives Why me an #about anchor, so the photo up the page can jump to it', () => {
+    const { container } = render(<Contact />)
+    const about = container.querySelector('#about')
+    expect(about).not.toBeNull()
+    expect(about).toContainElement(screen.getByRole('figure', { name: 'Why me' }))
   })
 })

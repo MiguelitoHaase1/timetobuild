@@ -55,7 +55,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
           {/* The rings. The one the picked role belongs to is drawn solid and coral. Not shown on phones. */}
           <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 hidden h-full w-full overflow-visible md:block" fill="none">
             <g className="origin-center motion-safe:animate-[spin_90s_linear_infinite]">
-              <circle cx={50} cy={50} r={AGENTS_RADIUS} stroke="#D97757" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="0.01 5.5" vectorEffect="non-scaling-stroke" opacity={0.7} />
+              <circle cx={50} cy={50} r={AGENTS_RADIUS} stroke="#C4532F" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="0.01 5.5" vectorEffect="non-scaling-stroke" opacity={0.7} />
             </g>
             {copy.rings.map((ring) => {
               const lit = ring.key === activeRing.key
@@ -68,7 +68,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
                   cx={50}
                   cy={50}
                   r={RING_RADIUS[ring.key]}
-                  stroke={lit ? '#D97757' : '#D1D0CC'}
+                  stroke={lit ? '#C4532F' : '#D1D0CC'}
                   strokeWidth={lit ? 2 : 1.25}
                   strokeDasharray={lit ? undefined : '5 5'}
                   vectorEffect="non-scaling-stroke"
@@ -83,7 +83,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
             style={spot(50, 50)}
             className={`mb-5 flex flex-col items-center justify-center rounded-panel bg-text-primary px-5 py-5 text-center text-white md:mb-0 md:aspect-square md:w-[23%] md:rounded-full md:p-2 ${placed}`}
           >
-            <span className="font-serif text-[18px] font-semibold leading-tight md:text-[14px]">{copy.centre.name}</span>
+            <span className="font-heading text-[18px] font-semibold leading-tight md:text-[14px]">{copy.centre.name}</span>
             <span className="mt-1 text-[13px] leading-snug text-white/75 md:hidden">{copy.centre.line}</span>
           </div>
 
@@ -119,7 +119,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
                         >
                           <span
                             aria-hidden="true"
-                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-serif text-[15px] font-semibold tracking-wide transition-all duration-200 motion-reduce:transform-none md:h-14 md:w-14 ${
+                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-heading text-[15px] font-semibold tracking-wide transition-all duration-200 motion-reduce:transform-none md:h-14 md:w-14 ${
                               picked
                                 ? 'bg-coral text-white ring-4 ring-coral/25 md:scale-110'
                                 : 'border border-border-medium bg-white text-text-primary group-hover:border-coral'
@@ -162,7 +162,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
           className="mt-6 rounded-panel border border-border-light border-t-4 border-t-coral bg-white p-5 shadow-subtle md:mt-0 md:p-6"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ember">{activeRing.name}</p>
-          <h3 className="mt-1.5 font-serif text-[23px] font-semibold leading-tight text-text-primary">{active.name}</h3>
+          <h3 className="mt-1.5 font-heading text-[23px] font-semibold leading-tight text-text-primary">{active.name}</h3>
           <p className="mt-3 text-[15px] leading-snug text-text-primary">
             <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary">{copy.ownsLabel}</span>
             {active.owns}
@@ -182,7 +182,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
       {/* Under the hood: the tool chain. The same tools Michael uses, and the ones he trains people in. */}
       <section data-testid="team-toolchain" aria-labelledby="team-toolchain-heading" className="mt-10 border-t border-border-light pt-8">
         <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember">{copy.toolchain.eyebrow}</p>
-        <h3 id="team-toolchain-heading" className="mt-1.5 font-serif text-[24px] font-semibold leading-tight text-text-primary">
+        <h3 id="team-toolchain-heading" className="mt-1.5 font-heading text-[24px] font-semibold leading-tight text-text-primary">
           {copy.toolchain.heading}
         </h3>
         <div className="mt-3 max-w-3xl space-y-1.5 text-[16px] leading-relaxed text-text-secondary">
@@ -204,7 +204,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
       </section>
 
       <div data-testid="team-scale" className="mt-8 rounded-panel bg-text-primary px-5 py-5 text-center md:px-8">
-        <p className="font-serif text-[18px] font-semibold leading-snug text-white md:text-[20px]">{copy.scale}</p>
+        <p className="font-heading text-[18px] font-semibold leading-snug text-white md:text-[20px]">{copy.scale}</p>
         <p className="mt-1.5 text-[14px] leading-snug text-white/75">{copy.serviceNote}</p>
       </div>
     </PortalDialog>

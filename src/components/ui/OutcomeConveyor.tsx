@@ -2,7 +2,7 @@ import { usePrefersReducedMotion } from '@/hooks'
 
 const INK = '#1A1A1A'
 const CREAM = '#FAF9F6'
-const CORAL = '#D97757'
+const CORAL = '#C4532F'
 const BLUSH = '#F6DED4'
 
 /** Top of the belt: everything stands on this line. */

@@ -9,12 +9,12 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From software factory to outcome factory.')
   })
 
-  it('says what is solved and what is not, as an italic quote pinned on Shakespeare', () => {
+  it('says what is solved and what is not, as an upright quote pinned on Shakespeare', () => {
     render(<Hero />)
     const line = screen.getByText('Deploying code fast is a solved problem. Producing business outcomes is not.')
     const quote = line.closest('blockquote')
     expect(quote).not.toBeNull()
-    expect(line.className).toMatch(/\bitalic\b/)
+    expect(line.className).not.toMatch(/\bitalic\b/)
     const figure = quote?.closest('figure') as HTMLElement
     expect(within(figure).getByText('— William Shakespeare, 1601')).toBeInTheDocument()
     expect(figure.querySelector('figcaption')).toHaveTextContent('William Shakespeare')
