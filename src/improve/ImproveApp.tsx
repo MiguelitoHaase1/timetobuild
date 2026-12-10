@@ -33,6 +33,22 @@ function loadItems(): ImproveItem[] {
   }
 }
 
+// Types text at the caret ourselves, for keys whose default we had to cancel.
+// execCommand keeps the browser's undo; the Range path covers where it's gone.
+function insertAtCaret(text: string) {
+  if (document.execCommand?.('insertText', false, text)) return
+  const sel = window.getSelection()
+  if (!sel || sel.rangeCount === 0) return
+  const range = sel.getRangeAt(0)
+  range.deleteContents()
+  const node = document.createTextNode(text)
+  range.insertNode(node)
+  range.setStartAfter(node)
+  range.collapse(true)
+  sel.removeAllRanges()
+  sel.addRange(range)
+}
+
 // innerText keeps line breaks the way the reader sees them; jsdom lacks it.
 const textOf = (el: HTMLElement) => el.innerText ?? el.textContent ?? ''
 
@@ -91,17 +107,37 @@ export default function ImproveApp({
     return () => window.removeEventListener('click', onTap, true)
   }, [mode])
 
-  // Editing: keep links inside the edited element from navigating. The
-  // cleanup also ends editing, however we leave it (Done, ✕, unmount).
+  // Editing happens inside the live page, so the page's own buttons, links
+  // and accordions must not react. A space typed into text inside a <button>
+  // "clicks" it, and the section opened instead of getting a space (Michael,
+  // 10 Dec). So while editing:
+  //  - Space and Enter are typed by hand and their default (activation) is
+  //    cancelled. Other keys type normally but don't reach the page's handlers.
+  //  - Clicks on the edited element or anything around it do nothing.
+  // The cleanup also ends editing, however we leave it (Done, ✕, unmount).
   useEffect(() => {
     if (mode !== 'editing' || !target) return
     const el = target.el as HTMLElement
-    const block = (e: Event) => {
-      if (el.contains(e.target as Node)) e.preventDefault()
+    const inEdit = (e: Event) => el.contains(e.target as Node)
+    const onKey = (e: KeyboardEvent) => {
+      if (!inEdit(e)) return
+      e.stopPropagation()
+      if (e.key !== ' ' && e.key !== 'Enter') return
+      e.preventDefault()
+      if (e.type === 'keydown') insertAtCaret(e.key === ' ' ? ' ' : '\n')
     }
-    window.addEventListener('click', block, true)
+    const onClick = (e: Event) => {
+      const t = e.target as Node
+      if (!el.contains(t) && !t.contains(el)) return
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    const keyEvents = ['keydown', 'keypress', 'keyup'] as const
+    keyEvents.forEach((k) => window.addEventListener(k, onKey, true))
+    window.addEventListener('click', onClick, true)
     return () => {
-      window.removeEventListener('click', block, true)
+      keyEvents.forEach((k) => window.removeEventListener(k, onKey, true))
+      window.removeEventListener('click', onClick, true)
       el.removeAttribute('contenteditable')
     }
   }, [mode, target])

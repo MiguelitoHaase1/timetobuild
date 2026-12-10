@@ -135,3 +135,35 @@ it('closing the overlay mid-edit leaves the page element not editable', () => {
   unmount()
   expect(h2.hasAttribute('contenteditable')).toBe(false)
 })
+
+it('typing a space in text inside a button adds a space and never presses the button', () => {
+  const pressed = vi.fn()
+  render(
+    <>
+      <button onClick={pressed} onKeyDown={pressed}>
+        <span>Why now</span>
+      </button>
+      <ImproveApp onExit={() => {}} />
+    </>,
+  )
+  fireEvent.click(screen.getByText('Select an element'))
+  const span = screen.getByText('Why now')
+  act(() => {
+    span.click()
+  })
+  fireEvent.click(screen.getByText('Edit text'))
+  // Caret at the end of the text, as after a tap.
+  const range = document.createRange()
+  range.setStart(span.firstChild!, 'Why now'.length)
+  range.collapse(true)
+  window.getSelection()!.removeAllRanges()
+  window.getSelection()!.addRange(range)
+
+  const down = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true })
+  span.dispatchEvent(down)
+  span.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true, cancelable: true }))
+  span.click() // what a browser fires on a button after space
+  expect(down.defaultPrevented).toBe(true)
+  expect(span.textContent).toBe('Why now ')
+  expect(pressed).not.toHaveBeenCalled()
+})
