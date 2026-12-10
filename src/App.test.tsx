@@ -36,7 +36,7 @@ describe('App', () => {
     expect(within(nav).getByRole('link', { name: 'Deliverables' })).toHaveAttribute('href', '#approach')
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
-    expect(anchors.length).toBeGreaterThanOrEqual(5)
+    expect(anchors.length).toBeGreaterThanOrEqual(4)
     for (const anchor of anchors) {
       const target = anchor.getAttribute('href') as string
       expect(container.querySelector(target), target).not.toBeNull()

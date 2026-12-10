@@ -7,7 +7,7 @@ import { useAnalytics, useSectionTracking } from '@/hooks'
 
 function SmallLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-6 text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-white/50">{children}</p>
+    <p className="mb-6 text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-text-secondary">{children}</p>
   )
 }
 
@@ -41,7 +41,7 @@ function Employers() {
             className="grid grid-cols-[104px_1fr] items-center gap-x-4 lg:block lg:w-[calc(25%-18px)] lg:text-center"
           >
             <span
-              className="flex h-[68px] items-center justify-center rounded-xl px-4 py-3.5 lg:h-28 lg:rounded-2xl lg:px-9 lg:py-7"
+              className="flex h-[68px] items-center justify-center rounded-xl ring-1 ring-black/5 px-4 py-3.5 lg:h-28 lg:rounded-2xl lg:px-9 lg:py-7"
               style={{ backgroundColor: employer.tile ?? '#FFFFFF' }}
             >
               <img
@@ -53,8 +53,8 @@ function Employers() {
               />
             </span>
             <div className="min-w-0 lg:mt-4 lg:px-1">
-              <p className="text-[15px] font-semibold leading-snug text-white">{employer.role}</p>
-              <p className="mt-1 text-[13px] leading-snug text-white/60">{employer.line}</p>
+              <p className="text-[15px] font-semibold leading-snug text-text-primary">{employer.role}</p>
+              <p className="mt-1 text-[13px] leading-snug text-text-secondary">{employer.line}</p>
             </div>
           </motion.li>
         ))}
@@ -65,23 +65,23 @@ function Employers() {
 
 function Education() {
   return (
-    <div className="mt-12 border-t border-white/10 pt-10 lg:mt-16 lg:pt-12">
+    <div className="mt-12 border-t border-border-light pt-10 lg:mt-16 lg:pt-12">
       <SmallLabel>{career.educationLabel}</SmallLabel>
       <ul aria-label={career.educationLabel} className="grid gap-5 md:grid-cols-3 md:gap-6">
         {career.education.map((school) => (
           <li key={school.school} className="flex items-center gap-4">
-            <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-white p-2">
+            <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-white p-2 ring-1 ring-black/5">
               <img src={school.logo} alt={`${school.school} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
             </span>
-            <p className="text-[13px] leading-snug text-white/60">
-              <span className="block text-[15px] font-semibold text-white">{school.school}</span>
+            <p className="text-[13px] leading-snug text-text-secondary">
+              <span className="block text-[15px] font-semibold text-text-primary">{school.school}</span>
               {school.degree}
-              {school.detail && <span className="text-white/40"> · {school.detail}</span>}
+              {school.detail && <span className="text-text-muted"> · {school.detail}</span>}
             </p>
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-balance text-center text-[13px] leading-relaxed text-white/40">
+      <p className="mt-8 text-balance text-center text-[13px] leading-relaxed text-text-muted">
         {career.awardsLabel}: {career.awards.join(' · ')}
       </p>
     </div>
@@ -97,7 +97,7 @@ export function Contact() {
       <Reveal className="mx-auto mb-20 max-w-6xl">
         <figure
           aria-label={michael.eyebrow}
-          className="rounded-panel border border-white/10 bg-white/5 px-6 py-8 md:px-10 md:py-11 lg:px-14 lg:py-14"
+          className="rounded-panel bg-cream px-6 py-8 md:px-10 md:py-11 lg:px-14 lg:py-14"
         >
           <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:gap-8 md:text-left">
             <img
@@ -107,7 +107,7 @@ export function Contact() {
             />
             <figcaption className="max-w-2xl">
               <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-coral">{michael.eyebrow}</p>
-              <p className="font-serif text-xl leading-snug text-white md:text-2xl">{michael.lead}</p>
+              <p className="font-serif text-xl leading-snug text-text-primary md:text-2xl">{michael.lead}</p>
               {/* One person and his agents: said right under the opening line, where it is hard to miss. */}
               <p data-testid="why-me-solo" className="mt-3 font-serif text-xl leading-snug text-coral md:text-2xl">
                 {michael.solo}
@@ -119,7 +119,7 @@ export function Contact() {
                 onClick={() =>
                   trackEvent(EVENTS.TEAM_CLICK_LINKEDIN, { team_member: contact.name, linkedin_url: michael.linkedin.url })
                 }
-                className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-[14px] font-medium text-white transition-colors hover:border-coral hover:bg-white/10"
+                className="mt-5 inline-flex items-center gap-2 rounded-full border border-border-medium bg-white py-1.5 pl-1.5 pr-4 text-[14px] font-medium text-text-primary transition-colors hover:border-coral"
               >
                 <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0A66C2]">
                   <svg className="h-3.5 w-3.5" fill="#FFFFFF" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@ export function Contact() {
                   </svg>
                 </span>
                 {michael.linkedin.label}
-                <span aria-hidden="true" className="text-white/50">↗</span>
+                <span aria-hidden="true" className="text-text-muted">↗</span>
               </a>
             </figcaption>
           </div>

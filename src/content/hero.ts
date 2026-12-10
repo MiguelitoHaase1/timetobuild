@@ -11,8 +11,8 @@ export const hero = {
     "I help your AI-empowered software engineers go from “create\u00a0code\u00a0fast” to “build\u00a0business\u00a0value”.",
   ],
   punchline: "Deploying code fast is a solved problem. Producing business outcomes is not.",
-  /** The small link at the foot of the hero that leads into the next section. */
-  scrollCue: "Why now",
+  /** Who the punchline is pinned on. A joke: he never shipped code. */
+  punchlineBy: "William Shakespeare, 1601",
 } as const;
 
 export interface HeroVideo {

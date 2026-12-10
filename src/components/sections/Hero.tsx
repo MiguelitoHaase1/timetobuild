@@ -66,32 +66,25 @@ export function Hero() {
             {hero.paragraphs.join(' ')}
           </p>
 
-          <p className="mx-auto mt-4 max-w-3xl font-serif text-2xl font-semibold leading-snug text-text-primary md:text-[32px]">
-            {hero.punchline}
-          </p>
+          {/* Set as a quote, and pinned on someone who never shipped code. */}
+          <figure className="relative mx-auto mt-8 max-w-3xl px-6 md:mt-10">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-7 left-0 select-none font-serif text-[88px] leading-none text-coral/30 md:-left-4 md:-top-10 md:text-[120px]"
+            >
+              “
+            </span>
+            {/* The type sits on the <p>: the base styles give every <p> the body size. */}
+            <blockquote className="relative">
+              <p className="font-serif text-2xl font-normal italic leading-snug text-text-primary md:text-[32px]">{hero.punchline}</p>
+            </blockquote>
+            <figcaption className="mt-4 font-serif text-[17px] italic text-text-secondary md:text-[19px]">
+              — {hero.punchlineBy}
+            </figcaption>
+          </figure>
         </Reveal>
       </div>
 
-      {/* The way on: a quiet link into the next section. */}
-      <a
-        href="#why"
-        data-testid="hero-scroll-cue"
-        className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-text-secondary transition-colors duration-hover hover:text-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4"
-      >
-        {hero.scrollCue}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="h-5 w-5 text-coral motion-safe:animate-bounce"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.75}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </a>
     </section>
   )
 }

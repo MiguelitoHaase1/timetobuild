@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@/test/test-utils'
+import { render, screen, within } from '@/test/test-utils'
 import { Hero, HeroVideo } from './Hero'
 import { hero, heroVideo } from '@/content'
 
@@ -9,13 +9,15 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From software factory to outcome factory.')
   })
 
-  it('says what is solved and what is not', () => {
+  it('says what is solved and what is not, as an italic quote pinned on Shakespeare', () => {
     render(<Hero />)
-    expect(
-      screen.getByText(
-        'Deploying code fast is a solved problem. Producing business outcomes is not.'
-      )
-    ).toBeInTheDocument()
+    const line = screen.getByText('Deploying code fast is a solved problem. Producing business outcomes is not.')
+    const quote = line.closest('blockquote')
+    expect(quote).not.toBeNull()
+    expect(line.className).toMatch(/\bitalic\b/)
+    const figure = quote?.closest('figure') as HTMLElement
+    expect(within(figure).getByText('— William Shakespeare, 1601')).toBeInTheDocument()
+    expect(figure.querySelector('figcaption')).toHaveTextContent('William Shakespeare')
   })
 
   it('does not set engineering against product', () => {
@@ -78,12 +80,11 @@ describe('Hero', () => {
     expect(screen.queryByAltText('Lovable logo')).not.toBeInTheDocument()
   })
 
-  it('ends on one quiet link into "Why now"', () => {
+  it('has no scroll link at its foot: the quote is the last thing in the hero', () => {
     render(<Hero />)
-    const links = screen.getAllByRole('link')
-    expect(links).toHaveLength(1)
-    expect(links[0]).toHaveAccessibleName('Why now')
-    expect(links[0]).toHaveAttribute('href', '#why')
+    expect(screen.queryByTestId('hero-scroll-cue')).not.toBeInTheDocument()
+    expect(screen.queryAllByRole('link')).toHaveLength(0)
+    expect('scrollCue' in hero).toBe(false)
   })
 
   it('keeps a slot for the video that shows nothing until a video is set', () => {

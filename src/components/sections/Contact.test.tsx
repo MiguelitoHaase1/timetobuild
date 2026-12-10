@@ -116,4 +116,15 @@ describe('Contact', () => {
     const block = screen.getByRole('figure', { name: 'Why me' })
     expect((block.textContent ?? '').split('—').length - 1).toBeLessThanOrEqual(1)
   })
+  it('sets "Why me" on a light cream box inside the dark section, with no white text left in it', () => {
+    render(<Contact />)
+    const block = screen.getByRole('figure', { name: 'Why me' })
+    expect(block).toHaveClass('bg-cream')
+    expect(block.className).not.toMatch(/bg-white\/|border-white/)
+    expect(screen.getByTestId('contact-section')).toHaveClass('bg-text-primary')
+    const white = Array.from(block.querySelectorAll('*')).filter((el) =>
+      (el.getAttribute('class') ?? '').split(/\s+/).some((name) => /^(text|border)-white/.test(name))
+    )
+    expect(white.map((el) => el.outerHTML.slice(0, 80))).toEqual([])
+  })
 })
