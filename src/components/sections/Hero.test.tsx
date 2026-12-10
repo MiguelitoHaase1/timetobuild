@@ -73,9 +73,9 @@ describe('Hero', () => {
     const { container } = render(<Hero />)
     expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
     expect(screen.queryByTestId('hero-cta')).not.toBeInTheDocument()
-    // Two pictures: Michael's photo only as the play button of his video, and Shakespeare's next to his quote.
-    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/michael-haase-pink.jpg', '/shakespeare-droeshout.jpg'])
-    expect(screen.getByTestId('video-box')).toContainElement(container.querySelector('img[src="/michael-haase-pink.jpg"]') as HTMLElement)
+    // Two pictures: the first frame of Michael's video as its play button, and Shakespeare's next to his quote.
+    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/videos/ttb-intro-short-poster.jpg', '/shakespeare-droeshout.jpg'])
+    expect(screen.getByTestId('video-box')).toContainElement(screen.getByTestId('video-box-still'))
     expect(container).not.toHaveTextContent(/I'm Michael Haase/)
     expect(container.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(0)
     expect(container.querySelector('a[href^="https://hej-michael"]')).toBeNull()
@@ -96,8 +96,12 @@ describe('Hero', () => {
     expect('scrollCue' in hero).toBe(false)
   })
 
-  it("puts Michael's short video on the first screen, closed until tapped", () => {
+  it("puts Michael's short video on the first screen, closed until tapped, between the paragraph and the Shakespeare quote", () => {
     render(<Hero />)
+    const box = screen.getByTestId('video-box')
+    const paragraph = screen.getByText(/I help your AI-assisted software engineers/)
+    expect(paragraph.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(box.compareDocumentPosition(screen.getByTestId('hero-quote')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(heroVideo).not.toBeNull()
     expect(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByTestId('video-box-player')).not.toBeInTheDocument()

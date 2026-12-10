@@ -173,6 +173,8 @@ function SlidesBox() {
             transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15, ease: EASE }}
           >
             <SlideDeck slides={slides.items} tone="light" trackRef={trackRef} />
+            {/* The spoken version of the slides. It sits under the deck, so it shows whichever slide is up. */}
+            <VideoBox video={fullStoryVideo} className="mt-4 w-full" />
           </motion.div>
         )}
       </div>
@@ -200,9 +202,6 @@ export function Problem() {
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
           <p className="text-lg leading-relaxed text-text-secondary md:text-[22px]">{problem.promise}</p>
           <SlidesBox />
-          <div>
-            <VideoBox video={fullStoryVideo} className="mt-4" />
-          </div>
         </Reveal>
       </div>
     </section>

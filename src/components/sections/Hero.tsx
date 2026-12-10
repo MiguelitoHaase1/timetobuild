@@ -30,13 +30,15 @@ export function Hero() {
             <span className="heading-accent whitespace-nowrap">{hero.headingAccent}</span>
           </SectionHeading>
           <OutcomeConveyor label={hero.illustrationLabel} className="mb-4 max-w-[720px]" />
-          <VideoBox video={heroVideo} className="mb-8" />
         </Reveal>
 
         <Reveal delay={0.1}>
           <p className="mx-auto max-w-2xl text-xl leading-relaxed text-text-secondary md:text-[22px]">
             {hero.paragraphs.join(' ')}
           </p>
+
+          {/* Michael says it himself, before Shakespeare does. */}
+          <VideoBox video={heroVideo} className="mt-8" />
 
           {/* Set as a quote, and pinned on someone who never shipped code. His portrait makes the joke plain. */}
           <figure

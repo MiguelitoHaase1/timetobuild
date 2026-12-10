@@ -20,10 +20,13 @@ export const hero = {
   },
 } as const;
 
-/** One of Michael's own videos. It opens in place from a small box with his photo (see VideoBox). */
+/** One of Michael's own videos. It opens in place from a small box showing its first picture of him (see VideoBox). */
 export interface SiteVideo {
   src: string
+  /** The frame at `startAt`: shown on the closed box, and as the player's poster, so one grows into the other. */
   poster: string
+  /** Seconds to skip at the start. Both videos open on a blank title card; Michael appears at 0.43s. */
+  startAt?: number
   /** What the video is, for screen readers. */
   title: string
   /** The words on the closed box. */
@@ -36,17 +39,19 @@ export interface SiteVideo {
 export const heroVideo: SiteVideo | null = {
   src: "/videos/ttb-intro-short.mp4",
   poster: "/videos/ttb-intro-short-poster.jpg",
+  startAt: 0.5,
   title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
   label: "Watch me explain it in 90 seconds",
   length: "1:29",
 };
 
-/** The full version: the problem, the three habits, the service model. In the problem section, beside the slides. */
+/** The full version: the problem, the three habits, the service model. The spoken version of the slides: it shows under the deck once it is open. */
 export const fullStoryVideo: SiteVideo = {
   src: "/videos/ttb-intro-long.mp4",
   poster: "/videos/ttb-intro-long-poster.jpg",
+  startAt: 0.5,
   title: "The whole story in four minutes: from software factory to outcome factory",
-  label: "Watch the whole story",
+  label: "Rather see this as a video?",
   length: "4:06",
 };
 

@@ -110,6 +110,26 @@ describe('Problem', () => {
     expect(book.querySelector('img')).toHaveAttribute('src', '/slides/slide-8.jpg')
   })
 
+  it('offers the spoken version only once the slides are open, under the deck whichever slide is showing', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+    render(<Problem />)
+    expect(screen.queryByTestId('video-box')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /eight slides/i }))
+    const box = screen.getByTestId('problem-slides')
+    const video = within(box).getByTestId('video-box')
+    expect(follows(within(box).getByRole('region', { name: 'Slides' }), video)).toBe(true)
+    const watch = within(video).getByRole('button', { name: 'Play video: Rather see this as a video?' })
+    expect(within(video).getByText('4:06 · Michael Haase')).toBeInTheDocument()
+    await userEvent.click(within(box).getByRole('button', { name: 'Go to slide 5' }))
+    expect(within(box).getByTestId('video-box')).toBe(video)
+    // Escape in the video closes the video, and leaves the slides open.
+    await userEvent.click(watch)
+    await userEvent.keyboard('{Escape}')
+    expect(within(box).queryByTestId('video-box-player')).not.toBeInTheDocument()
+    expect(within(box).getByRole('region', { name: 'Slides' })).toBeInTheDocument()
+    play.mockRestore()
+  })
+
   it('arrives word by word, and shows the whole statement at once for reduced motion', () => {
     const { unmount } = render(<Problem />)
     expect(screen.getByTestId('problem-statement').innerHTML).toMatch(/opacity:\s*0/)

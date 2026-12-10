@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { michael } from '@/content'
 import type { SiteVideo } from '@/content'
 import { useAnalytics, usePrefersReducedMotion } from '@/hooks'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 /**
- * One of Michael's videos, closed: a small box with his round photo and a play button.
- * Tap it and the same box grows in place into the video, which starts playing. No modal, no new page.
+ * One of Michael's videos, closed: a small box showing the video's own first picture of him, with a play button.
+ * Tap it and that picture grows in place into the player, which starts on the same frame. No modal, no new page.
+ * Escape closes only this box, so it can sit inside another box that also closes on Escape.
  * Tap the top again, or press Escape, to shrink it back; the video stops.
  * It never plays on its own: sound starts only after the visitor taps.
  * Same pattern as the slides box in the problem section. Reduced motion: it simply opens and closes.
@@ -21,6 +21,7 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
   const toggleRef = useRef<HTMLButtonElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const playerId = useId()
+  const frameId = `${playerId}-frame`
 
   // Once open, bring the box into view and start the video. The tap that opened it counts as the visitor's go-ahead.
   useEffect(() => {
@@ -47,7 +48,9 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
       {...layout}
       style={{ borderRadius: 12 }}
       onKeyDown={(event) => {
-        if (open && event.key === 'Escape') close()
+        if (!open || event.key !== 'Escape') return
+        event.stopPropagation()
+        close()
       }}
       className={`border bg-white text-left ${
         open ? 'mx-auto block w-full max-w-3xl border-border-medium p-3 sm:p-4' : 'inline-block border-border-medium hover:border-coral'
@@ -70,16 +73,21 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
         }`}
       >
         {!open && (
-          <span aria-hidden="true" className="relative h-[64px] w-[64px] shrink-0">
-            <img
-              src={michael.photo}
+          <span aria-hidden="true" className="relative h-[63px] w-[112px] shrink-0">
+            {/* The video's first picture of Michael. On tap it grows into the player, which opens on this frame. */}
+            <motion.img
+              data-testid="video-box-still"
+              layoutId={reduceMotion ? undefined : frameId}
+              transition={{ duration: 0.45, ease: EASE }}
+              src={video.poster}
               alt=""
-              width={64}
-              height={64}
-              className="h-full w-full rounded-full object-cover ring-2 ring-white shadow-subtle transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+              width={112}
+              height={63}
+              style={{ borderRadius: 8 }}
+              className="h-full w-full object-cover shadow-subtle"
             />
-            {/* The play button sits on his photo, bottom right. */}
-            <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-coral text-white ring-2 ring-white transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+            {/* The play button sits in the corner, clear of his face. */}
+            <span className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-coral text-white ring-2 ring-white transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
               <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5" fill="currentColor">
                 <path d="M7 4.5v15l13-7.5z" />
               </svg>
@@ -110,15 +118,16 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
       <div id={playerId}>
         {open && (
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15, ease: EASE }}
+            layoutId={reduceMotion ? undefined : frameId}
+            transition={{ duration: 0.45, ease: EASE }}
+            style={{ borderRadius: 16 }}
+            className="overflow-hidden"
           >
             <video
               ref={videoRef}
               data-testid="video-box-player"
               aria-label={video.title}
-              src={video.src}
+              src={video.startAt ? `${video.src}#t=${video.startAt}` : video.src}
               poster={video.poster}
               controls
               playsInline
