@@ -11,6 +11,8 @@ describe('ListenPill', () => {
     const audio = screen.getByTestId('listen-audio')
     expect(audio).toHaveAttribute('src', '/audio/ttb-in-30-seconds.mp3')
     expect(audio).toHaveAttribute('preload', 'none')
+    // Never plays on its own: sound starts only when the visitor presses play.
+    expect(audio).not.toHaveAttribute('autoplay')
   })
 
   it('plays on press and turns into a pause button', async () => {
