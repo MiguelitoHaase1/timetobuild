@@ -70,7 +70,11 @@ export default function ImproveApp({
 }) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY))
   const [items, setItems] = useState<ImproveItem[]>(loadItems)
-  const [mode, setMode] = useState<Mode>('panel')
+  // Start small: signed in, you get just the pill and the page stays visible.
+  // Not signed in, the sign-in sheet shows straight away.
+  const [mode, setMode] = useState<Mode>(() =>
+    checkToken(localStorage.getItem(TOKEN_KEY), Date.now()) === 'ok' ? 'idle' : 'panel',
+  )
   const [target, setTarget] = useState<{ el: Element; info: Target } | null>(null)
   const [prompt, setPrompt] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -245,7 +249,7 @@ export default function ImproveApp({
 
       {mode === 'idle' && (
         <button
-          className={`${primary} fixed bottom-5 right-5 shadow-lg`}
+          className="fixed bottom-4 right-4 rounded-full bg-[#D97757] px-3.5 py-2 text-[14px] font-medium text-white shadow-lg active:scale-[0.98]"
           style={{ zIndex: 2147483001 }}
           onClick={() => setMode('panel')}
         >
@@ -261,12 +265,12 @@ export default function ImproveApp({
 
       {tokenState === 'ok' && mode === 'panel' && (
         <Sheet onClose={() => setMode('idle')}>
-          <h2 className="font-serif text-[22px]">Improve this page</h2>
-          <p className="mt-1 text-[14px] text-black/60">
-            Tap an element, change its text or say what should change. Send when you have a few.
-          </p>
+          <h2 className="font-serif text-[18px]">Improve this page</h2>
+          {items.length === 0 && (
+            <p className="mt-0.5 text-[13px] text-black/60">Tap an element, then edit its text or say what should change.</p>
+          )}
           {items.length > 0 && (
-            <ul className="mt-4 max-h-[38vh] space-y-2 overflow-y-auto">
+            <ul className="mt-3 max-h-[30vh] space-y-2 overflow-y-auto">
               {items.map((it, i) => (
                 <li key={i} className="flex items-start gap-2 rounded-xl bg-[#F0EFEB] p-3 text-[14px]">
                   <div className="min-w-0 flex-1">
@@ -287,7 +291,7 @@ export default function ImproveApp({
             </ul>
           )}
           {error && <p className="mt-3 rounded-lg bg-red-50 p-2 text-[14px] text-red-700">{error}</p>}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button className={items.length ? ghost : primary} onClick={() => setMode('select')}>
               Select an element
             </button>
@@ -297,7 +301,7 @@ export default function ImproveApp({
               </button>
             )}
           </div>
-          <div className="mt-4 flex justify-between text-[13px] text-black/45">
+          <div className="mt-3 flex justify-between text-[13px] text-black/45">
             <span className="truncate">{who?.email}</span>
             <button className="underline" onClick={onExit}>Leave improve mode</button>
           </div>
@@ -364,7 +368,7 @@ function Bar({ children, at }: { children: React.ReactNode; at: 'top' | 'bottom'
 function Sheet({ children, onClose }: { children: React.ReactNode; onClose?: () => void }) {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-[#FAF9F6] p-5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_-8px_40px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
+      className="fixed inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-2xl bg-[#FAF9F6] p-4 pb-[max(16px,env(safe-area-inset-bottom))] shadow-[0_-8px_40px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
       style={{ zIndex: 2147483001 }}
     >
       {onClose && (

@@ -26,7 +26,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 function page() {
-  return render(
+  const r = render(
     <>
       <main>
         <a href="/elsewhere">
@@ -36,6 +36,10 @@ function page() {
       <ImproveApp onExit={() => {}} />
     </>,
   )
+  // Signed in, the overlay starts as a small pill. Open the panel.
+  const pill = screen.queryByText(/✎ Improve/)
+  if (pill) fireEvent.click(pill)
+  return r
 }
 
 it('selecting swallows the tap, so the link under it does not fire', () => {
@@ -146,6 +150,7 @@ it('typing a space in text inside a button adds a space and never presses the bu
       <ImproveApp onExit={() => {}} />
     </>,
   )
+  fireEvent.click(screen.getByText(/✎ Improve/))
   fireEvent.click(screen.getByText('Select an element'))
   const span = screen.getByText('Why now')
   act(() => {
@@ -166,4 +171,10 @@ it('typing a space in text inside a button adds a space and never presses the bu
   expect(down.defaultPrevented).toBe(true)
   expect(span.textContent).toBe('Why now ')
   expect(pressed).not.toHaveBeenCalled()
+})
+
+it('signed in, it starts as a small pill so the page stays visible', () => {
+  render(<ImproveApp onExit={() => {}} />)
+  expect(screen.getByText(/✎ Improve/)).toBeInTheDocument()
+  expect(screen.queryByText('Improve this page')).not.toBeInTheDocument()
 })
