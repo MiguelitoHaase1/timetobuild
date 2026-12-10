@@ -5,7 +5,7 @@ test.describe('Homepage', () => {
     await page.goto('/')
 
     await expect(page.getByRole('heading', { level: 1, name: 'From software factory to outcome factory.' })).toBeAttached()
-    await expect(page.getByText(/Making it produce business outcomes is the unsolved one/)).toBeAttached()
+    await expect(page.getByText(/Producing business outcomes is not\./)).toBeAttached()
     await expect(page.getByText(/nobody knows their customers better|Forward-deployed/)).toHaveCount(0)
   })
 

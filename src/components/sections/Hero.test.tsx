@@ -13,7 +13,7 @@ describe('Hero', () => {
     render(<Hero />)
     expect(
       screen.getByText(
-        'Building the factory is a solved problem. Making it produce business outcomes is the unsolved one.'
+        'Deploying code fast is a solved problem. Producing business outcomes is not.'
       )
     ).toBeInTheDocument()
   })

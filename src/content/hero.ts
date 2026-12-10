@@ -10,7 +10,7 @@ export const hero = {
     "Anyone can build a software factory.",
     "I make sure yours builds the right things and turns them into business value.",
   ],
-  punchline: "Building the factory is a solved problem. Making it produce business outcomes is the unsolved one.",
+  punchline: "Deploying code fast is a solved problem. Producing business outcomes is not.",
   /** The small link at the foot of the hero that leads into the next section. */
   scrollCue: "Why now",
 } as const;

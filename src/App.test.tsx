@@ -101,7 +101,7 @@ describe('App', () => {
   it('names business value and business outcomes', () => {
     render(<App />)
     expect(document.body).toHaveTextContent(/turns them into business value/)
-    expect(document.body).toHaveTextContent(/Making it produce business outcomes is the unsolved one/)
+    expect(document.body).toHaveTextContent(/Producing business outcomes is not\./)
   })
 
   it('has no Superman anywhere on the page', () => {
