@@ -55,11 +55,11 @@
   }
 
   /* Display sizes: larger than the 36/24px base so headings carry the page */
-  /* The hero headline is the one place Fraunces speaks loudly: soft, a little wonky, hand-set. */
+  /* The hero headline is the one place Fraunces speaks loudly. Wonky letters off and optical size held at 48: at the 144 display cut the f drops below the line, which confused readers (Michael, 10 Dec 2026). */
   .display-heading {
     @apply font-display font-medium text-text-primary;
     letter-spacing: -0.02em;
-    font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 144;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 48;
     font-size: clamp(3.25rem, 9vw, 6.5rem);
     line-height: 1.02;
   }
@@ -91,6 +91,11 @@
 }
 
 @layer utilities {
+  /* Fraunces everywhere: no wonky letterforms, no soft corners. */
+  .font-display {
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  }
+
   /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;
