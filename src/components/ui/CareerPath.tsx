@@ -12,6 +12,8 @@ const STAGGER = 0.09
 
 const stepHeight = (level: number) => FIRST_STEP + level * RISER
 
+const lastRole = (stop: CareerStop) => stop.roles[stop.roles.length - 1]
+
 const ease = [0.22, 1, 0.36, 1] as const
 
 const riserVariants: Variants = {
@@ -35,8 +37,8 @@ const landVariants: Variants = {
 /** Reduced motion: the same tree, with nothing to animate. */
 const still: Variants = { hidden: {}, show: {} }
 
-function Stop({ stop, reduceMotion }: { stop: CareerStop; reduceMotion: boolean }) {
-  const top = stop.roles[stop.roles.length - 1]
+function Stop({ stop, previousLevel, reduceMotion }: { stop: CareerStop; previousLevel: number; reduceMotion: boolean }) {
+  const top = lastRole(stop)
   const riser = reduceMotion ? still : riserVariants
   const land = reduceMotion ? still : landVariants
   // The logo stands on the stop's highest step. With two roles that is the right-hand one.
@@ -73,7 +75,10 @@ function Stop({ stop, reduceMotion }: { stop: CareerStop; reduceMotion: boolean 
             className="relative flex-1 origin-bottom border-t-2 border-coral bg-gradient-to-b from-coral/30 via-coral/10 to-transparent"
             style={{ height: stepHeight(role.level) }}
           >
-            {role.level > 0 && <span className="absolute left-0 top-0 w-0.5 bg-coral" style={{ height: RISER }} />}
+            {/* A riser only where the climb goes up; a sideways move stays flat. */}
+            {role.level > (index === 0 ? previousLevel : stop.roles[index - 1].level) && (
+              <span className="absolute left-0 top-0 w-0.5 bg-coral" style={{ height: RISER }} />
+            )}
             {/* A promotion is called out on the step below it, pointing up at the next one. */}
             {stop.roles[index + 1]?.promoted && (
               <span className="absolute inset-x-0 bottom-full mb-2.5 text-center text-[10px] font-semibold uppercase leading-tight tracking-[0.1em] text-coral">
@@ -137,8 +142,13 @@ export function CareerPath() {
         viewport={{ once: true, amount: 0.2 }}
         className="lg:flex"
       >
-        {career.stops.map((stop) => (
-          <Stop key={stop.name} stop={stop} reduceMotion={reduceMotion} />
+        {career.stops.map((stop, index) => (
+          <Stop
+            key={stop.name}
+            stop={stop}
+            previousLevel={index === 0 ? -1 : lastRole(career.stops[index - 1]).level}
+            reduceMotion={reduceMotion}
+          />
         ))}
       </motion.ol>
       {/* The floor the stairs stand on. */}

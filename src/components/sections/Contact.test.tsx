@@ -60,9 +60,21 @@ describe('Contact', () => {
     const mckinsey = within(path).getByRole('heading', { name: 'McKinsey & Company' }).closest('li') as HTMLElement
     const roles = within(mckinsey).getAllByRole('listitem')
     expect(roles).toHaveLength(2)
-    expect(roles[0]).toHaveTextContent(/^Associate2010–2012Step 2 of 9\.$/)
-    expect(roles[1]).toHaveTextContent(/Promoted 2012.*Engagement Manager2012–2013Step 3 of 9\./)
+    expect(roles[0]).toHaveTextContent(/^Associate2010–2012Step 2 of 8\.$/)
+    expect(roles[1]).toHaveTextContent(/Promoted 2012.*Engagement Manager2012–2013Step 3 of 8\./)
     expect(mckinsey).toHaveTextContent('I led project teams in Indonesia, Australia, the UK and Denmark.')
+  })
+
+  // Michael, 10 Dec 2026: Novo starts level with Plant Jammer, then a promotion.
+  it('puts the first Novo Nordisk role level with Plant Jammer, then shows the promotion', () => {
+    render(<Contact />)
+    const path = screen.getByRole('list', { name: 'The path here' })
+    const stop = (name: string) => within(path).getByRole('heading', { name }).closest('li') as HTMLElement
+    expect(within(stop('Plant Jammer')).getByRole('listitem')).toHaveTextContent(/Step 5 of 8\./)
+    const novo = within(stop('Novo Nordisk')).getAllByRole('listitem')
+    expect(novo[0]).toHaveTextContent(/^Head of Digital Discovery & Portfolio Management2022–2024Step 5 of 8\.$/)
+    expect(novo[1]).toHaveTextContent(/Promoted 2024.*Senior Director, Product Management & Discovery2024–2025Step 6 of 8\./)
+    expect(within(stop('Lovable')).getByRole('listitem')).toHaveTextContent(/Step 8 of 8\./)
   })
 
   it('backs the path with the numbers, the schools and the awards from the CV', () => {

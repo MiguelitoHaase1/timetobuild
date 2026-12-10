@@ -6,7 +6,7 @@
 export interface CareerRole {
   title: string
   years: string
-  /** 0 is the first job. Each role sits one step higher than the one before it. */
+  /** 0 is the first job. A role sits one step higher than the one before it, or level with it for a sideways move. */
   level: number
   /** Shown on the step when the move was a promotion inside the same firm. */
   promoted?: string
@@ -85,8 +85,8 @@ export const career: Career = {
       logo: "/logos/career/novo-nordisk.svg",
       note: "I built a design-thinking team, then led a 12-person product team from SAFe towards empowered product teams.",
       roles: [
-        { title: "Head of Digital Discovery & Portfolio Management", years: "2022–2024", level: 5 },
-        { title: "Senior Director, Product Management & Discovery", years: "2024–2025", level: 6 },
+        { title: "Head of Digital Discovery & Portfolio Management", years: "2022–2024", level: 4 },
+        { title: "Senior Director, Product Management & Discovery", years: "2024–2025", level: 5, promoted: "Promoted 2024" },
       ],
     },
     {
@@ -94,13 +94,13 @@ export const career: Career = {
       logo: "/logos/career/jabra.svg",
       tile: "#FFD100",
       note: "Copenhagen. Software for Jabra's headsets and video conferencing.",
-      roles: [{ title: "VP, Product Management & Design", years: "2025", level: 7 }],
+      roles: [{ title: "VP, Product Management & Design", years: "2025", level: 6 }],
     },
     {
       name: "Lovable",
       logo: "/logos/lovable-logo.svg",
       note: "I opened the Danish market from zero.",
-      roles: [{ title: "Founding GTM lead, Denmark", years: "2026", level: 8 }],
+      roles: [{ title: "Founding GTM lead, Denmark", years: "2026", level: 7 }],
     },
   ],
   proofLabel: "In numbers",
@@ -143,5 +143,5 @@ export const career: Career = {
   ],
 }
 
-/** How many steps the staircase has. */
-export const careerSteps = career.stops.reduce((n, stop) => n + stop.roles.length, 0)
+/** How many levels the staircase climbs, counting the first step. */
+export const careerSteps = Math.max(...career.stops.flatMap((stop) => stop.roles.map((role) => role.level))) + 1
