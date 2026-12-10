@@ -8,12 +8,11 @@ export const contact = {
   expandedText: "For CTOs, CEOs and product leaders at companies already building their software factory, who can see the next chapter: customers building on top of it.",
 } as const;
 
-/** The "Why me" block above the closing call to action. First person throughout. */
+/** The "Why me" block above the closing call to action. First person throughout. The career itself is in career.ts. */
 export const michael = {
   eyebrow: "Why me",
   photo: "/michael-haase-headshot.jpg",
   lead: "I'm Michael Haase. I have seen from the inside what it takes to turn AI-built software into outcomes.",
-  career: "I was the founding GTM lead for Lovable in Denmark. Before that I was VP of Product Software at Jabra, Senior Director of Digital Health at Novo Nordisk, and founder of Plant Jammer.",
   /** Says it plainly: one person and his agents. */
   solo: "I run Time To Build myself. My AI agents do the heavy lifting.",
   thesis: "My thesis: software for one, by one.",
