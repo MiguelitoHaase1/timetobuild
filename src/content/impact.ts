@@ -1,5 +1,5 @@
 export const impact = {
-  heading: "Two outcomes",
+  heading: "What you gain",
   eyebrow: "What to expect",
   /** Sits under the heading: the deal in two sentences. */
   introduction: "Work with me and I help you reach two business outcomes. I aim to get paid only when you reach them.",
