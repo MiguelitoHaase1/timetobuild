@@ -50,8 +50,8 @@ describe('Approach', () => {
     })
     expect(cards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual([
       'Continuous discovery habits',
-      'The team',
-      'A service model',
+      'AI-empowered product team',
+      'A service business model',
     ])
   })
 
@@ -85,7 +85,7 @@ describe('Approach', () => {
     render(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     const buttons = screen.getAllByRole('button')
-    expect(buttons.map((button) => button.textContent)).toEqual(['Continuous discovery habits', 'The team', 'A service model'])
+    expect(buttons.map((button) => button.textContent)).toEqual(['Continuous discovery habits', 'AI-empowered product team', 'A service business model'])
     buttons.forEach((button, index) => {
       expect(cards[index]).toContainElement(button)
       expect(button).toHaveAttribute('aria-haspopup', 'dialog')
@@ -111,8 +111,8 @@ describe('Approach', () => {
 
   it.each([
     ['Continuous discovery habits', 'How do you avoid shipping more features, faster, that nobody needed?'],
-    ['The team', 'The team that runs the factory'],
-    ['A service model', 'The service model you can monetize'],
+    ['AI-empowered product team', 'The team that runs the factory'],
+    ['A service business model', 'The service model you can monetize'],
   ])('opens the right modal from "%s", and Escape closes it', async (card, title) => {
     const user = userEvent.setup()
     render(<Approach />)
@@ -132,7 +132,7 @@ describe('Approach', () => {
     const open = async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      await user.click(screen.getByRole('button', { name: 'The team' }))
+      await user.click(screen.getByRole('button', { name: 'AI-empowered product team' }))
       return { user, dialog: screen.getByRole('dialog', { name: 'The team that runs the factory' }) }
     }
 
@@ -251,7 +251,7 @@ describe('Approach', () => {
     const open = async () => {
       const user = userEvent.setup()
       render(<Approach />)
-      await user.click(screen.getByRole('button', { name: 'A service model' }))
+      await user.click(screen.getByRole('button', { name: 'A service business model' }))
       return { user, dialog: screen.getByRole('dialog', { name: 'The service model you can monetize' }) }
     }
 
