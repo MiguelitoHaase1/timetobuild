@@ -108,10 +108,6 @@ export function Contact() {
             <figcaption className="max-w-2xl">
               <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-coral">{michael.eyebrow}</p>
               <p className="font-serif text-xl leading-snug text-text-primary md:text-2xl">{michael.lead}</p>
-              {/* One person and his agents: said right under the opening line, where it is hard to miss. */}
-              <p data-testid="why-me-solo" className="mt-3 font-serif text-xl leading-snug text-coral md:text-2xl">
-                {michael.solo}
-              </p>
               <a
                 href={michael.linkedin.url}
                 target="_blank"

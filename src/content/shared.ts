@@ -13,8 +13,6 @@ export const michael = {
   eyebrow: "Why me",
   photo: "/michael-haase-headshot.jpg",
   lead: "I'm Michael Haase. I have seen from the inside what it takes to turn AI-built software into outcomes.",
-  /** Says it plainly: one person and his agents. */
-  solo: "I run Time To Build myself. My AI agents do the heavy lifting.",
   linkedin: {
     label: "My LinkedIn profile",
     url: "https://www.linkedin.com/in/%F0%9F%8C%B1-michael-haase-5722b46/",

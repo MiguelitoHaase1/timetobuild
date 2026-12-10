@@ -178,10 +178,10 @@ describe('App', () => {
       }
     })
 
-    it('says in the closing block that one person runs this, with his agents', () => {
+    it('speaks as I in the closing block and the deliverables', () => {
       render(<App />)
       const whyMe = screen.getByRole('figure', { name: 'Why me' })
-      expect(within(whyMe).getByText('I run Time To Build myself. My AI agents do the heavy lifting.')).toBeInTheDocument()
+      expect(within(whyMe).getByText(/^I'm Michael Haase\./)).toBeInTheDocument()
       expect(screen.getByText('At Time To Build, I make sure your software factory has great, fast discovery built in.')).toBeInTheDocument()
       expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()

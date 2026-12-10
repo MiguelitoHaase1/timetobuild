@@ -22,12 +22,9 @@ describe('Contact', () => {
     const block = screen.getByRole('figure', { name: 'Why me' })
     expect(block).toHaveTextContent(/seen from the inside what it takes to turn AI-built software into outcomes/)
     expect(block).toHaveTextContent("I'm Michael Haase.")
-    expect(block).toHaveTextContent('I run Time To Build myself. My AI agents do the heavy lifting.')
-    // The hero no longer says it, so it sits right under the opening line here, set large.
-    const solo = screen.getByTestId('why-me-solo')
-    expect(solo).toHaveTextContent('I run Time To Build myself. My AI agents do the heavy lifting.')
-    expect(solo.previousElementSibling).toHaveTextContent(/^I'm Michael Haase\./)
-    expect(solo.className).toMatch(/font-serif/)
+    // Michael, 10 Dec 2026: the "I run Time To Build myself" line goes from this block.
+    expect(screen.queryByTestId('why-me-solo')).not.toBeInTheDocument()
+    expect(block).not.toHaveTextContent(/I run Time To Build myself|heavy lifting/)
     // Michael, 10 Dec 2026: the thesis line goes from this block.
     expect(block).not.toHaveTextContent(/My thesis/)
     expect(block).not.toHaveTextContent(/\b(He|His)\b/)
@@ -81,7 +78,7 @@ describe('Contact', () => {
     expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/%F0%9F%8C%B1-michael-haase-5722b46/')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
-    expect(link.compareDocumentPosition(screen.getByTestId('why-me-solo')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
+    expect(link.compareDocumentPosition(within(block).getByText(/^I'm Michael Haase\./)) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
   })
 
   it('has no staircase and no promotions', () => {
