@@ -5,9 +5,9 @@ import { Approach } from './Approach'
 import { approach, serviceModel, teamConstellation, teamOs } from '@/content'
 
 const ritualTitles = [
-  'Customer Interviews', 'Opportunity Map', 'Build Signals',
+  'Customer Interviews', 'Opportunity Map', 'Customer Health',
   'Weekly Priorities', 'Outcome Goals', 'Decision Log',
-  'Factory Retro', 'Factory Review', 'Customer Health',
+  'Factory Retro', 'Factory Review', 'Adapt with AI',
 ]
 
 describe('Approach', () => {

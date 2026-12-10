@@ -38,6 +38,13 @@ const icons: Record<TeamOsIcon | TeamOsRow['icon'] | TeamOsCadence, ReactNode> =
   heart: (
     <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
   ),
+  // One path that forks: double down, pivot or roll back.
+  split: (
+    <>
+      <path d="M16 3h5v5M8 3H3v5" />
+      <path d="M12 22v-8.3a4 4 0 0 0-1.17-2.87L3 3M15 9l6-6" />
+    </>
+  ),
   checklist: <path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8" />,
   team: (
     <>

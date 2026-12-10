@@ -3,7 +3,7 @@ import { render, screen, within } from '@/test/test-utils'
 import { teamOs } from '@/content'
 import { TeamOsGrid } from './TeamOsGrid'
 
-const titles = ['Customer Interviews', 'Opportunity Map', 'Build Signals', 'Weekly Priorities', 'Outcome Goals', 'Decision Log', 'Factory Retro', 'Factory Review', 'Customer Health']
+const titles = ['Customer Interviews', 'Opportunity Map', 'Customer Health', 'Weekly Priorities', 'Outcome Goals', 'Decision Log', 'Factory Retro', 'Factory Review', 'Adapt with AI']
 
 describe('TeamOsGrid', () => {
   it('shows all nine rituals at once, with no scroll story', () => {
@@ -14,6 +14,26 @@ describe('TeamOsGrid', () => {
     }
     expect(screen.queryByTestId('team-os-track')).not.toBeInTheDocument()
     expect('steps' in teamOs).toBe(false)
+  })
+
+  it('numbers the rituals 01 to 09 in reading order: across, then down', () => {
+    render(<TeamOsGrid />)
+    const numbers = screen.getAllByTestId('team-os-product').map((card) => card.querySelector('span')?.textContent)
+    expect(numbers).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09'])
+  })
+
+  it('puts Customer Health top right, and Adapt with AI bottom right, with Build Signals gone', () => {
+    render(<TeamOsGrid />)
+    const lastCard = (job: string) => within(screen.getByRole('group', { name: job })).getAllByTestId('team-os-product')[2]
+    const health = lastCard('Understand customers')
+    expect(within(health).getByRole('heading', { level: 4 })).toHaveTextContent('Customer Health')
+    expect(health).toHaveTextContent(/^03/)
+    const adapt = lastCard('Improve the factory')
+    expect(within(adapt).getByRole('heading', { level: 4 })).toHaveTextContent('Adapt with AI')
+    expect(adapt).toHaveTextContent(/^09/)
+    expect(adapt).toHaveTextContent(/variants behind flags/)
+    expect(adapt).toHaveTextContent(/double down, pivot or roll back/)
+    expect(screen.queryByText('Build Signals')).not.toBeInTheDocument()
   })
 
   it('groups the rituals under the three jobs of the product team', () => {

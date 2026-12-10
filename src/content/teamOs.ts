@@ -9,6 +9,7 @@ export type TeamOsIcon =
   | 'checklist'
   | 'team'
   | 'presentation'
+  | 'split'
 
 export interface TeamOsProduct {
   number: string
@@ -42,26 +43,26 @@ export const teamOs = {
       icon: 'person',
       products: [
         { number: '01', title: 'Customer Interviews', description: 'Talk to customers every week. Hear the problem before the feature request.', icon: 'chat', cadence: 'week' },
-        { number: '05', title: 'Opportunity Map', description: 'The customer problems worth solving, ranked and refreshed each quarter.', icon: 'presentation', cadence: 'quarter' },
-        { number: '08', title: 'Build Signals', description: "What customers' agents build on you, and where they get stuck.", icon: 'trend', cadence: 'always' },
+        { number: '02', title: 'Opportunity Map', description: 'The customer problems worth solving, ranked and refreshed each quarter.', icon: 'presentation', cadence: 'quarter' },
+        { number: '03', title: 'Customer Health', description: 'Who builds, who stalls and who needs help. Always visible.', icon: 'heart', cadence: 'always' },
       ],
     },
     {
       label: 'Decide what to build',
       icon: 'compass',
       products: [
-        { number: '02', title: 'Weekly Priorities', description: 'Monday: the problems to solve this week, not the features to ship.', icon: 'calendar', cadence: 'week' },
-        { number: '04', title: 'Outcome Goals', description: 'Quarterly goals set as customer outcomes, not feature lists.', icon: 'target', cadence: 'quarter' },
-        { number: '07', title: 'Decision Log', description: 'Every decision: owner, reason, revisit date.', icon: 'checklist', cadence: 'always' },
+        { number: '04', title: 'Weekly Priorities', description: 'Monday: the problems to solve this week, not the features to ship.', icon: 'calendar', cadence: 'week' },
+        { number: '05', title: 'Outcome Goals', description: 'Quarterly goals set as customer outcomes, not feature lists.', icon: 'target', cadence: 'quarter' },
+        { number: '06', title: 'Decision Log', description: 'Every decision: owner, reason, revisit date.', icon: 'checklist', cadence: 'always' },
       ],
     },
     {
       label: 'Improve the factory',
       icon: 'cap',
       products: [
-        { number: '03', title: 'Factory Retro', description: 'Friday: what the factory got wrong this week, and one fix.', icon: 'retro', cadence: 'week' },
-        { number: '06', title: 'Factory Review', description: 'Which customer builds worked, which failed, and why.', icon: 'team', cadence: 'quarter' },
-        { number: '09', title: 'Customer Health', description: 'Who builds, who stalls and who needs help. Always visible.', icon: 'heart', cadence: 'always' },
+        { number: '07', title: 'Factory Retro', description: 'Friday: what the factory got wrong this week, and one fix.', icon: 'retro', cadence: 'week' },
+        { number: '08', title: 'Factory Review', description: 'Which customer builds worked, which failed, and why.', icon: 'team', cadence: 'quarter' },
+        { number: '09', title: 'Adapt with AI', description: 'From your decisions and logs, AI ships variants behind flags, runs evals and watches the results. Then it decides with the product team: double down, pivot or roll back.', icon: 'split', cadence: 'always' },
       ],
     },
   ] satisfies readonly TeamOsRow[],
