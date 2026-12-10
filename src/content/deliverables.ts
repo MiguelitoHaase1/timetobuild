@@ -24,6 +24,11 @@ export interface TeamRing {
   roles: readonly TeamRole[]
 }
 
+export interface StackTool {
+  name: string
+  logo: string
+}
+
 export const teamConstellation = {
   title: "The team that runs the factory",
   intro:
@@ -89,6 +94,31 @@ export const teamConstellation = {
   ] satisfies readonly TeamRing[],
   /** Says it plainly: this is a full team, sized to the factory. */
   scale: "How many of each depends on your factory. I help you define the roles and build the team.",
+  /** Under the hood: the tools the team builds with. They are the tools Michael runs his own work on. */
+  toolchain: {
+    eyebrow: "Under the hood",
+    heading: "The tools your team builds with",
+    lines: [
+      "I train your people in the tools I run my own work on.",
+      "Each person earns an AI driver's licence. Then I help them get the most out of AI in their daily work.",
+    ],
+    anyChain: "I work in any tool chain. These are the ones I use every day.",
+    /** Logos are the vendors' own marks. Most are from Simple Icons, in public/logos/stack. */
+    tools: [
+      { name: "Claude Code", logo: "/logos/stack/claude.svg" },
+      { name: "Codex", logo: "/logos/openai.png" },
+      { name: "Cursor", logo: "/logos/stack/cursor.svg" },
+      { name: "Lovable", logo: "/logos/lovable-icon.svg" },
+      { name: "GitHub", logo: "/logos/stack/github.svg" },
+      { name: "Vercel", logo: "/logos/stack/vercel.svg" },
+      { name: "Supabase", logo: "/logos/stack/supabase.svg" },
+      { name: "Figma", logo: "/logos/stack/figma.svg" },
+      { name: "Obsidian", logo: "/logos/stack/obsidian.svg" },
+      { name: "Granola", logo: "/logos/granola.svg" },
+      { name: "Wispr Flow", logo: "/logos/stack/wispr-flow.svg" },
+      { name: "ElevenLabs", logo: "/logos/stack/elevenlabs.svg" },
+    ] satisfies readonly StackTool[],
+  },
   /** Points at deliverable 3, so the two modals do not repeat each other. */
   serviceNote: "How the forward-deployed roles serve each customer is the service model, deliverable 3.",
 } as const

@@ -1,5 +1,5 @@
 /**
- * The hall of fame inside the "Why me" block: employers, schools and the tools in daily use.
+ * The hall of fame inside the "Why me" block: employers and schools. The tools moved to deliverable 2.
  * Every fact is from Michael's CV: do not round, rename or add.
  * First person throughout. Lovable is in the past tense: he left in November 2026.
  */
@@ -24,11 +24,6 @@ export interface CareerSchool {
   detail?: string
 }
 
-export interface StackTool {
-  name: string
-  logo: string
-}
-
 interface Career {
   employersLabel: string
   employers: CareerEmployer[]
@@ -36,8 +31,6 @@ interface Career {
   education: CareerSchool[]
   awardsLabel: string
   awards: string[]
-  stackLabel: string
-  stack: StackTool[]
 }
 
 export const career: Career = {
@@ -114,20 +107,4 @@ export const career: Career = {
   ],
   awardsLabel: "Awards",
   awards: ["IBM Watson AI Prize", "Creative Business Cup", "Green Entrepreneur of the Year", "Foodtech500"],
-  stackLabel: "The tools I work with every day",
-  /** Logos are the vendors' own marks. New ones are from Simple Icons, in public/logos/stack. */
-  stack: [
-    { name: "Claude Code", logo: "/logos/stack/claude.svg" },
-    { name: "Codex", logo: "/logos/openai.png" },
-    { name: "Cursor", logo: "/logos/stack/cursor.svg" },
-    { name: "Lovable", logo: "/logos/lovable-icon.svg" },
-    { name: "GitHub", logo: "/logos/stack/github.svg" },
-    { name: "Vercel", logo: "/logos/stack/vercel.svg" },
-    { name: "Supabase", logo: "/logos/stack/supabase.svg" },
-    { name: "Figma", logo: "/logos/stack/figma.svg" },
-    { name: "Obsidian", logo: "/logos/stack/obsidian.svg" },
-    { name: "Granola", logo: "/logos/granola.svg" },
-    { name: "Wispr Flow", logo: "/logos/stack/wispr-flow.svg" },
-    { name: "ElevenLabs", logo: "/logos/stack/elevenlabs.svg" },
-  ],
 }

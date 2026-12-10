@@ -96,20 +96,11 @@ describe('Contact', () => {
     expect(schools).toHaveTextContent('GPA 3.96')
   })
 
-  it('shows the stack as a row of tool logos, each with alt text', () => {
+  // Michael, 10 Dec 2026: the tools moved into deliverable 2, the team.
+  it('leaves the tools to the team deliverable', () => {
     render(<Contact />)
     const block = screen.getByRole('figure', { name: 'Why me' })
-    const stack = within(block).getByRole('list', { name: 'The tools I work with every day' })
-    const tools = within(stack).getAllByRole('listitem')
-    expect(tools.length).toBeGreaterThanOrEqual(10)
-    for (const tool of tools) {
-      const logo = within(tool).getByRole('img')
-      expect(logo).toHaveAttribute('alt', `${tool.textContent} logo`)
-      expect(logo).toHaveAttribute('src', expect.stringMatching(/^\/logos\//))
-    }
-    for (const name of ['Claude Code', 'Codex', 'Cursor', 'Lovable', 'GitHub', 'Vercel', 'Supabase']) {
-      expect(within(stack).getByRole('img', { name: `${name} logo` })).toBeInTheDocument()
-    }
+    expect(within(block).queryByRole('list', { name: 'The tools I work with every day' })).not.toBeInTheDocument()
   })
 
   it('keeps the block quiet: at most one em dash', () => {

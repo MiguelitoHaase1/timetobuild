@@ -179,6 +179,30 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
         </div>
       </div>
 
+      {/* Under the hood: the tool chain. The same tools Michael uses, and the ones he trains people in. */}
+      <section data-testid="team-toolchain" aria-labelledby="team-toolchain-heading" className="mt-10 border-t border-border-light pt-8">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember">{copy.toolchain.eyebrow}</p>
+        <h3 id="team-toolchain-heading" className="mt-1.5 font-serif text-[24px] font-semibold leading-tight text-text-primary">
+          {copy.toolchain.heading}
+        </h3>
+        <div className="mt-3 max-w-3xl space-y-1.5 text-[16px] leading-relaxed text-text-secondary">
+          {copy.toolchain.lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+        <p className="mt-5 text-[15px] font-semibold text-text-primary">{copy.toolchain.anyChain}</p>
+        <ul aria-label={copy.toolchain.heading} className="mt-4 grid grid-cols-4 gap-x-2 gap-y-5 sm:grid-cols-6 lg:grid-cols-12">
+          {copy.toolchain.tools.map((tool) => (
+            <li key={tool.name} className="flex flex-col items-center gap-2 text-center">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-light bg-white p-3 shadow-subtle">
+                <img src={tool.logo} alt={`${tool.name} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
+              </span>
+              <span className="text-[12px] font-medium leading-tight text-text-secondary">{tool.name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div data-testid="team-scale" className="mt-8 rounded-panel bg-text-primary px-5 py-5 text-center md:px-8">
         <p className="font-serif text-[18px] font-semibold leading-snug text-white md:text-[20px]">{copy.scale}</p>
         <p className="mt-1.5 text-[14px] leading-snug text-white/75">{copy.serviceNote}</p>

@@ -89,25 +89,6 @@ function Education() {
   )
 }
 
-/** The tools in daily use. Every mark sits on a white tile, because several are black. */
-function Stack() {
-  return (
-    <div className="mt-12 border-t border-white/10 pt-10 lg:mt-16 lg:pt-12">
-      <SmallLabel>{career.stackLabel}</SmallLabel>
-      <ul aria-label={career.stackLabel} className="grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-6 lg:grid-cols-12">
-        {career.stack.map((tool) => (
-          <li key={tool.name} className="flex flex-col items-center gap-2.5 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-3.5">
-              <img src={tool.logo} alt={`${tool.name} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
-            </span>
-            <span className="text-[12px] font-medium leading-tight text-white/70">{tool.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export function Contact() {
   const sectionRef = useSectionTracking('contact')
   const { trackEvent, EVENTS } = useAnalytics()
@@ -154,7 +135,6 @@ export function Contact() {
 
           <Employers />
           <Education />
-          <Stack />
 
           <p className="mt-12 border-t border-white/10 pt-8 text-balance text-center font-serif text-xl text-white md:text-2xl lg:mt-14">
             {michael.thesis}

@@ -55,6 +55,7 @@ describe('Approach', () => {
     const [discovery, team, service] = screen.getAllByTestId('approach-deliverable')
     expect(discovery).toHaveTextContent('I deliver the processes, rituals and tools that keep you building with your customers')
     expect(team).toHaveTextContent('I define and build the team that runs your factory as a product.')
+    expect(team).toHaveTextContent("Then I train each person until they hold an AI driver's licence.")
     expect(service).toHaveTextContent('I deliver the service model attached to your factory, one you can monetize.')
     expect(service).toHaveTextContent('That tailoring is what customers pay for.')
   })
@@ -92,7 +93,7 @@ describe('Approach', () => {
   it('hints quietly that each card opens, without a pill', () => {
     render(<Approach />)
     const hints = screen.getAllByTestId('approach-open-hint')
-    expect(hints.map((hint) => hint.textContent)).toEqual(['Open the nine rituals', 'Open the team', 'Open the two roles'])
+    expect(hints.map((hint) => hint.textContent)).toEqual(['Open the nine rituals', 'Open the team and its tools', 'Open the two roles'])
     for (const hint of hints) {
       expect(hint.className).not.toMatch(/rounded-full|border-2/)
       expect(hint.querySelector('svg')).not.toBeNull()
@@ -164,6 +165,22 @@ describe('Approach', () => {
         'How many of each depends on your factory. I help you define the roles and build the team.'
       )
       expect(teamConstellation.rings.flatMap((ring) => ring.roles.map((role) => role.name)).every((name) => name.endsWith('s'))).toBe(true)
+    })
+
+    // Michael, 10 Dec 2026: the tools are part of the team deliverable, and he trains people in them.
+    it('shows the tool chain under the hood: the tools I train people in, and any tool chain works', async () => {
+      const { dialog } = await open()
+      const toolchain = within(dialog).getByTestId('team-toolchain')
+      expect(toolchain).toHaveTextContent('Under the hood')
+      expect(toolchain).toHaveTextContent('I train your people in the tools I run my own work on.')
+      expect(toolchain).toHaveTextContent("Each person earns an AI driver's licence.")
+      expect(toolchain).toHaveTextContent('I work in any tool chain.')
+      const tools = within(within(toolchain).getByRole('list', { name: 'The tools your team builds with' })).getAllByRole('listitem')
+      expect(tools.length).toBeGreaterThanOrEqual(10)
+      for (const name of ['Claude Code', 'Codex', 'Cursor', 'Lovable', 'GitHub']) {
+        expect(within(toolchain).getByRole('img', { name: `${name} logo` })).toBeInTheDocument()
+      }
+      expect(dialog).not.toHaveTextContent(/\b(we|our|us)\b/i)
     })
 
     it('no longer repeats the rituals: those live in the discovery modal', async () => {
