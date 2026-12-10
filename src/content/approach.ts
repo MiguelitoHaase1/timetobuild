@@ -24,7 +24,7 @@ export const approach = {
       title: "The team",
       icon: "team",
       open: "Open the team and its tools",
-      description: "I define and build the team that runs your factory as a product. Then I train each person until they hold an AI driver's licence.",
+      description: "I help you staff and train the team that runs your software factory as a product.",
     },
     {
       number: "3",
