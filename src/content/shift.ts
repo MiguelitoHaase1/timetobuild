@@ -27,7 +27,8 @@ export const problem = {
   slides: {
     open: "The problem in eight slides",
     hint: "Swipe through it in a minute",
-    title: "Time To Build in eight slides",
+    /** Under the title while the box is open. */
+    close: "Swipe, or use the arrows.",
     items: [
       { src: "/slides/slide-1.jpg", alt: "Coding got 10× faster. Did your apps get 10× better?" },
       { src: "/slides/slide-2.jpg", alt: "A phone with the same apps and a few more buttons." },

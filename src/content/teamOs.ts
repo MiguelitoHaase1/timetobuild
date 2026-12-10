@@ -9,7 +9,7 @@ export type TeamOsIcon =
   | 'checklist'
   | 'team'
   | 'presentation'
-  | 'split'
+  | 'improve'
 
 export interface TeamOsProduct {
   number: string
@@ -62,7 +62,7 @@ export const teamOs = {
       products: [
         { number: '07', title: 'Factory Retro', description: 'Friday: what the factory got wrong this week, and one fix.', icon: 'retro', cadence: 'week' },
         { number: '08', title: 'Factory Review', description: 'Which customer builds worked, which failed, and why.', icon: 'team', cadence: 'quarter' },
-        { number: '09', title: 'Adapt with AI', description: 'From your decisions and logs, AI ships variants behind flags, runs evals and watches the results. Then it decides with the product team: double down, pivot or roll back.', icon: 'split', cadence: 'always' },
+        { number: '09', title: 'Continuous improvement', description: 'Based on all the context above, AI ships variants behind flags, runs evals and watches results. Then it helps the team decide: double down, pivot or roll back?', icon: 'improve', cadence: 'always' },
       ],
     },
   ] satisfies readonly TeamOsRow[],

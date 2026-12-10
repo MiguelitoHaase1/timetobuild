@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type RefObject } from 'react'
 import { contact } from '@/content'
 
 interface Slide {
@@ -16,8 +16,35 @@ const arrow = (d: string) => (
  * Square-ish slides, one at a time. Swipe on a phone, arrows or dots anywhere, arrow keys on the track.
  * The track scrolls with CSS snap, so a swipe feels native. The last slide links to the booking page.
  */
-export function SlideDeck({ slides }: { slides: readonly Slide[] }) {
-  const trackRef = useRef<HTMLDivElement>(null)
+// `dark` is for the slides on a coloured section: cream controls instead of white buttons.
+const tones = {
+  light: {
+    arrow: 'btn-secondary !rounded-full !p-0',
+    dot: 'bg-text-primary/20',
+    activeDot: 'bg-coral',
+    ring: 'focus-visible:ring-coral',
+  },
+  dark: {
+    arrow: 'rounded-full border border-cream/50 text-cream transition-colors duration-hover hover:bg-cream hover:text-ember',
+    dot: 'bg-cream/35',
+    activeDot: 'bg-cream',
+    ring: 'focus-visible:ring-cream',
+  },
+} as const
+
+export function SlideDeck({
+  slides,
+  tone = 'light',
+  trackRef: externalRef,
+}: {
+  slides: readonly Slide[]
+  tone?: keyof typeof tones
+  /** Lets the parent move focus onto the slides when they appear. */
+  trackRef?: RefObject<HTMLDivElement>
+}) {
+  const ownRef = useRef<HTMLDivElement>(null)
+  const trackRef = externalRef ?? ownRef
+  const style = tones[tone]
   const [index, setIndex] = useState(0)
   const last = slides.length - 1
 
@@ -55,7 +82,7 @@ export function SlideDeck({ slides }: { slides: readonly Slide[] }) {
             goTo(index - 1)
           }
         }}
-        className="flex snap-x snap-mandatory overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral [&::-webkit-scrollbar]:hidden"
+        className={`flex snap-x snap-mandatory overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 ${style.ring} [&::-webkit-scrollbar]:hidden`}
       >
         {slides.map((slide, position) => {
           const image = (
@@ -72,7 +99,7 @@ export function SlideDeck({ slides }: { slides: readonly Slide[] }) {
           return (
             <div key={slide.src} className="w-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`${position + 1} of ${slides.length}`}>
               {position === last ? (
-                <a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer" className="block rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
+                <a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer" className={`block rounded-card focus-visible:outline-none focus-visible:ring-2 ${style.ring}`}>
                   {image}
                 </a>
               ) : (
@@ -84,7 +111,7 @@ export function SlideDeck({ slides }: { slides: readonly Slide[] }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-2">
-        <button type="button" aria-label="Previous slide" disabled={index === 0} onClick={() => goTo(index - 1)} className="btn-secondary flex h-10 w-10 items-center justify-center !rounded-full !p-0 disabled:opacity-30">
+        <button type="button" aria-label="Previous slide" disabled={index === 0} onClick={() => goTo(index - 1)} className={`flex h-10 w-10 items-center justify-center disabled:pointer-events-none disabled:opacity-30 ${style.arrow}`}>
           {arrow('M15 6l-6 6 6 6')}
         </button>
         <div className="flex items-center">
@@ -95,13 +122,13 @@ export function SlideDeck({ slides }: { slides: readonly Slide[] }) {
               aria-label={`Go to slide ${position + 1}`}
               aria-current={position === index ? 'true' : undefined}
               onClick={() => goTo(position)}
-              className="flex h-7 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              className={`flex h-7 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 ${style.ring}`}
             >
-              <span className={`h-2 rounded-full transition-all duration-200 ${position === index ? 'w-4 bg-coral' : 'w-2 bg-text-primary/20'}`} />
+              <span className={`h-2 rounded-full transition-all duration-200 ${position === index ? `w-4 ${style.activeDot}` : `w-2 ${style.dot}`}`} />
             </button>
           ))}
         </div>
-        <button type="button" aria-label="Next slide" disabled={index === last} onClick={() => goTo(index + 1)} className="btn-secondary flex h-10 w-10 items-center justify-center !rounded-full !p-0 disabled:opacity-30">
+        <button type="button" aria-label="Next slide" disabled={index === last} onClick={() => goTo(index + 1)} className={`flex h-10 w-10 items-center justify-center disabled:pointer-events-none disabled:opacity-30 ${style.arrow}`}>
           {arrow('M9 6l6 6-6 6')}
         </button>
       </div>

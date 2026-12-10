@@ -2,7 +2,6 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import { Problem } from './Problem'
-import { problem } from '@/content'
 
 const follows = (first: Element, second: Element) =>
   Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -55,41 +54,60 @@ describe('Problem', () => {
     expect(punch).toHaveClass('bg-cream', 'text-ember', 'whitespace-nowrap')
   })
 
-  it('closes on what Michael does about it, then a small button that shows slide 1 of the eight slides', () => {
+  it('closes on what Michael does about it, then a small closed box that shows slide 1 of the eight slides', () => {
     render(<Problem />)
     const promise = screen.getByText('At Time To Build, I make sure your software factory has great, fast discovery built in.')
     expect(follows(screen.getByTestId('problem-statement'), promise)).toBe(true)
     expect(screen.queryByRole('link')).toBeNull()
-    const open = screen.getByRole('button', { name: /eight slides/i })
-    expect(follows(promise, open)).toBe(true)
-    expect(open).toHaveAttribute('aria-haspopup', 'dialog')
-    expect(open.querySelector('img')).toHaveAttribute('src', '/slides/slide-1.jpg')
+    const toggle = screen.getByRole('button', { name: /eight slides/i })
+    expect(follows(promise, toggle)).toBe(true)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle.querySelector('img')).toHaveAttribute('src', '/slides/slide-1.jpg')
+    expect(screen.queryByRole('region', { name: 'Slides' })).not.toBeInTheDocument()
   })
 
-  it('opens the eight slides in a pop-up, one at a time, with next and back, and Escape closes it', async () => {
+  it('grows the box in place to show the slides, no pop-up, with next and back', async () => {
     render(<Problem />)
-    await userEvent.click(screen.getByRole('button', { name: /eight slides/i }))
-    const dialog = screen.getByRole('dialog', { name: problem.slides.title })
-    const slides = within(dialog).getAllByRole('img')
+    const toggle = screen.getByRole('button', { name: /eight slides/i })
+    await userEvent.click(toggle)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const box = screen.getByTestId('problem-slides')
+    expect(screen.getByTestId('problem-section')).toContainElement(box)
+    expect(box).toContainElement(toggle)
+    const deck = within(box).getByRole('region', { name: 'Slides' })
+    const slides = within(deck).getAllByRole('img')
     expect(slides.map((slide) => slide.getAttribute('src'))).toEqual(
       [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/slides/slide-${n}.jpg`)
     )
     expect(slides[0]).toHaveAccessibleName('Coding got 10× faster. Did your apps get 10× better?')
-    expect(within(dialog).getByTestId('slide-position')).toHaveTextContent('Slide 1 of 8')
-    expect(within(dialog).getByRole('button', { name: 'Previous slide' })).toBeDisabled()
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Next slide' }))
-    expect(within(dialog).getByTestId('slide-position')).toHaveTextContent('Slide 2 of 8')
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Go to slide 8' }))
-    expect(within(dialog).getByTestId('slide-position')).toHaveTextContent('Slide 8 of 8')
-    expect(within(dialog).getByRole('button', { name: 'Next slide' })).toBeDisabled()
+    expect(within(box).getByTestId('slide-position')).toHaveTextContent('Slide 1 of 8')
+    expect(within(box).getByRole('button', { name: 'Previous slide' })).toBeDisabled()
+    await userEvent.click(within(box).getByRole('button', { name: 'Next slide' }))
+    expect(within(box).getByTestId('slide-position')).toHaveTextContent('Slide 2 of 8')
+    await userEvent.click(within(box).getByRole('button', { name: 'Go to slide 8' }))
+    expect(within(box).getByTestId('slide-position')).toHaveTextContent('Slide 8 of 8')
+    expect(within(box).getByRole('button', { name: 'Next slide' })).toBeDisabled()
+  })
+
+  it('shrinks back from the same button, or with Escape', async () => {
+    render(<Problem />)
+    const toggle = screen.getByRole('button', { name: /eight slides/i })
+    await userEvent.click(toggle)
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('region', { name: 'Slides' })).not.toBeInTheDocument()
+    await userEvent.click(toggle)
+    await userEvent.click(screen.getByRole('button', { name: 'Next slide' }))
     await userEvent.keyboard('{Escape}')
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Slides' })).not.toBeInTheDocument()
+    expect(toggle).toHaveFocus()
   })
 
   it('makes the last slide a way to book 15 minutes', async () => {
     render(<Problem />)
     await userEvent.click(screen.getByRole('button', { name: /eight slides/i }))
-    const book = within(screen.getByRole('dialog')).getByRole('link', { name: /Book 15 minutes/i })
+    const book = within(screen.getByTestId('problem-slides')).getByRole('link', { name: /Book 15 minutes/i })
     expect(book).toHaveAttribute('href', 'https://hej-michael.lovable.app')
     expect(book.querySelector('img')).toHaveAttribute('src', '/slides/slide-8.jpg')
   })

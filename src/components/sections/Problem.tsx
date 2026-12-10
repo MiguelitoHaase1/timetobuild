@@ -1,8 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Reveal } from '../ui/Reveal'
-import { PortalDialog } from '../ui/PortalDialog'
 import { SlideDeck } from '../ui/SlideDeck'
 import { problem } from '@/content'
 import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
@@ -83,37 +82,101 @@ function ProblemStatement() {
 }
 
 /**
- * Opens the eight slides. It shows a small slide 1 on top of two more, fanned out like a deck.
- * On hover the deck spreads a little. Still for reduced motion.
+ * The eight slides, closed: a small box showing slide 1 fanned over two more.
+ * Tap it and the same box grows in place to hold the slides. Tap the top again, or press Escape, to shrink it.
+ * Reduced motion: it simply opens and closes.
  */
-function SlidesButton({ onOpen }: { onOpen: () => void }) {
+function SlidesBox() {
   const { slides } = problem
+  const reduceMotion = usePrefersReducedMotion()
+  const [open, setOpen] = useState(false)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const deckId = useId()
+
+  // Once open, bring the whole box into view and put focus on the slides, so arrow keys work at once.
+  useEffect(() => {
+    if (!open) return
+    boxRef.current?.scrollIntoView?.({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
+    trackRef.current?.focus({ preventScroll: true })
+  }, [open, reduceMotion])
+
+  const close = () => {
+    setOpen(false)
+    toggleRef.current?.focus()
+  }
+
+  const layout = reduceMotion ? undefined : { layout: true, transition: { duration: 0.45, ease: EASE } }
+
   return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={onOpen}
-      className="group mt-9 inline-flex items-center gap-4 rounded-card border border-cream/40 bg-white/[0.06] py-3 pl-3 pr-5 text-left transition-colors duration-hover hover:border-cream hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ember md:mt-11"
+    <motion.div
+      ref={boxRef}
+      data-testid="problem-slides"
+      {...layout}
+      style={{ borderRadius: 12 }}
+      onKeyDown={(event) => {
+        if (open && event.key === 'Escape') close()
+      }}
+      className={`mt-9 border bg-white/[0.06] text-left md:mt-11 ${
+        open ? 'mx-auto block w-full max-w-[440px] border-cream/60 p-3 sm:p-4' : 'inline-block border-cream/40 hover:border-cream hover:bg-white/[0.12]'
+      } transition-colors duration-hover`}
     >
-      <span aria-hidden="true" className="relative h-[75px] w-[60px] shrink-0">
-        <span className="absolute inset-0 rotate-[9deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[14deg] motion-reduce:transition-none" />
-        <span className="absolute inset-0 rotate-[4deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[7deg] motion-reduce:transition-none" />
-        <img
-          src={slides.items[0].src}
-          alt=""
-          width={60}
-          height={75}
-          className="absolute inset-0 h-full w-full -rotate-[3deg] rounded-md object-cover shadow-[0_6px_16px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:-rotate-[5deg] group-hover:scale-105 motion-reduce:transition-none"
-        />
-      </span>
-      <span className="min-w-0">
-        <span className="block text-[15px] font-semibold leading-tight text-cream md:text-[16px]">{slides.open}</span>
-        <span className="mt-1 block text-[13px] leading-snug text-cream/70">{slides.hint}</span>
-      </span>
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-cream transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 12h16M14 6l6 6-6 6" />
-      </svg>
-    </button>
+      <motion.button
+        ref={toggleRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={deckId}
+        onClick={() => (open ? close() : setOpen(true))}
+        layout={reduceMotion ? undefined : 'position'}
+        className={`group flex w-full items-center gap-4 rounded-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ember ${
+          open ? 'px-1 pb-3' : 'py-3 pl-3 pr-5'
+        }`}
+      >
+        {!open && (
+          <span aria-hidden="true" className="relative h-[75px] w-[60px] shrink-0">
+            <span className="absolute inset-0 rotate-[9deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[14deg] motion-reduce:transition-none" />
+            <span className="absolute inset-0 rotate-[4deg] rounded-md border border-cream/25 bg-[#111] transition-transform duration-300 group-hover:rotate-[7deg] motion-reduce:transition-none" />
+            <img
+              src={slides.items[0].src}
+              alt=""
+              width={60}
+              height={75}
+              className="absolute inset-0 h-full w-full -rotate-[3deg] rounded-md object-cover shadow-[0_6px_16px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:-rotate-[5deg] group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </span>
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold leading-tight text-cream md:text-[16px]">{slides.open}</span>
+          <span className="mt-1 block text-[13px] leading-snug text-cream/70">{open ? slides.close : slides.hint}</span>
+        </span>
+        {/* An arrow that turns into a cross when the box is open. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-5 w-5 shrink-0 text-cream transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.75}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 12h16M14 6l6 6-6 6'} />
+        </svg>
+      </motion.button>
+
+      <div id={deckId}>
+        {open && (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15, ease: EASE }}
+          >
+            <SlideDeck slides={slides.items} tone="dark" trackRef={trackRef} />
+          </motion.div>
+        )}
+      </div>
+    </motion.div>
   )
 }
 
@@ -123,7 +186,6 @@ function SlidesButton({ onOpen }: { onOpen: () => void }) {
  */
 export function Problem() {
   const sectionRef = useSectionTracking('problem')
-  const [slidesOpen, setSlidesOpen] = useState(false)
 
   return (
     <section
@@ -148,13 +210,9 @@ export function Problem() {
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
           <p className="text-lg leading-relaxed text-cream md:text-[22px]">{problem.promise}</p>
-          <SlidesButton onOpen={() => setSlidesOpen(true)} />
+          <SlidesBox />
         </Reveal>
       </div>
-
-      <PortalDialog isOpen={slidesOpen} onClose={() => setSlidesOpen(false)} title={problem.slides.title} testId="problem-slides">
-        <SlideDeck slides={problem.slides.items} />
-      </PortalDialog>
     </section>
   )
 }

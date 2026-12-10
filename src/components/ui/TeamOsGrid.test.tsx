@@ -3,7 +3,7 @@ import { render, screen, within } from '@/test/test-utils'
 import { teamOs } from '@/content'
 import { TeamOsGrid } from './TeamOsGrid'
 
-const titles = ['Customer Interviews', 'Opportunity Map', 'Customer Health', 'Weekly Priorities', 'Outcome Goals', 'Decision Log', 'Factory Retro', 'Factory Review', 'Adapt with AI']
+const titles = ['Customer Interviews', 'Opportunity Map', 'Customer Health', 'Weekly Priorities', 'Outcome Goals', 'Decision Log', 'Factory Retro', 'Factory Review', 'Continuous improvement']
 
 describe('TeamOsGrid', () => {
   it('shows all nine rituals at once, with no scroll story', () => {
@@ -22,17 +22,20 @@ describe('TeamOsGrid', () => {
     expect(numbers).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09'])
   })
 
-  it('puts Customer Health top right, and Adapt with AI bottom right, with Build Signals gone', () => {
+  it('puts Customer Health top right, and Continuous improvement bottom right, with Build Signals gone', () => {
     render(<TeamOsGrid />)
     const lastCard = (job: string) => within(screen.getByRole('group', { name: job })).getAllByTestId('team-os-product')[2]
     const health = lastCard('Understand customers')
     expect(within(health).getByRole('heading', { level: 4 })).toHaveTextContent('Customer Health')
     expect(health).toHaveTextContent(/^03/)
     const adapt = lastCard('Improve the factory')
-    expect(within(adapt).getByRole('heading', { level: 4 })).toHaveTextContent('Adapt with AI')
+    expect(within(adapt).getByRole('heading', { level: 4 })).toHaveTextContent('Continuous improvement')
     expect(adapt).toHaveTextContent(/^09/)
-    expect(adapt).toHaveTextContent(/variants behind flags/)
-    expect(adapt).toHaveTextContent(/double down, pivot or roll back/)
+    expect(adapt).toHaveTextContent(
+      'Based on all the context above, AI ships variants behind flags, runs evals and watches results. Then it helps the team decide: double down, pivot or roll back?'
+    )
+    // A loop with an arrow going up: continuous improvement, not a fork.
+    expect(adapt.querySelector('svg')).toHaveAttribute('data-icon', 'improve')
     expect(screen.queryByText('Build Signals')).not.toBeInTheDocument()
   })
 
