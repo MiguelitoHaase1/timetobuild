@@ -127,14 +127,14 @@ describe('Approach', () => {
   it('hints quietly that each card opens, without a pill', () => {
     render(<Approach />)
     const hints = screen.getAllByTestId('approach-open-hint')
-    expect(hints.map((hint) => hint.textContent)).toEqual(['Open the nine rituals', 'Open the team and its tools', 'Open the two roles'])
+    expect(hints.map((hint) => hint.textContent)).toEqual(['9 habits of great teams', 'Team setup and tooling', 'New ‘forward deployed’ roles'])
     for (const hint of hints) {
       expect(hint.className).not.toMatch(/rounded-full|border-2/)
       expect(hint.querySelector('svg')).not.toBeNull()
     }
     expect(screen.queryByRole('button', { name: /See the nine rituals/ })).not.toBeInTheDocument()
     expect(screen.queryByText(/See the nine rituals/)).not.toBeInTheDocument()
-    expect(screen.getAllByRole('button')[0]).toHaveAccessibleDescription('Open the nine rituals')
+    expect(screen.getAllByRole('button')[0]).toHaveAccessibleDescription('9 habits of great teams')
   })
 
   it.each([
