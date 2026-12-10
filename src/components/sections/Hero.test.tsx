@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen, within } from '@/test/test-utils'
+import { describe, it, expect, vi } from 'vitest'
+import { fireEvent, render, screen, within } from '@/test/test-utils'
 import { Hero } from './Hero'
 import { hero, heroVideo } from '@/content'
 
@@ -75,7 +75,7 @@ describe('Hero', () => {
     expect(screen.queryByTestId('hero-cta')).not.toBeInTheDocument()
     // Two pictures: the first frame of Michael's video as its play button, and Shakespeare's next to his quote.
     expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/videos/ttb-intro-short-poster.jpg', '/shakespeare-droeshout.jpg'])
-    expect(screen.getByTestId('video-box')).toContainElement(screen.getByTestId('video-box-still'))
+    expect(screen.getByTestId('hero-video-line')).toContainElement(screen.getByTestId('hero-video-still'))
     expect(container).not.toHaveTextContent(/I'm Michael Haase/)
     expect(container.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(0)
     expect(container.querySelector('a[href^="https://hej-michael"]')).toBeNull()
@@ -96,15 +96,42 @@ describe('Hero', () => {
     expect('scrollCue' in hero).toBe(false)
   })
 
-  it("puts Michael's short video on the first screen, closed until tapped, between the paragraph and the Shakespeare quote", () => {
+  it("sets the 90-second video's still to the left of the paragraph, closed until tapped", () => {
     render(<Hero />)
-    const box = screen.getByTestId('video-box')
+    const line = screen.getByTestId('hero-video-line')
     const paragraph = screen.getByText(/I help your AI-assisted software engineers/)
-    expect(paragraph.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(box.compareDocumentPosition(screen.getByTestId('hero-quote')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(heroVideo).not.toBeNull()
-    expect(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByTestId('video-box-player')).not.toBeInTheDocument()
+    const play = screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })
+    expect(line).toContainElement(paragraph)
+    expect(line).toContainElement(play)
+    // The still comes first, so on the page it sits to the left of the words it explains.
+    expect(play.compareDocumentPosition(paragraph) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(play).getByTestId('hero-video-still')).toHaveAttribute('src', heroVideo!.poster)
+    expect(within(play).getByText(heroVideo!.length)).toBeInTheDocument()
+    expect(play).toHaveAttribute('aria-expanded', 'false')
+    expect(line.compareDocumentPosition(screen.getByTestId('hero-quote')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByTestId('video-box')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
+  })
+
+  it('grows the still into the player on a tap, keeps the paragraph, and closes again', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+    render(<Hero />)
+    expect(play).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` }))
+    const player = screen.getByTestId('hero-video-player')
+    expect(player).toHaveAttribute('src', `${heroVideo!.src}#t=${heroVideo!.startAt}`)
+    expect(player).toHaveAttribute('poster', heroVideo!.poster)
+    expect(player).toHaveAttribute('controls')
+    expect(player).not.toHaveAttribute('autoplay')
+    expect(play).toHaveBeenCalledTimes(1)
+    expect(screen.getByText(/I help your AI-assisted software engineers/)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: `Close video: ${heroVideo!.label}` }))
+    expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` }))
+    fireEvent.keyDown(screen.getByTestId('hero-video-line'), { key: 'Escape' })
+    expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
+    play.mockRestore()
   })
 
   it('keeps "feature factory" out of the headline', () => {

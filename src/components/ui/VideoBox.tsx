@@ -1,9 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import type { SiteVideo } from '@/content'
-import { useAnalytics, usePrefersReducedMotion } from '@/hooks'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { useVideoToggle, VIDEO_EASE as EASE } from './useVideoToggle'
 
 /**
  * One of Michael's videos, closed: a small box showing the video's own first picture of him, with a play button.
@@ -14,30 +11,9 @@ const EASE = [0.22, 1, 0.36, 1] as const
  * Same pattern as the slides box in the problem section. Reduced motion: it simply opens and closes.
  */
 export function VideoBox({ video, className = '' }: { video: SiteVideo | null; className?: string }) {
-  const { trackEvent, EVENTS } = useAnalytics()
-  const reduceMotion = usePrefersReducedMotion()
-  const [open, setOpen] = useState(false)
-  const boxRef = useRef<HTMLDivElement>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const playerId = useId()
-  const frameId = `${playerId}-frame`
-
-  // Once open, bring the box into view and start the video. The tap that opened it counts as the visitor's go-ahead.
-  useEffect(() => {
-    if (!open) return
-    boxRef.current?.scrollIntoView?.({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
-    videoRef.current?.play()?.catch(() => {
-      // A browser that still refuses shows the video's own play button instead.
-    })
-  }, [open, reduceMotion])
+  const { open, toggle, onKeyDown, reduceMotion, boxRef, toggleRef, videoRef, playerId, frameId, src } = useVideoToggle(video)
 
   if (!video) return null
-
-  const close = () => {
-    setOpen(false)
-    toggleRef.current?.focus()
-  }
 
   const layout = reduceMotion ? undefined : { layout: true, transition: { duration: 0.45, ease: EASE } }
 
@@ -47,11 +23,7 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
       data-testid="video-box"
       {...layout}
       style={{ borderRadius: 12 }}
-      onKeyDown={(event) => {
-        if (!open || event.key !== 'Escape') return
-        event.stopPropagation()
-        close()
-      }}
+      onKeyDown={onKeyDown}
       className={`border bg-white text-left ${
         open ? 'mx-auto block w-full max-w-3xl border-border-medium p-3 sm:p-4' : 'inline-block border-border-medium hover:border-coral'
       } transition-colors duration-hover ${className}`.trim()}
@@ -62,11 +34,7 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
         aria-expanded={open}
         aria-controls={playerId}
         aria-label={open ? `Close video: ${video.label}` : `Play video: ${video.label}`}
-        onClick={() => {
-          if (open) return close()
-          trackEvent(EVENTS.VIDEO_PLAY, { src: video.src })
-          setOpen(true)
-        }}
+        onClick={toggle}
         layout={reduceMotion ? undefined : 'position'}
         className={`group flex w-full items-center gap-4 rounded-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
           open ? 'px-1 pb-3' : 'py-3 pl-3 pr-5'
@@ -127,7 +95,7 @@ export function VideoBox({ video, className = '' }: { video: SiteVideo | null; c
               ref={videoRef}
               data-testid="video-box-player"
               aria-label={video.title}
-              src={video.startAt ? `${video.src}#t=${video.startAt}` : video.src}
+              src={src}
               poster={video.poster}
               controls
               playsInline
