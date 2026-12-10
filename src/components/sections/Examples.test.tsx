@@ -31,6 +31,26 @@ describe('Examples', () => {
     expect(boxes).toHaveLength(2)
   })
 
+  it('shows each outcome as a big drawing with a big numeral, the drawing first', () => {
+    render(<Examples />)
+    const boxes = within(screen.getByRole('list', { name: 'What you gain' })).getAllByRole('listitem')
+    expect(boxes.map((item) => within(item).getByTestId('outcome-art').getAttribute('data-art'))).toEqual(['defend', 'revenue'])
+    expect(boxes.map((item) => within(item).getByTestId('outcome-numeral').textContent)).toEqual(['1', '2'])
+    boxes.forEach((item) => {
+      // The list already counts the two, so the numeral is for the eye only.
+      expect(within(item).getByTestId('outcome-numeral')).toHaveAttribute('aria-hidden', 'true')
+      const art = within(item).getByTestId('outcome-art')
+      const title = item.querySelector('p')!
+      expect(art.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    })
+  })
+
+  it('keeps both descriptions, word for word', () => {
+    render(<Examples />)
+    expect(screen.getByText('Stay ahead as AI-native competitors build faster and closer to customers.')).toBeInTheDocument()
+    expect(screen.getByText('A services business on top of your factory that pays for itself.')).toBeInTheDocument()
+  })
+
   it('no longer carries the ADP research or Lovable', () => {
     render(<Examples />)
     expect(screen.queryByText(/ADP Research/i)).not.toBeInTheDocument()

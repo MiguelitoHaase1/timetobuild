@@ -229,6 +229,30 @@
     100% { transform: translate(0, 0) scale(1); opacity: 0; }
   }
 
+  /*
+   * "What you gain" drawings (OutcomeArt.tsx). Transform and opacity only.
+   * The drawing waits (data-play="waiting") until it scrolls into view, then its parts join in.
+   * `gain-strike` flies a competitor in from outside and stops it at the moat.
+   */
+  @keyframes gain-strike {
+    0% { transform: translateY(-46px); opacity: 0; }
+    12% { opacity: 1; }
+    34% { transform: translateY(0); }
+    42% { transform: translateY(-9px); }
+    50%, 86% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+
+  @keyframes gain-halo {
+    0% { transform: scale(1); opacity: 0.55; }
+    70%, 100% { transform: scale(1.22); opacity: 0; }
+  }
+
+  @keyframes gain-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+  }
+
   @keyframes bloom-twinkle {
     0%, 100% { opacity: var(--bloom-opacity); }
     50% { opacity: calc(var(--bloom-opacity) * 0.3); }
@@ -271,6 +295,20 @@
     .deliver-breathe { animation: deliver-breathe 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
     .deliver-feed { animation: deliver-feed 1.6s linear infinite; }
     .deliver-ship { animation: deliver-ship 4.8s ease-in-out infinite backwards; transform-origin: center; transform-box: fill-box; }
+    /* "What you gain" drawings. --gain-delay staggers the parts as they join in. */
+    .gain-pop, .gain-grow, .gain-fade {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--gain-delay, 0s), opacity 0.5s ease var(--gain-delay, 0s);
+      transform-box: fill-box;
+    }
+    .gain-pop { transform-origin: center; }
+    .gain-grow { transform-origin: center bottom; }
+    [data-play='waiting'] .gain-pop { transform: scale(0.55); opacity: 0; }
+    [data-play='waiting'] .gain-grow { transform: scaleY(0); }
+    [data-play='waiting'] .gain-fade { transform: translateY(12px); opacity: 0; }
+    [data-play='waiting'] .gain-strike { opacity: 0; }
+    [data-play='in'] .gain-strike { animation: gain-strike 3.3s ease-in infinite backwards; }
+    [data-play='in'] .gain-halo { animation: gain-halo 3.3s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+    [data-play='in'] .gain-nudge { animation: gain-nudge 2.4s ease-in-out 1.8s infinite; }
   }
 
   .animate-fade-in {
