@@ -6,7 +6,7 @@ import { DeliverableArt } from '../ui/DeliverableArt'
 import { DiscoveryModal } from '../ui/DiscoveryModal'
 import { TeamConstellationModal } from '../ui/TeamConstellationModal'
 import { ServiceModelModal } from '../ui/ServiceModelModal'
-import { approach } from '@/content'
+import { approach, michael } from '@/content'
 import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
 
 type Deliverable = (typeof approach.cards)[number]['icon']
@@ -29,6 +29,21 @@ export function Approach() {
     <section ref={sectionRef} id="approach" data-testid="deliverables-section" className="sheet scroll-mt-16 bg-cream-panel px-6 pb-24 pt-24 md:pb-32 md:pt-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
+          {/* Michael's face by "What I deliver", so the "I" has a person behind it. Tap it to read who he is. */}
+          <a
+            href="#about"
+            aria-label="About Michael Haase"
+            title="About Michael Haase"
+            className="group mx-auto mb-5 block w-fit rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+          >
+            <img
+              src={michael.photo}
+              alt=""
+              width={72}
+              height={72}
+              className="h-[72px] w-[72px] rounded-full object-cover ring-2 ring-white shadow-subtle transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </a>
           <SectionHeading level={2} centered className="section-heading mb-6">
             {approach.heading}
           </SectionHeading>

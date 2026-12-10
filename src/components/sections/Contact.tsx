@@ -95,7 +95,7 @@ export function Contact() {
   return (
     <section ref={sectionRef} id="contact" data-testid="contact-section" className="sheet scroll-mt-16 bg-charcoal px-6 pt-24 md:pt-32">
       {/* Why me sits straight on the page, on cream, with no card around it. */}
-      <div className="-mx-6 -mt-24 mb-20 bg-cream-panel px-6 pb-20 pt-24 md:-mt-32 md:pt-32">
+      <div id="about" className="-mx-6 -mt-24 mb-20 scroll-mt-16 bg-cream-panel px-6 pb-20 pt-24 md:-mt-32 md:pt-32">
       <Reveal className="mx-auto max-w-6xl">
         <figure aria-label={michael.eyebrow}>
           <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:gap-8 md:text-left">

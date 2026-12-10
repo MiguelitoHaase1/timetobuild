@@ -134,4 +134,11 @@ describe('Contact', () => {
     const jabra = screen.getByRole('img', { name: 'Jabra (GN) logo' })
     expect(jabra.parentElement).toHaveStyle({ backgroundColor: '#FFD100' })
   })
+
+  it('gives Why me an #about anchor, so the photo up the page can jump to it', () => {
+    const { container } = render(<Contact />)
+    const about = container.querySelector('#about')
+    expect(about).not.toBeNull()
+    expect(about).toContainElement(screen.getByRole('figure', { name: 'Why me' }))
+  })
 })

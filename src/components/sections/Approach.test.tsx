@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { userEvent } from '@testing-library/user-event'
 import { mockReducedMotion, render, screen, within } from '@/test/test-utils'
 import { Approach } from './Approach'
-import { approach, serviceModel, teamConstellation, teamOs } from '@/content'
+import { approach, michael, serviceModel, teamConstellation, teamOs } from '@/content'
 
 const ritualTitles = [
   'Customer Interviews', 'Opportunity Map', 'Customer Health',
@@ -11,6 +11,16 @@ const ritualTitles = [
 ]
 
 describe('Approach', () => {
+  it('shows a small photo of Michael by the heading that jumps down to who he is', () => {
+    render(<Approach />)
+    const link = screen.getByRole('link', { name: 'About Michael Haase' })
+    expect(link).toHaveAttribute('href', '#about')
+    const photo = link.querySelector('img')
+    expect(photo).toHaveAttribute('src', michael.photo)
+    const heading = screen.getByRole('heading', { level: 2, name: 'What I deliver' })
+    expect(link.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('renders the section heading', () => {
     render(<Approach />)
     expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
