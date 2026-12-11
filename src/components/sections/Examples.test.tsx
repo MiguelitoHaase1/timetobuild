@@ -51,11 +51,12 @@ describe('Examples', () => {
     expect(screen.getByText('A services business on top of your factory that pays for itself.')).toBeInTheDocument()
   })
 
-  it('offers Michael\'s own video under the two outcomes, closed until tapped', () => {
+  // Michael, 11 Dec 2026: the video goes above the two posters, with a title for an enterprise reader.
+  it('offers Michael\'s own video above the two outcomes, closed until tapped', () => {
     render(<Examples />)
-    const play = screen.getByRole('button', { name: 'Play video: Watch me explain what it looks like done right' })
+    const play = screen.getByRole('button', { name: 'Play video: The enterprise factory, done right' })
     const boxes = screen.getByRole('list', { name: 'What you gain' })
-    expect(boxes.compareDocumentPosition(play) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(play.compareDocumentPosition(boxes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(play).toHaveAttribute('aria-expanded', 'false')
     expect(screen.getByTestId('video-box-still')).toHaveAttribute('src', '/videos/ttb-the-outcomes-poster.jpg')
     expect(screen.getByText('2:00 · Michael Haase')).toBeInTheDocument()

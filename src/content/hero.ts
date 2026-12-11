@@ -25,6 +25,8 @@ export interface SiteVideo {
   src: string
   /** The frame at `startAt`: shown on the closed box, and as the player's poster, so one grows into the other. */
   poster: string
+  /** A picture of Michael for the closed still, when the video opens on a title card instead of on him. */
+  still?: string
   /** Seconds to skip at the start. Both videos open on a blank title card; Michael appears at 0.43s. */
   startAt?: number
   /** What the video is, for screen readers. */
@@ -45,14 +47,16 @@ export const heroVideo: SiteVideo | null = {
   length: "1:29",
 };
 
-/** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It shows under the deck once it is open (Michael, 10 Dec 2026: replaces the 4-minute full story). */
+/** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It sits beside the promise in the problem section, set like the hero's (Michael, 11 Dec 2026). */
 export const fullStoryVideo: SiteVideo = {
   src: "/videos/ttb-the-problem.mp4",
   poster: "/videos/ttb-the-problem-poster.jpg",
+  // The video opens on a title card, so the still is Michael himself, taken from 0:48.
+  still: "/videos/ttb-the-problem-michael.jpg",
   // Michael starts talking at 0.43s; the poster is the title card at 1s, once it has faded in.
   startAt: 0.4,
   title: "Why most software factories disappoint: the problem in two minutes",
-  label: "Rather see this as a video?",
+  label: "What's wrong with most software factories",
   length: "2:14",
 };
 
@@ -61,7 +65,7 @@ export const outcomesVideo: SiteVideo = {
   src: "/videos/ttb-the-outcomes.mp4",
   poster: "/videos/ttb-the-outcomes-poster.jpg",
   title: "What happens when you use a software factory right: deep at the core, broad at the edge",
-  label: "Watch me explain what it looks like done right",
+  label: "The enterprise factory, done right",
   length: "2:00",
 };
 

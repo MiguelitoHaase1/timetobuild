@@ -23,6 +23,8 @@ export function Examples() {
               {impact.heading}
             </SectionHeading>
             <p className="mt-6 text-lg leading-relaxed text-text-primary/75 md:text-xl">{impact.introduction}</p>
+            {/* Michael says it himself, before the two posters: what the outcomes look like when the factory is used right. Closed until tapped. */}
+            <VideoBox video={outcomesVideo} className="mt-8" />
           </Reveal>
 
           {/* One poster per outcome: the drawing, then a big numeral locked up with the title. The intro counts them, so keep the two in step. */}
@@ -57,11 +59,6 @@ export function Examples() {
               )
             })}
           </ol>
-
-          {/* Michael says it himself: what the two outcomes look like when the factory is used right. Closed until tapped, like the one in the hero. */}
-          <Reveal className="mt-10 text-center md:mt-14">
-            <VideoBox video={outcomesVideo} />
-          </Reveal>
         </div>
       </section>
 

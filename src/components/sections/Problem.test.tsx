@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { render, screen, within } from '@/test/test-utils'
+import { fireEvent, render, screen, within } from '@/test/test-utils'
 import { Problem } from './Problem'
 
 const follows = (first: Element, second: Element) =>
@@ -110,24 +110,30 @@ describe('Problem', () => {
     expect(book.querySelector('img')).toHaveAttribute('src', '/slides/slide-8.jpg')
   })
 
-  it('offers the spoken version only once the slides are open, under the deck whichever slide is showing', async () => {
+  // Michael, 11 Dec 2026: show the video upfront, with him on the still, set like the hero's. And a title that says what's wrong.
+  it('shows the video upfront: Michael on the still, beside the promise, before the slides', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     render(<Problem />)
-    expect(screen.queryByTestId('video-box')).not.toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: /eight slides/i }))
-    const box = screen.getByTestId('problem-slides')
-    const video = within(box).getByTestId('video-box')
-    expect(follows(within(box).getByRole('region', { name: 'Slides' }), video)).toBe(true)
-    const watch = within(video).getByRole('button', { name: 'Play video: Rather see this as a video?' })
-    expect(within(video).getByText('2:14 · Michael Haase')).toBeInTheDocument()
-    await userEvent.click(within(box).getByRole('button', { name: 'Go to slide 5' }))
-    expect(within(box).getByTestId('video-box')).toBe(video)
-    // Escape in the video closes the video, and leaves the slides open.
+    const line = screen.getByTestId('problem-video-line')
+    const watch = within(line).getByRole('button', { name: "Play video: What's wrong with most software factories" })
+    expect(line).toContainElement(screen.getByText(/great, fast discovery built in/))
+    expect(within(watch).getByTestId('problem-video-still')).toHaveAttribute('src', '/videos/ttb-the-problem-michael.jpg')
+    expect(within(watch).getByText('2:14')).toBeInTheDocument()
+    expect(follows(line, screen.getByTestId('problem-slides'))).toBe(true)
+    expect(screen.queryByTestId('problem-video-player')).not.toBeInTheDocument()
+
     await userEvent.click(watch)
-    await userEvent.keyboard('{Escape}')
-    expect(within(box).queryByTestId('video-box-player')).not.toBeInTheDocument()
-    expect(within(box).getByRole('region', { name: 'Slides' })).toBeInTheDocument()
+    expect(screen.getByTestId('problem-video-player')).toHaveAttribute('src', '/videos/ttb-the-problem.mp4#t=0.4')
+    expect(screen.getByText("What's wrong with most software factories")).toBeInTheDocument()
+    fireEvent.keyDown(screen.getByTestId('problem-video-line'), { key: 'Escape' })
+    expect(screen.queryByTestId('problem-video-player')).not.toBeInTheDocument()
     play.mockRestore()
+  })
+
+  it('no longer hides a second copy of the video inside the slides', async () => {
+    render(<Problem />)
+    await userEvent.click(screen.getByRole('button', { name: /eight slides/i }))
+    expect(within(screen.getByTestId('problem-slides')).queryByTestId('video-box')).not.toBeInTheDocument()
   })
 
   it('arrives word by word, and shows the whole statement at once for reduced motion', () => {
