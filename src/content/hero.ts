@@ -56,6 +56,15 @@ export const fullStoryVideo: SiteVideo = {
   length: "2:14",
 };
 
+/** The good story, at the bottom of "What you gain": go deep at the core, go broad at the edge, with the Jabra headset as the example. Michael opens and closes it on camera, outdoors (11 Dec 2026). */
+export const outcomesVideo: SiteVideo = {
+  src: "/videos/ttb-the-outcomes.mp4",
+  poster: "/videos/ttb-the-outcomes-poster.jpg",
+  title: "What happens when you use a software factory right: deep at the core, broad at the edge",
+  label: "Watch me explain what it looks like done right",
+  length: "2:00",
+};
+
 export const film = {
   eyebrow: "A one-minute film",
   heading: "AI at work has one problem.",

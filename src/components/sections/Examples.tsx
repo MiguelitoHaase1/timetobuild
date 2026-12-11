@@ -1,7 +1,8 @@
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { OutcomeArt, type OutcomeArtName } from '../ui/OutcomeArt'
-import { impact } from '@/content'
+import { VideoBox } from '../ui/VideoBox'
+import { impact, outcomesVideo } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
 /** How each outcome is shown: its drawing, and the colour of its poster. */
@@ -57,6 +58,10 @@ export function Examples() {
             })}
           </ol>
 
+          {/* Michael says it himself: what the two outcomes look like when the factory is used right. Closed until tapped, like the one in the hero. */}
+          <Reveal className="mt-10 text-center md:mt-14">
+            <VideoBox video={outcomesVideo} />
+          </Reveal>
         </div>
       </section>
 

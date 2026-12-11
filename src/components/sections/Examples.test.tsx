@@ -51,6 +51,18 @@ describe('Examples', () => {
     expect(screen.getByText('A services business on top of your factory that pays for itself.')).toBeInTheDocument()
   })
 
+  it('offers Michael\'s own video under the two outcomes, closed until tapped', () => {
+    render(<Examples />)
+    const play = screen.getByRole('button', { name: 'Play video: Watch me explain what it looks like done right' })
+    const boxes = screen.getByRole('list', { name: 'What you gain' })
+    expect(boxes.compareDocumentPosition(play) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(play).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByTestId('video-box-still')).toHaveAttribute('src', '/videos/ttb-the-outcomes-poster.jpg')
+    expect(screen.getByText('2:00 · Michael Haase')).toBeInTheDocument()
+    // It never plays on its own: no player until the visitor taps.
+    expect(screen.queryByTestId('video-box-player')).not.toBeInTheDocument()
+  })
+
   it('no longer carries the ADP research or Lovable', () => {
     render(<Examples />)
     expect(screen.queryByText(/ADP Research/i)).not.toBeInTheDocument()
