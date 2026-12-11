@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@/test/test-utils'
 import { Examples } from './Examples'
+import { outcomesVideo } from '@/content'
 
 describe('Examples', () => {
   it('renders the section heading', () => {
@@ -51,17 +52,17 @@ describe('Examples', () => {
     expect(screen.getByText('A services business on top of your factory that pays for itself.')).toBeInTheDocument()
   })
 
-  // Michael, 11 Dec 2026: the video goes above the two posters, with a title for an enterprise reader.
+  // Michael, 11 Dec 2026: the video goes above the two posters, as one line with no thumbnail.
   it('offers Michael\'s own video above the two outcomes, closed until tapped', () => {
     render(<Examples />)
-    const play = screen.getByRole('button', { name: 'Play video: The enterprise factory, done right' })
+    const cue = screen.getByTestId('outcomes-video-cue')
+    const play = within(cue).getByRole('button', { name: `Play video: ${outcomesVideo.label} (2 minutes)` })
     const boxes = screen.getByRole('list', { name: 'What you gain' })
     expect(play.compareDocumentPosition(boxes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(play).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByTestId('video-box-still')).toHaveAttribute('src', '/videos/ttb-the-outcomes-poster.jpg')
-    expect(screen.getByText('2:00 · Michael Haase')).toBeInTheDocument()
+    expect(cue.querySelector('img')).toBeNull()
     // It never plays on its own: no player until the visitor taps.
-    expect(screen.queryByTestId('video-box-player')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('outcomes-video-player')).not.toBeInTheDocument()
   })
 
   it('no longer carries the ADP research or Lovable', () => {

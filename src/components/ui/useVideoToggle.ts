@@ -4,8 +4,17 @@ import { useAnalytics, usePrefersReducedMotion } from '@/hooks'
 
 export const VIDEO_EASE = [0.22, 1, 0.36, 1] as const
 
+const count = (n: number, unit: string) => (n ? `${n} ${unit}${n === 1 ? '' : 's'}` : '')
+
+/** "1:29" becomes "1 minute 29 seconds", for screen readers. Anything else is passed through. */
+export function spokenLength(length: string) {
+  const match = /^(\d+):(\d{2})$/.exec(length)
+  if (!match) return length
+  return [count(Number(match[1]), 'minute'), count(Number(match[2]), 'second')].filter(Boolean).join(' ')
+}
+
 /**
- * Open-and-play for one of Michael's videos, shared by every place a still grows into its player.
+ * Open-and-play for one of Michael's videos, used by VideoCue.
  * The tap that opens it counts as the visitor's go-ahead, so the video starts then and never on its own.
  * Escape closes only this video, so it can sit inside another box that also closes on Escape.
  */
@@ -28,7 +37,7 @@ export function useVideoToggle(video: SiteVideo | null) {
     })
   }, [open, reduceMotion])
 
-  // Focus goes back to the toggle once the closed view is drawn, since the toggle may be a different button by then.
+  // Focus goes back to the toggle once the player is gone, also when Escape was pressed inside the player.
   useEffect(() => {
     if (open || !returnFocus.current) return
     returnFocus.current = false
@@ -52,7 +61,7 @@ export function useVideoToggle(video: SiteVideo | null) {
     close()
   }
 
-  // Start where the still was taken, past the blank title card, so the picture simply carries on.
+  // Start past the blank title card some of the videos open on.
   const src = video?.startAt ? `${video.src}#t=${video.startAt}` : video?.src
 
   return {
@@ -64,7 +73,6 @@ export function useVideoToggle(video: SiteVideo | null) {
     toggleRef,
     videoRef,
     playerId,
-    frameId: `${playerId}-frame`,
     src,
   }
 }

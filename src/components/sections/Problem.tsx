@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Reveal } from '../ui/Reveal'
 import { SlideDeck } from '../ui/SlideDeck'
-import { VideoLine } from '../ui/VideoLine'
+import { VideoCue } from '../ui/VideoCue'
 import { fullStoryVideo, problem } from '@/content'
 import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
 
@@ -198,8 +198,8 @@ export function Problem() {
         <ProblemStatement />
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
-          {/* The spoken version sits beside the promise, set like the hero's: Michael on the still, open to see. */}
-          <VideoLine video={fullStoryVideo} text={problem.promise} testId="problem-video" />
+          <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-text-secondary [text-wrap:balance] md:text-[22px]">{problem.promise}</p>
+          <VideoCue video={fullStoryVideo} testId="problem-video" className="mt-3 md:mt-4" />
           <SlidesBox />
         </Reveal>
       </div>

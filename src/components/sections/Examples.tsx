@@ -1,7 +1,7 @@
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { OutcomeArt, type OutcomeArtName } from '../ui/OutcomeArt'
-import { VideoBox } from '../ui/VideoBox'
+import { VideoCue } from '../ui/VideoCue'
 import { impact, outcomesVideo } from '@/content'
 import { useSectionTracking } from '@/hooks'
 
@@ -24,7 +24,7 @@ export function Examples() {
             </SectionHeading>
             <p className="mt-6 text-lg leading-relaxed text-text-primary/75 md:text-xl">{impact.introduction}</p>
             {/* Michael says it himself, before the two posters: what the outcomes look like when the factory is used right. Closed until tapped. */}
-            <VideoBox video={outcomesVideo} className="mt-8" />
+            <VideoCue video={outcomesVideo} testId="outcomes-video" className="mt-5 md:mt-6" />
           </Reveal>
 
           {/* One poster per outcome: the drawing, then a big numeral locked up with the title. The intro counts them, so keep the two in step. */}

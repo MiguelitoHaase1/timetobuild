@@ -28,20 +28,18 @@ export const hero = {
  */
 export const VIDEO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/object/public/timetobuild-media/videos"
 
-/** One of Michael's own videos. It opens in place from a small box showing its first picture of him (see VideoBox). */
+/** One of Michael's own videos. Closed it is one line of text; it opens in place under that line (see VideoCue). */
 export interface SiteVideo {
   src: string
-  /** The frame at `startAt`: shown on the closed box, and as the player's poster, so one grows into the other. */
+  /** The player's picture until it starts. Never shown while the video is closed. */
   poster: string
-  /** A picture of Michael for the closed still, when the video opens on a title card instead of on him. */
-  still?: string
-  /** Seconds to skip at the start. Both videos open on a blank title card; Michael appears at 0.43s. */
+  /** Seconds to skip at the start. Two of the videos open on a blank title card; Michael appears at 0.43s. */
   startAt?: number
   /** What the video is, for screen readers. */
   title: string
-  /** The words on the closed box. */
+  /** One line saying what happens in the video. Something he really says in it, so the click pays off. Under 35 characters, so it stays on one line on a phone. */
   label: string
-  /** Running time, shown on the closed box. */
+  /** Running time as m:ss, shown in the play button. */
   length: string
 }
 
@@ -51,29 +49,27 @@ export const heroVideo: SiteVideo | null = {
   poster: "/videos/ttb-intro-short-poster.jpg",
   startAt: 0.5,
   title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
-  label: "Watch me explain it in 90 seconds",
+  label: "Did your apps get any better?",
   length: "1:29",
 };
 
-/** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It sits beside the promise in the problem section, set like the hero's (Michael, 11 Dec 2026). */
+/** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It sits under the promise in the problem section. */
 export const fullStoryVideo: SiteVideo = {
   src: `${VIDEO_HOST}/ttb-the-problem.mp4`,
   poster: "/videos/ttb-the-problem-poster.jpg",
-  // The video opens on a title card, so the still is Michael himself, taken from 0:48.
-  still: "/videos/ttb-the-problem-michael.jpg",
   // Michael starts talking at 0.43s; the poster is the title card at 1s, once it has faded in.
   startAt: 0.4,
   title: "Why most software factories disappoint: the problem in two minutes",
-  label: "What's wrong with most software factories",
+  label: "How my recipe app lost its magic",
   length: "2:14",
 };
 
-/** The good story, at the bottom of "What you gain": go deep at the core, go broad at the edge, with the Jabra headset as the example. Michael opens and closes it on camera, outdoors (11 Dec 2026). */
+/** The good story, above the two posters in "What you gain": go deep at the core, go broad at the edge, with the Jabra headset as the example. Michael opens and closes it on camera, outdoors (11 Dec 2026). */
 export const outcomesVideo: SiteVideo = {
   src: `${VIDEO_HOST}/ttb-the-outcomes.mp4`,
   poster: "/videos/ttb-the-outcomes-poster.jpg",
   title: "What happens when you use a software factory right: deep at the core, broad at the edge",
-  label: "The enterprise factory, done right",
+  label: "What Jabra headsets taught me",
   length: "2:00",
 };
 

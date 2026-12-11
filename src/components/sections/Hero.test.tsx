@@ -73,9 +73,8 @@ describe('Hero', () => {
     const { container } = render(<Hero />)
     expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
     expect(screen.queryByTestId('hero-cta')).not.toBeInTheDocument()
-    // Two pictures: the first frame of Michael's video as its play button, and Shakespeare's next to his quote.
-    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/videos/ttb-intro-short-poster.jpg', '/shakespeare-droeshout.jpg'])
-    expect(screen.getByTestId('hero-video-line')).toContainElement(screen.getByTestId('hero-video-still'))
+    // One picture: Shakespeare's, next to his quote. The video shows none until it is open.
+    expect(Array.from(container.querySelectorAll('img')).map((img) => img.getAttribute('src'))).toEqual(['/shakespeare-droeshout.jpg'])
     expect(container).not.toHaveTextContent(/I'm Michael Haase/)
     expect(container.querySelectorAll('.btn-primary, .btn-secondary')).toHaveLength(0)
     expect(container.querySelector('a[href^="https://hej-michael"]')).toBeNull()
@@ -96,29 +95,16 @@ describe('Hero', () => {
     expect('scrollCue' in hero).toBe(false)
   })
 
-  it("sets the 90-second video's still to the left of the paragraph, closed until tapped", () => {
+  // Michael, 11 Dec 2026: no thumbnail of him, just a play button and what happens in the video.
+  it('offers the 90-second video as one line under the paragraph, closed until tapped', () => {
     render(<Hero />)
-    const line = screen.getByTestId('hero-video-line')
+    const cue = screen.getByTestId('hero-video-cue')
+    const play = within(cue).getByRole('button', { name: `Play video: ${heroVideo!.label} (1 minute 29 seconds)` })
     const paragraph = screen.getByText(/I help your AI-assisted software engineers/)
-    const play = screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })
-    expect(line).toContainElement(paragraph)
-    expect(line).toContainElement(play)
-    // The still comes first, so on the page it sits to the left of the words it explains.
-    expect(play.compareDocumentPosition(paragraph) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(within(play).getByTestId('hero-video-still')).toHaveAttribute('src', heroVideo!.poster)
-    expect(within(play).getByText(heroVideo!.length)).toBeInTheDocument()
+    expect(paragraph.compareDocumentPosition(cue) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(cue.compareDocumentPosition(screen.getByTestId('hero-quote')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(play).toHaveAttribute('aria-expanded', 'false')
-    expect(line.compareDocumentPosition(screen.getByTestId('hero-quote')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(screen.queryByTestId('video-box')).not.toBeInTheDocument()
     expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
-  })
-
-  // Michael, 10 Dec 2026: the still was too dominating. Smaller, so the words lead.
-  it('keeps the video still small next to the paragraph', () => {
-    render(<Hero />)
-    const play = screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` })
-    expect(play).toHaveClass('w-[84px]', 'md:w-[112px]')
-    expect(play.className).not.toMatch(/w-\[148px\]/)
   })
 
   // Michael, 10 Dec 2026: more room before Shakespeare, so the quote reads as its own section.
@@ -131,24 +117,14 @@ describe('Hero', () => {
     expect(figure).toHaveClass('mt-14', 'md:mt-20')
   })
 
-  it('grows the still into the player on a tap, keeps the paragraph, and closes again', () => {
+  it('opens the player under the line on a tap and keeps the paragraph', () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     render(<Hero />)
     expect(play).not.toHaveBeenCalled()
-    fireEvent.click(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` }))
-    const player = screen.getByTestId('hero-video-player')
-    expect(player).toHaveAttribute('src', `${heroVideo!.src}#t=${heroVideo!.startAt}`)
-    expect(player).toHaveAttribute('poster', heroVideo!.poster)
-    expect(player).toHaveAttribute('controls')
-    expect(player).not.toHaveAttribute('autoplay')
+    fireEvent.click(within(screen.getByTestId('hero-video-cue')).getByRole('button'))
+    expect(screen.getByTestId('hero-video-player')).toHaveAttribute('src', `${heroVideo!.src}#t=${heroVideo!.startAt}`)
     expect(play).toHaveBeenCalledTimes(1)
     expect(screen.getByText(/I help your AI-assisted software engineers/)).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('button', { name: `Close video: ${heroVideo!.label}` }))
-    expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: `Play video: ${heroVideo!.label}` }))
-    fireEvent.keyDown(screen.getByTestId('hero-video-line'), { key: 'Escape' })
-    expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
     play.mockRestore()
   })
 
