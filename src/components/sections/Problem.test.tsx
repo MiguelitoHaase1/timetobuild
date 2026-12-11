@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { fireEvent, render, screen, within } from '@/test/test-utils'
 import { Problem } from './Problem'
+import { VIDEO_HOST } from '@/content/hero'
 
 const follows = (first: Element, second: Element) =>
   Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -123,7 +124,7 @@ describe('Problem', () => {
     expect(screen.queryByTestId('problem-video-player')).not.toBeInTheDocument()
 
     await userEvent.click(watch)
-    expect(screen.getByTestId('problem-video-player')).toHaveAttribute('src', '/videos/ttb-the-problem.mp4#t=0.4')
+    expect(screen.getByTestId('problem-video-player')).toHaveAttribute('src', `${VIDEO_HOST}/ttb-the-problem.mp4#t=0.4`)
     expect(screen.getByText("What's wrong with most software factories")).toBeInTheDocument()
     fireEvent.keyDown(screen.getByTestId('problem-video-line'), { key: 'Escape' })
     expect(screen.queryByTestId('problem-video-player')).not.toBeInTheDocument()

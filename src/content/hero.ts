@@ -20,6 +20,14 @@ export const hero = {
   },
 } as const;
 
+/**
+ * Where the site's video files live. They sit in Supabase Storage, not in public/, because every
+ * Vercel deploy kept its own copy of them: about 100 MB a deploy, which filled the free plan's
+ * 10 GB of deployment storage on 11 Dec 2026. Posters stay in public/videos/; they are small.
+ * The source files are kept in media/videos/, which .vercelignore leaves out of every deploy.
+ */
+export const VIDEO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/object/public/timetobuild-media/videos"
+
 /** One of Michael's own videos. It opens in place from a small box showing its first picture of him (see VideoBox). */
 export interface SiteVideo {
   src: string
@@ -39,7 +47,7 @@ export interface SiteVideo {
 
 /** Michael on camera: where the AI speed went, and what the best teams do instead. On the first screen. */
 export const heroVideo: SiteVideo | null = {
-  src: "/videos/ttb-intro-short.mp4",
+  src: `${VIDEO_HOST}/ttb-intro-short.mp4`,
   poster: "/videos/ttb-intro-short-poster.jpg",
   startAt: 0.5,
   title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
@@ -49,7 +57,7 @@ export const heroVideo: SiteVideo | null = {
 
 /** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It sits beside the promise in the problem section, set like the hero's (Michael, 11 Dec 2026). */
 export const fullStoryVideo: SiteVideo = {
-  src: "/videos/ttb-the-problem.mp4",
+  src: `${VIDEO_HOST}/ttb-the-problem.mp4`,
   poster: "/videos/ttb-the-problem-poster.jpg",
   // The video opens on a title card, so the still is Michael himself, taken from 0:48.
   still: "/videos/ttb-the-problem-michael.jpg",
@@ -62,7 +70,7 @@ export const fullStoryVideo: SiteVideo = {
 
 /** The good story, at the bottom of "What you gain": go deep at the core, go broad at the edge, with the Jabra headset as the example. Michael opens and closes it on camera, outdoors (11 Dec 2026). */
 export const outcomesVideo: SiteVideo = {
-  src: "/videos/ttb-the-outcomes.mp4",
+  src: `${VIDEO_HOST}/ttb-the-outcomes.mp4`,
   poster: "/videos/ttb-the-outcomes-poster.jpg",
   title: "What happens when you use a software factory right: deep at the core, broad at the edge",
   label: "The enterprise factory, done right",
@@ -74,7 +82,7 @@ export const film = {
   heading: "AI at work has one problem.",
   introduction: "Innovators get stopped. I.T. can't see. Everyone else gets left behind. Michael Haase explains it in one minute.",
   title: "AI at work has one problem",
-  src: "/videos/ai-at-work-one-problem.mp4",
+  src: `${VIDEO_HOST}/ai-at-work-one-problem.mp4`,
   poster: "/videos/ai-at-work-one-problem-poster.jpg",
   length: "1 min",
   soundOn: "Sound on",

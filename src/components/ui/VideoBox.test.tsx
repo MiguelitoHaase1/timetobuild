@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@/test/test-utils'
 import { VideoBox } from './VideoBox'
 import { fullStoryVideo, heroVideo } from '@/content'
+import { VIDEO_HOST } from '@/content/hero'
 
 const video = { src: '/videos/x.mp4', poster: '/videos/x.jpg', startAt: 0.5, title: 'A test video', label: 'Watch the test', length: '1:00' }
 
@@ -71,7 +72,7 @@ describe('VideoBox', () => {
 
   it('points the two site videos at the files Michael recorded', () => {
     // Both open on a blank title card; Michael appears at 0.43s. The poster is the frame at 0.5s.
-    expect(heroVideo).toMatchObject({ src: '/videos/ttb-intro-short.mp4', poster: '/videos/ttb-intro-short-poster.jpg', startAt: 0.5, length: '1:29' })
-    expect(fullStoryVideo).toMatchObject({ src: '/videos/ttb-the-problem.mp4', poster: '/videos/ttb-the-problem-poster.jpg', startAt: 0.4, length: '2:14' })
+    expect(heroVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-intro-short.mp4`, poster: '/videos/ttb-intro-short-poster.jpg', startAt: 0.5, length: '1:29' })
+    expect(fullStoryVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-the-problem.mp4`, poster: '/videos/ttb-the-problem-poster.jpg', startAt: 0.4, length: '2:14' })
   })
 })

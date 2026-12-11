@@ -3,3 +3,11 @@ node_modules
 *.log
 .env.local
 .DS_Store
+# Not needed for the build, and every deploy keeps its own copy of whatever is uploaded.
+# Deployment storage on the free plan is 10 GB; these folders were ~285 MB a deploy (11 Dec 2026).
+dist
+media
+photos
+Team
+playwright-report
+test-results

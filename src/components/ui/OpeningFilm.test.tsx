@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, fireEvent, within, mockReducedMotion } from '@/test/test-utils'
 import { OpeningFilm } from './OpeningFilm'
+import { VIDEO_HOST } from '@/content/hero'
 
 const film = () => screen.getByTestId('opening-film') as HTMLVideoElement
 
@@ -98,7 +99,7 @@ describe('OpeningFilm', () => {
     expect(dialog.className).toContain('z-[1000]')
 
     const player = within(dialog).getByTitle('AI at work has one problem')
-    expect(player).toHaveAttribute('src', '/videos/ai-at-work-one-problem.mp4')
+    expect(player).toHaveAttribute('src', `${VIDEO_HOST}/ai-at-work-one-problem.mp4`)
     expect(player).toHaveAttribute('controls')
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled()
   })
