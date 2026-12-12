@@ -39,10 +39,10 @@ export const site = {
   closingBody: "I work with a handful of companies at a time. Let's talk about what an outcome factory could mean for yours.",
   independence: "Time To Build is an independent one-person consultancy run by Michael Haase. I am not Lovable and I do not speak for Lovable. Product names and logos belong to their owners.",
   nav: [
-    { label: "Why now", href: "#why" },
+    { label: "Software Factory", href: "#why" },
     { label: "The problem", href: "#problem" },
-    { label: "Approach", href: "#approach" },
-    { label: "Outcomes", href: "#impact" },
+    { label: "My approach", href: "#approach" },
+    { label: "What you gain", href: "#impact" },
   ],
   headerCta: "Get in touch",
 } as const;

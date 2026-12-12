@@ -73,7 +73,7 @@ describe('The Lab Notebook page', () => {
     [/A service business model/, 'service-model-modal'],
     [/The nine discovery rituals/, 'discovery-modal'],
     [/How governance works/, 'operate-modal'],
-    [/detailed view/, 'factory-detailed-modal'],
+    [/How software factories are built/, 'factory-detailed-modal'],
   ])('opens the pop-up behind %s', async (name, modal) => {
     render(<App />)
     await openAll()

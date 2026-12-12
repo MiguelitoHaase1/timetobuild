@@ -7,7 +7,7 @@ import { factoryDetailed } from '@/content'
 const openDetailed = async () => {
   const user = userEvent.setup()
   render(<SoftwareFactory />)
-  await user.click(screen.getByRole('button', { name: 'See the detailed view' }))
+  await user.click(screen.getByRole('button', { name: 'How software factories are built' }))
   return { user, modal: screen.getByTestId('factory-detailed-modal') }
 }
 
@@ -15,7 +15,7 @@ describe('SoftwareFactory: the detailed view', () => {
   it('shows the simple drawing by default, with a button to see the detailed one', () => {
     render(<SoftwareFactory />)
     expect(screen.getAllByTestId('factory-zone')).toHaveLength(3)
-    expect(screen.getByRole('button', { name: 'See the detailed view' })).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(screen.getByRole('button', { name: 'How software factories are built' })).toHaveAttribute('aria-haspopup', 'dialog')
     expect(screen.queryByTestId('factory-detailed-modal')).not.toBeInTheDocument()
     expect(screen.queryByTestId('detailed-station')).not.toBeInTheDocument()
     expect(screen.queryByText('Control room')).not.toBeInTheDocument()
@@ -57,7 +57,7 @@ describe('SoftwareFactory: the detailed view', () => {
     expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
     await user.keyboard('{Escape}')
     expect(screen.queryByTestId('factory-detailed-modal')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'See the detailed view' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'How software factories are built' })).toHaveFocus()
   })
 
   it('opens governance from the Operate station as a small info button, and comes back to the drawing', async () => {
@@ -78,7 +78,7 @@ describe('SoftwareFactory: the detailed view', () => {
 
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'See the detailed view' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'How software factories are built' })).toHaveFocus()
   })
 
   it('still closes governance outright when it was opened from the simple drawing', async () => {

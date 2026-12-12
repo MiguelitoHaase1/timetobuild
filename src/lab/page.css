@@ -15,7 +15,9 @@
 @media (max-width: 767px) { .ln-header { column-gap: 12px; } }
 .ln-nav button { padding: 12px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .ln-nav a:hover, .ln-nav button:hover { color: var(--ln-red-text); }
-@media (max-width: 767px) { .ln-nav a { display: none; } .ln-nav button { margin-left: -8px; } }
+/* Lines the first item up with the logo when the menu drops below it, and keeps the menu on one line on a tablet. */
+.ln-nav { margin-left: -8px; }
+@media (max-width: 767px) { .ln-nav a { display: none; } }
 
 /* The small mono line under a quote. */
 .ln-small { font-family: var(--ln-mono); font-size: var(--ln-size-label); letter-spacing: var(--ln-track-mono); }

@@ -25,19 +25,19 @@ describe('App', () => {
     render(<App />)
     const statement = screen.getByRole('heading', { level: 2, name: /^Most factories are built for delivery\./ })
     expect(screen.getByTestId('deliverables-section')).toContainElement(statement)
-    expect(document.body).not.toHaveTextContent(/My approach|What I do|What I deliver/)
+    expect(screen.getByTestId('deliverables-section')).not.toHaveTextContent(/My approach|What I do|What I deliver/)
   })
 
-  it('labels the menu Why now, The problem, Approach, Outcomes, and every in-page link lands on a section', () => {
+  it('labels the menu Software Factory, The problem, My approach, What you gain, and every in-page link lands on a section', () => {
     const { container } = render(<App />)
     const nav = screen.getByRole('navigation', { name: 'Main' })
     const links = within(nav).getAllByRole('link')
     expect(within(nav).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['Why now', '#why'],
+      ['Software Factory', '#why'],
       ['The problem', '#problem'],
-      ['Approach', '#approach'],
-      ['Outcomes', '#impact'],
+      ['My approach', '#approach'],
+      ['What you gain', '#impact'],
     ])
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
@@ -131,7 +131,7 @@ describe('App', () => {
     const row = screen.getByRole('list', { name: 'The AI tools software factories are built on' })
     expect(container.querySelector('#why')).toContainElement(row)
     expect(container.querySelector('#hero')).not.toContainElement(row)
-    const detail = screen.getByRole('button', { name: 'See the detailed view' })
+    const detail = screen.getByRole('button', { name: 'How software factories are built' })
     expect(detail.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 

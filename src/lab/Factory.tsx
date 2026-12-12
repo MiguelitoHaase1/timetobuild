@@ -66,7 +66,7 @@ export function Factory() {
       </figure>
 
       <button type="button" data-testid="factory-detail-trigger" aria-haspopup="dialog" onClick={() => setOpen('detailed')} className="ln-mono ln-link mt-2 min-h-[44px] text-left">
-        {factoryDetailed.trigger} <span aria-hidden="true">→</span>
+        {factoryDetailed.trigger}{'\u00a0'}<span aria-hidden="true">→</span>
       </button>
 
       <DiscoveryModal isOpen={open === 'discovery'} onClose={close} />

@@ -42,7 +42,7 @@ interface FactoryDetailed {
 
 export const factoryDetailed: FactoryDetailed = {
   title: "The software factory",
-  trigger: "See the detailed view",
+  trigger: "How software factories are built",
   operateInfo: "How governance works",
   lede: "An AI coding tool with skills and hooks is one workstation. The factory is the system around it: a line with gates, a control room, a memory and a foundation of trust.",
   label: "The software factory: six stations from Intake to Operate under a control room, with three gates, a loop back from production to new work orders, three foundations and six levers.",
