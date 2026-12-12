@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent, type RefObject } from 'react'
-import { contact } from '@/content'
+import { useBooking } from '@/hooks'
 
 interface Slide {
   src: string
@@ -18,7 +18,7 @@ const arrowButton =
 
 /**
  * Square-ish slides, one at a time. Swipe on a phone, arrows or dots anywhere, arrow keys anywhere in the deck.
- * The track scrolls with CSS snap, so a swipe feels native. The last slide links to the booking page.
+ * The track scrolls with CSS snap, so a swipe feels native. The last slide opens the booking pop-up.
  */
 export function SlideDeck({
   slides,
@@ -31,6 +31,7 @@ export function SlideDeck({
   const ownRef = useRef<HTMLDivElement>(null)
   const trackRef = externalRef ?? ownRef
   const [index, setIndex] = useState(0)
+  const openBooking = useBooking()
   const last = slides.length - 1
 
   const goTo = (next: number) => {
@@ -94,9 +95,9 @@ export function SlideDeck({
           return (
             <div key={slide.src} className="w-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`${position + 1} of ${slides.length}`}>
               {position === last ? (
-                <a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer" className={`block rounded-card ${ring}`}>
+                <button type="button" aria-haspopup="dialog" onClick={() => openBooking('slides')} className={`block w-full rounded-card ${ring}`}>
                   {image}
-                </a>
+                </button>
               ) : (
                 image
               )}

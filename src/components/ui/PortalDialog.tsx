@@ -1,7 +1,9 @@
 import { ReactNode, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
-const FOCUSABLE = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+const WIDTHS = { narrow: 'max-w-xl', default: 'max-w-5xl', wide: 'max-w-7xl' }
 
 interface PortalDialogProps {
   isOpen: boolean
@@ -9,8 +11,8 @@ interface PortalDialogProps {
   title: string
   /** Prefix for the test ids: `<testId>-modal` and `<testId>-backdrop`. */
   testId: string
-  /** `wide` is for drawings that need six columns. */
-  size?: 'default' | 'wide'
+  /** `wide` is for drawings that need six columns, `narrow` for a form. */
+  size?: keyof typeof WIDTHS
   children: ReactNode
 }
 
@@ -81,9 +83,7 @@ export function PortalDialog({ isOpen, onClose, title, testId, size = 'default',
 
       <div
         ref={panelRef}
-        className={`relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-panel bg-cream text-left shadow-xl ${
-          size === 'wide' ? 'max-w-7xl' : 'max-w-5xl'
-        }`}
+        className={`relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-panel bg-cream text-left shadow-xl ${WIDTHS[size]}`}
       >
         <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-border-light bg-cream px-4 py-4 sm:px-8">
           <h2 id={titleId} className="font-heading text-[22px] font-semibold leading-tight text-text-primary sm:text-[28px]">

@@ -3,6 +3,15 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 import sourceStamp from './babel-source-stamp'
 
+// Michael's calendar answers through his booking page. vercel.json does the same on the live site.
+const proxy = {
+  '/api/booking': {
+    target: 'https://hej-michael.lovable.app',
+    changeOrigin: true,
+    rewrite: (url: string) => url.replace('/api/booking', '/api/public'),
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   // sourceStamp feeds the #improve overlay: every element knows its file:line.
@@ -15,5 +24,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    proxy,
   },
+  preview: { proxy },
 })

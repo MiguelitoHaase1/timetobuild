@@ -2,7 +2,6 @@ export const contact = {
   name: "Michael Haase",
   email: "michael@timetobuild.ai",
   domain: "timetobuild.ai",
-  bookingUrl: "https://hej-michael.lovable.app",
   bookingText: "Book 15 minutes with me",
   mainText: "Start with a short call.",
   expandedText: "For CTOs, CEOs and product leaders at companies already building their software factory, who can see the next chapter: customers building on top of it.",

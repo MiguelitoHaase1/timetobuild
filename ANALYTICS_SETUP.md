@@ -34,8 +34,8 @@ PostHog analytics has been successfully integrated into time2build.ai to track u
    - `src/test/setup.ts` - Added PostHog mocks
 
 3. **Instrumented Components**
-   - `src/components/ui/ContactCTA.tsx` - Email clicks, detail toggles, team modal
-   - `src/components/ui/TeamModal.tsx` - LinkedIn clicks, modal close
+   - `src/components/ui/ContactCTA.tsx` - Booking clicks, detail toggles
+   - `src/components/ui/BookingModal.tsx` - Confirmed bookings (length and place only)
    - `src/components/ui/DemoModal.tsx` - Email clicks, modal close
    - `src/components/sections/Examples.tsx` - Carousel navigation, capability clicks
    - `src/pages/ImpactPrototypes.tsx` - Section toggles, spotlight navigation
@@ -50,7 +50,8 @@ PostHog analytics has been successfully integrated into time2build.ai to track u
 
 ### High Priority (Lead Generation Signals)
 - **CTA_CLICK_EMAIL** - Email link clicks (ContactCTA, DemoModal)
-- **CTA_OPEN_TEAM_MODAL** - "Meet the team" modal opens
+- **CTA_CLICK_BOOKING** - Booking pop-up opens, with the button it came from
+- **BOOKING_CONFIRMED** - A call is booked
 - **TEAM_CLICK_LINKEDIN** - LinkedIn profile clicks
 - **DEMO_MODAL_OPEN** - Demo modal opens from capability cards
 

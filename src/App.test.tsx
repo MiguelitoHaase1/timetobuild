@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { openSections, render, renderOpen, screen, within } from '@/test/test-utils'
 import App from './App'
@@ -31,12 +31,12 @@ describe('App', () => {
     const { container } = render(<App />)
     const nav = screen.getByRole('navigation', { name: 'Main' })
     const links = within(nav).getAllByRole('link')
+    expect(within(nav).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['Why now', '#why'],
       ['The problem', '#problem'],
       ['Approach', '#approach'],
       ['Outcomes', '#impact'],
-      ['Get in touch', 'https://hej-michael.lovable.app'],
     ])
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
@@ -98,9 +98,9 @@ describe('App', () => {
   it('keeps one way to book at the top and one at the bottom, and none in the hero', () => {
     const { container } = render(<App />)
     expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
-    expect(container.querySelector('#hero a[href^="https://hej-michael"]')).toBeNull()
-    expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Get in touch' })).toBeInTheDocument()
-    expect(container.querySelector('#contact a[href="https://hej-michael.lovable.app"]')).not.toBeNull()
+    expect(within(container.querySelector('#hero') as HTMLElement).queryByRole('button', { name: /Book|Get in touch/i })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
+    expect(within(container.querySelector('#contact') as HTMLElement).getByRole('button', { name: 'Book 15 minutes with me' })).toBeInTheDocument()
   })
 
   it('names the tools in "Why now", below the detailed-view button, not in the hero', async () => {
@@ -134,11 +134,19 @@ describe('App', () => {
     expect(screen.queryByText(/I am not Lovable/i)).not.toBeInTheDocument()
   })
 
-  it('sends every contact button to the hej-michael booking page, not to mail', () => {
+  it('opens the booking pop-up from every contact button, and links to no other booking page or mail', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ slots: [], error: false })))
     render(<App />)
-    for (const name of [/Get in touch/i, /Book 15 minutes with me/i]) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', 'https://hej-michael.lovable.app')
+    await userEvent.click(screen.getByRole('button', { name: 'Or swipe it in eight slides' }))
+    for (const name of [/Get in touch/i, /Book 15 minutes with me/i, /Book 15 minutes\.$/i]) {
+      const [button] = screen.getAllByRole('button', { name })
+      await userEvent.click(button)
+      const dialog = await screen.findByRole('dialog', { name: 'Book a call with me' })
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     }
+    vi.unstubAllGlobals()
+    expect(document.querySelector('a[href*="hej-michael"]')).toBeNull()
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 

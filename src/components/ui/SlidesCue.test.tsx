@@ -72,8 +72,7 @@ describe('SlidesCue', () => {
   it('makes the last slide a way to book 15 minutes', async () => {
     render(<SlidesCue />)
     await userEvent.click(screen.getByRole('button', { name: toggleName }))
-    const book = screen.getByRole('link', { name: /Book 15 minutes/i })
-    expect(book).toHaveAttribute('href', 'https://hej-michael.lovable.app')
+    const book = screen.getByRole('button', { name: /Book 15 minutes/i })
     expect(book.querySelector('img')).toHaveAttribute('src', '/slides/slide-8.jpg')
   })
 })

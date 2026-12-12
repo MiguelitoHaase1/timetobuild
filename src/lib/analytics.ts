@@ -38,12 +38,11 @@ export const ANALYTICS_EVENTS = {
   // CTA interactions
   CTA_CLICK_EMAIL: 'cta_click_email',
   CTA_CLICK_BOOKING: 'cta_click_booking',
+  // Somebody booked a call in the pop-up. Length and place only, never who.
+  BOOKING_CONFIRMED: 'booking_confirmed',
   CTA_TOGGLE_DETAILS: 'cta_toggle_details',
-  CTA_OPEN_TEAM_MODAL: 'cta_open_team_modal',
 
-  // Team modal
-  TEAM_MODAL_OPEN: 'team_modal_open',
-  TEAM_MODAL_CLOSE: 'team_modal_close',
+  // Michael's LinkedIn link at the bottom of the page
   TEAM_CLICK_LINKEDIN: 'team_click_linkedin',
 
   // Demo modal

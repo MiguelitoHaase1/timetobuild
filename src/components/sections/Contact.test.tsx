@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import { Contact } from './Contact'
 
@@ -8,13 +7,12 @@ describe('Contact', () => {
     render(<Contact />)
     expect(screen.queryByText('Ready for an outcome factory?')).not.toBeInTheDocument()
     expect(screen.getByText(/I work with a handful of companies at a time/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Book 15 minutes with me/i })).toHaveAttribute('href', 'https://hej-michael.lovable.app')
+    expect(screen.getByRole('button', { name: /Book 15 minutes with me/i })).toBeInTheDocument()
   })
 
-  it('keeps the Meet the team link, and it opens the team', async () => {
+  it('has no Meet the team button: Michael dropped it on 12 Dec 2026, with the list of AI agents behind it', () => {
     render(<Contact />)
-    await userEvent.click(screen.getByRole('button', { name: /Meet the team/i }))
-    expect(screen.getByRole('dialog', { name: /Meet the Team/i })).toBeInTheDocument()
+    expect(screen.queryByText(/Meet the team/i)).not.toBeInTheDocument()
   })
 
   it('pitches Michael above the call to action, without the old Lovable title', () => {
@@ -30,7 +28,7 @@ describe('Contact', () => {
     expect(block).not.toHaveTextContent(/\b(He|His)\b/)
     // Michael's call, 5 Dec 2026: he has left Lovable, so the title goes.
     expect(block).not.toHaveTextContent(/Country Head|at Lovable/i)
-    const cta = screen.getByRole('link', { name: /Book 15 minutes with me/i })
+    const cta = screen.getByRole('button', { name: /Book 15 minutes with me/i })
     expect(block.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 

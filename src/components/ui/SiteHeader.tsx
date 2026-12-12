@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { motion, useScroll } from 'framer-motion'
-import { contact, site } from '@/content'
-import { useAnalytics } from '@/hooks'
+import { site } from '@/content'
+import { useBooking } from '@/hooks'
 
 /** Fixed top bar. Bare at the very top of the page, frosted cream once the reader scrolls. */
 export function SiteHeader() {
   const [solid, setSolid] = useState(false)
-  const { trackEvent, EVENTS } = useAnalytics()
+  const openBooking = useBooking()
   const { scrollYProgress } = useScroll()
 
   useEffect(() => {
@@ -45,15 +45,14 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
-          <a
-            href={contact.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'header' })}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => openBooking('header')}
             className="rounded-button bg-coral px-4 py-2 text-sm font-medium text-white transition-all duration-hover hover:-translate-y-0.5 hover:shadow-lg"
           >
             {site.headerCta}
-          </a>
+          </button>
         </nav>
       </div>
       {/* How far down the page the reader is */}
