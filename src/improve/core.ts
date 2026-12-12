@@ -32,10 +32,6 @@ export function tokenFromMessage(e: { origin: string; data: unknown }, hub: stri
   return d && d.type === 'improve-token' && typeof d.token === 'string' ? d.token : null
 }
 
-export function isImprovePath(pathname: string): boolean {
-  return /^\/improve\/?$/i.test(pathname)
-}
-
 export function isImproveHash(hash: string): boolean {
   return hash.toLowerCase() === '#improve'
 }

@@ -1,5 +1,5 @@
 import { describe as suite, expect, it } from 'vitest'
-import { ancestors, buildRequest, isDecorative, pickTarget, checkToken, cssPath, decodeJwt, describe, isImproveHash, isImprovePath, isSelectable, sameText } from './core'
+import { ancestors, buildRequest, isDecorative, pickTarget, checkToken, cssPath, decodeJwt, describe, isImproveHash, isSelectable, sameText } from './core'
 
 const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')
 const jwt = (claims: object) => `${b64({ alg: 'RS256' })}.${b64(claims)}.sig`
@@ -11,16 +11,6 @@ suite('isImproveHash', () => {
     expect(isImproveHash('#IMPROVE')).toBe(true)
     expect(isImproveHash('#improvement')).toBe(false)
     expect(isImproveHash('')).toBe(false)
-  })
-})
-
-suite('isImprovePath', () => {
-  it('matches /improve with or without a trailing slash, nothing else', () => {
-    expect(isImprovePath('/improve')).toBe(true)
-    expect(isImprovePath('/improve/')).toBe(true)
-    expect(isImprovePath('/Improve')).toBe(true)
-    expect(isImprovePath('/improvements')).toBe(false)
-    expect(isImprovePath('/')).toBe(false)
   })
 })
 

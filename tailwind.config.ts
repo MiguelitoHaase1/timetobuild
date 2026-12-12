@@ -1,10 +1,10 @@
 import type { Config } from 'tailwindcss'
 
 /**
- * Lab Notebook test version, 12 Dec 2026 (design/lab-notebook.md): paper, ink and one red.
- * The token names are the live site's, so the pop-ups take the new look without being rewritten.
+ * The Lab Notebook look, 12 Dec 2026 (design/lab-notebook.md): paper, ink and one red.
+ * The token names are the old site's, so the pop-ups took the new look without being rewritten.
  */
-const paper = '#E3ECD9'
+const paper = '#EBF1E4'
 const sheet = '#F6F5EF'
 const ink = '#1B2840'
 const red = '#A8352A'

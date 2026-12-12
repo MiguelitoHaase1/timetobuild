@@ -5,7 +5,7 @@ import { Hero } from './lab/Hero'
 import { Hypothesis, Method, Observation, Results } from './lab/Story'
 import { contact, site } from './content'
 
-/** The live page's content and story, in the Lab Notebook look (design/lab-notebook.md). A test version, 12 Dec 2026. */
+/** The whole page, in the Lab Notebook look (design/lab-notebook.md). */
 function App() {
   return (
     <BookingProvider>
