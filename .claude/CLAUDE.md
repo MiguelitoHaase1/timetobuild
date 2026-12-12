@@ -7,30 +7,20 @@
 
 ## Visual Identity (MUST FOLLOW)
 
-Reference `/Users/michaelhaase/AI/Projects/webapps/timetobuild/visual-identity.md` for complete brand guidelines.
+Read `visual-identity.md` before any visual change. The short version:
 
-### Brand Colors
-- **Coral Primary:** `#D97757` - Use for CTAs, accents, highlights
-- **Cream Background:** `#FAF9F6` - Main page background
-- **Cream Panel:** `#F0EFEB` - Panel backgrounds
-- **Text Primary:** `#1A1A1A` - Main text
-- **Text Secondary:** `#6B6B6B` - Secondary text
-- **Text Muted:** `#9B9B9B` - Muted/placeholder text
+- Paper `#EBF1E4` with a faint graph grid, ink `#1B2840`, sheet `#F6F5EF`. The red margin line runs down the page.
+- Red `#A8352A` for section labels and the one button that books a call. Yellow `#F7D65A` as a marker and for one band.
+- Newsreader for the writing, IBM Plex Mono for labels, buttons and captions. No sans-serif.
+- Square corners, no shadows, left-aligned. Use the `ln-` classes in `src/lab` before writing new ones.
+- No notebook labels, no figure numbers, no face on video covers. Michael turned these down.
 
-### Typography
-- **Headings:** Source Serif 4 (serif)
-- **Body/UI:** Inter (sans-serif)
-- H1: 36px, H2: 24px, Body: 17px, Small: 13px
-
-### Components
-- Border radius: 8px (buttons), 12px (cards), 16px (panels)
-- Shadows: Subtle only `0 4px 12px rgba(0,0,0,0.08)`
-- Transitions: 150-200ms for hover states
-- Buttons: Solid coral primary, white with border secondary
+The old coral look (Source Serif 4, Inter, rounded cards) is gone from the site. Only the improve panel still uses it,
+through `tailwind.improve.config.ts`.
 
 ## Writing Style (MUST FOLLOW)
 
-Reference `/Users/michaelhaase/AI/Projects/webapps/timetobuild/Writing style.md` for complete guidelines.
+Reference `Writing style.md` for complete guidelines.
 
 ### Core Principles
 1. **Start with the answer** - Lead with conclusion

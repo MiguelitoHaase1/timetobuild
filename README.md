@@ -77,14 +77,9 @@ timetobuild/
 
 See `visual-identity.md` for complete brand guidelines.
 
-**Colors:**
-- Coral: `#D97757` (primary accent)
-- Cream: `#FAF9F6` (background)
-- Text: `#1A1A1A` (primary)
+**Colors:** paper `#EBF1E4`, ink `#1B2840`, red `#A8352A`, yellow `#F7D65A`
 
-**Typography:**
-- Headings: Source Serif 4
-- Body/UI: Inter
+**Typography:** Newsreader for the writing, IBM Plex Mono for labels, buttons and captions
 
 ## Deployment
 

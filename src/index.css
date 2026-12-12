@@ -1,4 +1,4 @@
-/* The Lab Notebook look. The two stylesheets in src/lab are Michael's own (design/lab-notebook.md). */
+/* The Lab Notebook look. The two stylesheets in src/lab are Michael's own (visual-identity.md). */
 @import 'tailwindcss/base';
 @import './lab/tokens.css';
 @import './lab/lab-notebook.css';

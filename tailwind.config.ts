@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss'
 
 /**
- * The Lab Notebook look, 12 Dec 2026 (design/lab-notebook.md): paper, ink and one red.
+ * The Lab Notebook look, 12 Dec 2026 (visual-identity.md): paper, ink and one red.
  * The token names are the old site's, so the pop-ups took the new look without being rewritten.
  */
 const paper = '#EBF1E4'
