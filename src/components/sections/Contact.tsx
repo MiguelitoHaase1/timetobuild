@@ -152,10 +152,11 @@ export function Contact() {
             </figcaption>
           </div>
 
-          <Partners />
           <Employers />
           <Education />
         </figure>
+        {/* After the whole CV, outside it: first who Michael is, then who he works with. */}
+        <Partners />
       </Reveal>
       </div>
 

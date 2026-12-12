@@ -19,7 +19,7 @@ export const michael = {
 } as const;
 
 /**
- * Under "I'm Michael Haase": who he brings in when a job needs more than one person.
+ * Below Michael's CV: who he brings in when a job needs more than one person.
  * Michael chose the four names and logos on 12 Dec 2026 and asks each company himself. If one says no, take its row out here and its name out of `body`.
  */
 export const partners = {

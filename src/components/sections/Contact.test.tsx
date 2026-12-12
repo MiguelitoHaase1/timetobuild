@@ -35,7 +35,7 @@ describe('Contact', () => {
   // Michael, 12 Dec 2026: name the companies he brings in, with their logos, right under "I'm Michael Haase".
   it('says who Michael brings in when a job needs more people, with a logo and a link for each', () => {
     render(<Contact />)
-    const partners = within(screen.getByRole('figure', { name: 'Why me' })).getByTestId('partners')
+    const partners = screen.getByTestId('partners')
     expect(partners).toHaveTextContent(
       'Time To Build is me.When a job needs more people, I bring in Heyra, Implement, Institute of AI or Framna. I put the team together, and I stay responsible for the result.'
     )
@@ -46,8 +46,11 @@ describe('Contact', () => {
       ['Institute of AI', 'https://www.instituteof.ai'],
       ['Framna', 'https://framna.com'],
     ])
-    expect(screen.getByText(/^I'm Michael Haase\./).compareDocumentPosition(partners) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(partners.compareDocumentPosition(screen.getByRole('list', { name: 'Where I have worked' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // Michael, 12 Dec 2026: his profile and CV stay together, the partners come last.
+    const profile = screen.getByRole('figure', { name: 'Why me' })
+    expect(profile).not.toContainElement(partners)
+    expect(profile.compareDocumentPosition(partners) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(partners.compareDocumentPosition(screen.getByText(/I work with a handful of companies/)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   // Michael, 10 Dec 2026: no staircase, no promotions. A wall of fame with the most senior role per employer.
