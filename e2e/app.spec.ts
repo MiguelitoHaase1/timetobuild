@@ -126,20 +126,6 @@ test.describe('Links in the Lovable pop-up', () => {
   })
 })
 
-test('keeps the face on each closed video in its corner, clear of the play button', async ({ page }) => {
-  for (const width of [320, 390, 1280]) {
-    await page.setViewportSize({ width, height: 844 })
-    await page.goto('/')
-    for (const id of ['hero', 'problem', 'approach', 'impact']) {
-      const face = (await page.getByTestId(`${id}-video-face`).boundingBox())!
-      const bar = (await page.getByTestId(`${id}-video-cue`).getByText('Play', { exact: true }).boundingBox())!
-      const frame = (await page.getByTestId(`${id}-video-cue`).boundingBox())!
-      expect(face.width, `${id} at ${width}`).toBeLessThan(frame.width * 0.3)
-      expect(face.y + face.height).toBeLessThan(bar.y)
-    }
-  }
-})
-
 test('keeps the logo and "Get in touch" on one row on a phone', async ({ page }) => {
   for (const width of [360, 390, 430]) {
     await page.setViewportSize({ width, height: 800 })

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, renderOpen, screen, within } from '@/test/test-utils'
@@ -80,19 +80,23 @@ describe('App', () => {
     expect(readFileSync('src/lab/page.css', 'utf8')).not.toMatch(/counter\(/)
   })
 
-  it('has the logo at the top left, as a link to the top, and the same mark as the browser icon', () => {
+  it('has the logo at the top left, as a link to the top, drawn exactly as in Michael\'s own file, and its mark as the browser icon', () => {
     render(<App />)
     const logo = within(screen.getByRole('banner')).getByRole('link', { name: 'Time To Build' })
     expect(logo).toHaveAttribute('href', '#top')
-    const mark = logo.querySelector('[data-part="mark"]')!.getAttribute('d')!
-    for (const file of ['public/favicon.svg', 'design/logo/mark.svg', 'design/logo/logo.svg']) expect(readFileSync(file, 'utf8'), file).toContain(mark)
+    const drawn = (svg: string) => [...svg.matchAll(/ d="([^"]+)"/g)].map((match) => match[1])
+    const original = drawn(readFileSync('design/logo/Time-To-Build.svg', 'utf8'))
+    expect(original).toHaveLength(13)
+    expect(drawn(logo.innerHTML)).toEqual(original)
+    expect(drawn(readFileSync('public/favicon.svg', 'utf8'))).toEqual(original.slice(0, 2))
   })
 
-  it('shows Michael on each closed video, in a picture cut from that same video', () => {
-    render(<App />)
-    const faces = ['hero-video', 'problem-video', 'approach-video', 'impact-video'].map((id) => screen.getByTestId(`${id}-face`).getAttribute('src'))
-    expect(faces).toEqual([content.heroVideo!, content.problemVideo, content.approachVideo, content.outcomesVideo].map((video) => `/videos/${video.src.split('/').pop()!.replace('.mp4', '-face.jpg')}`))
-    for (const face of faces) expect(existsSync(`public${face}`), face!).toBe(true)
+  // Michael, 12 Dec 2026: "take away my avatar from all the thumbnails (too noisy)".
+  it('shows no picture of him on a closed video', () => {
+    const { container } = render(<App />)
+    const covers = container.querySelectorAll('.ln-cover')
+    expect(covers).toHaveLength(4)
+    for (const cover of covers) expect(cover.querySelector('img')).toBeNull()
   })
 
   it('shows logos in their own colours: nothing on the page is turned grey', () => {
