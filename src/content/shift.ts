@@ -14,12 +14,6 @@ export const shift = {
 /** The problem: its own section, on its own colour, between "Why now" and the deliverables. */
 export const problem = {
   eyebrow: "The problem",
-  /** The cause, above the statement: what a factory without discovery does, and what that costs the business (Michael, 12 Dec 2026). `punch` gets the coral mark. */
-  cause: {
-    lead: "Your software factory builds",
-    punch: "whatever it's fed.",
-    cost: "A feature used to take months, so most requests died in the queue. Now the factory ships them all. Your product gets heavier, customers can't find what they came for, and you pay to maintain features nobody uses. That is feature slop.",
-  },
   /** Set very large: two lines. The second must end with `punch`. */
   statement: [
     "Most factories are built for delivery.",

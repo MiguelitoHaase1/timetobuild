@@ -195,28 +195,11 @@ export function Problem() {
       className="sheet scroll-mt-16 overflow-hidden bg-cream px-6 pb-24 pt-24 text-text-primary md:pb-32 md:pt-32"
     >
       <div className="relative mx-auto max-w-5xl text-center">
-        {/* The cause first: what the factory does on its own, and what that costs. Michael says the same in the video under it. */}
-        <Reveal className="mx-auto mb-16 max-w-3xl md:mb-24">
-          <p
-            data-testid="problem-cause"
-            className="font-heading text-[clamp(1.6rem,3.6vw,2.75rem)] font-semibold leading-[1.3] tracking-tight"
-          >
-            <span className="text-text-muted">{problem.cause.lead}</span>{' '}
-            <span
-              data-testid="problem-cause-punch"
-              className="inline-block -rotate-1 whitespace-nowrap rounded-[0.14em] bg-coral px-[0.2em] pb-[0.06em] text-white"
-            >
-              {problem.cause.punch}
-            </span>
-          </p>
-          <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-text-secondary md:mt-6 md:text-[20px]">{problem.cause.cost}</p>
-          <VideoCue video={fullStoryVideo} testId="problem-video" className="mt-4 md:mt-5" />
-        </Reveal>
-
         <ProblemStatement />
 
         <Reveal delay={0.2} className="mx-auto mt-10 max-w-2xl md:mt-14">
           <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-text-secondary [text-wrap:balance] md:text-[22px]">{problem.promise}</p>
+          <VideoCue video={fullStoryVideo} testId="problem-video" className="mt-3 md:mt-4" />
           <SlidesBox />
         </Reveal>
       </div>

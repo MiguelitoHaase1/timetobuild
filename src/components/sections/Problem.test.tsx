@@ -40,19 +40,6 @@ describe('Problem', () => {
     expect(screen.queryByText('The problem')).not.toBeInTheDocument()
   })
 
-  it('opens on the cause, tied to the factory, and what it costs the business', () => {
-    render(<Problem />)
-    const cause = screen.getByTestId('problem-cause')
-    expect(cause).toHaveTextContent("Your software factory builds whatever it's fed.")
-    expect(within(cause).getByTestId('problem-cause-punch')).toHaveTextContent(/^whatever it's fed\.$/)
-    expect(within(cause).getByTestId('problem-cause-punch')).toHaveClass('bg-coral', 'text-white')
-    const cost = screen.getByText(
-      'A feature used to take months, so most requests died in the queue. Now the factory ships them all. Your product gets heavier, customers can\'t find what they came for, and you pay to maintain features nobody uses. That is feature slop.'
-    )
-    expect(follows(cause, cost)).toBe(true)
-    expect(follows(cost, screen.getByTestId('problem-statement'))).toBe(true)
-  })
-
   it('states the problem as one big statement, ending on "business outcomes." as a rust mark', () => {
     render(<Problem />)
     const statement = screen.getByTestId('problem-statement')
@@ -125,13 +112,12 @@ describe('Problem', () => {
   })
 
   // Michael, 11 Dec 2026: the video is upfront, but with no thumbnail: one line saying what happens in it.
-  it('offers the video as one line under the cause, before the big statement', async () => {
+  it('offers the video as one line between the promise and the slides', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     render(<Problem />)
     const cue = screen.getByTestId('problem-video-cue')
-    // It is the spoken version of the cause, so it sits right under it, before the big statement.
-    expect(follows(screen.getByText(/That is feature slop\./), cue)).toBe(true)
-    expect(follows(cue, screen.getByTestId('problem-statement'))).toBe(true)
+    expect(follows(screen.getByText(/great, fast discovery built in/), cue)).toBe(true)
+    expect(follows(cue, screen.getByTestId('problem-slides'))).toBe(true)
     expect(cue.querySelector('img')).toBeNull()
     expect(screen.queryByTestId('problem-video-player')).not.toBeInTheDocument()
 
