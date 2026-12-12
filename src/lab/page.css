@@ -11,7 +11,7 @@
 /* 32px tall on a wide screen. Smaller on a phone, so "Get in touch" keeps its place on the same row from 360px up. */
 /* The name sits low in the logo, so the uneven padding brings it level with the menu. */
 .ln-logo { display: block; padding: 9px 0 15px; line-height: 0; }
-.ln-logo svg { display: block; width: auto; height: clamp(18px, 10.3vw - 18.4px, 32px); }
+.ln-logo img { display: block; width: auto; height: clamp(18px, 10.3vw - 18.4px, 32px); }
 @media (max-width: 767px) { .ln-header { column-gap: 12px; } }
 .ln-nav button { padding: 12px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .ln-nav a:hover, .ln-nav button:hover { color: var(--ln-red-text); }

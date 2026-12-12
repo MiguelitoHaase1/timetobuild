@@ -1,6 +1,6 @@
 import { site } from '@/content'
 import { useBooking } from '@/hooks'
-import { Logo } from './Logo'
+import logo from '../../design/logo/Time-To-Build.svg'
 
 /** The logo and the menu. It stays at the top of the page: nothing floats over the paper. */
 export function Header() {
@@ -8,7 +8,7 @@ export function Header() {
 
   return (
     <header className="ln-header">
-      <a href="#top" className="ln-logo"><Logo /></a>
+      <a href="#top" className="ln-logo"><img src={logo} alt={site.name} width={770} height={98} /></a>
       <nav className="ln-nav" aria-label="Main">
         {site.nav.map((item) => (
           <a key={item.href} href={item.href}>{item.label}</a>
