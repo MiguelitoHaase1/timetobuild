@@ -37,7 +37,7 @@ export interface SiteVideo {
   startAt?: number
   /** What the video is, for screen readers. */
   title: string
-  /** One line saying what happens in the video. Something he really says in it, so the click pays off. Under 35 characters, so it stays on one line on a phone. */
+  /** One line saying what the video is about. Under 35 characters, so it stays on one line on a phone. */
   label: string
   /** Running time as m:ss, shown in the play button. */
   length: string
@@ -49,7 +49,7 @@ export const heroVideo: SiteVideo | null = {
   poster: "/videos/ttb-intro-short-poster.jpg",
   startAt: 0.5,
   title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
-  label: "Did your apps get any better?",
+  label: "Time To Build in 90 seconds",
   length: "1:29",
 };
 
