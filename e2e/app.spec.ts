@@ -123,3 +123,29 @@ test.describe('Homepage', () => {
     await expect(page.getByText(/I am not Lovable/)).toHaveCount(0)
   })
 })
+
+test.describe('Links in the Lovable pop-up', () => {
+  test('stay readable on the dark panel, and the button keeps its text colour when pointed at', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'What is a software factory?' }).click()
+    await page.getByRole('button', { name: /Lovable: read how it works/ }).first().click()
+    const dialog = page.getByRole('dialog', { name: 'Lovable at the enterprise' })
+    const colour = (element: Element) => getComputedStyle(element).color
+
+    const source = dialog.locator('p', { hasText: 'Sources:' }).getByRole('link').first()
+    expect(await source.evaluate(colour)).not.toBe('rgb(27, 40, 64)')
+
+    const button = dialog.locator('a.btn-primary')
+    const before = await button.evaluate(colour)
+    await button.hover()
+    expect(await button.evaluate(colour)).toBe(before)
+  })
+})
+
+test('closes the slides with Escape from their own button', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Or swipe it in eight slides' }).click()
+  await page.getByRole('button', { name: 'Close the slides' }).focus()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('region', { name: 'Slides' })).toHaveCount(0)
+})

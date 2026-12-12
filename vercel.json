@@ -35,6 +35,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/improve",
+      "destination": "/#improve",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/booking/:path(slots|book)",

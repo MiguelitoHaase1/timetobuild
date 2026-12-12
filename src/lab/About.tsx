@@ -7,9 +7,10 @@ const logoClass = 'ln-print max-h-full max-w-full object-contain object-left'
 /** Who Michael is: where he worked and studied. Then, last, who he brings in when a job needs more. */
 export function About() {
   const { trackEvent, EVENTS } = useAnalytics()
+  const sectionRef = useSectionTracking('about')
 
   return (
-    <section id="about" data-testid="about" className="ln-section scroll-mt-8 !gap-12">
+    <section ref={sectionRef} id="about" data-testid="about" className="ln-section scroll-mt-8 !gap-12">
       <div className="ln-entry-line">{michael.eyebrow}</div>
 
       <div className="flex flex-wrap items-start gap-x-10 gap-y-6">

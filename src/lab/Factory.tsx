@@ -21,7 +21,7 @@ function Zone({ zone, onInfo }: { zone: FactoryZone; onInfo?: () => void }) {
   return (
     // A div, not a <section>: the page counts its <section> elements as the parts of the story.
     <div role="region" aria-label={zone.name} data-testid="factory-zone" data-zone={zone.key} className="flex flex-col">
-      <h4 className={`ln-label ${neglected ? '' : 'ln-label--ink'}`}>{zone.name}</h4>
+      <h3 className={`ln-label ${neglected ? '' : 'ln-label--ink'}`}>{zone.name}</h3>
       <ol className="ln-list mt-3">
         {zone.stations.map((station) => (
           <li key={station.number} data-testid="factory-station" className="flex items-center gap-4">

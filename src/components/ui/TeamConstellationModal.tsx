@@ -93,7 +93,7 @@ export function TeamConstellationModal({ isOpen, onClose }: TeamConstellationMod
               <div key={ring.key} role="group" aria-label={ring.name} data-testid="team-group" className="mb-6 last:mb-0 md:mb-0">
                 <h3
                   style={spot(50, RING_LABEL_Y[ring.key])}
-                  className={`mb-1 font-sans text-[13px] font-mono uppercase tracking-[0.1em] transition-colors duration-300 md:mb-0 md:whitespace-nowrap md:rounded-full md:bg-cream md:px-3 md:py-1 ${
+                  className={`mb-1 font-mono text-[13px] uppercase tracking-[0.1em] transition-colors duration-300 md:mb-0 md:whitespace-nowrap md:rounded-full md:bg-cream md:px-3 md:py-1 ${
                     lit ? 'text-ember' : 'text-text-secondary'
                   } ${placed}`}
                 >

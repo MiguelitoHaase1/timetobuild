@@ -17,8 +17,9 @@ body {
   background-size: var(--ln-grid-size) var(--ln-grid-size);
 }
 
-a { color: var(--ln-ink); }
-a:hover { color: var(--ln-red-text); }
+/* Changed from the original: links take the colour around them, so they stay readable on ink, and buttons keep theirs. */
+a { color: inherit; }
+a:where(:hover) { color: var(--ln-red-text); }
 :focus-visible { outline: 2px solid var(--ln-red-text); outline-offset: 3px; }
 p { margin: 0; }
 

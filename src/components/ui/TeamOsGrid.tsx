@@ -116,7 +116,7 @@ function Icon({ name, className = 'h-6 w-6' }: { name: keyof typeof icons; class
   )
 }
 
-const labelClass = 'flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-coral'
+const labelClass = 'flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.12em] text-coral'
 
 const cadenceLabel = Object.fromEntries(teamOs.cadences.map((c) => [c.key, c.label])) as Record<TeamOsCadence, string>
 

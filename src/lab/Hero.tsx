@@ -47,6 +47,7 @@ export function Hero() {
           aria-expanded={slidesOpen}
           aria-controls={deckId}
           onClick={() => (slidesOpen ? closeSlides() : setSlidesOpen(true))}
+          onKeyDown={(event) => slidesOpen && event.key === 'Escape' && closeSlides()}
           className="ln-btn ln-btn--ghost self-start justify-self-start text-left"
         >
           {slidesOpen ? heroSlides.close : heroSlides.open} <span aria-hidden="true">{slidesOpen ? '↑' : '↓'}</span>
