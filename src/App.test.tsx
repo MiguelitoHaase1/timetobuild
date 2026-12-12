@@ -64,7 +64,7 @@ describe('App', () => {
     expect(cues).toEqual([
       ['hero', 'Time To Build in 90 seconds'],
       ['problem', '1:29How speed becomes a liability'],
-      ['approach', '0:42What I learned from 100 companies'],
+      ['approach', '1:01What I learned from 100 companies'],
       ['impact', '1:50What Jabra headsets taught me'],
     ])
   })

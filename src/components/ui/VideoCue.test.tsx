@@ -101,7 +101,7 @@ describe('VideoCue', () => {
     // The hero video opens on a blank title card; Michael appears at 0.43s.
     expect(heroVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-intro-short.mp4`, poster: '/videos/ttb-intro-short-poster.jpg', startAt: 0.5, length: '1:29' })
     expect(problemVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-speed-liability.mp4`, poster: '/videos/ttb-speed-liability-poster.jpg', label: 'How speed becomes a liability', length: '1:29' })
-    expect(approachVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-100-companies.mp4`, poster: '/videos/ttb-100-companies-poster.jpg', label: 'What I learned from 100 companies', length: '0:42' })
+    expect(approachVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-five-companies.mp4`, poster: '/videos/ttb-five-companies-poster.jpg', label: 'What I learned from 100 companies', length: '1:01' })
     expect(problemVideo.startAt).toBeUndefined()
     expect(approachVideo.startAt).toBeUndefined()
     // The outcomes video skips its first line, which only made sense when it came before the approach.

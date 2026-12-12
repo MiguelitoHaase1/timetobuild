@@ -6,7 +6,7 @@ import { SlidesCue } from './SlidesCue'
 const toggleName = 'Or swipe it in eight slides'
 
 describe('SlidesCue', () => {
-  it('is one quiet line of text while closed: no thumbnail, no slides', () => {
+  it('is one button while closed: no thumbnail, no slides', () => {
     render(<SlidesCue />)
     const toggle = screen.getByRole('button', { name: toggleName })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
@@ -46,8 +46,8 @@ describe('SlidesCue', () => {
   it.each([
     ['the visible close button', () => userEvent.click(screen.getByRole('button', { name: 'Close the slides' }))],
     ['Escape', () => userEvent.keyboard('{Escape}')],
-    ['the line itself', () => userEvent.click(screen.getByRole('button', { name: toggleName }))],
-  ])('closes with %s and hands focus back to the line', async (_way, closeIt) => {
+    ['the button itself', () => userEvent.click(screen.getByRole('button', { name: toggleName }))],
+  ])('closes with %s and hands focus back to the button', async (_way, closeIt) => {
     render(<SlidesCue />)
     const toggle = screen.getByRole('button', { name: toggleName })
     await userEvent.click(toggle)

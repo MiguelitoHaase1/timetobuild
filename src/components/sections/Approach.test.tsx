@@ -37,10 +37,10 @@ describe('Approach', () => {
     restore()
   })
 
-  it('offers the 42-second video as one closed line under the statement', () => {
+  it('offers the one-minute video as one closed line under the statement', () => {
     render(<Approach />)
     const cue = screen.getByTestId('approach-video-cue')
-    const play = within(cue).getByRole('button', { name: `Play video: ${approachVideo.label} (42 seconds)` })
+    const play = within(cue).getByRole('button', { name: `Play video: ${approachVideo.label} (1 minute 1 second)` })
     expect(cue).toHaveTextContent('What I learned from 100 companies')
     expect(follows(screen.getByTestId('approach-statement'), cue)).toBe(true)
     expect(follows(cue, screen.getByText(/great, fast discovery built in/))).toBe(true)

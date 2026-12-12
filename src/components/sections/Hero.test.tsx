@@ -111,7 +111,7 @@ describe('Hero', () => {
   })
 
   // 12 Dec 2026: the eight slides moved up from the problem section. They tell the same story as the video.
-  it('offers the eight slides as a quiet line right under the video line, closed and without a picture', () => {
+  it('offers the eight slides as a button right under the video line, closed and without a picture', () => {
     render(<Hero />)
     const slides = screen.getByRole('button', { name: 'Or swipe it in eight slides' })
     expect(slides).toHaveAttribute('aria-expanded', 'false')

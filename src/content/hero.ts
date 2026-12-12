@@ -20,7 +20,7 @@ export const hero = {
   },
 } as const;
 
-/** The eight slides from the "Hej fra Michael" page: the 90-second video's story, to swipe. A quiet line under the video opens them. */
+/** The eight slides from the "Hej fra Michael" page: the 90-second video's story, to swipe. A button under the video opens them. */
 export const heroSlides = {
   open: "Or swipe it in eight slides",
   /** Beside the close button while the slides are open. */
@@ -80,13 +80,13 @@ export const problemVideo: SiteVideo = {
   length: "1:29",
 };
 
-/** The turn: what about 100 companies do with AI, and the few that take discovery seriously. Under the statement that opens the approach section. */
+/** The turn: what about 100 companies do with AI, and what the five that take discovery seriously do differently: learn, decide, adapt. Under the statement that opens the approach section. */
 export const approachVideo: SiteVideo = {
-  src: `${VIDEO_HOST}/ttb-100-companies.mp4`,
-  poster: "/videos/ttb-100-companies-poster.jpg",
-  title: "What I learned from 100 companies: discovery decides whether a software factory produces business outcomes",
+  src: `${VIDEO_HOST}/ttb-five-companies.mp4`,
+  poster: "/videos/ttb-five-companies-poster.jpg",
+  title: "What I learned from 100 companies: the few that put AI on discovery too, and their three habits",
   label: "What I learned from 100 companies",
-  length: "0:42",
+  length: "1:01",
 };
 
 /** The good story, above the two posters in "What you gain": go deep at the core, go broad at the edge, with the Jabra headset as the example. Michael opens and closes it on camera, outdoors (11 Dec 2026). */

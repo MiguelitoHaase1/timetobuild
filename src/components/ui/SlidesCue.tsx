@@ -5,9 +5,9 @@ import { heroSlides } from '@/content'
 import { usePrefersReducedMotion } from '@/hooks'
 
 /**
- * The eight slides, closed: one quiet line of text under the hero video. No thumbnail: the slides are
- * red and black and would fight with the first screen.
- * Tap the line and the slides open in place under it. The line, the cross or Escape closes them again.
+ * The eight slides, closed: one outlined button under the hero video, second to the play button. No
+ * thumbnail: the slides are red and black and would fight with the first screen.
+ * Tap it and the slides open in place under it. The button, the cross or Escape closes them again.
  * Reduced motion: they simply open and close.
  */
 export function SlidesCue({ className = '' }: { className?: string }) {
@@ -46,8 +46,12 @@ export function SlidesCue({ className = '' }: { className?: string }) {
         aria-expanded={open}
         aria-controls={deckId}
         onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex min-h-[44px] items-center rounded-button px-3 text-[15px] font-medium text-text-secondary underline decoration-coral/70 decoration-1 underline-offset-4 transition-colors duration-hover hover:text-text-primary hover:decoration-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral md:text-base"
+        className="inline-flex min-h-[48px] items-center gap-3 rounded-full border-[1.5px] border-coral bg-white px-5 text-[16px] font-medium text-text-primary transition-colors duration-hover hover:bg-coral-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 md:text-[17px]"
       >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-coral" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="5" width="11" height="14" rx="2" />
+          <path d="M17.5 7v10M21 9v6" />
+        </svg>
         {heroSlides.open}
       </button>
 
