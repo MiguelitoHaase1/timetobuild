@@ -80,6 +80,14 @@ describe('App', () => {
     expect(readFileSync('src/lab/page.css', 'utf8')).not.toMatch(/counter\(/)
   })
 
+  it('has the logo at the top left, as a link to the top, and the same mark as the browser icon', () => {
+    render(<App />)
+    const logo = within(screen.getByRole('banner')).getByRole('link', { name: 'Time To Build' })
+    expect(logo).toHaveAttribute('href', '#top')
+    const mark = logo.querySelector('[data-part="mark"]')!.getAttribute('d')!
+    for (const file of ['public/favicon.svg', 'design/logo/mark.svg', 'design/logo/logo.svg']) expect(readFileSync(file, 'utf8'), file).toContain(mark)
+  })
+
   it('shows Michael on each closed video, in a picture cut from that same video', () => {
     render(<App />)
     const faces = ['hero-video', 'problem-video', 'approach-video', 'impact-video'].map((id) => screen.getByTestId(`${id}-face`).getAttribute('src'))

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { PortalDialog } from './PortalDialog'
+import { INK } from './drawingColours'
 import { softwareFactory } from '@/content'
 import type { OperateTier } from '@/content'
 
 const copy = softwareFactory.operate
-const INK = '#1B2840'
 
 /** From green to red as IT carries more of it. Sunset has no fill: it is a dashed square. */
 const tierColor: Record<OperateTier, string | undefined> = {

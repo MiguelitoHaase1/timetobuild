@@ -14,7 +14,7 @@ export function spokenLength(length: string) {
 }
 
 /**
- * Open-and-play for one of Michael's videos, used by VideoCue.
+ * Open-and-play for one of Michael's videos, used by VideoFigure.
  * The tap that opens it counts as the visitor's go-ahead, so the video starts then and never on its own.
  * Escape closes only this video, and nothing around it.
  */

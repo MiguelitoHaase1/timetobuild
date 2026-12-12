@@ -1,5 +1,5 @@
 import { usePrefersReducedMotion } from '@/hooks'
-import { BLUE, GREEN, INK, RED as CORAL, SHEET as CREAM, YELLOW } from './drawingColours'
+import { BLUE, GREEN, INK, RED, SHEET, YELLOW } from './drawingColours'
 
 /** Top of the belt: everything stands on this line. */
 const BELT_Y = 250
@@ -63,18 +63,18 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
     >
       {/* The belt, its legs and its rollers */}
       <path d="M200 268v26M330 268v26M640 268v26M770 268v26M900 268v26" {...line} />
-      <rect x={BELT_FROM} y={BELT_Y} width={BELT_TO - BELT_FROM} height={18} rx={9} fill={CREAM} stroke={INK} strokeWidth={2} />
+      <rect x={BELT_FROM} y={BELT_Y} width={BELT_TO - BELT_FROM} height={18} rx={9} fill={SHEET} stroke={INK} strokeWidth={2} />
       <path
         d={`M${BELT_FROM + 8} ${BELT_Y}H${BELT_TO - 8}`}
         className="conveyor-belt"
         fill="none"
-        stroke={CREAM}
+        stroke={SHEET}
         strokeWidth={2.4}
         strokeDasharray="6 18"
       />
       {ROLLERS.map((x) => (
         <g key={x} className="conveyor-roller">
-          <circle cx={x} cy={BELT_Y + 9} r={5} fill={CREAM} stroke={INK} strokeWidth={1.6} />
+          <circle cx={x} cy={BELT_Y + 9} r={5} fill={SHEET} stroke={INK} strokeWidth={1.6} />
           <path d={`M${x - 3} ${BELT_Y + 9}h6`} {...line} strokeWidth={1.4} />
         </g>
       ))}
@@ -102,7 +102,7 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
         <path d="M14 132 79 92l65 40z" fill={BLUE} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         <rect x={24} y={132} width={110} height={136} fill={BLUE} stroke={INK} strokeWidth={2} />
         <rect x={98} y={196} width={36} height={56} fill={INK} />
-        <rect x={36} y={150} width={50} height={40} rx={4} fill={CREAM} stroke={INK} strokeWidth={2} />
+        <rect x={36} y={150} width={50} height={40} rx={4} fill={SHEET} stroke={INK} strokeWidth={2} />
         <path d="M36 160h50" {...line} strokeWidth={1.5} />
         <path d="M54 168l-6 6 6 6M68 168l6 6-6 6M64 166l-5 16" {...line} strokeWidth={1.8} />
         <path d="M8 268h140" {...line} />
@@ -111,11 +111,11 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
       {/* Outcome 1: a customer, and the check that says it worked */}
       <g data-testid="conveyor-outcome">
         <path d={`M612 ${BELT_Y}q0-28 28-30 28 2 28 30z`} fill={YELLOW} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-        <circle cx={640} cy={198} r={15} fill={CREAM} stroke={INK} strokeWidth={2} />
+        <circle cx={640} cy={198} r={15} fill={SHEET} stroke={INK} strokeWidth={2} />
         <path d="M626 196q2-15 14-15t14 15q-8-7-14-7t-14 7z" fill={INK} />
         <path d="M634 203q6 5 12 0" {...line} strokeWidth={1.6} />
         <g className="conveyor-check">
-          <circle cx={666} cy={234} r={13} fill={GREEN} stroke={CREAM} strokeWidth={2.5} />
+          <circle cx={666} cy={234} r={13} fill={GREEN} stroke={SHEET} strokeWidth={2.5} />
           <path d="M660 234l4.5 4.5 8-9" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
         </g>
       </g>
@@ -123,14 +123,14 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
       {/* Outcome 2: the target, and the arrow that hits it */}
       <g data-testid="conveyor-outcome">
         <path d={`M740 ${BELT_Y}l8-12M770 ${BELT_Y}l-8-12`} {...line} />
-        <circle cx={755} cy={204} r={38} fill={CREAM} stroke={INK} strokeWidth={2} />
-        <circle cx={755} cy={204} r={27} fill={CORAL} stroke={INK} strokeWidth={1.6} />
-        <circle cx={755} cy={204} r={16} fill={CREAM} stroke={INK} strokeWidth={1.6} />
-        <circle cx={755} cy={204} r={6} fill={CORAL} stroke={INK} strokeWidth={1.6} />
+        <circle cx={755} cy={204} r={38} fill={SHEET} stroke={INK} strokeWidth={2} />
+        <circle cx={755} cy={204} r={27} fill={RED} stroke={INK} strokeWidth={1.6} />
+        <circle cx={755} cy={204} r={16} fill={SHEET} stroke={INK} strokeWidth={1.6} />
+        <circle cx={755} cy={204} r={6} fill={RED} stroke={INK} strokeWidth={1.6} />
         <g className="conveyor-arrow">
           <path d="M757 202 806 158" {...line} strokeWidth={2.4} />
           <path d="M755 204l4-11 7 8z" fill={INK} />
-          <path d="M806 158l-2-12M806 158l12 2M799 164l-2-12M799 164l12 2" {...line} stroke={CORAL} strokeWidth={2.2} />
+          <path d="M806 158l-2-12M806 158l12 2M799 164l-2-12M799 164l12 2" {...line} stroke={RED} strokeWidth={2.2} />
         </g>
       </g>
 
@@ -142,7 +142,7 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
           { x: 898, height: 84 },
         ].map((bar, index) => (
           <g key={bar.x}>
-            <rect x={bar.x} y={BELT_Y - bar.height} width={20} height={bar.height} fill={CREAM} stroke={INK} strokeWidth={1.6} strokeDasharray="3 4" />
+            <rect x={bar.x} y={BELT_Y - bar.height} width={20} height={bar.height} fill={SHEET} stroke={INK} strokeWidth={1.6} strokeDasharray="3 4" />
             <rect
               x={bar.x}
               y={BELT_Y - bar.height}
@@ -160,36 +160,36 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
 
       {/* Discovery: the coral ring on its plinth. It is opaque, so the belt runs "through" it. */}
       <g data-testid="conveyor-discovery">
-        <rect x={412} y={281} width={136} height={16} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-        <rect x={396} y={297} width={168} height={24} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-        <circle cx={480} cy={165} r={108} fill="#F6F5EF" stroke={CORAL} strokeWidth={3} />
-        <circle cx={480} cy={165} r={118} fill={CREAM} stroke={INK} strokeWidth={1.6} />
+        <rect x={412} y={281} width={136} height={16} fill={SHEET} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+        <rect x={396} y={297} width={168} height={24} fill={SHEET} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+        <circle cx={480} cy={165} r={108} fill="#F6F5EF" stroke={RED} strokeWidth={3} />
+        <circle cx={480} cy={165} r={118} fill={SHEET} stroke={INK} strokeWidth={1.6} />
         <circle cx={480} cy={165} r={98} fill="none" stroke={INK} strokeWidth={1.6} />
 
         {/* Two people talk over a screen */}
         <path d="M418 236h124" {...line} strokeWidth={1.6} />
-        <rect x={464} y={166} width={34} height={25} rx={3} fill={CREAM} stroke={INK} strokeWidth={1.8} />
+        <rect x={464} y={166} width={34} height={25} rx={3} fill={SHEET} stroke={INK} strokeWidth={1.8} />
         <path d="M464 173h34M470 179h12M470 184h20" {...line} strokeWidth={1.4} />
         {/* Left: ink */}
-        <circle cx={442} cy={150} r={9} fill={CREAM} stroke={INK} strokeWidth={2} />
+        <circle cx={442} cy={150} r={9} fill={SHEET} stroke={INK} strokeWidth={2} />
         <rect x={433} y={162} width={18} height={38} rx={7} fill={INK} />
         <path d="M438 200v35M447 200v35M449 170l16 9" {...line} strokeWidth={2.4} />
         {/* Right: coral */}
-        <circle cx={520} cy={152} r={9} fill={CREAM} stroke={INK} strokeWidth={2} />
+        <circle cx={520} cy={152} r={9} fill={SHEET} stroke={INK} strokeWidth={2} />
         <path d="M513 146q7-8 15 0" {...line} strokeWidth={2.4} />
-        <rect x={511} y={164} width={18} height={36} rx={7} fill={CORAL} stroke={INK} strokeWidth={1.8} />
+        <rect x={511} y={164} width={18} height={36} rx={7} fill={RED} stroke={INK} strokeWidth={1.8} />
         <path d="M516 200v35M525 200v35M513 172l-15 8" {...line} strokeWidth={2.4} />
         {/* What they say */}
         <g className="conveyor-bubble">
           <path
             d="M462 92h40a13 13 0 0 1 0 26h-22l-10 11 2-11h-10a13 13 0 0 1 0-26z"
-            fill={CREAM}
+            fill={SHEET}
             stroke={INK}
             strokeWidth={1.8}
             strokeLinejoin="round"
           />
           {[470, 482, 494].map((x, index) => (
-            <circle key={x} cx={x} cy={105} r={3.2} fill={CORAL} className={`conveyor-dot conveyor-dot-${index + 1}`} />
+            <circle key={x} cx={x} cy={105} r={3.2} fill={RED} className={`conveyor-dot conveyor-dot-${index + 1}`} />
           ))}
         </g>
       </g>

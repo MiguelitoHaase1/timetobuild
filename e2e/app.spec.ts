@@ -139,3 +139,14 @@ test('keeps the face on each closed video in its corner, clear of the play butto
     }
   }
 })
+
+test('keeps the logo and "Get in touch" on one row on a phone', async ({ page }) => {
+  for (const width of [360, 390, 430]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const logo = (await page.getByRole('link', { name: 'Time To Build' }).boundingBox())!
+    const button = (await page.getByRole('button', { name: 'Get in touch' }).boundingBox())!
+    expect(logo.x + logo.width, `at ${width}`).toBeLessThan(button.x)
+    expect(Math.abs(logo.y + logo.height / 2 - (button.y + button.height / 2)), `at ${width}`).toBeLessThan(3)
+  }
+})

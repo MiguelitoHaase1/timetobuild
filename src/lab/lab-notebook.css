@@ -45,12 +45,6 @@ p { margin: 0; }
 .ln-nav a { padding: 12px 8px; text-decoration: none; }
 .ln-nav a.ln-nav__next { text-decoration: underline; }
 
-/* "Entry 001 · Birkerød · p. 1" — opens every page */
-.ln-entry-line {
-  font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm);
-  padding-bottom: 8px; border-bottom: var(--ln-rule-strong);
-}
-
 /* "O. OBSERVATION" — opens every section */
 .ln-label {
   font-family: var(--ln-mono); font-size: var(--ln-size-label);
@@ -87,7 +81,7 @@ p { margin: 0; }
 .ln-btn--ghost { background: transparent; color: var(--ln-ink); }
 .ln-btn--ghost:hover { background: transparent; color: var(--ln-red-text); border-color: var(--ln-red-text); }
 
-/* --- Figure: every image, video or chart is a numbered figure with a caption --- */
+/* --- Figure: every image, video or chart has a frame and a caption --- */
 .ln-figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .ln-figure__frame {
   width: 100%; aspect-ratio: 16 / 9; background: var(--ln-sheet); border: var(--ln-rule-strong);
@@ -122,9 +116,5 @@ p { margin: 0; }
   padding: 32px clamp(18px, 3vw, 36px);
   background: var(--ln-sheet); border: var(--ln-rule-strong);
 }
-
-/* --- Signatures: "Recorded by / Witnessed by" --- */
-.ln-signatures { align-self: stretch; display: flex; flex-wrap: wrap; gap: 16px 40px; font-family: var(--ln-mono); font-size: var(--ln-size-label); }
-.ln-signatures > * { flex: 1 1 240px; border-bottom: var(--ln-rule); padding-bottom: 6px; }
 
 .ln-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: var(--ln-mono); font-size: var(--ln-size-label); }

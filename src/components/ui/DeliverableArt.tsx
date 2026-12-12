@@ -1,8 +1,5 @@
 import { usePrefersReducedMotion } from '@/hooks'
-import { BLUE, INK, RED as CORAL, SHEET as CREAM, YELLOW } from './drawingColours'
-
-const BLUSH = CREAM
-const TRACK = INK
+import { BLUE, INK, RED, SHEET, YELLOW } from './drawingColours'
 
 const line = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -24,7 +21,7 @@ function Person({ x, y, coral = false }: { x: number; y: number; coral?: boolean
   const mark = coral ? '#fff' : INK
   return (
     <g data-part="role" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
-      <circle r={11} fill={coral ? CORAL : YELLOW} stroke={INK} strokeWidth={1.5} />
+      <circle r={11} fill={coral ? RED : YELLOW} stroke={INK} strokeWidth={1.5} />
       <circle cy={-3} r={2.8} fill={mark} />
       <path d="M-5 6q0-5.5 5-5.5t5 5.5" fill="none" stroke={mark} strokeWidth={1.8} strokeLinecap="round" />
     </g>
@@ -43,7 +40,7 @@ function Factory({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
 
 const LOOP = { x: 160, y: 102 }
 const RITUAL_GROUPS = [
-  { at: 0, fill: CORAL },
+  { at: 0, fill: RED },
   { at: 120, fill: YELLOW },
   { at: 240, fill: BLUE },
 ]
@@ -52,7 +49,7 @@ const RITUAL_GROUPS = [
 function DiscoveryArt() {
   return (
     <>
-      <circle cx={LOOP.x} cy={LOOP.y} r={74} fill="none" stroke={TRACK} strokeWidth={1.5} strokeDasharray="2 7" strokeLinecap="round" />
+      <circle cx={LOOP.x} cy={LOOP.y} r={74} fill="none" stroke={INK} strokeWidth={1.5} strokeDasharray="2 7" strokeLinecap="round" />
       <g className="deliver-ring">
         {/* Unseen, but it keeps the group's centre on the customer while it turns. */}
         <circle cx={LOOP.x} cy={LOOP.y} r={82} fill="none" />
@@ -74,16 +71,16 @@ function DiscoveryArt() {
           const tip = polar(LOOP.x, LOOP.y, 46, from + 125)
           return (
             <g key={from}>
-              <path d={arc(LOOP.x, LOOP.y, 46, from, from + 120)} {...line} stroke={CORAL} strokeWidth={2.4} />
-              <path d="M-6 -5.5 4 0l-10 5.5z" fill={CORAL} transform={`translate(${at(tip)}) rotate(${from + 125})`} />
+              <path d={arc(LOOP.x, LOOP.y, 46, from, from + 120)} {...line} stroke={RED} strokeWidth={2.4} />
+              <path d="M-6 -5.5 4 0l-10 5.5z" fill={RED} transform={`translate(${at(tip)}) rotate(${from + 125})`} />
             </g>
           )
         })}
       </g>
 
       <g data-part="customer">
-        <circle cx={LOOP.x} cy={LOOP.y} r={27} fill={BLUSH} />
-        <circle cx={LOOP.x} cy={LOOP.y - 7} r={8} fill={CREAM} stroke={INK} strokeWidth={1.5} />
+        <circle cx={LOOP.x} cy={LOOP.y} r={27} fill={SHEET} />
+        <circle cx={LOOP.x} cy={LOOP.y - 7} r={8} fill={SHEET} stroke={INK} strokeWidth={1.5} />
         <path d={`M${LOOP.x - 14} ${LOOP.y + 17}q0-13 14-13t14 13z`} fill={YELLOW} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
       </g>
     </>
@@ -101,9 +98,9 @@ function TeamArt() {
   let person = 0
   return (
     <>
-      <circle cx={HUB.x} cy={HUB.y} r={80} fill="none" stroke={TRACK} strokeWidth={1.5} strokeDasharray="2 7" strokeLinecap="round" />
-      <circle cx={HUB.x} cy={HUB.y} r={46} fill="none" stroke={TRACK} strokeWidth={1.5} />
-      <circle className="deliver-breathe" cx={HUB.x} cy={HUB.y} r={25} fill={BLUSH} />
+      <circle cx={HUB.x} cy={HUB.y} r={80} fill="none" stroke={INK} strokeWidth={1.5} strokeDasharray="2 7" strokeLinecap="round" />
+      <circle cx={HUB.x} cy={HUB.y} r={46} fill="none" stroke={INK} strokeWidth={1.5} />
+      <circle className="deliver-breathe" cx={HUB.x} cy={HUB.y} r={25} fill={SHEET} />
       <Factory x={HUB.x - 14.4} y={HUB.y + 11} size={0.8} />
       {TEAM_RINGS.map((ring) => (
         <g key={ring.id} data-ring={ring.id}>
@@ -116,7 +113,7 @@ function TeamArt() {
                 <Person x={spot.x} y={spot.y} coral={ring.coral} />
                 <g className="deliver-agent" style={{ animationDelay: `${delay}s` }}>
                   <circle cx={spot.x.toFixed(1)} cy={spot.y.toFixed(1)} r={21} fill="none" />
-                  <circle data-part="agent" cx={agent.x.toFixed(1)} cy={agent.y.toFixed(1)} r={4} fill={ring.coral ? INK : CORAL} stroke={CREAM} strokeWidth={1.5} />
+                  <circle data-part="agent" cx={agent.x.toFixed(1)} cy={agent.y.toFixed(1)} r={4} fill={ring.coral ? INK : RED} stroke={SHEET} strokeWidth={1.5} />
                 </g>
               </g>
             )
@@ -154,7 +151,7 @@ function ServiceArt() {
         <path key={customer.shape} d={`M${DESK.x} ${DESK.y}L${CUSTOMER_X - 20} ${customer.y}`} {...line} />
       ))}
 
-      <rect x={130} y={DESK.y - 18} width={64} height={36} rx={18} fill={BLUSH} stroke={INK} strokeWidth={1.5} />
+      <rect x={130} y={DESK.y - 18} width={64} height={36} rx={18} fill={SHEET} stroke={INK} strokeWidth={1.5} />
       <Person x={148} y={DESK.y} coral />
       <Person x={176} y={DESK.y} coral />
 
@@ -166,7 +163,7 @@ function ServiceArt() {
             className="deliver-ship"
             style={{ animationDelay: `${index * 1.6}s`, '--dx': `${DESK.x + 8 - CUSTOMER_X}px`, '--dy': `${DESK.y - customer.y}px` } as React.CSSProperties}
           >
-            <Shape shape={customer.shape} size={8} fill={CORAL} />
+            <Shape shape={customer.shape} size={8} fill={RED} />
           </g>
         </g>
       ))}

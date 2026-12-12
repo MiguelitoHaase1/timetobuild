@@ -28,7 +28,7 @@ export const hero = {
  */
 export const VIDEO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/object/public/timetobuild-media/videos"
 
-/** One of Michael's own videos. Closed it is one line of text; it opens in place under that line (see VideoCue). */
+/** One of Michael's own videos. Closed it is a drawing with his face in the corner; it plays in the same frame (see VideoFigure). */
 export interface SiteVideo {
   src: string
   /** The player's picture until it starts. Never shown while the video is closed. */

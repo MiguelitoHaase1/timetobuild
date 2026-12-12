@@ -141,7 +141,8 @@ Don't:
 
 ## What Michael changed on this site, 12 Dec 2026
 
-- Colour: logos and photos keep their own colours. The drawings use blue (the factory), yellow (what it makes), green (an outcome) and red (the one thing to notice). See `src/components/ui/drawingColours.ts`. Headlines have a yellow marker on the words that matter.
+- Colour: logos and photos keep their own colours. In the drawings blue is the factory, green is an outcome, red is the one thing to notice, and yellow fills the rest. See `src/components/ui/drawingColours.ts`. Headlines have a yellow marker on the words that matter.
 - No notebook labels: no "Lab Book No. 1", entry line, place, page number, O/H/M/R letters, figure numbers, "Next entry" or signatures.
 - Every closed video shows his face, cut from that same video, in the top left corner.
 - No slides.
+- Logo: a small red factory and the name in stencil capitals, top left and as the browser icon. Files in `design/logo`.

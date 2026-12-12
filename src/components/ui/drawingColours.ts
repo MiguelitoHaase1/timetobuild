@@ -1,6 +1,6 @@
 /**
- * The colours of the line drawings (Michael, 12 Dec 2026: "Add color"). Each one means the same thing in every drawing:
- * blue is the factory, yellow is what it makes, green is an outcome, red is the one thing to notice.
+ * The colours of the line drawings (Michael, 12 Dec 2026: "Add color"). Blue is the factory, green is an outcome and
+ * red is the one thing to notice. Yellow fills the rest: what the factory makes, people and things.
  */
 export const INK = '#1B2840'
 export const SHEET = '#F6F5EF'
