@@ -30,25 +30,25 @@ interface ServiceModelModalProps {
 export function ServiceModelModal({ isOpen, onClose }: ServiceModelModalProps) {
   return (
     <PortalDialog isOpen={isOpen} onClose={onClose} title={copy.title} testId="service-model">
-      <p className="mb-8 max-w-3xl text-[16px] leading-relaxed text-text-secondary sm:text-[17px]">{copy.intro}</p>
+      <p className="mb-8 max-w-3xl text-[18px] leading-relaxed text-text-secondary sm:text-[19px]">{copy.intro}</p>
 
       <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
         {copy.roles.map((role) => (
           <li
             key={role.key}
             data-testid="service-role"
-            className="rounded-panel border border-border-light border-t-4 border-t-coral bg-white p-5 shadow-subtle sm:p-7"
+            className="rounded-panel border border-border-light border-t-[1.5px] border-t-coral bg-white p-5 shadow-subtle sm:p-7"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-card bg-coral/10 text-coral">
+            <span className="flex h-12 w-12 items-center justify-center rounded-card border border-ink text-ink">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
                 {icons[role.key]}
               </svg>
             </span>
             <h3 className="mt-4 font-heading text-[22px] font-semibold leading-tight text-text-primary">{role.name}</h3>
-            <p className="mt-1.5 text-[16px] font-medium leading-snug text-coral">{role.purpose}</p>
+            <p className="mt-1.5 text-[18px] italic leading-snug">{role.purpose}</p>
             <ul className="mt-4 space-y-2.5 border-t border-border-light pt-4">
               {role.does.map((line) => (
-                <li key={line} className="flex gap-3 text-[15px] leading-snug text-text-primary">
+                <li key={line} className="flex gap-3 text-[17px] leading-snug text-text-primary">
                   <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
                   {line}
                 </li>
@@ -60,7 +60,7 @@ export function ServiceModelModal({ isOpen, onClose }: ServiceModelModalProps) {
 
       <div data-testid="service-together" className="mt-4 rounded-panel bg-text-primary px-5 py-5 text-center md:mt-6 md:px-8">
         <p className="font-heading text-[19px] font-semibold leading-snug text-white md:text-[22px]">{copy.together}</p>
-        <p className="mt-1.5 text-[14px] leading-snug text-white/70">{copy.note}</p>
+        <p className="mt-1.5 text-[16px] leading-snug text-white/70">{copy.note}</p>
       </div>
     </PortalDialog>
   )

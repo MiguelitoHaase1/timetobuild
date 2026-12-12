@@ -2,11 +2,11 @@ import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks'
 
-const NAVY = '#13213A'
-const RUST = '#C4532F'
-const PAPER = '#FFFFFF'
+const INK = '#1B2840'
+const RED = '#A8352A'
+const SHEET = '#F6F5EF'
 
-const line = { fill: 'none', stroke: PAPER, strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+const line = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 /** When a part joins in, counted from the moment the drawing scrolls into view. */
 const after = (seconds: number) => ({ '--gain-delay': `${seconds}s` }) as React.CSSProperties
@@ -15,8 +15,8 @@ const after = (seconds: number) => ({ '--gain-delay': `${seconds}s` }) as React.
 function Factory({ x, y, size }: { x: number; y: number; size: number }) {
   return (
     <g data-part="factory" transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M0 0v-30l12 9v-9l12 9v-9l12 9v21z" fill={PAPER} stroke={NAVY} strokeWidth={2.5 / size} strokeLinejoin="round" />
-      <path d="M8 -8h5M19 -8h5" fill="none" stroke={NAVY} strokeWidth={2.5 / size} strokeLinecap="round" />
+      <path d="M0 0v-30l12 9v-9l12 9v-9l12 9v21z" fill={SHEET} stroke={INK} strokeWidth={1.5 / size} strokeLinejoin="round" />
+      <path d="M8 -8h5M19 -8h5" fill="none" stroke={INK} strokeWidth={1.5 / size} strokeLinecap="round" />
     </g>
   )
 }
@@ -30,17 +30,14 @@ const COMPETITORS = [35, 90, 145, 215, 270, 325]
 function DefendArt() {
   return (
     <>
-      <circle cx={CORE.x} cy={CORE.y} r={MOAT} fill={PAPER} opacity={0.06} />
-      {/* The moat pushing back: a ring that swells and fades. */}
-      <circle className="gain-halo" cx={CORE.x} cy={CORE.y} r={MOAT} fill="none" stroke={RUST} strokeWidth={5} opacity={0.5} />
       <circle className="gain-fade" data-part="moat" cx={CORE.x} cy={CORE.y} r={MOAT} {...line} />
 
       {COMPETITORS.map((angle, index) => (
         <g key={angle} data-part="competitor" transform={`rotate(${angle} ${CORE.x} ${CORE.y})`}>
           {/* Drawn at twelve o'clock, pointing in. It rests against the moat, so the still picture is complete. */}
           <g className="gain-strike" style={{ animationDelay: `${0.5 + index * 0.55}s` }}>
-            <path d={`M${CORE.x} ${CORE.y - MOAT - 8}l-8 -15h16z`} fill={PAPER} />
-            <path d={`M${CORE.x} ${CORE.y - MOAT - 29}v-12M${CORE.x - 7} ${CORE.y - MOAT - 29}v-7M${CORE.x + 7} ${CORE.y - MOAT - 29}v-7`} {...line} strokeWidth={2} opacity={0.55} />
+            <path d={`M${CORE.x} ${CORE.y - MOAT - 8}l-8 -15h16z`} fill={INK} />
+            <path d={`M${CORE.x} ${CORE.y - MOAT - 29}v-12M${CORE.x - 7} ${CORE.y - MOAT - 29}v-7M${CORE.x + 7} ${CORE.y - MOAT - 29}v-7`} {...line} />
           </g>
         </g>
       ))}
@@ -48,7 +45,7 @@ function DefendArt() {
       {/* Scaled about the centre on its own group: the pop-in owns the inner group's transform. */}
       <g transform={`translate(${CORE.x} ${CORE.y}) scale(1.2) translate(${-CORE.x} ${-CORE.y})`}>
         <g className="gain-pop">
-          <path data-part="shield" d={`M${CORE.x} ${CORE.y - 54}l42 14v33c0 30-20 49-42 59c-22-10-42-29-42-59v-33z`} fill={RUST} stroke={PAPER} strokeWidth={3} strokeLinejoin="round" />
+          <path data-part="shield" d={`M${CORE.x} ${CORE.y - 54}l42 14v33c0 30-20 49-42 59c-22-10-42-29-42-59v-33z`} fill={SHEET} stroke={RED} strokeWidth={2} strokeLinejoin="round" />
           <Factory x={CORE.x - 23.4} y={CORE.y + 18} size={1.3} />
         </g>
       </g>
@@ -80,7 +77,7 @@ function RevenueArt() {
 
       {YEARS.map((year, index) => (
         <g key={year.x}>
-          <rect data-part="core-revenue" x={year.x} y={GROUND - CORE_HEIGHT} width={BAR_WIDTH} height={CORE_HEIGHT} fill={PAPER} fillOpacity={0.2} stroke={PAPER} strokeWidth={2.5} strokeLinejoin="round" />
+          <rect data-part="core-revenue" x={year.x} y={GROUND - CORE_HEIGHT} width={BAR_WIDTH} height={CORE_HEIGHT} fill={SHEET} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
           <rect
             className="gain-grow"
             style={after(0.2 + index * 0.16)}
@@ -89,19 +86,18 @@ function RevenueArt() {
             y={GROUND - CORE_HEIGHT - GAP - year.added}
             width={BAR_WIDTH}
             height={year.added}
-            rx={3}
-            fill={PAPER}
+            fill={INK}
           />
         </g>
       ))}
 
       <g className="gain-fade" style={after(1)} data-part="trend">
-        <path d={`M${TREND.map((point) => `${point.x} ${point.y}`).join('L')}L${TREND_END.x} ${TREND_END.y}`} {...line} stroke={NAVY} strokeWidth={4} />
+        <path d={`M${TREND.map((point) => `${point.x} ${point.y}`).join('L')}L${TREND_END.x} ${TREND_END.y}`} {...line} stroke={RED} strokeWidth={2.5} />
         {TREND.map((point) => (
-          <circle key={point.x} cx={point.x} cy={point.y} r={5} fill={PAPER} stroke={NAVY} strokeWidth={3} />
+          <circle key={point.x} cx={point.x} cy={point.y} r={4} fill={INK} />
         ))}
         <g transform={`translate(${TREND_END.x} ${TREND_END.y}) rotate(-33)`}>
-          <path className="gain-nudge" d="M-8 -9 8 0l-16 9z" fill={NAVY} stroke={NAVY} strokeWidth={2} strokeLinejoin="round" />
+          <path className="gain-nudge" d="M-8 -9 8 0l-16 9z" fill={RED} stroke={RED} strokeWidth={1.5} strokeLinejoin="round" />
         </g>
       </g>
     </>
@@ -113,8 +109,7 @@ const scenes = { defend: DefendArt, revenue: RevenueArt }
 export type OutcomeArtName = keyof typeof scenes
 
 /**
- * One big drawing per business outcome, in the hand of the deliverable drawings but drawn in white
- * for a navy or rust panel.
+ * One line drawing per business outcome: ink on paper, with one thing in red.
  *
  * It plays once when it scrolls into view (`data-play`). All motion lives in index.css behind
  * `prefers-reduced-motion: no-preference`; without it the drawing is the same scene, complete and still.

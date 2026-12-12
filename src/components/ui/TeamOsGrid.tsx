@@ -155,16 +155,16 @@ export function TeamOsGrid() {
               className="h-full rounded-panel border border-border-light bg-white p-4 shadow-subtle sm:p-5"
             >
               <div className="mb-3 flex items-start justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream-panel text-[13px] font-semibold tabular-nums text-text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream-panel text-[15px] font-semibold tabular-nums text-text-primary">
                   {product.number}
                 </span>
                 <Icon name={product.icon} />
               </div>
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-coral lg:hidden">
+              <p className="mb-1 text-[13px] font-mono uppercase tracking-[0.1em] text-coral lg:hidden">
                 {cadenceLabel[product.cadence]}
               </p>
-              <h4 className="mb-1.5 font-sans text-[18px] font-semibold leading-snug text-text-primary">{product.title}</h4>
-              <p className="text-[15px] leading-relaxed text-text-secondary">{product.description}</p>
+              <h4 className="mb-1.5 font-sans text-[20px] font-semibold leading-snug text-text-primary">{product.title}</h4>
+              <p className="text-[17px] leading-relaxed text-text-secondary">{product.description}</p>
             </article>
           ))}
         </div>

@@ -1,0 +1,129 @@
+/* Lab Notebook design system — components. Requires tokens.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  color: var(--ln-ink);
+  font-family: var(--ln-serif);
+  font-size: var(--ln-size-body);
+  line-height: var(--ln-leading-body);
+  background-color: var(--ln-paper);
+  background-image:
+    linear-gradient(var(--ln-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ln-grid) 1px, transparent 1px);
+  background-size: var(--ln-grid-size) var(--ln-grid-size);
+}
+
+a { color: var(--ln-ink); }
+a:hover { color: var(--ln-red-text); }
+:focus-visible { outline: 2px solid var(--ln-red-text); outline-offset: 3px; }
+p { margin: 0; }
+
+/* --- The page: one column of writing to the right of a red margin line --- */
+.ln-page { max-width: var(--ln-page-max); margin: 0 auto; padding: 0 16px; }
+.ln-margin {
+  margin-left: var(--ln-margin-offset);
+  border-left: 2px solid var(--ln-red-line);
+  padding: 32px 0 72px var(--ln-margin-gutter);
+  display: flex; flex-direction: column; gap: var(--ln-gap-section);
+}
+
+/* --- Apparatus text (mono): everything that is not the writing itself --- */
+.ln-mono { font-family: var(--ln-mono); font-size: var(--ln-size-mono); }
+
+.ln-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 24px;
+  font-family: var(--ln-mono); font-size: var(--ln-size-label); letter-spacing: var(--ln-track-mono);
+}
+.ln-header__title { font-weight: 500; text-transform: uppercase; }
+.ln-nav { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.ln-nav a { padding: 12px 8px; text-decoration: none; }
+.ln-nav a.ln-nav__next { text-decoration: underline; }
+
+/* "Entry 001 · Birkerød · p. 1" — opens every page */
+.ln-entry-line {
+  font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm);
+  padding-bottom: 8px; border-bottom: var(--ln-rule-strong);
+}
+
+/* "O. OBSERVATION" — opens every section */
+.ln-label {
+  font-family: var(--ln-mono); font-size: var(--ln-size-label);
+  letter-spacing: var(--ln-track-label); text-transform: uppercase;
+  color: var(--ln-red-text);
+}
+.ln-label--ink { color: var(--ln-ink); letter-spacing: 0.1em; }
+
+/* --- The writing (serif) --- */
+.ln-h1 {
+  margin: 0; max-width: 900px; font-weight: 500;
+  font-size: var(--ln-size-h1); line-height: var(--ln-leading-h1); letter-spacing: var(--ln-track-h1);
+}
+.ln-h2 { margin: 0; max-width: 860px; font-weight: 500; font-size: var(--ln-size-h2); line-height: var(--ln-leading-h2); }
+.ln-lead { font-style: italic; font-size: var(--ln-size-lead); line-height: var(--ln-leading-lead); }
+.ln-note { font-style: italic; }           /* italic = a claim or note in the writer's voice */
+.ln-measure { max-width: 760px; }          /* keep running text to a readable line */
+
+/* --- Layout helpers --- */
+.ln-section { display: flex; flex-direction: column; gap: var(--ln-gap-block); }
+.ln-stack { display: flex; flex-direction: column; gap: var(--ln-gap-block); }
+.ln-split { display: flex; flex-wrap: wrap; gap: 32px var(--ln-gap-columns); align-items: flex-start; }
+.ln-split > * { flex: 1 1 380px; min-width: 0; }
+.ln-split > .ln-split__wide { flex: 1 1 460px; }
+
+/* --- Buttons: square, mono, no shadow --- */
+.ln-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.ln-btn {
+  display: inline-block; padding: 14px 22px; min-height: 44px;
+  font-family: var(--ln-mono); font-size: var(--ln-size-mono); text-decoration: none;
+  background: var(--ln-ink); color: var(--ln-sheet); border: 1.5px solid var(--ln-ink); cursor: pointer;
+}
+.ln-btn:hover { background: var(--ln-red-text); border-color: var(--ln-red-text); color: var(--ln-sheet); }
+.ln-btn--ghost { background: transparent; color: var(--ln-ink); }
+.ln-btn--ghost:hover { background: transparent; color: var(--ln-red-text); border-color: var(--ln-red-text); }
+
+/* --- Figure: every image, video or chart is a numbered figure with a caption --- */
+.ln-figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.ln-figure__frame {
+  width: 100%; aspect-ratio: 16 / 9; background: var(--ln-sheet); border: var(--ln-rule-strong);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm);
+}
+.ln-figure__frame > img, .ln-figure__frame > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ln-figure figcaption { font-family: var(--ln-mono); font-size: var(--ln-size-caption); letter-spacing: var(--ln-track-mono); }
+
+/* --- Pair: two claims side by side under a strong rule (H1 / H2) --- */
+.ln-pair { display: flex; flex-wrap: wrap; gap: 0 48px; margin-top: 8px; }
+.ln-pair > * { flex: 1 1 320px; min-width: 0; padding: 18px 0; border-top: var(--ln-rule-strong); }
+.ln-pair p { margin-top: 8px; }
+
+/* --- Rows: a ruled list with a mono key and serif text (the method table) --- */
+.ln-rows { display: flex; flex-direction: column; margin-top: 8px; border-bottom: var(--ln-rule); }
+.ln-row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: var(--ln-rule); }
+.ln-row__key { flex: 0 0 250px; font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); padding-top: 4px; }
+.ln-row__text { flex: 1 1 320px; min-width: 0; }
+
+/* --- Log: all-mono rows for results and records --- */
+.ln-log { display: flex; flex-direction: column; margin-top: 8px; border-bottom: var(--ln-rule); font-family: var(--ln-mono); font-size: var(--ln-size-mono); }
+.ln-log__row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: var(--ln-rule); }
+.ln-log__row > :nth-child(1) { flex: 0 0 110px; }
+.ln-log__row > :nth-child(2) { flex: 0 0 180px; }
+.ln-log__row > :nth-child(3) { flex: 1 1 280px; min-width: 0; }
+.ln-log__row--open { color: var(--ln-red-text); }   /* the one in-progress row */
+
+/* --- Sheet: the single loose page that closes an entry (call to action) --- */
+.ln-sheet {
+  display: flex; flex-direction: column; gap: 22px; align-items: flex-start;
+  padding: 32px clamp(18px, 3vw, 36px);
+  background: var(--ln-sheet); border: var(--ln-rule-strong);
+}
+
+/* --- Signatures: "Recorded by / Witnessed by" --- */
+.ln-signatures { align-self: stretch; display: flex; flex-wrap: wrap; gap: 16px 40px; font-family: var(--ln-mono); font-size: var(--ln-size-label); }
+.ln-signatures > * { flex: 1 1 240px; border-bottom: var(--ln-rule); padding-bottom: 6px; }
+
+.ln-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: var(--ln-mono); font-size: var(--ln-size-label); }

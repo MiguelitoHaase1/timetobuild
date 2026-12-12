@@ -66,12 +66,8 @@ describe('OutcomeArt', () => {
     const rules = [...css.matchAll(/[^{}]*\.gain-[\w-]+[^{}]*\{[^}]*(animation|transition|opacity|transform):/g)]
     expect(rules.length).toBeGreaterThan(0)
     for (const rule of rules) expect(rule.index).toBeGreaterThan(gate)
-    const frames = [...css.matchAll(/@keyframes gain-[\w-]+\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)]
-    expect(frames.length).toBeGreaterThan(0)
-    for (const [, body] of frames) {
-      const properties = [...body.matchAll(/([\w-]+)\s*:/g)].map((match) => match[1])
-      for (const property of properties) expect(['transform', 'opacity']).toContain(property)
-    }
+    // The notebook version builds each drawing once and loops nothing.
+    expect(css).not.toMatch(/@keyframes gain-/)
     for (const [transition] of css.matchAll(/\.gain-[^{}]*\{[^}]*transition:[^;]*;/g)) {
       expect(transition).not.toMatch(/transition:\s*all/)
     }

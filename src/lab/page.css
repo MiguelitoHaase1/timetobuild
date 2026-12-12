@@ -1,0 +1,59 @@
+/* What this page needs on top of lab-notebook.css. Same tokens, no new colours or sizes. */
+
+::selection { background: var(--ln-ink); color: var(--ln-sheet); }
+
+/* Tailwind's reset makes every link look like text. The notebook's links are underlined, except in a nav or on a button. */
+.ln-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ln-link:hover { color: var(--ln-red-text); }
+
+.ln-header__title { text-decoration: none; }
+.ln-nav button { padding: 12px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.ln-nav a:hover, .ln-nav button:hover { color: var(--ln-red-text); }
+.ln-nav__index { color: var(--ln-red-text); }
+@media (max-width: 767px) { .ln-nav a { display: none; } .ln-nav button { margin-left: -8px; } }
+
+/* "H. HYPOTHESIS" in red, then what the section is about in ink. */
+.ln-label-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.ln-label-row__note { font-family: var(--ln-mono); font-size: var(--ln-size-label); letter-spacing: var(--ln-track-mono); }
+
+.ln-h3 { margin: 0; font-weight: 500; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; }
+
+/* Figures number themselves in the order they stand on the page, also when a section is opened. */
+.ln-page { counter-reset: figure; }
+.ln-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.ln-figure figcaption > :first-child::before { counter-increment: figure; content: 'Fig. ' counter(figure) ' — '; }
+.ln-figure__frame--tall { aspect-ratio: auto; display: block; padding: clamp(16px, 2.6vw, 32px); }
+
+/* A video, closed: a line drawing on the sheet with the play button under it. */
+.ln-cover { position: relative; flex-direction: column; justify-content: flex-end; }
+.ln-cover__art { flex: 1 1 auto; min-height: 0; width: 100%; padding: 14px 18px 6px; display: flex; align-items: center; justify-content: center; }
+.ln-cover__art > svg { width: 100%; height: 100%; max-height: 100%; }
+.ln-cover__bar { align-self: stretch; display: flex; align-items: stretch; justify-content: space-between; border-top: var(--ln-rule); min-height: 48px; text-align: left; }
+.ln-cover__bar::after { content: ''; position: absolute; inset: 0; }
+.ln-cover__play { display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; background: var(--ln-ink); color: var(--ln-sheet); font-size: var(--ln-size-mono); }
+.ln-cover__bar:hover .ln-cover__play { background: var(--ln-red-text); }
+.ln-cover__length { display: flex; align-items: center; padding: 0 16px; font-size: var(--ln-size-mono-sm); }
+.ln-cover__bar:focus-visible { outline-offset: -2px; }
+
+/* What a section's button opens. */
+.ln-panel { display: flex; flex-direction: column; gap: 32px; padding-top: 28px; border-top: var(--ln-rule-strong); }
+
+/* Columns under a strong rule, split by thin ones. */
+.ln-columns > * { border-top: var(--ln-rule); padding: 18px 0; }
+.ln-columns > :first-child { border-top: 0; padding-top: 0; }
+.ln-columns > :last-child { padding-bottom: 0; }
+@media (min-width: 900px) {
+  .ln-columns { display: grid; }
+  .ln-columns > * { border-top: 0; border-left: var(--ln-rule); padding: 0 22px; }
+  .ln-columns > :first-child { border-left: 0; padding-left: 0; }
+  .ln-columns > :last-child { padding-right: 0; }
+}
+
+.ln-list > li { border-top: var(--ln-rule); padding: 10px 0; }
+
+/* Pictures of people and other companies' logos, printed in the notebook's one ink. */
+.ln-photo { filter: grayscale(1) contrast(1.05) brightness(1.12); background: var(--ln-sheet); }
+.ln-print { filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+
+.ln-row--open { position: relative; }
+.ln-row--open:hover .ln-h3, .ln-row--open:hover .ln-link { color: var(--ln-red-text); }

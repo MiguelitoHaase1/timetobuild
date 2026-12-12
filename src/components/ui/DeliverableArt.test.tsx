@@ -51,17 +51,7 @@ describe('DeliverableArt', () => {
     restore()
   })
 
-  it('keeps all its motion in CSS behind prefers-reduced-motion: no-preference, on transform and opacity only', () => {
-    const css = readFileSync('src/index.css', 'utf8')
-    const gate = css.indexOf('@media (prefers-reduced-motion: no-preference)')
-    const rules = [...css.matchAll(/\.deliver-[\w-]+\s*\{[^}]*animation:/g)]
-    expect(rules.length).toBeGreaterThan(0)
-    for (const rule of rules) expect(rule.index).toBeGreaterThan(gate)
-    const frames = [...css.matchAll(/@keyframes deliver-[\w-]+\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)]
-    expect(frames.length).toBeGreaterThan(0)
-    for (const [, body] of frames) {
-      const properties = [...body.matchAll(/([\w-]+)\s*:/g)].map((match) => match[1])
-      for (const property of properties) expect(['transform', 'opacity']).toContain(property)
-    }
+  it('stands still in the notebook version: no animation rule reaches it', () => {
+    expect(readFileSync('src/index.css', 'utf8')).not.toMatch(/\.deliver-/)
   })
 })

@@ -16,12 +16,12 @@ function Choice<T extends string | number>({ label, options, value, onChange }: 
   const name = useId()
   return (
     <fieldset>
-      <legend className="mb-2 text-[15px] font-semibold text-text-primary">{label}</legend>
-      <div className="flex gap-1 rounded-full bg-cream-panel p-1">
+      <legend className="mb-2 font-mono text-[15px] text-text-primary">{label}</legend>
+      <div className="flex gap-1 border border-ink">
         {options.map((option) => (
           <label key={option.value} className="relative flex-1 cursor-pointer">
             <input type="radio" name={name} checked={option.value === value} onChange={() => onChange(option.value)} className="peer sr-only" />
-            <span className="flex min-h-[40px] items-center justify-center rounded-full px-2 text-center text-[15px] font-medium text-text-secondary transition-colors duration-hover hover:text-text-primary peer-checked:bg-charcoal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral peer-focus-visible:ring-offset-2">
+            <span className="flex min-h-[44px] items-center justify-center px-2 text-center font-mono text-[15px] text-text-secondary transition-colors duration-hover hover:text-text-primary peer-checked:bg-charcoal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral peer-focus-visible:ring-offset-2">
               {option.text}
             </span>
           </label>
@@ -33,7 +33,7 @@ function Choice<T extends string | number>({ label, options, value, onChange }: 
 
 function Problem({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="rounded-xl bg-coral-tint px-4 py-3 text-[15px] leading-snug text-text-primary">
+    <p role="alert" className="rounded-xl bg-coral-tint px-4 py-3 text-[17px] leading-snug text-text-primary">
       {children}
     </p>
   )
@@ -95,7 +95,7 @@ function PickTime({ minutes, onMinutes, onPick, notice, returning }: {
         </div>
       ) : slots === null ? (
         <div role="status">
-          <p className="mb-3 text-[15px] text-text-secondary">Finding open times…</p>
+          <p className="mb-3 text-[17px] text-text-secondary">Finding open times…</p>
           <div aria-hidden="true" className="grid animate-pulse grid-cols-2 gap-2 motion-reduce:animate-none sm:grid-cols-4">
             {Array.from({ length: 8 }, (_, index) => (
               <span key={index} className="h-16 rounded-xl bg-cream-panel" />
@@ -103,11 +103,11 @@ function PickTime({ minutes, onMinutes, onPick, notice, returning }: {
           </div>
         </div>
       ) : !active ? (
-        <p className="text-[16px] text-text-secondary">No open times for {minutes} minutes in the next month. Try a shorter call.</p>
+        <p className="text-[18px] text-text-secondary">No open times for {minutes} minutes in the next month. Try a shorter call.</p>
       ) : (
         <div>
-          <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 text-[15px] font-semibold text-text-primary">
-            When? <span className="text-[14px] font-normal text-text-secondary">Copenhagen time</span>
+          <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 text-[17px] font-semibold text-text-primary">
+            When? <span className="text-[16px] font-normal text-text-secondary">Copenhagen time</span>
           </p>
           <div role="group" aria-label="Day" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-8 sm:px-8">
             {days.map(({ day }) => (
@@ -116,7 +116,7 @@ function PickTime({ minutes, onMinutes, onPick, notice, returning }: {
                 type="button"
                 aria-pressed={day === active.day}
                 onClick={() => setChosenDay(day)}
-                className={`min-h-[44px] shrink-0 rounded-full border px-4 text-[15px] font-medium transition-colors duration-hover ${RING} ${
+                className={`min-h-[44px] shrink-0 border px-4 font-mono text-[15px] transition-colors duration-hover ${RING} ${
                   day === active.day ? 'border-charcoal bg-charcoal text-white' : 'border-border-medium bg-white text-text-primary hover:border-coral'
                 }`}
               >
@@ -133,8 +133,8 @@ function PickTime({ minutes, onMinutes, onPick, notice, returning }: {
                   onClick={() => onPick(slot)}
                   className={`flex h-16 w-full flex-col items-center justify-center rounded-xl border border-border-medium bg-white transition-colors duration-hover hover:border-coral hover:bg-coral-tint ${RING}`}
                 >
-                  <span className="text-[17px] font-semibold leading-tight text-text-primary">{startTime(slot)}</span>
-                  <span className="text-[13px] leading-tight text-text-secondary">until {endTime(slot, minutes)}</span>
+                  <span className="font-mono text-[17px] font-medium leading-tight text-text-primary">{startTime(slot)}</span>
+                  <span className="font-mono text-[13px] leading-tight text-text-secondary">until {endTime(slot, minutes)}</span>
                 </button>
               </li>
             ))}
@@ -190,15 +190,15 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
       <div>
-        <button type="button" aria-disabled={sending} onClick={onBack} className={`-ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-button px-1 text-[15px] font-medium text-text-secondary hover:text-text-primary ${RING}`}>
+        <button type="button" aria-disabled={sending} onClick={onBack} className={`-ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-button px-1 text-[17px] font-medium text-text-secondary hover:text-text-primary ${RING}`}>
           <span aria-hidden="true">←</span> Other times
         </button>
         <p className="font-heading text-[20px] font-semibold leading-tight text-text-primary sm:text-[24px]">{longTime(slot, minutes)}</p>
-        <p className="mt-1 text-[15px] text-text-secondary">{minutes} minutes, Copenhagen time</p>
+        <p className="mt-1 text-[17px] text-text-secondary">{minutes} minutes, Copenhagen time</p>
       </div>
 
       <div>
-        <label htmlFor={`${id}-email`} className="mb-2 block text-[15px] font-semibold text-text-primary">
+        <label htmlFor={`${id}-email`} className="mb-2 block font-mono text-[15px] text-text-primary">
           Your email
         </label>
         <input ref={emailRef} id={`${id}-email`} type="email" autoComplete="email" maxLength={200} placeholder="you@company.com" value={details.email} onChange={(event) => onDetails({ email: event.target.value })} className={FIELD} />
@@ -220,7 +220,7 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
       </div>
 
       <div>
-        <label htmlFor={`${id}-note`} className="mb-2 block text-[15px] font-semibold text-text-primary">
+        <label htmlFor={`${id}-note`} className="mb-2 block font-mono text-[15px] text-text-primary">
           What do you want to talk about? <span className="font-normal text-text-secondary">Optional</span>
         </label>
         <textarea id={`${id}-note`} rows={3} maxLength={MAX_TEXT} placeholder="Your name, your role and what's on your mind" value={details.note} readOnly={talking} onChange={(event) => onDetails({ note: event.target.value })} className={`${FIELD} mb-2`} />
@@ -229,7 +229,7 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
 
       {problem && <Problem>{problem}</Problem>}
       {/* Not `disabled`: that would drop the keyboard focus out of the pop-up. */}
-      <button type="submit" aria-disabled={sending || talking} className={`min-h-[52px] w-full rounded-button bg-coral px-6 text-[17px] font-medium text-white transition-colors duration-hover hover:bg-ember-deep aria-disabled:opacity-60 ${RING}`}>
+      <button type="submit" aria-disabled={sending || talking} className={`min-h-[52px] w-full rounded-button bg-coral px-6 font-mono text-[15px] text-white transition-colors duration-hover hover:bg-ember-deep aria-disabled:opacity-60 ${RING}`}>
         {sending ? 'Booking…' : 'Confirm the meeting'}
       </button>
     </form>
@@ -243,7 +243,7 @@ function Booked({ meeting, onClose }: { meeting: BookingRequest; onClose: () => 
   return (
     <div ref={ref} tabIndex={-1} role="status" className="focus:outline-none">
       <p className="font-heading text-[20px] font-semibold leading-tight text-text-primary sm:text-[24px]">{longTime(meeting.start, meeting.duration)}</p>
-      <p className="ph-no-capture mt-2 text-[16px] leading-relaxed text-text-secondary">
+      <p className="ph-no-capture mt-2 text-[18px] leading-relaxed text-text-secondary">
         Copenhagen time. Where: {meeting.location || 'Google Meet'}. The invitation is on its way to {meeting.email}.
       </p>
       <button type="button" onClick={onClose} className="btn-primary mt-6">

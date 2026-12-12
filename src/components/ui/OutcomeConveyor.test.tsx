@@ -69,7 +69,8 @@ describe('OutcomeConveyor', () => {
     const gate = css.indexOf('@media (prefers-reduced-motion: no-preference)')
     expect(gate).toBeGreaterThan(-1)
     const rules = [...css.matchAll(/\.conveyor-[a-z0-9-]+ \{[^}]*animation:/g)]
-    expect(rules.length).toBeGreaterThan(8)
+    // Only the windows and the belt move in the notebook version.
+    expect(rules).toHaveLength(2)
     for (const rule of rules) expect(rule.index).toBeGreaterThan(gate)
   })
 })

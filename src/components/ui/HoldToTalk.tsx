@@ -126,7 +126,7 @@ export function HoldToTalk({ value, onChange, onActiveChange, maxLength }: HoldT
         }}
         onBlur={stop}
         onContextMenu={(event) => event.preventDefault()}
-        className={`inline-flex min-h-[40px] touch-none select-none items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-colors duration-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+        className={`inline-flex min-h-[40px] touch-none select-none items-center gap-2 rounded-full border px-4 text-[16px] font-medium transition-colors duration-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
           phase === 'listening' ? 'border-coral bg-coral text-white' : 'border-border-medium bg-white text-text-primary hover:border-coral'
         }`}
       >
@@ -136,7 +136,7 @@ export function HoldToTalk({ value, onChange, onActiveChange, maxLength }: HoldT
         </svg>
         {phase === 'listening' ? 'Listening…' : phase === 'finishing' ? 'Finishing…' : 'Hold to talk'}
       </button>
-      <p role="status" className="text-[14px] leading-snug text-text-secondary empty:hidden">
+      <p role="status" className="text-[16px] leading-snug text-text-secondary empty:hidden">
         {problem}
       </p>
     </div>

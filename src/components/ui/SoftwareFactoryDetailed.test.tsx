@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
-import { SoftwareFactory } from './SoftwareFactory'
+import { Factory as SoftwareFactory } from '@/lab/Factory'
 import { factoryDetailed } from '@/content'
 
 const openDetailed = async () => {

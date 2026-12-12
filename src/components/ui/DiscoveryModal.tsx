@@ -13,9 +13,9 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
   return (
     <PortalDialog isOpen={isOpen} onClose={onClose} title={teamOs.heading} testId="discovery">
       <Eyebrow className="mb-3">{teamOs.eyebrow}</Eyebrow>
-      <p className="mb-8 max-w-3xl text-[16px] leading-relaxed text-text-secondary sm:text-[17px]">{teamOs.introduction}</p>
+      <p className="mb-8 max-w-3xl text-[18px] leading-relaxed text-text-secondary sm:text-[19px]">{teamOs.introduction}</p>
       <TeamOsGrid />
-      <p className="mt-8 max-w-3xl text-[16px] leading-relaxed text-text-primary sm:text-[17px]">{teamOs.closing}</p>
+      <p className="mt-8 max-w-3xl text-[18px] leading-relaxed text-text-primary sm:text-[19px]">{teamOs.closing}</p>
     </PortalDialog>
   )
 }

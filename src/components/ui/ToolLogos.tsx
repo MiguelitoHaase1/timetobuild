@@ -29,9 +29,9 @@ const tools: Tool[] = [
 
 type Tone = 'light' | 'dark'
 
-const chipBase = 'group flex cursor-pointer items-center gap-2 rounded-full border transition-all duration-200 hover:-translate-y-0.5'
+const chipBase = 'group flex min-h-[44px] cursor-pointer items-center gap-2.5 border border-ink px-4 py-2'
 const chipTone: Record<Tone, string> = {
-  light: 'border-border-light bg-white px-4 py-2 hover:border-coral hover:shadow-subtle',
+  light: 'hover:bg-sheet',
   // On charcoal the chip is a quiet outline. The logo keeps a white disc, because several marks are black.
   dark: 'border-white/15 bg-white/[0.04] py-1.5 pl-1.5 pr-4 hover:border-coral hover:bg-white/10',
 }
@@ -46,7 +46,7 @@ function ToolChipContent({ tool, tone }: { tool: Tool; tone: Tone }) {
             <img src={tool.logo} alt={`${tool.name} logo`} className="h-4 w-4 object-contain" loading="lazy" />
           </span>
         ) : (
-          <img src={tool.logo} alt={`${tool.name} logo`} className="h-5 w-5 object-contain" loading="lazy" />
+          <img src={tool.logo} alt={`${tool.name} logo`} className="ln-print h-5 w-5 object-contain" loading="lazy" />
         )
       ) : dark ? (
         <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-coral">
@@ -55,13 +55,13 @@ function ToolChipContent({ tool, tone }: { tool: Tool; tone: Tone }) {
       ) : (
         <span
           aria-hidden="true"
-          className="flex h-5 w-5 items-center justify-center rounded bg-coral/10 text-xs font-bold text-coral"
+          className="flex h-5 w-5 items-center justify-center border border-ink font-mono text-xs"
         >
           {tool.name.charAt(0)}
         </span>
       )}
       <span
-        className={`whitespace-nowrap text-[13px] font-medium transition-colors ${
+        className={`whitespace-nowrap font-mono text-[14px] ${
           dark ? 'text-white/80 group-hover:text-white' : 'text-text-secondary group-hover:text-coral'
         }`}
       >
@@ -89,14 +89,14 @@ export function ToolLogos({ label, limit, tone = 'light', className = '' }: Tool
   return (
     <div className={className}>
       <p
-        className={`mb-4 text-center text-[15px] font-semibold ${
+        className={`ln-label ln-label--ink mb-4 ${
           tone === 'dark' ? 'text-white/50' : 'text-text-muted'
         }`}
       >
         {label}
       </p>
 
-      <ul className="flex flex-wrap justify-center gap-2.5" aria-label={label}>
+      <ul className="flex flex-wrap gap-2.5" aria-label={label}>
         {shown.map((tool) => (
           <li key={tool.name}>
             {tool.name === lovable.name ? (

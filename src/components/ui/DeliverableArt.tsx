@@ -1,12 +1,12 @@
 import { usePrefersReducedMotion } from '@/hooks'
 
-const INK = '#1A1A1A'
-const CREAM = '#FAF9F6'
-const CORAL = '#C4532F'
-const BLUSH = '#F6DED4'
-const TRACK = '#D1D0CC'
+const INK = '#1B2840'
+const CREAM = '#F6F5EF'
+const CORAL = '#A8352A'
+const BLUSH = '#E3ECD9'
+const TRACK = '#1B2840'
 
-const line = { fill: 'none', stroke: INK, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+const line = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 /** A point on a circle. Degrees run clockwise from twelve o'clock. */
 function polar(cx: number, cy: number, radius: number, degrees: number) {
@@ -26,7 +26,7 @@ function Person({ x, y, coral = false }: { x: number; y: number; coral?: boolean
   const mark = coral ? '#fff' : INK
   return (
     <g data-part="role" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
-      <circle r={11} fill={coral ? CORAL : CREAM} stroke={INK} strokeWidth={2} />
+      <circle r={11} fill={coral ? CORAL : CREAM} stroke={INK} strokeWidth={1.5} />
       <circle cy={-3} r={2.8} fill={mark} />
       <path d="M-5 6q0-5.5 5-5.5t5 5.5" fill="none" stroke={mark} strokeWidth={1.8} strokeLinecap="round" />
     </g>
@@ -54,7 +54,7 @@ const RITUAL_GROUPS = [
 function DiscoveryArt() {
   return (
     <>
-      <circle cx={LOOP.x} cy={LOOP.y} r={74} fill="none" stroke={TRACK} strokeWidth={2} strokeDasharray="2 7" strokeLinecap="round" />
+      <circle cx={LOOP.x} cy={LOOP.y} r={74} fill="none" stroke={TRACK} strokeWidth={1.5} strokeDasharray="2 7" strokeLinecap="round" />
       <g className="deliver-ring">
         {/* Unseen, but it keeps the group's centre on the customer while it turns. */}
         <circle cx={LOOP.x} cy={LOOP.y} r={82} fill="none" />
@@ -63,7 +63,7 @@ function DiscoveryArt() {
             <path d={arc(LOOP.x, LOOP.y, 74, group.at - 21, group.at + 21)} {...line} />
             {[-21, 0, 21].map((offset) => {
               const dot = polar(LOOP.x, LOOP.y, 74, group.at + offset)
-              return <circle key={offset} data-part="ritual" cx={dot.x.toFixed(1)} cy={dot.y.toFixed(1)} r={7} fill={group.fill} stroke={INK} strokeWidth={2} />
+              return <circle key={offset} data-part="ritual" cx={dot.x.toFixed(1)} cy={dot.y.toFixed(1)} r={7} fill={group.fill} stroke={INK} strokeWidth={1.5} />
             })}
           </g>
         ))}
@@ -85,8 +85,8 @@ function DiscoveryArt() {
 
       <g data-part="customer">
         <circle cx={LOOP.x} cy={LOOP.y} r={27} fill={BLUSH} />
-        <circle cx={LOOP.x} cy={LOOP.y - 7} r={8} fill={CREAM} stroke={INK} strokeWidth={2} />
-        <path d={`M${LOOP.x - 14} ${LOOP.y + 17}q0-13 14-13t14 13z`} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+        <circle cx={LOOP.x} cy={LOOP.y - 7} r={8} fill={CREAM} stroke={INK} strokeWidth={1.5} />
+        <path d={`M${LOOP.x - 14} ${LOOP.y + 17}q0-13 14-13t14 13z`} fill={CREAM} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
       </g>
     </>
   )
@@ -103,8 +103,8 @@ function TeamArt() {
   let person = 0
   return (
     <>
-      <circle cx={HUB.x} cy={HUB.y} r={80} fill="none" stroke={TRACK} strokeWidth={2} strokeDasharray="2 7" strokeLinecap="round" />
-      <circle cx={HUB.x} cy={HUB.y} r={46} fill="none" stroke={TRACK} strokeWidth={2} />
+      <circle cx={HUB.x} cy={HUB.y} r={80} fill="none" stroke={TRACK} strokeWidth={1.5} strokeDasharray="2 7" strokeLinecap="round" />
+      <circle cx={HUB.x} cy={HUB.y} r={46} fill="none" stroke={TRACK} strokeWidth={1.5} />
       <circle className="deliver-breathe" cx={HUB.x} cy={HUB.y} r={25} fill={BLUSH} />
       <Factory x={HUB.x - 14.4} y={HUB.y + 11} size={0.8} />
       {TEAM_RINGS.map((ring) => (
@@ -156,13 +156,13 @@ function ServiceArt() {
         <path key={customer.shape} d={`M${DESK.x} ${DESK.y}L${CUSTOMER_X - 20} ${customer.y}`} {...line} />
       ))}
 
-      <rect x={130} y={DESK.y - 18} width={64} height={36} rx={18} fill={BLUSH} stroke={INK} strokeWidth={2} />
+      <rect x={130} y={DESK.y - 18} width={64} height={36} rx={18} fill={BLUSH} stroke={INK} strokeWidth={1.5} />
       <Person x={148} y={DESK.y} coral />
       <Person x={176} y={DESK.y} coral />
 
       {CUSTOMERS.map((customer, index) => (
         <g key={customer.shape} data-part="customer" data-shape={customer.shape} transform={`translate(${CUSTOMER_X} ${customer.y})`}>
-          <Shape shape={customer.shape} size={17} fill={CREAM} stroke={INK} strokeWidth={2} />
+          <Shape shape={customer.shape} size={17} fill={CREAM} stroke={INK} strokeWidth={1.5} />
           {/* The tailored piece. It rests in place, so the still picture is complete. */}
           <g
             className="deliver-ship"

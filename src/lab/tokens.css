@@ -1,0 +1,48 @@
+/* Lab Notebook design system — tokens
+   Load the fonts first:
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+*/
+:root {
+  /* Colour: paper, ink, one red. Nothing else. */
+  --ln-paper: #E3ECD9;        /* page ground: pale green graph paper */
+  --ln-grid: rgba(60, 110, 70, 0.16); /* graph lines on the paper */
+  --ln-sheet: #F6F5EF;        /* loose sheet: figures, the closing card, text on ink */
+  --ln-ink: #1B2840;          /* all text, rules, borders, primary buttons */
+  --ln-red-line: #C4473A;     /* the margin line ONLY (too light for small text) */
+  --ln-red-text: #A8352A;     /* section labels, "in progress", link hover */
+
+  /* Type */
+  --ln-serif: 'Newsreader', Georgia, 'Times New Roman', serif;   /* the writing */
+  --ln-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;    /* the apparatus */
+
+  --ln-size-h1: clamp(44px, 6.6vw, 88px);
+  --ln-size-h2: clamp(32px, 4.2vw, 48px);
+  --ln-size-lead: 24px;   /* italic lead paragraph */
+  --ln-size-body: 20px;
+  --ln-size-mono: 15px;   /* buttons, log rows */
+  --ln-size-mono-sm: 14px;/* entry line, row keys */
+  --ln-size-label: 13px;  /* section labels, header, signatures */
+  --ln-size-caption: 12px;
+
+  --ln-leading-h1: 1.02;
+  --ln-leading-h2: 1.1;
+  --ln-leading-lead: 1.4;
+  --ln-leading-body: 1.5;
+
+  --ln-track-h1: -0.015em;
+  --ln-track-label: 0.12em;
+  --ln-track-mono: 0.06em;
+
+  /* Space and line */
+  --ln-grid-size: 20px;           /* graph paper cell; spacing snaps loosely to it */
+  --ln-page-max: 1160px;
+  --ln-gap-section: 64px;
+  --ln-gap-block: 16px;
+  --ln-gap-columns: 56px;
+  --ln-margin-offset: clamp(4px, 6vw, 88px);   /* page edge to the red line */
+  --ln-margin-gutter: clamp(16px, 3.4vw, 44px);/* red line to the writing */
+  --ln-rule: 1px solid var(--ln-ink);          /* table and log rules */
+  --ln-rule-strong: 1.5px solid var(--ln-ink); /* entry line, borders, figure frames */
+  --ln-radius: 0;                 /* never rounded */
+  --ln-shadow: none;              /* never shadowed */
+}

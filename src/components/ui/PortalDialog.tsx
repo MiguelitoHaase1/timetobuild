@@ -83,9 +83,9 @@ export function PortalDialog({ isOpen, onClose, title, testId, size = 'default',
 
       <div
         ref={panelRef}
-        className={`relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-panel bg-cream text-left shadow-xl ${WIDTHS[size]}`}
+        className={`relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-panel border-[1.5px] border-ink bg-cream text-left ${WIDTHS[size]}`}
       >
-        <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-border-light bg-cream px-4 py-4 sm:px-8">
+        <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b-[1.5px] border-ink bg-cream px-4 py-4 sm:px-8">
           <h2 id={titleId} className="font-heading text-[22px] font-semibold leading-tight text-text-primary sm:text-[28px]">
             {title}
           </h2>

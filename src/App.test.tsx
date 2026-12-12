@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { openSections, render, renderOpen, screen, within } from '@/test/test-utils'
+import { render, renderOpen, screen, within } from '@/test/test-utils'
 import App from './App'
 import * as content from '@/content'
 
@@ -33,10 +33,10 @@ describe('App', () => {
     const links = within(nav).getAllByRole('link')
     expect(within(nav).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['Why now', '#why'],
-      ['The problem', '#problem'],
-      ['Approach', '#approach'],
-      ['Outcomes', '#impact'],
+      ['O. Why now', '#why'],
+      ['H. The problem', '#problem'],
+      ['M. Approach', '#approach'],
+      ['R. Outcomes', '#impact'],
     ])
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
@@ -48,29 +48,25 @@ describe('App', () => {
     for (const id of ['#why', '#problem', '#approach', '#impact']) expect(container.querySelector(id)?.tagName, id).toBe('SECTION')
   })
 
-  // Michael, 12 Dec 2026: closed, the four sections read as one argument, with a small line and a progress bar over each.
-  it('tells the story in four closed sections: label, progress, headline and button', () => {
+  // Michael, 12 Dec 2026: closed, the four sections read as one argument. The notebook letter stands where the progress bar was.
+  it('tells the story in four closed sections: label, headline and button', () => {
     const { container } = render(<App />)
     const story = Array.from(container.querySelectorAll<HTMLElement>('#why, #problem, #approach, #impact')).map((section) => ({
       label: within(section).getByTestId('story-step').textContent,
-      progress: within(section).getByRole('img', { name: /^Part/ }).getAttribute('aria-label'),
-      filled: section.querySelectorAll('[data-on="true"]').length,
       heading: within(section).getByRole('heading', { level: 2 }).textContent,
-      button: within(section).getByTestId('story-toggle').textContent,
+      button: within(section).getByTestId('story-toggle').textContent?.replace(' ↓', ''),
       open: within(section).getByTestId('story-toggle').getAttribute('aria-expanded'),
     }))
     expect(story).toEqual([
-      { label: "What's happening now", progress: 'Part 1 of 4', filled: 1, heading: 'Everyone wants a software factory.', button: 'What is a software factory?', open: 'false' },
-      { label: 'The problem I solve', progress: 'Part 2 of 4', filled: 2, heading: "Your software factory builds whatever it's fed.", button: 'Explore the problem', open: 'false' },
+      { label: "O. ObservationWhat's happening now", heading: 'Everyone wants a software factory.', button: 'What is a software factory?', open: 'false' },
+      { label: 'H. HypothesisThe problem I solve', heading: "Your software factory builds whatever it's fed.", button: 'Explore the problem', open: 'false' },
       {
-        label: 'How I solve it',
-        progress: 'Part 3 of 4',
-        filled: 3,
+        label: 'M. MethodHow I solve it',
         heading: 'Most factories are built for delivery. Discovery decides whether they produce business outcomes.',
         button: 'Explore what changes',
         open: 'false',
       },
-      { label: 'What you gain', progress: 'Part 4 of 4', filled: 4, heading: 'You defend the core and gain a new revenue line.', button: 'Explore the outcomes', open: 'false' },
+      { label: 'R. ResultsWhat you gain', heading: 'You defend the core and gain a new revenue line.', button: 'Explore the outcomes', open: 'false' },
     ])
   })
 
@@ -83,15 +79,15 @@ describe('App', () => {
 
   it('gives each of the four sections with a video its own one', () => {
     const { container } = render(<App />)
-    const cues = Array.from(container.querySelectorAll('[data-testid$="-video-cue"]')).map((cue) => [
+    const videos = Array.from(container.querySelectorAll('[data-testid$="-video-cue"]')).map((cue) => [
       cue.closest('section')?.id,
-      cue.textContent,
+      cue.closest('figure')?.querySelector('figcaption')?.textContent,
     ])
-    expect(cues).toEqual([
-      ['hero', 'Time To Build in 90 seconds'],
-      ['problem', '1:29How speed becomes a liability'],
-      ['approach', '1:01What I learned from 100 companies'],
-      ['impact', '1:50What Jabra headsets taught me'],
+    expect(videos).toEqual([
+      ['hero', expect.stringContaining('Time To Build in 90 seconds')],
+      ['problem', expect.stringContaining('How speed becomes a liability')],
+      ['approach', expect.stringContaining('What I learned from 100 companies')],
+      ['impact', expect.stringContaining('What Jabra headsets taught me')],
     ])
   })
 
@@ -174,31 +170,18 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 
-  it('tells the story in order: hero, why now, the problem, the approach, outcomes, contact', () => {
+  it('tells the story in order: hero, why now, the problem, the approach, outcomes, about, contact', () => {
     const { container } = render(<App />)
     const ids = Array.from(container.querySelectorAll('section')).map((section) => section.id)
-    expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'contact'])
+    expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'about', 'contact'])
   })
 
-  it('gives each story section its own colour, and no two neighbours share a colour', () => {
-    const { container } = render(<App />)
-    const backgrounds = Array.from(container.querySelectorAll('section')).map(
-      (section) => section.className.split(/\s+/).find((name) => name.startsWith('bg-')) ?? 'none'
-    )
-    expect(backgrounds).toEqual(['bg-cream', 'bg-charcoal', 'bg-cream', 'bg-cream-panel', 'bg-coral', 'bg-charcoal'])
-    backgrounds.forEach((background, index) => {
-      if (index > 0) expect(background, `section ${index}`).not.toBe(backgrounds[index - 1])
-    })
-    // The problem is told apart from the software factory: different section, different colour.
-    openSections(container)
-    const factory = screen.getByRole('figure', { name: /^The software factory: six stations/i })
+  it('tells the problem apart from the software factory: two drawings, two sections', () => {
+    renderOpen(<App />)
+    const factory = screen.getByTestId('software-factory')
     expect(screen.getByTestId('why-section')).toContainElement(factory)
     expect(screen.getByTestId('problem-section')).not.toContainElement(factory)
     expect(screen.getByTestId('problem-section')).toContainElement(screen.getByTestId('factory-flow'))
-    // Every section after "Why now" carries the plain section boundary.
-    for (const id of ['problem-section', 'deliverables-section', 'outcomes-section', 'contact-section']) {
-      expect(screen.getByTestId(id), id).toHaveClass('sheet')
-    }
   })
 
   describe('first person: this is Michael and his agents, not a "we"', () => {
@@ -240,7 +223,7 @@ describe('App', () => {
 
     it('speaks as I in the closing block and the deliverables', () => {
       render(<App />)
-      const whyMe = screen.getByRole('figure', { name: 'Why me' })
+      const whyMe = screen.getByTestId('about')
       expect(within(whyMe).getByText(/^I'm Michael Haase\./)).toBeInTheDocument()
       expect(screen.getByText(/^I build great, fast discovery into yours\. I work with you/)).toBeInTheDocument()
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()

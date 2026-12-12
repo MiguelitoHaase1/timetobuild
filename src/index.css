@@ -1,143 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400;1,8..60,600;1,8..60,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  ::selection {
-    background: rgba(196, 83, 47, 0.25);
-  }
-
-  :focus-visible {
-    outline: 2px solid #C4532F;
-    outline-offset: 3px;
-  }
-
-  body {
-    @apply bg-cream font-sans text-text-primary;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
-  }
-
-  h1 {
-    @apply text-h1 font-semibold;
-  }
-
-  h2 {
-    @apply text-h2 font-semibold;
-  }
-
-  p {
-    @apply text-body;
-  }
-}
+/* Lab Notebook test version. The two stylesheets in src/lab are Michael's own (design/lab-notebook.md). */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import 'tailwindcss/base';
+@import './lab/tokens.css';
+@import './lab/lab-notebook.css';
+@import './lab/page.css';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
 @layer components {
-  /* A plain section boundary. Sections used to slide over each other as rounded sheets; the audit of 10 Dec 2026 flattened them. */
-  .sheet {
-    position: relative;
-  }
-
-  /* The hero headline: the same plain grotesk as every heading, just bigger. Fraunces was dropped on
-     10 Dec 2026 because its f pulled all the attention (Michael). */
-  .display-heading {
-    @apply font-heading font-semibold text-text-primary;
-    letter-spacing: -0.03em;
-    font-size: clamp(3.25rem, 9vw, 6.5rem);
-    line-height: 1.02;
-  }
-
-  /* The last words of a big statement, set apart like a highlighter mark. */
-  .rust-mark {
-    @apply inline-block whitespace-nowrap bg-coral text-white;
-    border-radius: 0.14em;
-    padding: 0 0.2em 0.06em;
-    /* Room above, so the tilted mark clears the descenders of the line over it. */
-    margin-top: 0.16em;
+  /* The pop-ups' buttons, in the notebook's button. */
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-block min-h-[44px] cursor-pointer border-[1.5px] border-ink px-5 py-2.5 font-mono text-[15px];
   }
 
   .btn-primary {
-    @apply inline-block bg-coral text-white px-6 py-3 rounded-button font-medium transition-all duration-hover;
-    @apply hover:shadow-lg hover:-translate-y-0.5;
+    @apply bg-ink text-sheet hover:border-red hover:bg-red;
   }
 
   .btn-secondary {
-    @apply inline-block bg-white text-text-primary border border-border-medium px-6 py-3 rounded-button font-medium transition-all duration-hover;
-    @apply hover:border-coral hover:-translate-y-0.5;
-  }
-
-  .card {
-    @apply bg-white rounded-card p-6 shadow-subtle;
-  }
-
-  .panel {
-    @apply bg-cream-panel rounded-panel p-8;
+    @apply bg-transparent text-ink hover:border-red hover:text-red;
   }
 }
 
 @layer utilities {
-
-  /* Hide scrollbar but keep functionality */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes pop-in {
-    from {
-      opacity: 0;
-      transform: scale(0.5);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  /*
-   * Hero conveyor (OutcomeConveyor.tsx). Distances are in the SVG's own units.
-   * One loop is 10s. The outcome marks reset together in the last 8%, so the loop has no jump.
-   */
+  /* The belt in the first drawing (OutcomeConveyor.tsx), at half the live site's speed. Everything else stands still. */
   @keyframes conveyor-travel {
     from { transform: translateX(0); }
     to { transform: translateX(330px); }
@@ -147,249 +34,10 @@
     to { stroke-dashoffset: -24; }
   }
 
-  @keyframes conveyor-roll {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes conveyor-halo {
-    0%, 100% { transform: scale(1); opacity: 0.16; }
-    50% { transform: scale(1.06); opacity: 0.06; }
-  }
-
-  @keyframes conveyor-bubble {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-
-  @keyframes conveyor-dot {
-    0%, 60%, 100% { opacity: 0.3; }
-    30% { opacity: 1; }
-  }
-
-  @keyframes conveyor-check {
-    0%, 12% { transform: scale(0); opacity: 0; }
-    18% { transform: scale(1.2); opacity: 1; }
-    23%, 92% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(0.6); opacity: 0; }
-  }
-
-  @keyframes conveyor-arrow {
-    0%, 34% { transform: translate(70px, -63px); opacity: 0; }
-    37% { transform: translate(52px, -47px); opacity: 1; }
-    44% { transform: translate(-3px, 3px); opacity: 1; }
-    47%, 92% { transform: translate(0, 0); opacity: 1; }
-    100% { transform: translate(0, 0); opacity: 0; }
-  }
-
-  @keyframes conveyor-bar-1 {
-    0%, 54% { transform: scaleY(0); opacity: 1; }
-    64%, 92% { transform: scaleY(1); opacity: 1; }
-    100% { transform: scaleY(1); opacity: 0; }
-  }
-
-  @keyframes conveyor-bar-2 {
-    0%, 60% { transform: scaleY(0); opacity: 1; }
-    71%, 92% { transform: scaleY(1); opacity: 1; }
-    100% { transform: scaleY(1); opacity: 0; }
-  }
-
-  @keyframes conveyor-bar-3 {
-    0%, 66% { transform: scaleY(0); opacity: 1; }
-    79%, 92% { transform: scaleY(1); opacity: 1; }
-    100% { transform: scaleY(1); opacity: 0; }
-  }
-
-  /*
-   * Deliverable drawings (DeliverableArt.tsx). Transform and opacity only.
-   * `deliver-ship` slides a piece from the two roles to its customer: --dx and --dy are where it starts from.
-   */
-  @keyframes deliver-turn {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes deliver-turn-back {
-    to { transform: rotate(-360deg); }
-  }
-
-  @keyframes deliver-breathe {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.14); opacity: 0.6; }
-  }
-
-  @keyframes deliver-feed {
-    0% { transform: translateX(-18px); opacity: 0; }
-    15%, 80% { opacity: 1; }
-    100% { transform: translateX(26px); opacity: 0; }
-  }
-
-  @keyframes deliver-ship {
-    0% { transform: translate(var(--dx), var(--dy)) scale(0.6); opacity: 0; }
-    8% { opacity: 1; }
-    34% { transform: translate(0, 0) scale(1); }
-    40% { transform: translate(0, 0) scale(1.35); }
-    46%, 90% { transform: translate(0, 0) scale(1); opacity: 1; }
-    100% { transform: translate(0, 0) scale(1); opacity: 0; }
-  }
-
-  /*
-   * "What you gain" drawings (OutcomeArt.tsx). Transform and opacity only.
-   * The drawing waits (data-play="waiting") until it scrolls into view, then its parts join in.
-   * `gain-strike` flies a competitor in from outside and stops it at the moat.
-   */
-  @keyframes gain-strike {
-    0% { transform: translateY(-46px); opacity: 0; }
-    12% { opacity: 1; }
-    34% { transform: translateY(0); }
-    42% { transform: translateY(-9px); }
-    50%, 86% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(0); opacity: 0; }
-  }
-
-  @keyframes gain-halo {
-    0% { transform: scale(1); opacity: 0.55; }
-    70%, 100% { transform: scale(1.22); opacity: 0; }
-  }
-
-  @keyframes gain-nudge {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(5px); }
-  }
-
-  /*
-   * The problem picture (FactoryFlow.tsx). The still picture is complete; these only add to it, once.
-   * --flow-at is when a part plays, counted from the moment its group scrolls into view.
-   */
-  @keyframes flow-send {
-    0% { transform: translateX(0); opacity: 0; }
-    12% { opacity: 1; }
-    100% { transform: translateX(calc(100% + 12px)); opacity: 1; }
-  }
-
-  @keyframes flow-push {
-    0%, 100% { transform: translate(0, 0); }
-    35% { transform: translate(var(--flow-push-x), var(--flow-push-y)); }
-  }
-
-  @keyframes flow-drop {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(5px); }
-  }
-
-  @keyframes flow-door {
-    0%, 100% { opacity: 0; }
-    30%, 60% { opacity: 1; }
-  }
-
-  /* One door's width along the belt, in the drawing's own units. */
-  @keyframes flow-belt {
-    to { transform: translateX(66px); }
-  }
-
-  @keyframes flow-stamp {
-    0% { background-color: rgba(196, 83, 47, 0.3); transform: scale(1.02); }
-    100% { background-color: rgba(196, 83, 47, 0); transform: scale(1); }
-  }
-
-  /* The bill is torn off at its far edge: the bottom on a phone, the right side from tablets up. */
-  .flow-bill {
-    --flow-tooth: 6px;
-    --flow-bill-at: 0.3s;
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--flow-tooth) * 2) 100%;
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--flow-tooth) * 2) 100%;
-  }
-
-  /* A soft shadow where the bill leaves the factory, so it reads as coming out from behind the wall. */
-  .flow-bill::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 12px;
-    background: linear-gradient(to bottom, rgba(19, 33, 58, 0.14), rgba(19, 33, 58, 0));
-    pointer-events: none;
-  }
-
-  .flow-push {
-    --flow-push-x: 0px;
-    --flow-push-y: 4px;
-  }
-
-  @media (min-width: 768px) {
-    /* Each request points at the factory wall. */
-    .flow-chip {
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
-    }
-
-    .flow-push {
-      --flow-push-x: 7px;
-      --flow-push-y: 0px;
-    }
-
-    .flow-bill::before {
-      inset: 0 auto 0 0;
-      width: 12px;
-      height: auto;
-      background: linear-gradient(to right, rgba(19, 33, 58, 0.14), rgba(19, 33, 58, 0));
-    }
-
-    .flow-bill {
-      /* Fewer, bigger teeth on the long side edge: small ones read as a postage stamp. */
-      --flow-tooth: 11px;
-      /* The factory has to finish first. */
-      --flow-bill-at: 2.3s;
-      -webkit-mask: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 50% / 100% calc(var(--flow-tooth) * 2);
-      mask: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 50% / 100% calc(var(--flow-tooth) * 2);
-    }
-  }
-
-  @keyframes bloom-twinkle {
-    0%, 100% { opacity: var(--bloom-opacity); }
-    50% { opacity: calc(var(--bloom-opacity) * 0.3); }
-  }
-
-  @keyframes accent-in {
-    from { text-decoration-color: transparent; }
-    to { text-decoration-color: #C4532F; }
-  }
-
-  .heading-accent {
-    text-decoration: underline;
-    text-decoration-color: #C4532F;
-    text-decoration-thickness: 0.07em;
-    text-underline-offset: 0.14em;
-    text-decoration-skip-ink: none;
-  }
-
-  /* Everything that moves on its own stops for people who ask for less motion. */
+  /* The outcome drawings (OutcomeArt.tsx) put themselves together once. --gain-delay staggers the parts. */
   @media (prefers-reduced-motion: no-preference) {
-    .conveyor-window { animation: conveyor-travel 10s linear infinite; }
-    .conveyor-belt { animation: conveyor-belt 0.7273s linear infinite; }
-    .conveyor-roller { animation: conveyor-roll 1.6s linear infinite; transform-origin: center; transform-box: fill-box; }
-    .conveyor-halo { animation: conveyor-halo 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-    .conveyor-bubble { animation: conveyor-bubble 2.4s ease-in-out infinite; }
-    .conveyor-dot { animation: conveyor-dot 1.5s ease-in-out infinite; }
-    .conveyor-dot-2 { animation-delay: 0.25s; }
-    .conveyor-dot-3 { animation-delay: 0.5s; }
-    .conveyor-check { animation: conveyor-check 10s ease-out infinite; transform-origin: center; transform-box: fill-box; }
-    .conveyor-arrow { animation: conveyor-arrow 10s ease-in infinite; }
-    .conveyor-bar { transform-origin: center bottom; transform-box: fill-box; }
-    .conveyor-bar-1 { animation: conveyor-bar-1 10s ease-out infinite; }
-    .conveyor-bar-2 { animation: conveyor-bar-2 10s ease-out infinite; }
-    .conveyor-bar-3 { animation: conveyor-bar-3 10s ease-out infinite; }
-    .bloom-twinkle { animation: bloom-twinkle 6s ease-in-out infinite; }
-    .heading-accent { animation: accent-in 0.9s ease 0.5s both; }
-    .deliver-ring { animation: deliver-turn-back 90s linear infinite; transform-origin: center; transform-box: fill-box; }
-    .deliver-loop { animation: deliver-turn 14s linear infinite; transform-origin: center; transform-box: fill-box; }
-    .deliver-agent { animation: deliver-turn 6.5s linear infinite; transform-origin: center; transform-box: fill-box; }
-    .deliver-breathe { animation: deliver-breathe 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-    .deliver-feed { animation: deliver-feed 1.6s linear infinite; }
-    .deliver-ship { animation: deliver-ship 4.8s ease-in-out infinite backwards; transform-origin: center; transform-box: fill-box; }
-    [data-play='in'] .flow-ghost { animation: flow-send 0.7s cubic-bezier(0.5, 0, 0.2, 1) var(--flow-at, 0s); }
-    [data-play='in'] .flow-push { animation: flow-push 0.6s ease-in-out var(--flow-at, 0s); }
-    [data-play='in'] .flow-drop { animation: flow-drop 0.5s ease-in-out 0.5s 3; }
-    [data-play='in'] .flow-door { animation: flow-door 0.6s ease-in-out var(--flow-at, 0s) 2; }
-    [data-play='in'] .flow-belt { animation: flow-belt 0.6s cubic-bezier(0.5, 0, 0.2, 1) var(--flow-at, 0s) 2; }
-    .flow-bill[data-play='in'] .flow-stamp { animation: flow-stamp 0.9s ease-out calc(var(--flow-bill-at) + var(--flow-at, 0s)); }
-    /* "What you gain" drawings. --gain-delay staggers the parts as they join in. */
+    .conveyor-window { animation: conveyor-travel 20s linear infinite; }
+    .conveyor-belt { animation: conveyor-belt 1.4546s linear infinite; }
     .gain-pop, .gain-grow, .gain-fade {
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--gain-delay, 0s), opacity 0.5s ease var(--gain-delay, 0s);
       transform-box: fill-box;
@@ -399,21 +47,5 @@
     [data-play='waiting'] .gain-pop { transform: scale(0.55); opacity: 0; }
     [data-play='waiting'] .gain-grow { transform: scaleY(0); }
     [data-play='waiting'] .gain-fade { transform: translateY(12px); opacity: 0; }
-    [data-play='waiting'] .gain-strike { opacity: 0; }
-    [data-play='in'] .gain-strike { animation: gain-strike 3.3s ease-in infinite backwards; }
-    [data-play='in'] .gain-halo { animation: gain-halo 3.3s ease-out infinite; transform-origin: center; transform-box: fill-box; }
-    [data-play='in'] .gain-nudge { animation: gain-nudge 2.4s ease-in-out 1.8s infinite; }
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.6s ease forwards;
-  }
-
-  .animate-fade-up {
-    animation: fade-up 0.6s ease forwards;
-  }
-
-  .animate-pop-in {
-    animation: pop-in 0.3s ease forwards;
   }
 }

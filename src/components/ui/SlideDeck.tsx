@@ -89,7 +89,7 @@ export function SlideDeck({
               height={1350}
               loading={position === 0 ? 'eager' : 'lazy'}
               draggable={false}
-              className="block aspect-[4/5] w-full rounded-card bg-[#111] object-contain"
+              className="block aspect-[4/5] w-full rounded-card bg-[#1B2840] object-contain"
             />
           )
           return (

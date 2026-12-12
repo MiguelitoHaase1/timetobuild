@@ -1,9 +1,9 @@
 import { usePrefersReducedMotion } from '@/hooks'
 
-const INK = '#1A1A1A'
-const CREAM = '#FAF9F6'
-const CORAL = '#C4532F'
-const BLUSH = '#F6DED4'
+const INK = '#1B2840'
+const CREAM = '#F6F5EF'
+const CORAL = '#A8352A'
+const BLUSH = '#F6F5EF'
 
 /** Top of the belt: everything stands on this line. */
 const BELT_Y = 250
@@ -14,7 +14,7 @@ const BELT_TO = 944
 const WINDOW_START = 70
 const WINDOWS = 3
 /** Seconds for one loop. Matches the `conveyor-*` rules in index.css. */
-const CYCLE = 10
+const CYCLE = 20
 /** Where the windows stand when nothing moves. */
 const STILL_WINDOWS = [156, 262]
 
@@ -32,7 +32,7 @@ function CodeWindow() {
       <circle cx={12.5} cy={BELT_Y - 38.5} r={1.4} fill={INK} />
       {/* The </> glyph, drawn */}
       <path d={`M14 ${BELT_Y - 23}l-5 5 5 5M24 ${BELT_Y - 23}l5 5-5 5M21 ${BELT_Y - 25}l-4 14`} {...line} strokeWidth={1.6} />
-      <path d={`M35 ${BELT_Y - 23}h16M35 ${BELT_Y - 17}h12M35 ${BELT_Y - 11}h15`} {...line} strokeWidth={1.5} stroke="#9B9B9B" />
+      <path d={`M35 ${BELT_Y - 23}h16M35 ${BELT_Y - 17}h12M35 ${BELT_Y - 11}h15`} {...line} strokeWidth={1.5} stroke={INK} />
     </g>
   )
 }
@@ -63,7 +63,7 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
       data-testid="outcome-conveyor"
       data-motion={reducedMotion ? 'static' : 'moving'}
       viewBox="0 0 960 340"
-      className={`mx-auto block h-auto w-full ${className}`.trim()}
+      className={`mx-auto block w-full ${className}`.trim()}
     >
       {/* The belt, its legs and its rollers */}
       <path d="M200 268v26M330 268v26M640 268v26M770 268v26M900 268v26" {...line} />
@@ -166,8 +166,8 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
       <g data-testid="conveyor-discovery">
         <rect x={412} y={281} width={136} height={16} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         <rect x={396} y={297} width={168} height={24} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-        <circle cx={480} cy={165} r={108} fill="#FBF1EC" stroke={CORAL} strokeWidth={20} />
-        <circle cx={480} cy={165} r={118} fill="none" stroke={INK} strokeWidth={1.6} />
+        <circle cx={480} cy={165} r={108} fill="#F6F5EF" stroke={CORAL} strokeWidth={3} />
+        <circle cx={480} cy={165} r={118} fill={CREAM} stroke={INK} strokeWidth={1.6} />
         <circle cx={480} cy={165} r={98} fill="none" stroke={INK} strokeWidth={1.6} />
 
         {/* Two people talk over a screen */}
