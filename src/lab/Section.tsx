@@ -1,24 +1,17 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { SiteVideo } from '@/content'
-import { useAnalytics, usePrefersReducedMotion, useSectionTracking } from '@/hooks'
+import { useAnalytics, useSectionTracking } from '@/hooks'
 import { VideoFigure } from './VideoFigure'
 
 const SHOW_LESS = 'Show less'
-
-/** The notebook's own names for the four parts of the story, in the order they always come. */
-export const ENTRY_PARTS = {
-  observation: 'O. Observation',
-  hypothesis: 'H. Hypothesis',
-  method: 'M. Method',
-  results: 'R. Results',
-} as const
 
 interface SectionProps {
   id: string
   testId: string
   /** The name of this section in the analytics. */
   trackAs: string
-  part: keyof typeof ENTRY_PARTS
+  /** The notebook's own name for this part, always in the order O, H, M, R. */
+  part: string
   /** What this section is for, beside the notebook's label. */
   label: string
   heading: ReactNode
@@ -40,7 +33,6 @@ export function Section({ id, testId, trackAs, part, label, heading, sentence, e
   const sectionRef = useSectionTracking(trackAs)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const returnToTop = useRef(false)
-  const reduceMotion = usePrefersReducedMotion()
   const { trackEvent, EVENTS } = useAnalytics()
   const [open, setOpen] = useState(false)
   const panelId = useId()
@@ -59,15 +51,15 @@ export function Section({ id, testId, trackAs, part, label, heading, sentence, e
     if (open || !returnToTop.current) return
     returnToTop.current = false
     toggleRef.current?.focus({ preventScroll: true })
-    sectionRef.current?.scrollIntoView?.({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' })
-  }, [open, reduceMotion, sectionRef])
+    sectionRef.current?.scrollIntoView?.({ block: 'start' })
+  }, [open, sectionRef])
 
   return (
     <section ref={sectionRef} id={id} data-testid={testId} className="ln-section scroll-mt-8">
       <div className="ln-split">
         <div className="ln-stack ln-split__wide">
           <div data-testid="story-step" className="ln-label-row">
-            <span className="ln-label">{ENTRY_PARTS[part]}</span>
+            <span className="ln-label">{part}</span>
             <span className="ln-label-row__note">{label}</span>
           </div>
           <h2 className="ln-h2">{heading}</h2>

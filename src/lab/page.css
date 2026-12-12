@@ -22,7 +22,7 @@
 .ln-page { counter-reset: figure; }
 .ln-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
 .ln-figure figcaption > :first-child::before { counter-increment: figure; content: 'Fig. ' counter(figure) ' — '; }
-.ln-figure__frame--tall { aspect-ratio: auto; display: block; padding: clamp(16px, 2.6vw, 32px); }
+.ln-figure__frame--tall { aspect-ratio: auto; display: block; font-family: var(--ln-serif); font-size: 20px; padding: clamp(16px, 2.6vw, 32px); }
 
 /* A video, closed: a line drawing on the sheet with the play button under it. */
 .ln-cover { position: relative; flex-direction: column; justify-content: flex-end; }

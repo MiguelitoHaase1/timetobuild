@@ -2,13 +2,12 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { OutcomeConveyor } from '@/components/ui/OutcomeConveyor'
 import { SlideDeck } from '@/components/ui/SlideDeck'
 import { hero, heroSlides, heroVideo } from '@/content'
-import { usePrefersReducedMotion, useSectionTracking } from '@/hooks'
+import { useSectionTracking } from '@/hooks'
 import { VideoFigure } from './VideoFigure'
 
 /** The claim of the whole entry, with the video up front and the same story as eight slides behind a button. */
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
-  const reduceMotion = usePrefersReducedMotion()
   const [slidesOpen, setSlidesOpen] = useState(false)
   const slidesRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -19,9 +18,9 @@ export function Hero() {
   useEffect(() => {
     if (!slidesOpen) return
     sectionRef.current?.querySelectorAll('video').forEach((video) => video.pause())
-    slidesRef.current?.scrollIntoView?.({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
+    slidesRef.current?.scrollIntoView?.({ block: 'center' })
     trackRef.current?.focus({ preventScroll: true })
-  }, [slidesOpen, reduceMotion, sectionRef])
+  }, [slidesOpen, sectionRef])
 
   const closeSlides = () => {
     setSlidesOpen(false)
@@ -29,7 +28,7 @@ export function Hero() {
   }
 
   return (
-    <section ref={sectionRef} id="hero" className="ln-section !gap-[26px]">
+    <section ref={sectionRef} id="hero" className="ln-section gap-[26px]">
       <div className="ln-entry-line">Entry 001 · Birkerød · p. 1</div>
       <h1 className="ln-h1">{hero.heading}</h1>
 

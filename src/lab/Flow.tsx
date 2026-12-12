@@ -10,7 +10,7 @@ const Way = () => <span aria-hidden="true" className="font-mono text-[15px] lead
 export function Flow() {
   return (
     <figure className="ln-figure" data-testid="factory-flow">
-      <div className="ln-figure__frame ln-figure__frame--tall !font-serif !text-[20px]">
+      <div className="ln-figure__frame ln-figure__frame--tall">
         <div className="ln-columns grid-cols-[1fr_0.9fr_1.15fr]">
           <div data-testid="flow-fed">
             <div className="flex justify-between"><h3 className="ln-label ln-label--ink">{fed.title}</h3><Way /></div>

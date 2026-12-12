@@ -1,47 +1,9 @@
-import type { ReactNode } from 'react'
 import { factoryDetailed as factory } from '@/content'
-import type { DetailedStation, FactoryIcon } from '@/content'
+import type { DetailedStation } from '@/content'
+import { factoryIcons } from './factoryIcons'
 
 /** The original's ink. The accent is the site's coral, so the drawing sits in the site palette. */
 const INK = '#1B2840'
-
-const icons: Record<FactoryIcon, ReactNode> = {
-  intake: (
-    <>
-      <path d="M5 22l5-14h20l5 14v10H5z" />
-      <path d="M5 22h9l2 5h8l2-5h9" />
-    </>
-  ),
-  spec: (
-    <>
-      <path d="M9 4h16l7 7v25H9z" />
-      <path d="M25 4v7h7" />
-      <path d="M14 23l5 5 8-10" />
-    </>
-  ),
-  build: (
-    <>
-      <rect x="4" y="5" width="13" height="11" />
-      <rect x="23" y="5" width="13" height="11" />
-      <rect x="4" y="24" width="13" height="11" />
-      <rect x="23" y="24" width="13" height="11" />
-      <path d="M10.5 16v8M29.5 16v8" />
-    </>
-  ),
-  verify: (
-    <>
-      <path d="M20 4l14 5v10c0 9-6 14-14 17C12 33 6 28 6 19V9z" />
-      <path d="M13 20l5 5 9-10" />
-    </>
-  ),
-  ship: (
-    <>
-      <path d="M5 13l15-8 15 8v15l-15 8-15-8z" />
-      <path d="M5 13l15 8 15-8M20 21v15" />
-    </>
-  ),
-  operate: <path d="M3 21h8l4-11 7 22 5-15 2 4h8" />,
-}
 
 /** `onInfo` puts a small round "i" beside the station's name. Only Operate gets one: it opens the governance matrix. */
 function Station({ station, onInfo }: { station: DetailedStation; onInfo?: () => void }) {
@@ -67,7 +29,7 @@ function Station({ station, onInfo }: { station: DetailedStation; onInfo?: () =>
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          {icons[station.icon]}
+          {factoryIcons[station.icon]}
         </svg>
       </div>
       <div className="flex items-center justify-between gap-2">

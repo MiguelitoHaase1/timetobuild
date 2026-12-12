@@ -1,5 +1,4 @@
 /* Lab Notebook test version. The two stylesheets in src/lab are Michael's own (design/lab-notebook.md). */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import 'tailwindcss/base';
 @import './lab/tokens.css';
 @import './lab/lab-notebook.css';
