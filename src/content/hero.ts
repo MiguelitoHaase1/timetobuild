@@ -60,7 +60,7 @@ export const fullStoryVideo: SiteVideo = {
   // Michael starts talking at 0.43s; the poster is the title card at 1s, once it has faded in.
   startAt: 0.4,
   title: "Why most software factories disappoint: the problem in two minutes",
-  label: "How my recipe app lost its magic",
+  label: "How software gets worse with speed",
   length: "2:14",
 };
 
