@@ -138,3 +138,10 @@ Don't:
 - Links are underlined or sit in a nav; hover turns `red-text`.
 - Focus ring is 2px `red-text`, offset 3px.
 - The graph grid is decoration at 16% opacity and does not reduce text contrast below AA.
+
+## What Michael changed on this site, 12 Dec 2026
+
+- Colour: logos and photos keep their own colours. The drawings use blue (the factory), yellow (what it makes), green (an outcome) and red (the one thing to notice). See `src/components/ui/drawingColours.ts`. Headlines have a yellow marker on the words that matter.
+- No notebook labels: no "Lab Book No. 1", entry line, place, page number, O/H/M/R letters, figure numbers, "Next entry" or signatures.
+- Every closed video shows his face, cut from that same video, in the top left corner.
+- No slides.

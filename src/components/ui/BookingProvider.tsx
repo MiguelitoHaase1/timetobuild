@@ -4,7 +4,7 @@ import { BookingModal } from './BookingModal'
 
 /**
  * One booking pop-up for the whole page. It sits here, outside the sections, so its keys (Escape, the arrows)
- * don't also reach the slide deck that has a booking button of its own.
+ * don't also reach the part of the page that opened it.
  */
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)

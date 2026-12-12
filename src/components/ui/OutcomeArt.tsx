@@ -1,10 +1,7 @@
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks'
-
-const INK = '#1B2840'
-const RED = '#A8352A'
-const SHEET = '#F6F5EF'
+import { BLUE, GREEN, INK, RED, SHEET } from './drawingColours'
 
 const line = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -15,7 +12,7 @@ const after = (seconds: number) => ({ '--gain-delay': `${seconds}s` }) as React.
 function Factory({ x, y, size }: { x: number; y: number; size: number }) {
   return (
     <g data-part="factory" transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M0 0v-30l12 9v-9l12 9v-9l12 9v21z" fill={SHEET} stroke={INK} strokeWidth={1.5 / size} strokeLinejoin="round" />
+      <path d="M0 0v-30l12 9v-9l12 9v-9l12 9v21z" fill={BLUE} stroke={INK} strokeWidth={1.5 / size} strokeLinejoin="round" />
       <path d="M8 -8h5M19 -8h5" fill="none" stroke={INK} strokeWidth={1.5 / size} strokeLinecap="round" />
     </g>
   )
@@ -77,7 +74,7 @@ function RevenueArt() {
 
       {YEARS.map((year, index) => (
         <g key={year.x}>
-          <rect data-part="core-revenue" x={year.x} y={GROUND - CORE_HEIGHT} width={BAR_WIDTH} height={CORE_HEIGHT} fill={SHEET} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
+          <rect data-part="core-revenue" x={year.x} y={GROUND - CORE_HEIGHT} width={BAR_WIDTH} height={CORE_HEIGHT} fill={BLUE} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
           <rect
             className="gain-grow"
             style={after(0.2 + index * 0.16)}
@@ -86,7 +83,9 @@ function RevenueArt() {
             y={GROUND - CORE_HEIGHT - GAP - year.added}
             width={BAR_WIDTH}
             height={year.added}
-            fill={INK}
+            fill={GREEN}
+            stroke={INK}
+            strokeWidth={1.5}
           />
         </g>
       ))}
@@ -109,7 +108,7 @@ const scenes = { defend: DefendArt, revenue: RevenueArt }
 export type OutcomeArtName = keyof typeof scenes
 
 /**
- * One line drawing per business outcome: ink on paper, with one thing in red.
+ * One line drawing per business outcome: the factory in blue, what it gains in green, and one thing in red.
  *
  * It plays once when it scrolls into view (`data-play`). All motion lives in index.css behind
  * `prefers-reduced-motion: no-preference`; without it the drawing is the same scene, complete and still.

@@ -1,5 +1,5 @@
 import { BookingProvider } from './components/ui/BookingProvider'
-import { About, NextEntry } from './lab/About'
+import { About, Contact } from './lab/About'
 import { Header } from './lab/Header'
 import { Hero } from './lab/Hero'
 import { Hypothesis, Method, Observation, Results } from './lab/Story'
@@ -18,7 +18,7 @@ function App() {
           <Method />
           <Results />
           <About />
-          <NextEntry />
+          <Contact />
           <footer className="ln-footer">
             <span>© {new Date().getFullYear()} {site.name} · {contact.name}</span>
             <span>{contact.domain}</span>

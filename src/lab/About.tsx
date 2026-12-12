@@ -2,14 +2,11 @@ import { useState } from 'react'
 import { career, contact, michael, partners, site } from '@/content'
 import { useAnalytics, useBooking, useSectionTracking } from '@/hooks'
 
-const logoClass = 'ln-print max-h-full max-w-full object-contain object-left'
-
 function LogoRow({ logo, name, title, line }: { logo: string; name: string; title: string; line: string }) {
   return (
     <li className="ln-row items-center gap-x-8">
       <span className="flex h-11 w-[150px] shrink-0 items-center">
-        {/* One ink: Jabra's yellow tile prints grey. */}
-        <img src={logo} alt={`${name} logo`} loading="lazy" className={logoClass} />
+        <img src={logo} alt={`${name} logo`} loading="lazy" className="max-h-full max-w-full object-contain object-left" />
       </span>
       <div className="ln-row__text">
         <p>{title}</p>
@@ -26,10 +23,10 @@ export function About() {
 
   return (
     <section ref={sectionRef} id="about" data-testid="about" className="ln-section scroll-mt-8 gap-12">
-      <div className="ln-entry-line">{michael.eyebrow}</div>
+      <p className="ln-label border-t-[1.5px] border-ink pt-8">{michael.eyebrow}</p>
 
       <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
-        <img src={michael.photo} alt={contact.name} width={180} height={180} loading="lazy" className="ln-photo h-[132px] w-[132px] shrink-0 border-[1.5px] border-ink object-cover sm:h-[180px] sm:w-[180px]" />
+        <img src={michael.photo} alt={contact.name} width={180} height={180} loading="lazy" className="h-[132px] w-[132px] shrink-0 border-[1.5px] border-ink object-cover sm:h-[180px] sm:w-[180px]" />
         <div className="ln-stack min-w-0 flex-[1_1_320px] gap-6">
           <p className="ln-h3 max-w-[640px]">{michael.lead}</p>
           <a
@@ -72,7 +69,7 @@ export function About() {
           {partners.companies.map((company) => (
             <li key={company.name} className="bg-sheet">
               <a href={company.url} target="_blank" rel="noopener noreferrer" className="flex h-28 items-center justify-center px-5 hover:bg-paper md:px-8">
-                <img src={company.logo} alt={company.name} loading="lazy" className="ln-print max-h-[56px] w-full max-w-[140px] object-contain" />
+                <img src={company.logo} alt={company.name} loading="lazy" className="max-h-[56px] w-full max-w-[140px] object-contain" />
               </a>
             </li>
           ))}
@@ -82,8 +79,8 @@ export function About() {
   )
 }
 
-/** The one loose sheet that closes the entry: book a call. */
-export function NextEntry() {
+/** The one loose sheet that closes the page: book a call. */
+export function Contact() {
   const sectionRef = useSectionTracking('contact')
   const { trackEvent, EVENTS } = useAnalytics()
   const openBooking = useBooking()
@@ -96,7 +93,6 @@ export function NextEntry() {
 
   return (
     <section ref={sectionRef} id="contact" data-testid="contact-section" className="ln-sheet scroll-mt-8">
-      <div className="ln-label">Next entry</div>
       <h2 className="ln-h2">{contact.mainText}</h2>
       <p className="ln-measure">{site.closingBody}</p>
       <div className="ln-actions items-center">
@@ -108,10 +104,6 @@ export function NextEntry() {
         </button>
       </div>
       {more && <p className="ln-note ln-measure">{contact.expandedText}</p>}
-      <div className="ln-signatures">
-        <div>Recorded by {contact.name}</div>
-        <div>Witnessed by [you]</div>
-      </div>
     </section>
   )
 }

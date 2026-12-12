@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, it, expect, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, renderOpen, screen, within } from '@/test/test-utils'
@@ -33,10 +34,10 @@ describe('App', () => {
     const links = within(nav).getAllByRole('link')
     expect(within(nav).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['O. Why now', '#why'],
-      ['H. The problem', '#problem'],
-      ['M. Approach', '#approach'],
-      ['R. Outcomes', '#impact'],
+      ['Why now', '#why'],
+      ['The problem', '#problem'],
+      ['Approach', '#approach'],
+      ['Outcomes', '#impact'],
     ])
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
@@ -48,7 +49,7 @@ describe('App', () => {
     for (const id of ['#why', '#problem', '#approach', '#impact']) expect(container.querySelector(id)?.tagName, id).toBe('SECTION')
   })
 
-  // Michael, 12 Dec 2026: closed, the four sections read as one argument. The notebook letter stands where the progress bar was.
+  // Michael, 12 Dec 2026: closed, the four sections read as one argument.
   it('tells the story in four closed sections: label, headline and button', () => {
     const { container } = render(<App />)
     const story = Array.from(container.querySelectorAll<HTMLElement>('#why, #problem, #approach, #impact')).map((section) => ({
@@ -58,23 +59,38 @@ describe('App', () => {
       open: within(section).getByTestId('story-toggle').getAttribute('aria-expanded'),
     }))
     expect(story).toEqual([
-      { label: "O. ObservationWhat's happening now", heading: 'Everyone wants a software factory.', button: 'What is a software factory?', open: 'false' },
-      { label: 'H. HypothesisThe problem I solve', heading: "Your software factory builds whatever it's fed.", button: 'Explore the problem', open: 'false' },
+      { label: "What's happening now", heading: 'Everyone wants a software factory.', button: 'What is a software factory?', open: 'false' },
+      { label: 'The problem I solve', heading: "Your software factory builds whatever it's fed.", button: 'Explore the problem', open: 'false' },
       {
-        label: 'M. MethodHow I solve it',
+        label: 'How I solve it',
         heading: 'Most factories are built for delivery. Discovery decides whether they produce business outcomes.',
         button: 'Explore what changes',
         open: 'false',
       },
-      { label: 'R. ResultsWhat you gain', heading: 'You defend the core and gain a new revenue line.', button: 'Explore the outcomes', open: 'false' },
+      { label: 'What you gain', heading: 'You defend the core and gain a new revenue line.', button: 'Explore the outcomes', open: 'false' },
     ])
   })
 
-  it('puts the eight slides on the first screen, not in the problem section', () => {
-    const { container } = render(<App />)
-    const slides = screen.getByRole('button', { name: 'Or swipe it in eight slides' })
-    expect(container.querySelector('#hero')).toContainElement(slides)
-    expect(screen.getAllByRole('button', { name: /eight slides/i })).toHaveLength(1)
+  // Michael, 12 Dec 2026: "Drop the slides", and "drop these superfluous notations".
+  it('has no slides and none of the notebook\'s own labels', () => {
+    const { container } = renderOpen(<App />)
+    expect(screen.queryByRole('button', { name: /slides/i })).not.toBeInTheDocument()
+    expect(container.innerHTML).not.toContain('/slides/')
+    expect(document.body.textContent?.match(/Lab Book|Lab Note|Birkerød|Entry \d|Next entry|Observation|Hypothesis|\bMethod\b|\bResults\b|Fig\.|Recorded by|Witnessed by|\b[MR][1-3]\b/)?.[0]).toBeUndefined()
+    expect(readFileSync('src/lab/page.css', 'utf8')).not.toMatch(/counter\(/)
+  })
+
+  it('shows Michael on each closed video, in a picture cut from that same video', () => {
+    render(<App />)
+    const faces = ['hero-video', 'problem-video', 'approach-video', 'impact-video'].map((id) => screen.getByTestId(`${id}-face`).getAttribute('src'))
+    expect(faces).toEqual([content.heroVideo!, content.problemVideo, content.approachVideo, content.outcomesVideo].map((video) => `/videos/${video.src.split('/').pop()!.replace('.mp4', '-face.jpg')}`))
+    for (const face of faces) expect(existsSync(`public${face}`), face!).toBe(true)
+  })
+
+  it('shows logos in their own colours: nothing on the page is turned grey', () => {
+    const { container } = renderOpen(<App />)
+    expect(container.querySelector('.ln-print, .ln-photo, .grayscale')).toBeNull()
+    expect(readFileSync('src/lab/page.css', 'utf8')).not.toContain('grayscale')
   })
 
   it('gives each of the four sections with a video its own one', () => {
@@ -133,8 +149,7 @@ describe('App', () => {
   it('opens the booking pop-up from every contact button, and links to no other booking page or mail', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ slots: [], error: false })))
     render(<App />)
-    await userEvent.click(screen.getByRole('button', { name: 'Or swipe it in eight slides' }))
-    for (const name of [/Get in touch/i, /Book 15 minutes with me/i, /Book 15 minutes\.$/i]) {
+    for (const name of [/Get in touch/i, /Book 15 minutes with me/i]) {
       const [button] = screen.getAllByRole('button', { name })
       await userEvent.click(button)
       const dialog = await screen.findByRole('dialog', { name: 'Book a call with me' })

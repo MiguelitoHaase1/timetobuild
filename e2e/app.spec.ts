@@ -33,22 +33,6 @@ test.describe('Homepage', () => {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 
-  test('opens the eight slides in place on the first screen, and Escape hands focus back', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/')
-
-    const toggle = page.getByRole('button', { name: 'Or swipe it in eight slides' })
-    await toggle.click()
-    const deck = page.locator('#hero').getByRole('region', { name: 'Slides' })
-    await expect(deck).toBeInViewport()
-    await expect(deck).toBeFocused()
-    await page.keyboard.press('ArrowRight')
-    await expect(page.getByTestId('slide-position')).toHaveText('Slide 2 of 8')
-    await page.keyboard.press('Escape')
-    await expect(deck).toHaveCount(0)
-    await expect(toggle).toBeFocused()
-  })
-
   test('tells the problem as one picture, with no sideways scroll on a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 })
     await page.goto('/')
@@ -142,10 +126,16 @@ test.describe('Links in the Lovable pop-up', () => {
   })
 })
 
-test('closes the slides with Escape from their own button', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Or swipe it in eight slides' }).click()
-  await page.getByRole('button', { name: 'Close the slides' }).focus()
-  await page.keyboard.press('Escape')
-  await expect(page.getByRole('region', { name: 'Slides' })).toHaveCount(0)
+test('keeps the face on each closed video in its corner, clear of the play button', async ({ page }) => {
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    for (const id of ['hero', 'problem', 'approach', 'impact']) {
+      const face = (await page.getByTestId(`${id}-video-face`).boundingBox())!
+      const bar = (await page.getByTestId(`${id}-video-cue`).getByText('Play', { exact: true }).boundingBox())!
+      const frame = (await page.getByTestId(`${id}-video-cue`).boundingBox())!
+      expect(face.width, `${id} at ${width}`).toBeLessThan(frame.width * 0.3)
+      expect(face.y + face.height).toBeLessThan(bar.y)
+    }
+  }
 })

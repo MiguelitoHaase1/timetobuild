@@ -1,3 +1,4 @@
+import { BLUE, YELLOW } from '@/components/ui/drawingColours'
 import { problem } from '@/content'
 
 const { fed, factory, costs } = problem.flow
@@ -22,10 +23,11 @@ export function Flow() {
             <div className="mt-3 flex flex-1 flex-col justify-between gap-4 border-t border-ink pt-2.5">
               <p>{factory.line}</p>
               <svg aria-hidden="true" viewBox="0 0 200 96" className="block w-full max-w-[260px]" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 94h196M12 94V30l34 24V30l34 24V30l34 24v40" />
+                <path d="M2 94h196" />
+                <path d="M12 94V30l34 24V30l34 24V30l34 24v40z" fill={BLUE} />
                 <path d="M26 94V74h16v20M56 94V74h16v20M86 94V74h16v20" />
-                {[124, 148, 172].map((x) => <path key={x} d={`M${x} 76h18v18h-18zM${x + 6} 76v6h6v-6`} />)}
-                {[136, 160].map((x) => <path key={x} d={`M${x} 57h18v18h-18zM${x + 6} 57v6h6v-6`} />)}
+                {[124, 148, 172].map((x) => <path key={x} fill={YELLOW} d={`M${x} 76h18v18h-18zM${x + 6} 76v6h6v-6`} />)}
+                {[136, 160].map((x) => <path key={x} fill={YELLOW} d={`M${x} 57h18v18h-18zM${x + 6} 57v6h6v-6`} />)}
               </svg>
             </div>
           </div>

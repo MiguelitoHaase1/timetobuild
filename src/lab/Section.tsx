@@ -10,9 +10,7 @@ interface SectionProps {
   testId: string
   /** The name of this section in the analytics. */
   trackAs: string
-  /** The notebook's own name for this part, always in the order O, H, M, R. */
-  part: string
-  /** What this section is for, beside the notebook's label. */
+  /** What this section is for. */
   label: string
   heading: ReactNode
   sentence: string
@@ -29,7 +27,7 @@ interface SectionProps {
  * One of the four parts of the story, closed: label, claim, one sentence, a button, and Michael's video beside it.
  * The button unfolds the detail under it. The same button, or the one at the end of the detail, folds it up again.
  */
-export function Section({ id, testId, trackAs, part, label, heading, sentence, explore, video, cover, children }: SectionProps) {
+export function Section({ id, testId, trackAs, label, heading, sentence, explore, video, cover, children }: SectionProps) {
   const sectionRef = useSectionTracking(trackAs)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const returnToTop = useRef(false)
@@ -58,10 +56,7 @@ export function Section({ id, testId, trackAs, part, label, heading, sentence, e
     <section ref={sectionRef} id={id} data-testid={testId} className="ln-section scroll-mt-8">
       <div className="ln-split">
         <div className="ln-stack ln-split__wide">
-          <div data-testid="story-step" className="ln-label-row">
-            <span className="ln-label">{part}</span>
-            <span className="ln-label-row__note">{label}</span>
-          </div>
+          <p data-testid="story-step" className="ln-label">{label}</p>
           <h2 className="ln-h2">{heading}</h2>
           <p data-testid="story-sentence" className="ln-measure">{sentence}</p>
           <div className="ln-actions mt-2">

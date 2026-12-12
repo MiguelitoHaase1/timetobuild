@@ -3,8 +3,9 @@ import { spokenLength, useVideoToggle } from '@/components/ui/useVideoToggle'
 import type { SiteVideo } from '@/content'
 
 /**
- * One of Michael's videos as a numbered figure. Closed it is a line drawing with a play button: no picture of him
- * until it plays (Michael, 11 Dec 2026). Tap it and the video plays in the same frame. Escape or Close stops it.
+ * One of Michael's videos. Closed it is a drawing with a play button, and his face from that same video in the corner,
+ * so it's clear that he is the one talking (Michael, 12 Dec 2026). Tap it and the video plays in the same frame.
+ * Escape or Close stops it.
  */
 export function VideoFigure({ video, testId, cover }: { video: SiteVideo; testId: string; cover: ReactNode }) {
   const { open, toggle, onKeyDown, boxRef, toggleRef, videoRef, playerId, src } = useVideoToggle(video)
@@ -31,6 +32,7 @@ export function VideoFigure({ video, testId, cover }: { video: SiteVideo; testId
         ) : (
           <>
             <div className="ln-cover__art">{cover}</div>
+            <img src={video.face} alt="" width={240} height={240} className="ln-cover__face" data-testid={`${testId}-face`} />
             <button
               ref={toggleRef}
               type="button"

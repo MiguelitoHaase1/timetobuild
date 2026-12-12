@@ -6,13 +6,13 @@ import type { OperateTier } from '@/content'
 const copy = softwareFactory.operate
 const INK = '#1B2840'
 
-/** One ink, darker as IT carries more of it. Sunset has no fill: it is a dashed square. */
+/** From green to red as IT carries more of it. Sunset has no fill: it is a dashed square. */
 const tierColor: Record<OperateTier, string | undefined> = {
   sunset: undefined,
-  self: 'rgba(27, 40, 64, 0.05)',
-  supported: 'rgba(27, 40, 64, 0.16)',
-  governed: 'rgba(27, 40, 64, 0.3)',
-  it: 'rgba(27, 40, 64, 0.44)',
+  self: '#B9D8C2',
+  supported: '#F8E08A',
+  governed: '#F0B27A',
+  it: '#DE8D80',
 }
 
 /** The triage matrix: mission criticality against reach, with the tier's rules beside it. */

@@ -1,10 +1,8 @@
 import { usePrefersReducedMotion } from '@/hooks'
+import { BLUE, INK, RED as CORAL, SHEET as CREAM, YELLOW } from './drawingColours'
 
-const INK = '#1B2840'
-const CREAM = '#F6F5EF'
-const CORAL = '#A8352A'
-const BLUSH = '#E3ECD9'
-const TRACK = '#1B2840'
+const BLUSH = CREAM
+const TRACK = INK
 
 const line = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -26,7 +24,7 @@ function Person({ x, y, coral = false }: { x: number; y: number; coral?: boolean
   const mark = coral ? '#fff' : INK
   return (
     <g data-part="role" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
-      <circle r={11} fill={coral ? CORAL : CREAM} stroke={INK} strokeWidth={1.5} />
+      <circle r={11} fill={coral ? CORAL : YELLOW} stroke={INK} strokeWidth={1.5} />
       <circle cy={-3} r={2.8} fill={mark} />
       <path d="M-5 6q0-5.5 5-5.5t5 5.5" fill="none" stroke={mark} strokeWidth={1.8} strokeLinecap="round" />
     </g>
@@ -37,7 +35,7 @@ function Person({ x, y, coral = false }: { x: number; y: number; coral?: boolean
 function Factory({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
   return (
     <g data-part="factory" transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M0 0v-30l12 9v-9l12 9v-9l12 9v21z" fill={CREAM} stroke={INK} strokeWidth={2 / size} strokeLinejoin="round" />
+      <path d="M0 0v-30l12 9v-9l12 9v-9l12 9v21z" fill={BLUE} stroke={INK} strokeWidth={2 / size} strokeLinejoin="round" />
       <path d="M8 -8h5M19 -8h5" fill="none" stroke={INK} strokeWidth={2 / size} strokeLinecap="round" />
     </g>
   )
@@ -46,8 +44,8 @@ function Factory({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
 const LOOP = { x: 160, y: 102 }
 const RITUAL_GROUPS = [
   { at: 0, fill: CORAL },
-  { at: 120, fill: CREAM },
-  { at: 240, fill: INK },
+  { at: 120, fill: YELLOW },
+  { at: 240, fill: BLUE },
 ]
 
 /** Deliverable 1. Nine rituals in three groups turn around the customer: discovery never stops. */
@@ -86,7 +84,7 @@ function DiscoveryArt() {
       <g data-part="customer">
         <circle cx={LOOP.x} cy={LOOP.y} r={27} fill={BLUSH} />
         <circle cx={LOOP.x} cy={LOOP.y - 7} r={8} fill={CREAM} stroke={INK} strokeWidth={1.5} />
-        <path d={`M${LOOP.x - 14} ${LOOP.y + 17}q0-13 14-13t14 13z`} fill={CREAM} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
+        <path d={`M${LOOP.x - 14} ${LOOP.y + 17}q0-13 14-13t14 13z`} fill={YELLOW} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
       </g>
     </>
   )
@@ -150,7 +148,7 @@ function ServiceArt() {
       <path d="M12 136h76" {...line} />
       <Factory x={20} y={136} size={1.5} />
       <path d={`M74 ${DESK.y}H134`} {...line} />
-      <rect className="deliver-feed" x={96} y={DESK.y - 5} width={10} height={10} rx={2} fill={TRACK} stroke={INK} strokeWidth={1.6} />
+      <rect className="deliver-feed" x={96} y={DESK.y - 5} width={10} height={10} rx={2} fill={YELLOW} stroke={INK} strokeWidth={1.6} />
 
       {CUSTOMERS.map((customer) => (
         <path key={customer.shape} d={`M${DESK.x} ${DESK.y}L${CUSTOMER_X - 20} ${customer.y}`} {...line} />
@@ -162,7 +160,7 @@ function ServiceArt() {
 
       {CUSTOMERS.map((customer, index) => (
         <g key={customer.shape} data-part="customer" data-shape={customer.shape} transform={`translate(${CUSTOMER_X} ${customer.y})`}>
-          <Shape shape={customer.shape} size={17} fill={CREAM} stroke={INK} strokeWidth={1.5} />
+          <Shape shape={customer.shape} size={17} fill={YELLOW} stroke={INK} strokeWidth={1.5} />
           {/* The tailored piece. It rests in place, so the still picture is complete. */}
           <g
             className="deliver-ship"

@@ -1,4 +1,6 @@
-/* What this page needs on top of lab-notebook.css. Same tokens, no new colours or sizes. */
+/* What this page needs on top of lab-notebook.css. Same tokens, plus one colour Michael asked for on 12 Dec 2026. */
+
+:root { --ln-yellow: #F7D65A; /* the marker on headlines, and the drawings (drawingColours.ts) */ }
 
 ::selection { background: var(--ln-ink); color: var(--ln-sheet); }
 
@@ -9,25 +11,26 @@
 .ln-header__title { text-decoration: none; }
 .ln-nav button { padding: 12px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .ln-nav a:hover, .ln-nav button:hover { color: var(--ln-red-text); }
-.ln-nav__index { color: var(--ln-red-text); }
 @media (max-width: 767px) { .ln-nav a { display: none; } .ln-nav button { margin-left: -8px; } }
 
-/* "H. HYPOTHESIS" in red, then what the section is about in ink. */
-.ln-label-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
-.ln-label-row__note { font-family: var(--ln-mono); font-size: var(--ln-size-label); letter-spacing: var(--ln-track-mono); }
+/* The small mono line under a quote. */
+.ln-small { font-family: var(--ln-mono); font-size: var(--ln-size-label); letter-spacing: var(--ln-track-mono); }
+
+/* A yellow marker over the words that matter in a headline. */
+.ln-marker { background: linear-gradient(transparent 58%, var(--ln-yellow) 58%, var(--ln-yellow) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 .ln-h3 { margin: 0; font-weight: 500; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; }
 
-/* Figures number themselves in the order they stand on the page, also when a section is opened. */
-.ln-page { counter-reset: figure; }
 .ln-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
-.ln-figure figcaption > :first-child::before { counter-increment: figure; content: 'Fig. ' counter(figure) ' — '; }
 .ln-figure__frame--tall { aspect-ratio: auto; display: block; font-family: var(--ln-serif); font-size: 20px; padding: clamp(16px, 2.6vw, 32px); }
 
-/* A video, closed: a line drawing on the sheet with the play button under it. */
+/* A video, closed: a drawing on the sheet, Michael's face in the top left corner, and the play button under them. */
 .ln-cover { position: relative; flex-direction: column; justify-content: flex-end; }
-.ln-cover__art { flex: 1 1 auto; min-height: 0; width: 100%; padding: 14px 18px 6px; display: flex; align-items: center; justify-content: center; }
+.ln-cover__art { flex: 1 1 auto; min-height: 0; width: 100%; padding: 14px 18px 6px calc(var(--face) + 14px); display: flex; align-items: center; justify-content: center; }
 .ln-cover__art > svg { width: 100%; height: 100%; max-height: 100%; }
+/* The face stands flush in its corner. The drawing keeps to the right of it. */
+.ln-cover { --face: clamp(72px, 19%, 112px); }
+.ln-cover > .ln-cover__face { position: absolute; top: 0; left: 0; width: var(--face); height: auto; aspect-ratio: 1; object-fit: cover; border-right: var(--ln-rule-strong); border-bottom: var(--ln-rule-strong); }
 .ln-cover__bar { align-self: stretch; display: flex; align-items: stretch; justify-content: space-between; border-top: var(--ln-rule); min-height: 48px; text-align: left; }
 .ln-cover__bar::after { content: ''; position: absolute; inset: 0; }
 .ln-cover__play { display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; background: var(--ln-ink); color: var(--ln-sheet); font-size: var(--ln-size-mono); }
@@ -50,10 +53,6 @@
 }
 
 .ln-list > li { border-top: var(--ln-rule); padding: 10px 0; }
-
-/* Pictures of people and other companies' logos, printed in the notebook's one ink. */
-.ln-photo { filter: grayscale(1) contrast(1.05) brightness(1.12); background: var(--ln-sheet); }
-.ln-print { filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
 
 .ln-row--open { position: relative; }
 .ln-row--open:hover .ln-h3, .ln-row--open:hover .ln-link { color: var(--ln-red-text); }

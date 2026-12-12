@@ -1,7 +1,7 @@
 export const hero = {
   eyebrow: "The partner for your software factory",
   heading: "From software factory to outcome factory.",
-  /** The part of the heading that gets the coral underline. Must be the end of `heading`. */
+  /** The part of the heading that gets the yellow marker. Must be the end of `heading`. */
   headingAccent: "outcome factory.",
   /** What the moving picture under the heading shows, for screen readers. */
   illustrationLabel:
@@ -20,24 +20,6 @@ export const hero = {
   },
 } as const;
 
-/** The eight slides from the "Hej fra Michael" page: the 90-second video's story, to swipe. A button under the video opens them. */
-export const heroSlides = {
-  open: "Or swipe it in eight slides",
-  /** Beside the close button while the slides are open. */
-  hint: "Swipe, or use the arrows.",
-  close: "Close the slides",
-  items: [
-    { src: "/slides/slide-1.jpg", alt: "Coding got 10× faster. Did your apps get 10× better?" },
-    { src: "/slides/slide-2.jpg", alt: "A phone with the same apps and a few more buttons." },
-    { src: "/slides/slide-3.jpg", alt: "Fast AI delivery bottlenecked by manual customer discovery." },
-    { src: "/slides/slide-4.jpg", alt: "A product backlog filled with unchallenged feature requests." },
-    { src: "/slides/slide-5.jpg", alt: "Feature overload makes booking a meeting room complicated." },
-    { src: "/slides/slide-6.jpg", alt: "AI-assisted discovery: learn from customers, decide, and adapt." },
-    { src: "/slides/slide-7.jpg", alt: "One heavy product becomes tailored tools for each person." },
-    { src: "/slides/slide-8.jpg", alt: "Learn how you can work like the best teams around a software factory. Book 15 minutes." },
-  ],
-} as const;
-
 /**
  * Where the site's video files live. They sit in Supabase Storage, not in public/, because every
  * Vercel deploy kept its own copy of them: about 100 MB a deploy, which filled the free plan's
@@ -51,6 +33,8 @@ export interface SiteVideo {
   src: string
   /** The player's picture until it starts. Never shown while the video is closed. */
   poster: string
+  /** Michael's face, cut from this same video. Shown in the corner while the video is closed. */
+  face: string
   /** Seconds to skip at the start: a blank title card, or an opening line that no longer fits where the video sits. */
   startAt?: number
   /** What the video is, for screen readers. */
@@ -65,6 +49,7 @@ export interface SiteVideo {
 export const heroVideo: SiteVideo | null = {
   src: `${VIDEO_HOST}/ttb-intro-short.mp4`,
   poster: "/videos/ttb-intro-short-poster.jpg",
+  face: "/videos/ttb-intro-short-face.jpg",
   startAt: 0.5,
   title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
   label: "Time To Build in 90 seconds",
@@ -75,6 +60,7 @@ export const heroVideo: SiteVideo | null = {
 export const problemVideo: SiteVideo = {
   src: `${VIDEO_HOST}/ttb-speed-liability.mp4`,
   poster: "/videos/ttb-speed-liability-poster.jpg",
+  face: "/videos/ttb-speed-liability-face.jpg",
   title: "How speed becomes a liability: why a fast software factory ships feature slop",
   label: "How speed becomes a liability",
   length: "1:29",
@@ -84,6 +70,7 @@ export const problemVideo: SiteVideo = {
 export const approachVideo: SiteVideo = {
   src: `${VIDEO_HOST}/ttb-five-companies.mp4`,
   poster: "/videos/ttb-five-companies-poster.jpg",
+  face: "/videos/ttb-five-companies-face.jpg",
   title: "What I learned from 100 companies: the few that put AI on discovery too, and their three habits",
   label: "What I learned from 100 companies",
   length: "1:01",
@@ -93,6 +80,7 @@ export const approachVideo: SiteVideo = {
 export const outcomesVideo: SiteVideo = {
   src: `${VIDEO_HOST}/ttb-the-outcomes.mp4`,
   poster: "/videos/ttb-the-outcomes-poster.jpg",
+  face: "/videos/ttb-the-outcomes-face.jpg",
   // Skips "So far I told you what not to do": the approach section now comes first. It starts on "What happens when you do it right?"
   startAt: 9.5,
   title: "What happens when you use a software factory right: deep at the core, broad at the edge",

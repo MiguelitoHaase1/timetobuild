@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import App from '@/App'
-import { approach, approachVideo, career, contact, hero, heroSlides, heroVideo, impact, michael, outcomesVideo, partners, problem, problemVideo, shift, site, softwareFactory } from '@/content'
+import { approach, approachVideo, career, contact, hero, heroVideo, impact, michael, outcomesVideo, partners, problem, problemVideo, shift, site, softwareFactory } from '@/content'
 
 const text = () => (document.body.textContent ?? '').replace(/\s+/g, ' ')
 const openAll = async () => {
@@ -20,7 +20,7 @@ describe('The Lab Notebook page', () => {
     render(<App />)
     const page = text()
     const words = [
-      hero.heading, ...hero.paragraphs, hero.punchline, hero.punchlineBy, heroSlides.open,
+      hero.heading, ...hero.paragraphs, hero.punchline, hero.punchlineBy,
       ...[shift, problem, approach, impact].flatMap((part) => [part.label, part.sentence, part.expand]),
       shift.heading, problem.heading, ...approach.statement, impact.heading,
       ...[heroVideo!, problemVideo, approachVideo, outcomesVideo].flatMap((video) => [video.label, video.length]),
@@ -48,11 +48,6 @@ describe('The Lab Notebook page', () => {
     for (const line of words) expect(page).toContain(line.replace(/\s+/g, ' '))
   })
 
-  it('names the four parts in the notebook order', () => {
-    render(<App />)
-    expect(screen.getAllByTestId('story-step').map((step) => step.firstChild?.textContent)).toEqual(['O. Observation', 'H. Hypothesis', 'M. Method', 'R. Results'])
-  })
-
   it('folds a part up from its far end and gives the focus back', async () => {
     render(<App />)
     const part = within(screen.getByTestId('problem-section'))
@@ -70,16 +65,6 @@ describe('The Lab Notebook page', () => {
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByTestId('hero-video-player')).toBeNull()
     expect(screen.getByRole('button', { name: /^Play video: Time To Build in 90 seconds/ })).toHaveFocus()
-  })
-
-  it('opens the eight slides, and Escape closes them', async () => {
-    render(<App />)
-    const toggle = screen.getByRole('button', { name: /Or swipe it in eight slides/ })
-    await userEvent.click(toggle)
-    expect(within(screen.getByRole('region', { name: 'Slides' })).getAllByRole('img')).toHaveLength(8)
-    await userEvent.keyboard('{Escape}')
-    expect(screen.queryByRole('region', { name: 'Slides' })).toBeNull()
-    expect(toggle).toHaveFocus()
   })
 
   it.each([

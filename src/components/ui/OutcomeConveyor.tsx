@@ -1,9 +1,5 @@
 import { usePrefersReducedMotion } from '@/hooks'
-
-const INK = '#1B2840'
-const CREAM = '#F6F5EF'
-const CORAL = '#A8352A'
-const BLUSH = '#F6F5EF'
+import { BLUE, GREEN, INK, RED as CORAL, SHEET as CREAM, YELLOW } from './drawingColours'
 
 /** Top of the belt: everything stands on this line. */
 const BELT_Y = 250
@@ -26,7 +22,7 @@ const line = { fill: 'none', stroke: INK, strokeWidth: 2, strokeLinecap: 'round'
 function CodeWindow() {
   return (
     <g data-testid="conveyor-window">
-      <rect x={0} y={BELT_Y - 44} width={58} height={44} rx={4} fill={CREAM} stroke={INK} strokeWidth={2} />
+      <rect x={0} y={BELT_Y - 44} width={58} height={44} rx={4} fill={YELLOW} stroke={INK} strokeWidth={2} />
       <path d={`M0 ${BELT_Y - 33}h58`} {...line} strokeWidth={1.5} />
       <circle cx={7} cy={BELT_Y - 38.5} r={1.4} fill={INK} />
       <circle cx={12.5} cy={BELT_Y - 38.5} r={1.4} fill={INK} />
@@ -101,10 +97,10 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
 
       {/* The factory. Drawn over the belt's start, so windows come out of its dark doorway. */}
       <g data-testid="conveyor-factory">
-        <rect x={98} y={76} width={16} height={40} fill={CREAM} stroke={INK} strokeWidth={2} />
+        <rect x={98} y={76} width={16} height={40} fill={BLUE} stroke={INK} strokeWidth={2} />
         <path d="M94 76h24" {...line} />
-        <path d="M14 132 79 92l65 40z" fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
-        <rect x={24} y={132} width={110} height={136} fill={CREAM} stroke={INK} strokeWidth={2} />
+        <path d="M14 132 79 92l65 40z" fill={BLUE} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+        <rect x={24} y={132} width={110} height={136} fill={BLUE} stroke={INK} strokeWidth={2} />
         <rect x={98} y={196} width={36} height={56} fill={INK} />
         <rect x={36} y={150} width={50} height={40} rx={4} fill={CREAM} stroke={INK} strokeWidth={2} />
         <path d="M36 160h50" {...line} strokeWidth={1.5} />
@@ -114,12 +110,12 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
 
       {/* Outcome 1: a customer, and the check that says it worked */}
       <g data-testid="conveyor-outcome">
-        <path d={`M612 ${BELT_Y}q0-28 28-30 28 2 28 30z`} fill={CREAM} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+        <path d={`M612 ${BELT_Y}q0-28 28-30 28 2 28 30z`} fill={YELLOW} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         <circle cx={640} cy={198} r={15} fill={CREAM} stroke={INK} strokeWidth={2} />
         <path d="M626 196q2-15 14-15t14 15q-8-7-14-7t-14 7z" fill={INK} />
         <path d="M634 203q6 5 12 0" {...line} strokeWidth={1.6} />
         <g className="conveyor-check">
-          <circle cx={666} cy={234} r={13} fill={CORAL} stroke={CREAM} strokeWidth={2.5} />
+          <circle cx={666} cy={234} r={13} fill={GREEN} stroke={CREAM} strokeWidth={2.5} />
           <path d="M660 234l4.5 4.5 8-9" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
         </g>
       </g>
@@ -152,7 +148,7 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
               y={BELT_Y - bar.height}
               width={20}
               height={bar.height}
-              fill={CORAL}
+              fill={GREEN}
               stroke={INK}
               strokeWidth={2}
               strokeLinejoin="round"
@@ -197,9 +193,6 @@ export function OutcomeConveyor({ label, className = '' }: OutcomeConveyorProps)
           ))}
         </g>
       </g>
-
-      {/* A hint of ground under the far end */}
-      <path d="M596 294h340" stroke={BLUSH} strokeWidth={2} strokeLinecap="round" fill="none" />
     </svg>
   )
 }

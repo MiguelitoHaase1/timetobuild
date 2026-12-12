@@ -46,7 +46,7 @@ function ToolChipContent({ tool, tone }: { tool: Tool; tone: Tone }) {
             <img src={tool.logo} alt={`${tool.name} logo`} className="h-4 w-4 object-contain" loading="lazy" />
           </span>
         ) : (
-          <img src={tool.logo} alt={`${tool.name} logo`} className="ln-print h-5 w-5 object-contain" loading="lazy" />
+          <img src={tool.logo} alt={`${tool.name} logo`} className="h-5 w-5 object-contain" loading="lazy" />
         )
       ) : dark ? (
         <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-coral">
