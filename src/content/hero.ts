@@ -49,7 +49,7 @@ export const heroVideo: SiteVideo | null = {
   startAt: 0.5,
   title: "Time To Build in 90 seconds: Michael Haase on why fast AI delivery needs discovery",
   label: "Time To Build in 90 seconds",
-  length: "1:30",
+  length: "1:29",
 };
 
 /** The problem only: the trap Michael fell into himself, and how speed turns into feature slop. Under the picture in the problem section. */
@@ -58,7 +58,7 @@ export const problemVideo: SiteVideo = {
   poster: "/videos/ttb-speed-liability-poster.jpg",
   title: "How speed becomes a liability: why a fast software factory ships feature slop",
   label: "How speed becomes a liability",
-  length: "1:31",
+  length: "1:30",
 };
 
 /** The turn: what about 100 companies do with AI, and what the five that take discovery seriously do differently: learn, decide, adapt. Under the statement that opens the approach section. */
