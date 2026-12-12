@@ -136,3 +136,36 @@ test('keeps the logo and "Get in touch" on one row on a phone', async ({ page })
     expect(Math.abs(logo.y + logo.height / 2 - (button.y + button.height / 2)), `at ${width}`).toBeLessThan(3)
   }
 })
+
+// Michael, 12 Dec 2026: the way to get in touch follows the reader, and what the client gains stands out.
+const button = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Get in touch' })
+
+test('keeps "Get in touch" in view all the way down, and sections stop clear of the header', async ({ page }) => {
+  for (const width of [320, 390, 768, 1000, 1100, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const header = page.locator('.ln-header')
+    for (const id of ['why', 'problem', 'approach', 'impact', 'contact']) {
+      await page.evaluate((id) => document.getElementById(id)!.scrollIntoView({ behavior: 'instant' }), id)
+      await expect(button(page), `${id} at ${width}`).toBeInViewport({ ratio: 1 })
+      const bar = (await header.boundingBox())!
+      expect(bar.height, `one row at ${width}`).toBeLessThan(85)
+      expect((await page.locator(`#${id}`).boundingBox())!.y, `${id} at ${width}`).toBeGreaterThanOrEqual(bar.y + bar.height)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  }
+  await button(page).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+})
+
+test('gives what the client gains the biggest headline after the first, on its own band', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const size = (selector: string) => page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+    const gain = await size('#impact h2')
+    expect(gain).toBeLessThan(await size('h1'))
+    for (const id of ['why', 'problem', 'approach', 'contact']) expect(gain, `${id} at ${width}`).toBeGreaterThan(await size(`#${id} h2`))
+  }
+  await expect(page.locator('.ln-band')).toHaveCount(1)
+})

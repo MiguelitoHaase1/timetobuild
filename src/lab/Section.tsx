@@ -16,6 +16,8 @@ interface SectionProps {
   sentence: string
   /** The button that unfolds the section. */
   explore: string
+  /** The one part that speaks up: its closed part stands on a yellow band. */
+  loud?: boolean
   video?: SiteVideo
   /** The line drawing on the closed video. */
   cover?: ReactNode
@@ -27,7 +29,7 @@ interface SectionProps {
  * One of the four parts of the story, closed: label, claim, one sentence, a button, and Michael's video beside it.
  * The button unfolds the detail under it. The same button, or the one at the end of the detail, folds it up again.
  */
-export function Section({ id, testId, trackAs, label, heading, sentence, explore, video, cover, children }: SectionProps) {
+export function Section({ id, testId, trackAs, label, heading, sentence, explore, loud, video, cover, children }: SectionProps) {
   const sectionRef = useSectionTracking(trackAs)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const returnToTop = useRef(false)
@@ -53,8 +55,8 @@ export function Section({ id, testId, trackAs, label, heading, sentence, explore
   }, [open, sectionRef])
 
   return (
-    <section ref={sectionRef} id={id} data-testid={testId} className="ln-section scroll-mt-8">
-      <div className="ln-split">
+    <section ref={sectionRef} id={id} data-testid={testId} className="ln-section">
+      <div className={loud ? 'ln-split ln-band' : 'ln-split'}>
         <div className="ln-stack ln-split__wide">
           <p data-testid="story-step" className="ln-label">{label}</p>
           <h2 className="ln-h2">{heading}</h2>

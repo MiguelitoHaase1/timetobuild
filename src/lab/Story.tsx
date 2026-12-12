@@ -120,7 +120,7 @@ const drawings: Record<(typeof impact.milestones)[number]['icon'], OutcomeArtNam
 /** The outcomes: what the client gains. */
 export function Results() {
   return (
-    <Section id="impact" testId="outcomes-section" trackAs="examples" label={impact.label} heading={impact.heading} sentence={impact.sentence} explore={impact.expand} video={outcomesVideo} cover={<HeadsetCover />}>
+    <Section id="impact" testId="outcomes-section" trackAs="examples" loud label={impact.label} heading={impact.heading} sentence={impact.sentence} explore={impact.expand} video={outcomesVideo} cover={<HeadsetCover />}>
       <ol aria-label={impact.label} className="ln-pair mt-0 gap-y-8">
         {impact.milestones.map((milestone, index) => (
           <li key={milestone.when} data-testid="outcome" className={index === 0 ? 'border-t-0 pt-0' : 'max-[780px]:mt-2 min-[781px]:border-t-0 min-[781px]:pt-0'}>

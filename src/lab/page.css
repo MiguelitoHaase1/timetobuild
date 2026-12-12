@@ -8,16 +8,38 @@
 .ln-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .ln-link:hover { color: var(--ln-red-text); }
 
-/* 32px tall on a wide screen. Smaller on a phone, so "Get in touch" keeps its place on the same row from 360px up. */
+/* Something that runs from the red margin line to the right edge of the window, over its own colour. The shadow starts inside the box, so it never touches the red line. */
+.ln-header, .ln-band {
+  margin-left: calc(-1 * var(--ln-margin-gutter)); padding-left: var(--ln-margin-gutter);
+  background: var(--ground); box-shadow: calc(100vmax + 4px) 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax 0 -4px);
+}
+
+/* Whatever the page scrolls to, from a link or the Tab key, stops clear of the header. */
+html { scroll-padding-top: 96px; }
+
+/* The header stays in view. One row at every width: the menu goes first, then the name in the logo. */
+.ln-margin { padding-top: 0; }
+.ln-header { --ground: var(--ln-paper); position: sticky; top: 0; z-index: 30; flex-wrap: nowrap; padding-top: 12px; padding-bottom: 12px; border-bottom: 0; }
+/* The header's line: drawn inside it, then carried on to the edge of the window by the last shadow, which shows 1.5px under the one before. */
+.ln-header { box-shadow: inset 0 -1.5px 0 var(--ln-ink), calc(100vmax + 4px) calc(-100vmax - 1.5px) 0 100vmax var(--ground), calc(100vmax + 4px) 0 0 100vmax var(--ln-ink); }
+.ln-nav { flex-wrap: nowrap; align-items: center; white-space: nowrap; }
+.ln-nav a:hover { color: var(--ln-red-text); }
+.ln-nav .ln-btn { margin-left: 12px; padding: 10px 18px; font-size: var(--ln-size-label); letter-spacing: 0; }
 /* The name sits low in the logo, so the uneven padding brings it level with the menu. */
-.ln-logo { display: block; padding: 9px 0 15px; line-height: 0; }
+.ln-logo { display: block; flex: none; padding: 9px 0 15px; line-height: 0; }
 .ln-logo img { display: block; width: auto; height: clamp(18px, 10.3vw - 18.4px, 32px); }
-@media (max-width: 767px) { .ln-header { column-gap: 12px; } }
-.ln-nav button { padding: 12px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-.ln-nav a:hover, .ln-nav button:hover { color: var(--ln-red-text); }
-/* Lines the first item up with the logo when the menu drops below it, and keeps the menu on one line on a tablet. */
-.ln-nav { margin-left: -8px; }
-@media (max-width: 767px) { .ln-nav a { display: none; } }
+@media (min-width: 768px) and (max-width: 1099px) { .ln-header { column-gap: 16px; } .ln-logo img { height: 24px; } }
+@media (max-width: 999px) { .ln-nav a { display: none; } }
+@media (max-width: 479px) { .ln-header { column-gap: 12px; } .ln-nav .ln-btn { margin-left: 0; padding: 10px 12px; } }
+@media (max-width: 359px) { .ln-logo img { aspect-ratio: 138 / 98; height: 26px; object-fit: cover; object-position: left; } }
+
+/* The button that books a call is the only red one. */
+.ln-btn--call { background: var(--ln-red-text); border-color: var(--ln-red-text); }
+.ln-btn--call:hover { background: var(--ln-ink); border-color: var(--ln-ink); }
+
+/* What the client gains: the one band of colour on the page, and the biggest headline after the first. */
+.ln-band { --ground: var(--ln-yellow); padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px); align-items: center; }
+.ln-band .ln-h2 { font-size: clamp(38px, 5vw, 60px); line-height: 1.04; }
 
 /* The small mono line under a quote. */
 .ln-small { font-family: var(--ln-mono); font-size: var(--ln-size-label); letter-spacing: var(--ln-track-mono); }

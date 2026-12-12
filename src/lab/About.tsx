@@ -22,7 +22,7 @@ export function About() {
   const sectionRef = useSectionTracking('about')
 
   return (
-    <section ref={sectionRef} id="about" data-testid="about" className="ln-section scroll-mt-8 gap-12">
+    <section ref={sectionRef} id="about" data-testid="about" className="ln-section gap-12">
       <p className="ln-label border-t-[1.5px] border-ink pt-8">{michael.eyebrow}</p>
 
       <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
@@ -92,11 +92,11 @@ export function Contact() {
   }
 
   return (
-    <section ref={sectionRef} id="contact" data-testid="contact-section" className="ln-sheet scroll-mt-8">
+    <section ref={sectionRef} id="contact" data-testid="contact-section" className="ln-sheet">
       <h2 className="ln-h2">{contact.mainText}</h2>
       <p className="ln-measure">{site.closingBody}</p>
       <div className="ln-actions items-center">
-        <button type="button" aria-haspopup="dialog" onClick={() => openBooking('contact_cta')} className="ln-btn">
+        <button type="button" aria-haspopup="dialog" onClick={() => openBooking('contact_cta')} className="ln-btn ln-btn--call">
           {contact.bookingText} <span aria-hidden="true">→</span>
         </button>
         <button type="button" aria-expanded={more} aria-label={more ? 'Show less' : 'Show more details'} onClick={toggleMore} className="ln-mono ln-link min-h-[44px] px-1">

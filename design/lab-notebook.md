@@ -145,4 +145,6 @@ Don't:
 - No notebook labels: no "Lab Book No. 1", entry line, place, page number, O/H/M/R letters, figure numbers, "Next entry" or signatures.
 - No picture of him on a closed video. He tried it and found it too noisy.
 - No slides.
+- The header stays in view, with "Get in touch" as a red button. Red buttons book a call, nothing else.
+- "What you gain" stands on a yellow band with the biggest headline after the first. It's the only band on the page.
 - Logo: his own, `design/logo/Time-To-Build.svg`, top left. Its squares are the browser icon.
