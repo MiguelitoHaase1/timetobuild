@@ -9,7 +9,7 @@ export const approach = {
   punch: "business outcomes.",
   /** The one sentence under the heading: what Michael does about it, and how he works. The hyphen in "3‑18" is a non-breaking one, so the range stays on one line. */
   sentence: "I build great, fast discovery into yours. I work with you for 3\u201118 months, alongside your leadership and product team.",
-  expand: "Explore what changes",
+  expand: "The three things I deliver",
   /** Leads into the three cards. */
   leadIn: "Three things change:",
   todayLabel: "Today",

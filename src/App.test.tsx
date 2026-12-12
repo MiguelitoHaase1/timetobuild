@@ -64,10 +64,10 @@ describe('App', () => {
       {
         label: 'How I solve it',
         heading: 'Most factories are built for delivery. Discovery decides whether they produce business outcomes.',
-        button: 'Explore what changes',
+        button: 'The three things I deliver',
         open: 'false',
       },
-      { label: 'What you gain', heading: 'You defend the core and gain a new revenue line.', button: 'Explore the outcomes', open: 'false' },
+      { label: 'What you gain', heading: 'You defend the core and gain a new revenue line.', button: 'The two things you gain', open: 'false' },
     ])
   })
 
