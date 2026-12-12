@@ -70,6 +70,17 @@ describe('VideoCue', () => {
     expect(outer).not.toHaveBeenCalled()
   })
 
+  // Michael, 12 Dec 2026: a big play button in the hero, without the seconds, because the line already says them.
+  it('can show a big round play button without the length', () => {
+    render(<VideoCue video={video} testId="test" bigPlay />)
+    const button = screen.getByRole('button', { name: 'Play video: What happens in the test' })
+    expect(within(button).queryByText('1:05')).not.toBeInTheDocument()
+    expect(within(button).getByTestId('test-play-mark')).toHaveClass('h-14', 'w-14', 'rounded-full')
+    fireEvent.click(button)
+    expect(screen.getByTestId('test-player')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: CLOSE })).toHaveAttribute('aria-expanded', 'true')
+  })
+
   it('renders nothing without a video', () => {
     render(<VideoCue video={null} testId="test" />)
     expect(screen.queryByTestId('test-cue')).not.toBeInTheDocument()

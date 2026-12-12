@@ -96,10 +96,13 @@ describe('Hero', () => {
   })
 
   // Michael, 11 Dec 2026: no thumbnail of him, just a play button and what happens in the video.
-  it('offers the 90-second video as one line under the paragraph, closed until tapped', () => {
+  // 12 Dec 2026: the play button is big here, and leaves out the length because the line says 90 seconds.
+  it('offers the 90-second video under the paragraph with a big play button, closed until tapped', () => {
     render(<Hero />)
     const cue = screen.getByTestId('hero-video-cue')
-    const play = within(cue).getByRole('button', { name: `Play video: ${heroVideo!.label} (1 minute 29 seconds)` })
+    const play = within(cue).getByRole('button', { name: `Play video: ${heroVideo!.label}` })
+    expect(within(cue).getByTestId('hero-video-play-mark')).toHaveClass('h-14', 'w-14')
+    expect(cue).not.toHaveTextContent('1:29')
     const paragraph = screen.getByText(/I help your AI-assisted software engineers/)
     expect(paragraph.compareDocumentPosition(cue) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(cue.compareDocumentPosition(screen.getByTestId('hero-quote')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

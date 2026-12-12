@@ -34,7 +34,7 @@ export function Hero() {
 
         <Reveal delay={0.1}>
           <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-text-secondary [text-wrap:balance] md:text-[22px]">{hero.paragraphs.join(' ')}</p>
-          <VideoCue video={heroVideo} testId="hero-video" className="mt-3 md:mt-4" />
+          <VideoCue video={heroVideo} testId="hero-video" bigPlay className="mt-5 md:mt-6" />
 
           {/* A short rule and room on both sides, so the quote reads as its own section. */}
           <div aria-hidden="true" data-testid="hero-quote-rule" className="mx-auto mt-14 h-px w-16 bg-border-medium md:mt-20" />
