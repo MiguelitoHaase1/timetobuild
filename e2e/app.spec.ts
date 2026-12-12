@@ -141,7 +141,7 @@ test('keeps the logo and "Get in touch" on one row on a phone', async ({ page })
 const button = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Get in touch' })
 
 test('keeps "Get in touch" in view all the way down, and sections stop clear of the header', async ({ page }) => {
-  for (const width of [320, 390, 768, 1000, 1100, 1280]) {
+  for (const width of [320, 390, 480, 520, 768, 1016, 1100, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/')
     const header = page.locator('.ln-header')
@@ -154,8 +154,24 @@ test('keeps "Get in touch" in view all the way down, and sections stop clear of 
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   }
-  await button(page).click()
-  await expect(page.getByRole('dialog')).toBeVisible()
+})
+
+test('stays where the reader was when the booking pop-up opens and closes', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.evaluate(() => scrollTo({ top: 2000, behavior: 'instant' }))
+    const scrolled = () => page.evaluate(() => Math.round(scrollY))
+    await expect.poll(scrolled).toBe(2000)
+    await button(page).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.waitForTimeout(700)
+    expect(await scrolled(), `open at ${width}`).toBe(2000)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.waitForTimeout(700)
+    expect(await scrolled(), `closed at ${width}`).toBe(2000)
+  }
 })
 
 test('gives what the client gains the biggest headline after the first, on its own band', async ({ page }) => {
