@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { userEvent } from '@testing-library/user-event'
-import { follows, mockReducedMotion, render, screen, within } from '@/test/test-utils'
+import { follows, mockReducedMotion, render, renderOpen, screen, within } from '@/test/test-utils'
 import { Approach } from './Approach'
 import { approach, approachVideo, michael, serviceModel, teamConstellation, teamOs } from '@/content'
 
@@ -17,7 +17,7 @@ describe('Approach', () => {
       level: 2,
       name: 'Most factories are built for delivery. Discovery decides whether they produce business outcomes.',
     })
-    expect(statement).toHaveAttribute('data-testid', 'approach-statement')
+    expect(within(statement).getByTestId('approach-statement')).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1)
     const punch = within(statement).getByTestId('approach-punch')
     expect(punch).toHaveTextContent(/^business outcomes\.$/)
@@ -43,32 +43,32 @@ describe('Approach', () => {
     const play = within(cue).getByRole('button', { name: `Play video: ${approachVideo.label} (1 minute 1 second)` })
     expect(cue).toHaveTextContent('What I learned from 100 companies')
     expect(follows(screen.getByTestId('approach-statement'), cue)).toBe(true)
-    expect(follows(cue, screen.getByText(/great, fast discovery built in/))).toBe(true)
+    expect(screen.queryByTestId('approach-deliverable')).not.toBeInTheDocument()
     expect(play).toHaveAttribute('aria-expanded', 'false')
     expect(cue.querySelector('img')).toBeNull()
     expect(screen.queryByTestId('approach-video-player')).not.toBeInTheDocument()
   })
 
-  it('shows a small photo of Michael by his promise that jumps down to who he is', () => {
-    render(<Approach />)
+  it('shows a small photo of Michael over the three cards that jumps down to who he is', () => {
+    renderOpen(<Approach />)
     const link = screen.getByRole('link', { name: 'About Michael Haase' })
     expect(link).toHaveAttribute('href', '#about')
     expect(link.querySelector('img')).toHaveAttribute('src', michael.photo)
     expect(follows(screen.getByTestId('approach-video-cue'), link)).toBe(true)
-    expect(follows(link, screen.getByText(/^At Time To Build, I make sure/))).toBe(true)
+    expect(follows(link, screen.getByText('Three things change:'))).toBe(true)
   })
 
   it('ends on the three cards: the engagement timeline is gone', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     expect(screen.queryByRole('list', { name: 'How an engagement runs' })).not.toBeInTheDocument()
     expect(screen.queryByText('3 to 18 months')).not.toBeInTheDocument()
     expect('engagement' in approach).toBe(false)
   })
 
-  it('says what Michael builds in and how he works, then leads into the three cards', () => {
-    render(<Approach />)
+  it('says what Michael builds in and how he works while closed, then leads into the three cards', () => {
+    renderOpen(<Approach />)
     const promise = screen.getByText(
-      /^At Time To Build, I make sure your software factory has great, fast discovery built in\. I work with you for 3.18 months, alongside your leadership and product team\.$/
+      /^I build great, fast discovery into yours\. I work with you for 3.18 months, alongside your leadership and product team\.$/
     )
     const leadIn = screen.getByText('Three things change:')
     expect(follows(promise, leadIn)).toBe(true)
@@ -78,13 +78,13 @@ describe('Approach', () => {
   })
 
   it('does not offer forward-deployed engineering or product management on the page itself', () => {
-    const { container } = render(<Approach />)
+    const { container } = renderOpen(<Approach />)
     expect(container).not.toHaveTextContent(/forward-deployed/i)
     expect(container).not.toHaveTextContent(/product management/i)
   })
 
   it('gives each of the three cards its own drawing, in place of the small icon', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     const drawings = cards.map((card) => within(card).getByTestId('deliverable-art'))
     expect(drawings.map((drawing) => drawing.getAttribute('data-art'))).toEqual(['discovery', 'team', 'service'])
@@ -93,7 +93,7 @@ describe('Approach', () => {
   })
 
   it('links the three cards into one sequence: an arrow from 1 to 2 and from 2 to 3', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     const [first, second, third] = screen.getAllByTestId('approach-deliverable')
     expect(screen.getAllByTestId('approach-link')).toHaveLength(2)
     expect(within(first).getByTestId('approach-link')).toHaveAttribute('aria-hidden', 'true')
@@ -103,7 +103,7 @@ describe('Approach', () => {
 
   it('shows every card and drawing, still, for reduced motion', () => {
     const restore = mockReducedMotion(true)
-    render(<Approach />)
+    renderOpen(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     expect(cards).toHaveLength(3)
     for (const card of cards) {
@@ -118,7 +118,7 @@ describe('Approach', () => {
   })
 
   it('numbers the three cards 1 to 3, with no "Deliverable" label over each number', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     expect(cards).toHaveLength(3)
     cards.forEach((card, index) => {
@@ -133,7 +133,7 @@ describe('Approach', () => {
   })
 
   it('gives each card two lines: how it is today, and how it is after', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     const lines = screen.getAllByTestId('approach-deliverable').map((card) =>
       within(card)
         .getAllByRole('term')
@@ -159,7 +159,7 @@ describe('Approach', () => {
   })
 
   it('has no tools row: "Why now" names the tools', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     expect(screen.queryByRole('list', { name: /tools/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/Tools we work with/i)).not.toBeInTheDocument()
     expect(screen.queryByAltText('Lovable logo')).not.toBeInTheDocument()
@@ -167,14 +167,14 @@ describe('Approach', () => {
   })
 
   it('no longer shows the rituals as a section of their own', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     expect(screen.queryByRole('heading', { name: /How do you avoid shipping more features/i })).not.toBeInTheDocument()
     expect(screen.queryAllByTestId('team-os-product')).toHaveLength(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('makes each card itself the button, named by its title', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     const cards = screen.getAllByTestId('approach-deliverable')
     const buttons = cards.map((card) => within(card).getByRole('button'))
     expect(buttons.map((button) => button.textContent)).toEqual(['Continuous discovery habits', 'AI-assisted product team', 'A service business model'])
@@ -189,7 +189,7 @@ describe('Approach', () => {
   })
 
   it('hints quietly that each card opens, without a pill', () => {
-    render(<Approach />)
+    renderOpen(<Approach />)
     const hints = screen.getAllByTestId('approach-open-hint')
     expect(hints.map((hint) => hint.textContent)).toEqual(['9 habits of great teams', 'Team setup and tooling', 'New ‘forward deployed’ roles'])
     for (const hint of hints) {
@@ -207,7 +207,7 @@ describe('Approach', () => {
     ['A service business model', 'The service model you can monetize'],
   ])('opens the right modal from "%s", and Escape closes it', async (card, title) => {
     const user = userEvent.setup()
-    render(<Approach />)
+    renderOpen(<Approach />)
     const trigger = screen.getByRole('button', { name: card })
     trigger.focus()
     await user.keyboard('{Enter}')
@@ -223,7 +223,7 @@ describe('Approach', () => {
   describe('team constellation modal', () => {
     const open = async () => {
       const user = userEvent.setup()
-      render(<Approach />)
+      renderOpen(<Approach />)
       await user.click(screen.getByRole('button', { name: 'AI-assisted product team' }))
       return { user, dialog: screen.getByRole('dialog', { name: 'The team that runs the factory' }) }
     }
@@ -342,7 +342,7 @@ describe('Approach', () => {
   describe('service model modal', () => {
     const open = async () => {
       const user = userEvent.setup()
-      render(<Approach />)
+      renderOpen(<Approach />)
       await user.click(screen.getByRole('button', { name: 'A service business model' }))
       return { user, dialog: screen.getByRole('dialog', { name: 'The service model you can monetize' }) }
     }
@@ -380,7 +380,7 @@ describe('Approach', () => {
   describe('discovery modal', () => {
     const open = async () => {
       const user = userEvent.setup()
-      render(<Approach />)
+      renderOpen(<Approach />)
       const trigger = screen.getByRole('button', { name: 'Continuous discovery habits' })
       await user.click(trigger)
       return { user, trigger, dialog: screen.getByRole('dialog') }
@@ -397,7 +397,7 @@ describe('Approach', () => {
 
     it('opens from the keyboard', async () => {
       const user = userEvent.setup()
-      render(<Approach />)
+      renderOpen(<Approach />)
       screen.getByRole('button', { name: 'Continuous discovery habits' }).focus()
       await user.keyboard('{Enter}')
       expect(screen.getByRole('dialog')).toBeInTheDocument()

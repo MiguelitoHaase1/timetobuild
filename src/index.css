@@ -63,13 +63,6 @@
     line-height: 1.02;
   }
 
-  .section-heading {
-    @apply font-heading font-semibold;
-    letter-spacing: -0.025em;
-    font-size: clamp(2.125rem, 4.5vw, 3.5rem);
-    line-height: 1.1;
-  }
-
   /* The last words of a big statement, set apart like a highlighter mark. */
   .rust-mark {
     @apply inline-block whitespace-nowrap bg-coral text-white;

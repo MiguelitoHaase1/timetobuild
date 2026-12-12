@@ -1,18 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { follows, render, screen, within } from '@/test/test-utils'
+import { follows, render, renderOpen, screen, within } from '@/test/test-utils'
 import { Shift } from './Shift'
 import { shift } from '@/content'
 
-/** The section opens closed. Most tests want it open. */
-async function renderOpen() {
-  const view = render(<Shift />)
-  await userEvent.click(screen.getByRole('button', { name: 'What is a software factory?' }))
-  return view
-}
-
 describe('Shift ("Why now")', () => {
-  it('is headed "Everyone wants a software factory." with no eyebrow above it', () => {
+  it('is headed "Everyone wants a software factory."', () => {
     const { container } = render(<Shift />)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Everyone wants a software factory.')
     expect(screen.queryByText('Why now')).not.toBeInTheDocument()
@@ -30,21 +23,17 @@ describe('Shift ("Why now")', () => {
     expect(screen.queryByRole('list', { name: 'The AI tools software factories are built on' })).not.toBeInTheDocument()
   })
 
-  it('has a short teaser line between the heading and the button, to make people open it', () => {
+  it('says in one sentence why it matters, between the heading and the button', () => {
     render(<Shift />)
-    const teaser = screen.getByTestId('why-teaser')
-    expect(teaser).toHaveTextContent(
-      'Your competitors are already building one. AI writes the code, and it ships faster than ever. See the whole factory in one drawing.'
-    )
-    // The problem waits for its own section.
-    expect(teaser).not.toHaveTextContent(/leave out|pays off/)
-    expect(follows(screen.getByRole('heading', { level: 2 }), teaser)).toBe(true)
-    expect(follows(teaser, screen.getByRole('button', { name: 'What is a software factory?' }))).toBe(true)
+    const sentence = screen.getByTestId('story-sentence')
+    expect(sentence).toHaveTextContent(/^Your competitors are already building one\. AI writes the code, and it ships faster than ever\.$/)
+    expect(follows(screen.getByRole('heading', { level: 2 }), sentence)).toBe(true)
+    expect(follows(sentence, screen.getByRole('button', { name: 'What is a software factory?' }))).toBe(true)
   })
 
   it('opens and closes again from the same button', async () => {
-    await renderOpen()
-    const toggle = screen.getByRole('button', { name: 'What is a software factory?' })
+    renderOpen(<Shift />)
+    const toggle = screen.getByTestId('story-toggle')
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByRole('figure', { name: /^The software factory/i })).toBeInTheDocument()
     await userEvent.click(toggle)
@@ -52,8 +41,8 @@ describe('Shift ("Why now")', () => {
     expect(screen.queryByRole('figure')).not.toBeInTheDocument()
   })
 
-  it('opens on one short line about who is building them', async () => {
-    const { container } = await renderOpen()
+  it('opens on one short line about who is building them', () => {
+    const { container } = renderOpen(<Shift />)
     expect(
       screen.getByText(
         'Companies of every kind are building one: a harness around AI coding tools that lets them discover, build, ship and operate software faster than ever.'
@@ -64,8 +53,8 @@ describe('Shift ("Why now")', () => {
     expect(typeof shift.introduction).toBe('string')
   })
 
-  it('shows the simple factory drawing, then the detailed-view button, then the tools row', async () => {
-    await renderOpen()
+  it('shows the simple factory drawing, then the detailed-view button, then the tools row', () => {
+    renderOpen(<Shift />)
     const picture = screen.getByRole('figure', { name: /^The software factory: six stations/i })
     expect(within(picture).getAllByTestId('factory-station')).toHaveLength(6)
     const detail = screen.getByRole('button', { name: 'See the detailed view' })
@@ -75,8 +64,8 @@ describe('Shift ("Why now")', () => {
     expect(picture).not.toContainElement(tools)
   })
 
-  it('lists the six coding tools, with their links', async () => {
-    await renderOpen()
+  it('lists the six coding tools, with their links', () => {
+    renderOpen(<Shift />)
     const row = screen.getByRole('list', { name: 'The AI tools software factories are built on' })
     const names = within(row)
       .getAllByRole('listitem')
@@ -88,7 +77,7 @@ describe('Shift ("Why now")', () => {
   })
 
   it('still opens the Lovable write-up from its chip, and Escape closes it', async () => {
-    await renderOpen()
+    renderOpen(<Shift />)
     expect(screen.queryByText(/Lovable at the enterprise/i)).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /Lovable: read how it works at the enterprise/i }))
     expect(screen.getByRole('dialog', { name: /Lovable at the enterprise/i })).toBeInTheDocument()
@@ -96,15 +85,15 @@ describe('Shift ("Why now")', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('stops at the tools row: the problem is a section of its own now', async () => {
-    const { container } = await renderOpen()
+  it('stops at the tools row: the problem is a section of its own now', () => {
+    const { container } = renderOpen(<Shift />)
     expect(container).not.toHaveTextContent(/The problem|Most factories are built for delivery|See what I deliver/)
     expect(screen.getByTestId('why-section')).toHaveClass('bg-charcoal')
     for (const key of ['statement', 'punch', 'promise', 'problemEyebrow']) expect(key in shift, key).toBe(false)
   })
 
-  it('no longer says nobody knows their customers better', async () => {
-    const { container } = await renderOpen()
+  it('no longer says nobody knows their customers better', () => {
+    const { container } = renderOpen(<Shift />)
     expect(container).not.toHaveTextContent(/nobody knows their customers better/i)
     expect(container).not.toHaveTextContent(/unique advantage/i)
   })

@@ -1,4 +1,16 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+
+/** The story sections cut off what sticks out, so the page never gets wider. Look at the text, buttons and pictures themselves. */
+const cutOff = (page: Page) =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll('#why, #problem, #approach, #impact'))
+      .flatMap((section) => Array.from(section.querySelectorAll('h2, h3, p, button, a, li, dt, dd, img')))
+      .filter((element) => {
+        const box = element.getBoundingClientRect()
+        return box.width > 0 && (box.right > window.innerWidth + 1 || box.left < -1)
+      })
+      .map((element) => `${element.tagName}: ${element.textContent?.slice(0, 40)}`)
+  )
 
 test.describe('Homepage', () => {
   test('shows the hero message', async ({ page }) => {
@@ -41,6 +53,7 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 320, height: 740 })
     await page.goto('/')
 
+    await page.getByRole('button', { name: 'Explore the problem' }).click()
     const flow = page.getByTestId('factory-flow')
     await flow.scrollIntoViewIfNeeded()
     await expect(flow.getByRole('listitem')).toHaveCount(6)
@@ -50,6 +63,29 @@ test.describe('Homepage', () => {
     expect(tops[1]).toBeLessThan(tops[2])
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(0)
+  })
+
+  test('folds a section up from its far end and goes back to its headline', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    const toggle = page.locator('#approach').getByTestId('story-toggle')
+    await toggle.click()
+    await expect(page.getByTestId('approach-deliverable')).toHaveCount(3)
+    await page.locator('#approach').getByTestId('story-close').click()
+    await expect(page.getByTestId('approach-deliverable')).toHaveCount(0)
+    await expect(toggle).toBeFocused()
+    await expect(page.getByTestId('approach-statement')).toBeInViewport()
+  })
+
+  test('fits a small phone with all four sections open', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.goto('/')
+
+    for (const toggle of await page.getByTestId('story-toggle').all()) await toggle.click()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+    expect(await cutOff(page)).toEqual([])
   })
 
   test('lists Antigravity and GitHub Copilot in the Why now tools row', async ({ page }) => {

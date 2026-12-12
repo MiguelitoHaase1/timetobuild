@@ -2,6 +2,15 @@ import { useEffect, useRef } from 'react';
 import { useAnalytics } from './useAnalytics';
 import { ANALYTICS_EVENTS } from '@/lib/analytics';
 
+/** Every 5%, so a section taller than the screen still reports while it scrolls past. */
+const THRESHOLDS = Array.from({ length: 21 }, (_, step) => step / 20);
+
+/** Half of the section is on screen, or the section fills half of the screen. An unfolded section is too tall for the first. */
+function inView({ isIntersecting, intersectionRatio, intersectionRect, rootBounds }: IntersectionObserverEntry) {
+  if (!isIntersecting) return false;
+  return intersectionRatio >= 0.5 || (rootBounds !== null && intersectionRect.height >= rootBounds.height / 2);
+}
+
 /**
  * Hook to track when a section comes into view and how long users spend on it
  * @param sectionName - Unique identifier for the section (e.g., 'hero', 'examples')
@@ -17,12 +26,13 @@ export function useSectionTracking(sectionName: string) {
     if (!element) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        const visible = inView(entries[entries.length - 1]);
+        if (visible && !startTime.current) {
           // Section came into view
           startTime.current = Date.now();
           trackEvent(ANALYTICS_EVENTS.SECTION_VIEW, { section: sectionName });
-        } else if (startTime.current) {
+        } else if (!visible && startTime.current) {
           // Section left view - track time spent
           const timeSpent = Math.round((Date.now() - startTime.current) / 1000);
 
@@ -38,7 +48,7 @@ export function useSectionTracking(sectionName: string) {
         }
       },
       {
-        threshold: 0.5, // Section is considered "viewed" when 50% visible
+        threshold: THRESHOLDS,
         rootMargin: '0px' // No margin around viewport
       }
     );

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { render, screen, within } from '@/test/test-utils'
+import { openSections, render, renderOpen, screen, within } from '@/test/test-utils'
 import App from './App'
 import * as content from '@/content'
 
@@ -11,7 +11,7 @@ describe('App', () => {
   })
 
   it('never calls Michael Country Head at Lovable, anywhere on the page', () => {
-    render(<App />)
+    renderOpen(<App />)
     expect(document.body).not.toHaveTextContent(/Country Head/i)
   })
 
@@ -46,6 +46,32 @@ describe('App', () => {
       expect(container.querySelector(target), target).not.toBeNull()
     }
     for (const id of ['#why', '#problem', '#approach', '#impact']) expect(container.querySelector(id)?.tagName, id).toBe('SECTION')
+  })
+
+  // Michael, 12 Dec 2026: closed, the four sections read as one argument, with a small line and a progress bar over each.
+  it('tells the story in four closed sections: label, progress, headline and button', () => {
+    const { container } = render(<App />)
+    const story = Array.from(container.querySelectorAll<HTMLElement>('#why, #problem, #approach, #impact')).map((section) => ({
+      label: within(section).getByTestId('story-step').textContent,
+      progress: within(section).getByRole('img', { name: /^Part/ }).getAttribute('aria-label'),
+      filled: section.querySelectorAll('[data-on="true"]').length,
+      heading: within(section).getByRole('heading', { level: 2 }).textContent,
+      button: within(section).getByTestId('story-toggle').textContent,
+      open: within(section).getByTestId('story-toggle').getAttribute('aria-expanded'),
+    }))
+    expect(story).toEqual([
+      { label: "What's happening now", progress: 'Part 1 of 4', filled: 1, heading: 'Everyone wants a software factory.', button: 'What is a software factory?', open: 'false' },
+      { label: 'The problem I solve', progress: 'Part 2 of 4', filled: 2, heading: "Your software factory builds whatever it's fed.", button: 'Explore the problem', open: 'false' },
+      {
+        label: 'How I solve it',
+        progress: 'Part 3 of 4',
+        filled: 3,
+        heading: 'Most factories are built for delivery. Discovery decides whether they produce business outcomes.',
+        button: 'Explore what changes',
+        open: 'false',
+      },
+      { label: 'What you gain', progress: 'Part 4 of 4', filled: 4, heading: 'You defend the core and gain a new revenue line.', button: 'Explore the outcomes', open: 'false' },
+    ])
   })
 
   it('puts the eight slides on the first screen, not in the problem section', () => {
@@ -88,7 +114,7 @@ describe('App', () => {
   })
 
   it('keeps the Lovable write-up out of the main scroll and the top menu', () => {
-    render(<App />)
+    renderOpen(<App />)
     const headings = screen.getAllByRole('heading').map((heading) => heading.textContent)
     expect(headings).not.toContain('Lovable at the enterprise')
     expect(screen.queryByText(/What your security team will ask/i)).not.toBeInTheDocument()
@@ -104,7 +130,7 @@ describe('App', () => {
   })
 
   it('keeps the independence line out of the page itself (it lives in the Lovable pop-up)', () => {
-    render(<App />)
+    renderOpen(<App />)
     expect(screen.queryByText(/I am not Lovable/i)).not.toBeInTheDocument()
   })
 
@@ -117,7 +143,7 @@ describe('App', () => {
   })
 
   it('has dropped the old lines: no engineering-versus-product split, no forward-deployed offer on the page itself', () => {
-    render(<App />)
+    renderOpen(<App />)
     for (const gone of [/nobody knows their customers better/i, /Forward-deployed/i, /engineering problem/i, /product problem/i, /your CPO/i]) {
       expect(document.body).not.toHaveTextContent(gone)
     }
@@ -130,7 +156,7 @@ describe('App', () => {
   })
 
   it('has no Superman anywhere on the page', () => {
-    const { container } = render(<App />)
+    const { container } = renderOpen(<App />)
     expect(container.innerHTML).not.toMatch(/superman|superpower|before-hero/i)
   })
 
@@ -146,17 +172,17 @@ describe('App', () => {
     expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'contact'])
   })
 
-  it('alternates white, navy and stone, and no two neighbours share a colour', async () => {
+  it('gives each story section its own colour, and no two neighbours share a colour', () => {
     const { container } = render(<App />)
     const backgrounds = Array.from(container.querySelectorAll('section')).map(
       (section) => section.className.split(/\s+/).find((name) => name.startsWith('bg-')) ?? 'none'
     )
-    expect(backgrounds).toEqual(['bg-cream', 'bg-charcoal', 'bg-cream', 'bg-cream-panel', 'bg-cream', 'bg-charcoal'])
+    expect(backgrounds).toEqual(['bg-cream', 'bg-charcoal', 'bg-cream', 'bg-cream-panel', 'bg-coral', 'bg-charcoal'])
     backgrounds.forEach((background, index) => {
       if (index > 0) expect(background, `section ${index}`).not.toBe(backgrounds[index - 1])
     })
     // The problem is told apart from the software factory: different section, different colour.
-    await userEvent.click(screen.getByRole('button', { name: 'What is a software factory?' }))
+    openSections(container)
     const factory = screen.getByRole('figure', { name: /^The software factory: six stations/i })
     expect(screen.getByTestId('why-section')).toContainElement(factory)
     expect(screen.getByTestId('problem-section')).not.toContainElement(factory)
@@ -172,7 +198,7 @@ describe('App', () => {
     const PLURAL = /\b(We|we|Our|our|Ours|ours|Us|us|Ourselves|ourselves)\b/
 
     it('has no we, our or us anywhere on the rendered page', () => {
-      render(<App />)
+      renderOpen(<App />)
       const text = document.body.textContent ?? ''
       expect(text.match(new RegExp(PLURAL, 'g')) ?? []).toEqual([])
       expect(text).not.toMatch(/We deliver|we help|Our approach|Work with us|Led by/i)
@@ -196,6 +222,7 @@ describe('App', () => {
         lovable: content.lovable,
         contact: content.contact,
         michael: content.michael,
+        partners: content.partners,
         site: content.site,
       }
       for (const [name, block] of Object.entries(own)) {
@@ -207,12 +234,12 @@ describe('App', () => {
       render(<App />)
       const whyMe = screen.getByRole('figure', { name: 'Why me' })
       expect(within(whyMe).getByText(/^I'm Michael Haase\./)).toBeInTheDocument()
-      expect(screen.getByText(/^At Time To Build, I make sure your software factory has great, fast discovery built in\. I work with you/)).toBeInTheDocument()
+      expect(screen.getByText(/^I build great, fast discovery into yours\. I work with you/)).toBeInTheDocument()
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
     })
 
     it('keeps Time To Build as the name of the practice', () => {
-      render(<App />)
+      renderOpen(<App />)
       expect(document.body).toHaveTextContent(/© \d{4} Time To Build · Michael Haase/)
       expect(content.site.independence).toMatch(/^Time To Build is an independent one-person consultancy run by Michael Haase\. I am not Lovable/)
     })

@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { ReactElement } from 'react'
-import { render, RenderOptions } from '@testing-library/react'
+import { fireEvent, render, RenderOptions } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { PostHogProvider } from '@posthog/react'
 import { MotionValue, motionValue } from 'framer-motion'
@@ -24,6 +24,18 @@ export * from '@testing-library/react'
 
 // Override the default render with our custom one
 export { customRender as render }
+
+/** Unfolds every story section that is still closed, as a visitor would: with its button. */
+export function openSections(container: Element) {
+  container.querySelectorAll('[data-testid="story-toggle"][aria-expanded="false"]').forEach((toggle) => fireEvent.click(toggle))
+}
+
+/** Renders with the story sections open. They start closed. */
+export function renderOpen(ui: ReactElement) {
+  const view = customRender(ui)
+  openSections(view.container)
+  return view
+}
 
 /**
  * Creates a controllable MotionValue for testing

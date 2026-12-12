@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { ContactCTA } from '../ui/ContactCTA'
 import { Reveal } from '../ui/Reveal'
-import { career, contact, michael, site } from '@/content'
+import { career, contact, michael, partners, site } from '@/content'
 import { useAnalytics, useSectionTracking } from '@/hooks'
 
 function SmallLabel({ children }: { children: ReactNode }) {
@@ -18,6 +18,32 @@ const plaque: Variants = {
 }
 /** Reduced motion: the same tree, with nothing to animate. */
 const still: Variants = { hidden: {}, show: {} }
+
+/** Michael is one person. This says who he brings in when a job needs more, and that he stays responsible. */
+function Partners() {
+  return (
+    <div data-testid="partners" className="mt-12 grid items-center gap-8 rounded-panel bg-white px-6 py-8 ring-1 ring-black/5 md:p-10 lg:mt-16 lg:grid-cols-2 lg:gap-12">
+      <div className="text-center lg:text-left">
+        <p className="font-heading text-[24px] font-semibold leading-tight text-text-primary md:text-[30px]">{partners.heading}</p>
+        <p className="mt-3 text-[17px] leading-relaxed text-text-secondary [text-wrap:pretty] md:text-lg">{partners.body}</p>
+      </div>
+      <ul aria-label={partners.label} className="grid grid-cols-2 gap-3">
+        {partners.companies.map((company) => (
+          <li key={company.name}>
+            <a
+              href={company.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-24 items-center justify-center rounded-xl bg-cream-panel px-5 transition-colors duration-hover hover:bg-[#EAE8E3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral md:h-28 md:px-8"
+            >
+              <img src={company.logo} alt={company.name} loading="lazy" className="max-h-[60px] w-full max-w-[150px] object-contain" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 /** The wall of fame: one plaque per employer, most recent first, with only the most senior role there. */
 function Employers() {
@@ -126,6 +152,7 @@ export function Contact() {
             </figcaption>
           </div>
 
+          <Partners />
           <Employers />
           <Education />
         </figure>

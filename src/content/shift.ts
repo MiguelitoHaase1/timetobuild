@@ -1,10 +1,11 @@
 export const shift = {
-  eyebrow: "Why now",
+  /** The small line above the headline. Every story section has one, next to its progress bar. */
+  label: "What's happening now",
   heading: "Everyone wants a software factory.",
-  /** The section opens closed. This button opens the line, the drawing and the tools. */
+  /** The section starts closed. This button opens the line, the drawing and the tools. */
   expand: "What is a software factory?",
-  /** Between the heading and the button: makes people open it. */
-  teaser: "Your competitors are already building one. AI writes the code, and it ships faster than ever. See the whole factory in one drawing.",
+  /** The one sentence under the heading. */
+  sentence: "Your competitors are already building one. AI writes the code, and it ships faster than ever.",
   /** One line above the drawing. */
   introduction: "Companies of every kind are building one: a harness around AI coding tools that lets them discover, build, ship and operate software faster than ever.",
   /** The label over the tools row, under the drawing. */
@@ -13,9 +14,14 @@ export const shift = {
 
 /** The problem: what the factory costs the business when it builds everything. No answer here; that is the approach section. */
 export const problem = {
+  label: "The problem I solve",
   /** The heading. `punch` is its last words, set apart as a rust mark. */
   heading: "Your software factory builds whatever it's fed.",
   punch: "whatever it's fed.",
+  /** The one sentence under the heading, so it has to say what the problem costs. */
+  sentence: "Every request gets built. Your product gets heavier, and you pay to maintain features nobody uses.",
+  expand: "Explore the problem",
+  /** Above the picture, once the section is open. */
   introduction: "A feature used to take months, so most requests died in the queue. Now the factory ships them all.",
   /** The picture: what goes in, the factory, and what comes out as cost. */
   flow: {

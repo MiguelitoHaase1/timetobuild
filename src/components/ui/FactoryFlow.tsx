@@ -102,7 +102,7 @@ export function FactoryFlow({ className = '' }: { className?: string }) {
       </div>
 
       {/* What comes out: the bill, torn off at its far edge. */}
-      <div ref={billRef} data-testid="flow-costs" data-play={play(billInView)} className="flow-bill relative z-10 bg-[#FBEAE4] px-5 pb-7 pt-6 md:mt-11 md:flex md:flex-col md:justify-center md:py-5 md:pl-7 md:pr-10">
+      <div ref={billRef} data-testid="flow-costs" data-play={play(billInView)} className="flow-bill relative z-10 bg-coral-tint px-5 pb-7 pt-6 md:mt-11 md:flex md:flex-col md:justify-center md:py-5 md:pl-7 md:pr-10">
         <h3 className={`${labelClass} text-ember-deep`}>{costs.title}</h3>
         <ul className="mt-2">
           {costs.items.map((item, index) => (

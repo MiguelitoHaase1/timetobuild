@@ -13,6 +13,7 @@ export default {
         coral: {
           DEFAULT: '#C4532F',
           light: 'rgba(196, 83, 47, 0.1)',
+          tint: '#FBEAE4',
         },
         // Page paper (white) and the stone band that alternates with it.
         cream: {

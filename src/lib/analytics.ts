@@ -68,6 +68,8 @@ export const ANALYTICS_EVENTS = {
 
   // Section tracking
   SECTION_VIEW: 'section_view',
+  // A visitor unfolds one of the four story sections
+  SECTION_EXPLORE: 'section_explore',
   SECTION_TIME: 'section_time',
 
   // Page views

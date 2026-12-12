@@ -1,18 +1,18 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, within } from '@/test/test-utils'
+import { render, renderOpen, screen, within } from '@/test/test-utils'
 import { Examples } from './Examples'
 import { outcomesVideo } from '@/content'
 
 describe('Examples', () => {
   it('renders the section heading', () => {
     render(<Examples />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('What you gain')
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('You defend the core and gain a new revenue line.')
   })
 
   it('says the deal under the heading: two business outcomes, paid on reaching them', () => {
-    render(<Examples />)
+    renderOpen(<Examples />)
     const deal = screen.getByText(
-      'Work with me and I help you reach two business outcomes. I aim to get paid only when you reach them.'
+      'I help you reach both outcomes. I aim to get paid only when you reach them.'
     )
     const heading = screen.getByRole('heading', { level: 2 })
     const firstBox = within(screen.getByRole('list', { name: 'What you gain' })).getAllByRole('listitem')[0]
@@ -21,19 +21,19 @@ describe('Examples', () => {
   })
 
   it('no longer shows how an engagement runs: that moved up to the approach section', () => {
-    render(<Examples />)
+    renderOpen(<Examples />)
     expect(screen.queryByRole('list', { name: 'How an engagement runs' })).not.toBeInTheDocument()
   })
 
   it('shows exactly two boxes, one per outcome', () => {
-    render(<Examples />)
+    renderOpen(<Examples />)
     const boxes = within(screen.getByRole('list', { name: 'What you gain' })).getAllByRole('listitem')
     expect(boxes.map((item) => item.querySelector('p')?.textContent)).toEqual(['Defend the core', 'A new revenue line'])
     expect(boxes).toHaveLength(2)
   })
 
   it('shows each outcome as a big drawing with a big numeral, the drawing first', () => {
-    render(<Examples />)
+    renderOpen(<Examples />)
     const boxes = within(screen.getByRole('list', { name: 'What you gain' })).getAllByRole('listitem')
     expect(boxes.map((item) => within(item).getByTestId('outcome-art').getAttribute('data-art'))).toEqual(['defend', 'revenue'])
     expect(boxes.map((item) => within(item).getByTestId('outcome-numeral').textContent)).toEqual(['1', '2'])
@@ -47,26 +47,26 @@ describe('Examples', () => {
   })
 
   it('keeps both descriptions, word for word', () => {
-    render(<Examples />)
+    renderOpen(<Examples />)
     expect(screen.getByText('Stay ahead as AI-native competitors build faster and closer to customers.')).toBeInTheDocument()
     expect(screen.getByText('A services business on top of your factory that pays for itself.')).toBeInTheDocument()
   })
 
   // Michael, 11 Dec 2026: the video goes above the two posters, as one line with no thumbnail.
   it('offers Michael\'s own video above the two outcomes, closed until tapped', () => {
-    render(<Examples />)
-    const cue = screen.getByTestId('outcomes-video-cue')
+    renderOpen(<Examples />)
+    const cue = screen.getByTestId('impact-video-cue')
     const play = within(cue).getByRole('button', { name: `Play video: ${outcomesVideo.label} (1 minute 50 seconds)` })
     const boxes = screen.getByRole('list', { name: 'What you gain' })
     expect(play.compareDocumentPosition(boxes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(play).toHaveAttribute('aria-expanded', 'false')
     expect(cue.querySelector('img')).toBeNull()
     // It never plays on its own: no player until the visitor taps.
-    expect(screen.queryByTestId('outcomes-video-player')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('impact-video-player')).not.toBeInTheDocument()
   })
 
   it('no longer carries the ADP research or Lovable', () => {
-    render(<Examples />)
+    renderOpen(<Examples />)
     expect(screen.queryByText(/ADP Research/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/Lovable/i)).not.toBeInTheDocument()
   })

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { follows, render, screen, within } from '@/test/test-utils'
+import { follows, render, renderOpen, screen, within } from '@/test/test-utils'
 import { Problem } from './Problem'
 import { VIDEO_HOST, problemVideo } from '@/content/hero'
 
@@ -23,16 +23,18 @@ describe('Problem', () => {
     expect(screen.queryByText('The problem')).not.toBeInTheDocument()
   })
 
-  it('says why it happens now, in two short sentences under the heading', () => {
+  it('says what the problem costs while it is closed, with the picture still folded away', () => {
     render(<Problem />)
-    const line = screen.getByText('A feature used to take months, so most requests died in the queue. Now the factory ships them all.')
-    expect(follows(screen.getByRole('heading', { level: 2 }), line)).toBe(true)
-    expect(follows(line, screen.getByTestId('factory-flow'))).toBe(true)
+    expect(screen.getByText('Every request gets built. Your product gets heavier, and you pay to maintain features nobody uses.')).toBeInTheDocument()
+    expect(screen.queryByTestId('factory-flow')).not.toBeInTheDocument()
   })
 
-  it('shows the picture: what it is fed, the factory, what it costs you', () => {
-    render(<Problem />)
+  it('opens on why it happens now, then the picture, then the name for it', () => {
+    renderOpen(<Problem />)
+    const line = screen.getByText('A feature used to take months, so most requests died in the queue. Now the factory ships them all.')
     const flow = screen.getByTestId('factory-flow')
+    expect(follows(line, flow)).toBe(true)
+    expect(follows(flow, screen.getByText('That is feature slop.'))).toBe(true)
     expect(within(flow).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
       "What it's fed",
       'Your software factory',
@@ -40,13 +42,10 @@ describe('Problem', () => {
     ])
   })
 
-  it('names it under the picture, then offers the video as one closed line', async () => {
+  it('offers the video without opening the section, as one closed line', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     render(<Problem />)
-    const verdict = screen.getByText('That is feature slop.')
     const cue = screen.getByTestId('problem-video-cue')
-    expect(follows(screen.getByTestId('factory-flow'), verdict)).toBe(true)
-    expect(follows(verdict, cue)).toBe(true)
     expect(cue.querySelector('img')).toBeNull()
     expect(screen.queryByTestId('problem-video-player')).not.toBeInTheDocument()
 
@@ -56,7 +55,7 @@ describe('Problem', () => {
   })
 
   it('does not give the answer away: no discovery, no promise, no slides, no way to book', () => {
-    const { container } = render(<Problem />)
+    const { container } = renderOpen(<Problem />)
     expect(container).not.toHaveTextContent(/discovery|Most factories are built for delivery|At Time To Build/i)
     expect(screen.queryByRole('button', { name: /eight slides/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('link')).toBeNull()

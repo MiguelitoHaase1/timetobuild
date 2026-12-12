@@ -34,6 +34,24 @@ describe('Contact', () => {
     expect(block.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  // Michael, 12 Dec 2026: name the companies he brings in, with their logos, right under "I'm Michael Haase".
+  it('says who Michael brings in when a job needs more people, with a logo and a link for each', () => {
+    render(<Contact />)
+    const partners = within(screen.getByRole('figure', { name: 'Why me' })).getByTestId('partners')
+    expect(partners).toHaveTextContent(
+      'Time To Build is me.When a job needs more people, I bring in Heyra, Implement, Institute of AI or Framna. I put the team together, and I stay responsible for the result.'
+    )
+    const links = within(within(partners).getByRole('list', { name: 'Companies I bring in' })).getAllByRole('link')
+    expect(links.map((link) => [within(link).getByRole('img').getAttribute('alt'), link.getAttribute('href')])).toEqual([
+      ['Heyra', 'https://heyra.ai'],
+      ['Implement Consulting Group', 'https://implementconsultinggroup.com'],
+      ['Institute of AI', 'https://www.instituteof.ai'],
+      ['Framna', 'https://framna.com'],
+    ])
+    expect(screen.getByText(/^I'm Michael Haase\./).compareDocumentPosition(partners) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(partners.compareDocumentPosition(screen.getByRole('list', { name: 'Where I have worked' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   // Michael, 10 Dec 2026: no staircase, no promotions. A wall of fame with the most senior role per employer.
   it('shows a wall of fame: one logo per employer, biggest brands first, with the most senior role there', () => {
     render(<Contact />)

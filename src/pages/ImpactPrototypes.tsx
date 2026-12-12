@@ -70,7 +70,7 @@ export function ImpactPrototypes() {
 
           <div className="max-w-4xl mx-auto">
             <SectionHeading level={2} centered className="mb-12">
-              {impact.heading}
+              {impact.label}
             </SectionHeading>
 
             {/* Large hero quote */}
@@ -129,7 +129,7 @@ export function ImpactPrototypes() {
 
           <div className="max-w-4xl mx-auto">
             <SectionHeading level={2} centered className="mb-12">
-              {impact.heading}
+              {impact.label}
             </SectionHeading>
 
             {/* Quote cards - compact */}
@@ -214,7 +214,7 @@ export function ImpactPrototypes() {
 
           <div className="max-w-4xl mx-auto">
             <SectionHeading level={2} centered className="mb-8">
-              {impact.heading}
+              {impact.label}
             </SectionHeading>
 
             <div className="text-center mb-8">

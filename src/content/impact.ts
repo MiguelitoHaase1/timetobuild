@@ -1,8 +1,10 @@
 export const impact = {
-  heading: "What you gain",
-  eyebrow: "What to expect",
-  /** Sits under the heading: the deal in two sentences. */
-  introduction: "Work with me and I help you reach two business outcomes. I aim to get paid only when you reach them.",
+  label: "What you gain",
+  /** Names both outcomes, so the gain is clear without opening the section. */
+  heading: "You defend the core and gain a new revenue line.",
+  /** The one sentence under the heading: the deal. */
+  sentence: "I help you reach both outcomes. I aim to get paid only when you reach them.",
+  expand: "Explore the outcomes",
   milestones: [
     { icon: "shield", when: "Defend the core", what: "Stay ahead as AI-native competitors build faster and closer to customers." },
     { icon: "growth", when: "A new revenue line", what: "A services business on top of your factory that pays for itself." },

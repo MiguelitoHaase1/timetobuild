@@ -8,17 +8,20 @@ import { spokenLength, useVideoToggle, VIDEO_EASE } from './useVideoToggle'
  * Tap the line and the player opens under it; the same button, or Escape, closes it. It never plays on its own.
  * Used in the hero, the problem, the approach and "What you gain". Reduced motion: it simply opens and closes.
  * `bigPlay` swaps the pill for a big round play button without the length. The hero uses it: its line already says 90 seconds.
+ * `onRust` turns the line white for the rust band.
  * `testId` prefixes the test ids: `${testId}-cue`, `${testId}-play-mark` and `${testId}-player`.
  */
 export function VideoCue({
   video,
   testId,
   bigPlay = false,
+  onRust = false,
   className = '',
 }: {
   video: SiteVideo | null
   testId: string
   bigPlay?: boolean
+  onRust?: boolean
   className?: string
 }) {
   const { open, toggle, onKeyDown, reduceMotion, boxRef, toggleRef, videoRef, playerId, src } = useVideoToggle(video)
@@ -42,13 +45,13 @@ export function VideoCue({
         aria-controls={playerId}
         aria-label={open ? `Close video: ${video.label}` : playLabel}
         onClick={toggle}
-        className={`group relative inline-flex max-w-full items-center rounded-button text-left after:absolute after:-inset-2.5 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-4 focus-visible:ring-offset-white ${bigPlay ? 'gap-3.5 md:gap-4' : 'gap-2.5 md:gap-3'}`}
+        className={`group relative inline-flex max-w-full items-center rounded-button text-left after:absolute after:-inset-2.5 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${onRust ? 'focus-visible:ring-white focus-visible:ring-offset-coral' : 'focus-visible:ring-coral focus-visible:ring-offset-white'} ${bigPlay ? 'gap-3.5 md:gap-4' : 'gap-2.5 md:gap-3'}`}
       >
         {/* The pill is the play button and the length in one. Filled, so it reads as a play button at this size. */}
         <span
           aria-hidden="true"
           data-testid={`${testId}-play-mark`}
-          className={`flex shrink-0 items-center rounded-full ${bigPlay ? 'h-14 w-14 justify-center md:h-16 md:w-16' : 'h-[26px] gap-1 pl-2 pr-2.5 text-[12px] font-semibold leading-none tabular-nums'} text-white bg-coral transition-colors duration-hover group-active:bg-ember-deep [@media(hover:hover)]:group-hover:bg-ember-deep`}
+          className={`flex shrink-0 items-center rounded-full ${bigPlay ? 'h-14 w-14 justify-center md:h-16 md:w-16' : 'h-[26px] gap-1 pl-2 pr-2.5 text-[12px] font-semibold leading-none tabular-nums'} transition-colors duration-hover ${onRust ? 'bg-white text-ember-deep [@media(hover:hover)]:group-hover:bg-coral-tint' : 'bg-coral text-white group-active:bg-ember-deep [@media(hover:hover)]:group-hover:bg-ember-deep'}`}
         >
           {open ? (
             <svg viewBox="0 0 24 24" className={iconSize} fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round">
@@ -66,7 +69,7 @@ export function VideoCue({
           {!bigPlay && (open ? 'Close' : video.length)}
         </span>
         <span
-          className={`font-medium text-text-primary underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-hover [text-wrap:balance] [@media(hover:hover)]:group-hover:decoration-coral ${bigPlay ? 'text-[17px] leading-6 md:text-xl' : 'text-[15px] leading-5 md:text-base md:leading-6'}`}
+          className={`font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-hover [text-wrap:balance] ${onRust ? 'text-white [@media(hover:hover)]:group-hover:decoration-white' : 'text-text-primary [@media(hover:hover)]:group-hover:decoration-coral'} ${bigPlay ? 'text-[17px] leading-6 md:text-xl' : 'text-[15px] leading-5 md:text-base md:leading-6'}`}
         >
           {video.label}
         </span>
