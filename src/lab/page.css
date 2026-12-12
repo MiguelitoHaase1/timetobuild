@@ -33,6 +33,9 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 479px) { .ln-header { column-gap: 12px; } .ln-nav .ln-btn { margin-left: 0; padding: 10px 12px; } }
 @media (max-width: 359px) { .ln-logo img { aspect-ratio: 138 / 98; height: 26px; object-fit: cover; object-position: left; } }
 
+/* The first headline sits closer to the header than the sections sit to each other. */
+.ln-header + * { margin-top: calc(64px - var(--ln-gap-section)); }
+
 /* The button that books a call is the only red one. */
 .ln-btn--call { background: var(--ln-red-text); border-color: var(--ln-red-text); }
 .ln-btn--call:hover { background: var(--ln-ink); border-color: var(--ln-ink); }

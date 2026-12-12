@@ -16,8 +16,8 @@ It looks different because it follows three constraints that a default template 
 
 | Token | Value | Use |
 |---|---|---|
-| `paper` | `#E3ECD9` | Page ground |
-| `grid` | `rgba(60,110,70,0.16)` | Graph lines: 1px, every 20px, both directions |
+| `paper` | `#EBF1E4` | Page ground |
+| `grid` | `rgba(60,110,70,0.10)` | Graph lines: 1px, every 20px, both directions |
 | `sheet` | `#F6F5EF` | Figure frames, the closing sheet, text on ink |
 | `ink` | `#1B2840` | All text, rules, borders, primary buttons |
 | `red-line` | `#C4473A` | The margin line only |
@@ -54,7 +54,7 @@ Rules:
 ## Layout
 
 - **The margin line.** One vertical red line, 2px, down the full page. All content sits to its right. Nothing crosses it and nothing sits to its left. It moves in from the page edge by `clamp(4px, 6vw, 88px)`, so on a phone it hugs the left edge.
-- **One column of sections**, 64px apart. Inside a section, 16px between blocks.
+- **One column of sections**, 104px apart on a phone and up to 144px on a wide screen. Inside a section, 16px between blocks.
 - **Two-up** where a figure sits beside text: a wrapping flex row, 56px gap, each side at least 340 to 460px, so it stacks on a phone.
 - **Rules, not boxes.** Group things with a horizontal rule above them (1px, or 1.5px for emphasis). The only boxed things are figure frames and the one closing sheet.
 - Square corners. No shadows. No cards with fills, apart from the closing sheet.
@@ -137,7 +137,7 @@ Don't:
 - Touch targets are at least 44px tall.
 - Links are underlined or sit in a nav; hover turns `red-text`.
 - Focus ring is 2px `red-text`, offset 3px.
-- The graph grid is decoration at 16% opacity and does not reduce text contrast below AA.
+- The graph grid is decoration at 10% opacity and does not reduce text contrast below AA.
 
 ## What Michael changed on this site, 12 Dec 2026
 
@@ -147,4 +147,5 @@ Don't:
 - No slides.
 - The header stays in view, with "Get in touch" as a red button. Red buttons book a call, nothing else.
 - "What you gain" stands on a yellow band with the biggest headline after the first. It's the only band on the page.
+- Paler paper, a grid with 40% less contrast, and about twice the space between sections.
 - Logo: his own, `design/logo/Time-To-Build.svg`, top left. Its squares are the browser icon.

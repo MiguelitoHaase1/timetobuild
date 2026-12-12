@@ -50,14 +50,14 @@ function Station({ station, onInfo }: { station: DetailedStation; onInfo?: () =>
       {phase && (
         <span
           className={`self-start border-2 border-[#1B2840] px-1.5 py-px text-[13px] font-mono uppercase tracking-[0.1em] xl:hidden ${
-            station.phase === 'delivery' ? 'bg-[#1B2840] text-white' : 'bg-[#E3ECD9]'
+            station.phase === 'delivery' ? 'bg-[#1B2840] text-white' : 'bg-[#EBF1E4]'
           }`}
         >
           {phase.name}
         </span>
       )}
       <p className="text-[16px] leading-snug text-[#1B2840]">{station.line}</p>
-      <p className="bg-[#E3ECD9] px-2 py-1.5 font-mono text-[13.5px] font-medium leading-normal">
+      <p className="bg-[#EBF1E4] px-2 py-1.5 font-mono text-[13.5px] font-medium leading-normal">
         {station.parts.map((part) => (
           <span key={part} className="block">
             {part}
@@ -102,7 +102,7 @@ export function SoftwareFactoryDetailed({ onOperateInfo, className = '' }: { onO
             {factory.legend.gate}
           </li>
           <li className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-3.5 w-3.5 border border-[#1B2840] bg-[#E3ECD9]" />
+            <span aria-hidden="true" className="h-3.5 w-3.5 border border-[#1B2840] bg-[#EBF1E4]" />
             {factory.legend.part}
           </li>
         </ul>
@@ -137,7 +137,7 @@ export function SoftwareFactoryDetailed({ onOperateInfo, className = '' }: { onO
         <div className="border-[3px] border-t-0 border-[#1B2840]">
           {/* Bands: Discovery over stations 01–02, Delivery over 03–05 */}
           <div className="hidden grid-cols-6 pt-3 xl:grid">
-            <div className="col-span-2 mx-2 flex items-baseline gap-3 border-[3px] border-[#1B2840] bg-[#E3ECD9] px-3 py-2">
+            <div className="col-span-2 mx-2 flex items-baseline gap-3 border-[3px] border-[#1B2840] bg-[#EBF1E4] px-3 py-2">
               <span className="text-[19px] font-bold tracking-wide">{discovery.name}</span>
               <span className="text-[16px] text-[#1B2840]">{discovery.line}</span>
             </div>
@@ -181,7 +181,7 @@ export function SoftwareFactoryDetailed({ onOperateInfo, className = '' }: { onO
           {/* Foundations */}
           <ul className="grid gap-3 bg-white px-3 pb-3 md:grid-cols-3" aria-label="Foundations">
             {factory.foundations.map((foundation) => (
-              <li key={foundation.name} data-testid="detailed-foundation" className="border-t-4 border-[#1B2840] bg-[#E3ECD9] px-4 py-3.5">
+              <li key={foundation.name} data-testid="detailed-foundation" className="border-t-4 border-[#1B2840] bg-[#EBF1E4] px-4 py-3.5">
                 <b className="mb-1 block text-[19px] font-bold">{foundation.name}</b>
                 <span className="text-[16px] leading-snug text-[#1B2840]">{foundation.line}</span>
               </li>

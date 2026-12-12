@@ -178,9 +178,9 @@ describe('App', () => {
     }
   })
 
-  it('names business value and business outcomes', () => {
+  it('says who it is for, and names business outcomes', () => {
     render(<App />)
-    expect(document.body).toHaveTextContent(/to “build business value”/)
+    expect(document.body).toHaveTextContent('I help product and engineering leaders turn AI-driven development speed into stronger products and new revenue streams.')
     expect(document.body).toHaveTextContent(/Producing business outcomes is not\./)
   })
 

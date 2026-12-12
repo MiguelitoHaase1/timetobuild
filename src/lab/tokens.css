@@ -4,8 +4,8 @@
 */
 :root {
   /* Colour: paper, ink, one red. Nothing else. */
-  --ln-paper: #E3ECD9;        /* page ground: pale green graph paper */
-  --ln-grid: rgba(60, 110, 70, 0.16); /* graph lines on the paper */
+  --ln-paper: #EBF1E4;        /* page ground: pale green graph paper */
+  --ln-grid: rgba(60, 110, 70, 0.10); /* graph lines on the paper */
   --ln-sheet: #F6F5EF;        /* loose sheet: figures, the closing card, text on ink */
   --ln-ink: #1B2840;          /* all text, rules, borders, primary buttons */
   --ln-red-line: #C4473A;     /* the margin line ONLY (too light for small text) */
@@ -36,7 +36,7 @@
   /* Space and line */
   --ln-grid-size: 20px;           /* graph paper cell; spacing snaps loosely to it */
   --ln-page-max: 1160px;
-  --ln-gap-section: 64px;
+  --ln-gap-section: clamp(104px, 11vw, 144px);
   --ln-gap-block: 16px;
   --ln-gap-columns: 56px;
   --ln-margin-offset: clamp(4px, 6vw, 88px);   /* page edge to the red line */
