@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import { fireEvent, render, screen, within } from '@/test/test-utils'
 import { VideoCue } from './VideoCue'
 import { spokenLength } from './useVideoToggle'
-import { fullStoryVideo, heroVideo, outcomesVideo } from '@/content'
+import { approachVideo, heroVideo, outcomesVideo, problemVideo } from '@/content'
 import { VIDEO_HOST } from '@/content/hero'
 
 const video = { src: '/videos/x.mp4', poster: '/videos/x.jpg', startAt: 0.5, title: 'A test video', label: 'What happens in the test', length: '1:05' }
@@ -94,13 +94,17 @@ describe('VideoCue', () => {
   })
 
   it('keeps every one-liner short enough for one line on a phone', () => {
-    for (const { label } of [heroVideo!, fullStoryVideo, outcomesVideo]) expect(label.length, label).toBeLessThan(35)
+    for (const { label } of [heroVideo!, problemVideo, approachVideo, outcomesVideo]) expect(label.length, label).toBeLessThan(35)
   })
 
-  it('points the three site videos at the files Michael recorded', () => {
-    // The first two open on a blank title card; Michael appears at 0.43s.
+  it('points the four site videos at the files Michael recorded', () => {
+    // The hero video opens on a blank title card; Michael appears at 0.43s.
     expect(heroVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-intro-short.mp4`, poster: '/videos/ttb-intro-short-poster.jpg', startAt: 0.5, length: '1:29' })
-    expect(fullStoryVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-the-problem.mp4`, poster: '/videos/ttb-the-problem-poster.jpg', startAt: 0.4, length: '2:14' })
-    expect(outcomesVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-the-outcomes.mp4`, poster: '/videos/ttb-the-outcomes-poster.jpg', length: '2:00' })
+    expect(problemVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-speed-liability.mp4`, poster: '/videos/ttb-speed-liability-poster.jpg', label: 'How speed becomes a liability', length: '1:29' })
+    expect(approachVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-100-companies.mp4`, poster: '/videos/ttb-100-companies-poster.jpg', label: 'What I learned from 100 companies', length: '0:42' })
+    expect(problemVideo.startAt).toBeUndefined()
+    expect(approachVideo.startAt).toBeUndefined()
+    // The outcomes video skips its first line, which only made sense when it came before the approach.
+    expect(outcomesVideo).toMatchObject({ src: `${VIDEO_HOST}/ttb-the-outcomes.mp4`, poster: '/videos/ttb-the-outcomes-poster.jpg', startAt: 9.5, length: '1:50' })
   })
 })

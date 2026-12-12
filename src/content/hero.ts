@@ -20,6 +20,24 @@ export const hero = {
   },
 } as const;
 
+/** The eight slides from the "Hej fra Michael" page: the 90-second video's story, to swipe. A quiet line under the video opens them. */
+export const heroSlides = {
+  open: "Or swipe it in eight slides",
+  /** Beside the close button while the slides are open. */
+  hint: "Swipe, or use the arrows.",
+  close: "Close the slides",
+  items: [
+    { src: "/slides/slide-1.jpg", alt: "Coding got 10× faster. Did your apps get 10× better?" },
+    { src: "/slides/slide-2.jpg", alt: "A phone with the same apps and a few more buttons." },
+    { src: "/slides/slide-3.jpg", alt: "Fast AI delivery bottlenecked by manual customer discovery." },
+    { src: "/slides/slide-4.jpg", alt: "A product backlog filled with unchallenged feature requests." },
+    { src: "/slides/slide-5.jpg", alt: "Feature overload makes booking a meeting room complicated." },
+    { src: "/slides/slide-6.jpg", alt: "AI-assisted discovery: learn from customers, decide, and adapt." },
+    { src: "/slides/slide-7.jpg", alt: "One heavy product becomes tailored tools for each person." },
+    { src: "/slides/slide-8.jpg", alt: "Learn how you can work like the best teams around a software factory. Book 15 minutes." },
+  ],
+} as const;
+
 /**
  * Where the site's video files live. They sit in Supabase Storage, not in public/, because every
  * Vercel deploy kept its own copy of them: about 100 MB a deploy, which filled the free plan's
@@ -33,7 +51,7 @@ export interface SiteVideo {
   src: string
   /** The player's picture until it starts. Never shown while the video is closed. */
   poster: string
-  /** Seconds to skip at the start. Two of the videos open on a blank title card; Michael appears at 0.43s. */
+  /** Seconds to skip at the start: a blank title card, or an opening line that no longer fits where the video sits. */
   startAt?: number
   /** What the video is, for screen readers. */
   title: string
@@ -53,24 +71,33 @@ export const heroVideo: SiteVideo | null = {
   length: "1:29",
 };
 
-/** The problem only: speed is why feature slop happens, and deciding what to build is the real bottleneck. No hook and no ask, so it doesn't repeat the hero video. It sits under the promise in the problem section. */
-export const fullStoryVideo: SiteVideo = {
-  src: `${VIDEO_HOST}/ttb-the-problem.mp4`,
-  poster: "/videos/ttb-the-problem-poster.jpg",
-  // Michael starts talking at 0.43s; the poster is the title card at 1s, once it has faded in.
-  startAt: 0.4,
-  title: "Why most software factories disappoint: the problem in two minutes",
+/** The problem only: the trap Michael fell into himself, and how speed turns into feature slop. Under the picture in the problem section. */
+export const problemVideo: SiteVideo = {
+  src: `${VIDEO_HOST}/ttb-speed-liability.mp4`,
+  poster: "/videos/ttb-speed-liability-poster.jpg",
+  title: "How speed becomes a liability: why a fast software factory ships feature slop",
   label: "How speed becomes a liability",
-  length: "2:14",
+  length: "1:29",
+};
+
+/** The turn: what about 100 companies do with AI, and the few that take discovery seriously. Under the statement that opens the approach section. */
+export const approachVideo: SiteVideo = {
+  src: `${VIDEO_HOST}/ttb-100-companies.mp4`,
+  poster: "/videos/ttb-100-companies-poster.jpg",
+  title: "What I learned from 100 companies: discovery decides whether a software factory produces business outcomes",
+  label: "What I learned from 100 companies",
+  length: "0:42",
 };
 
 /** The good story, above the two posters in "What you gain": go deep at the core, go broad at the edge, with the Jabra headset as the example. Michael opens and closes it on camera, outdoors (11 Dec 2026). */
 export const outcomesVideo: SiteVideo = {
   src: `${VIDEO_HOST}/ttb-the-outcomes.mp4`,
   poster: "/videos/ttb-the-outcomes-poster.jpg",
+  // Skips "So far I told you what not to do": the approach section now comes first. It starts on "What happens when you do it right?"
+  startAt: 9.5,
   title: "What happens when you use a software factory right: deep at the core, broad at the edge",
   label: "What Jabra headsets taught me",
-  length: "2:00",
+  length: "1:50",
 };
 
 export const film = {

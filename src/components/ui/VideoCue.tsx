@@ -6,7 +6,7 @@ import { spokenLength, useVideoToggle, VIDEO_EASE } from './useVideoToggle'
  * One of Michael's videos, closed: a single line. A small pill with the play mark and the length,
  * then one sentence saying what happens in the video. No picture of him until it is open (Michael, 11 Dec 2026).
  * Tap the line and the player opens under it; the same button, or Escape, closes it. It never plays on its own.
- * Used in the hero, the problem section and "What you gain". Reduced motion: it simply opens and closes.
+ * Used in the hero, the problem, the approach and "What you gain". Reduced motion: it simply opens and closes.
  * `bigPlay` swaps the pill for a big round play button without the length. The hero uses it: its line already says 90 seconds.
  * `testId` prefixes the test ids: `${testId}-cue`, `${testId}-play-mark` and `${testId}-player`.
  */

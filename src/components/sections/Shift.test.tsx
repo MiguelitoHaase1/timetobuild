@@ -1,11 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { render, screen, within } from '@/test/test-utils'
+import { follows, render, screen, within } from '@/test/test-utils'
 import { Shift } from './Shift'
 import { shift } from '@/content'
-
-const follows = (first: Element, second: Element) =>
-  Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
 
 /** The section opens closed. Most tests want it open. */
 async function renderOpen() {
@@ -36,7 +33,11 @@ describe('Shift ("Why now")', () => {
   it('has a short teaser line between the heading and the button, to make people open it', () => {
     render(<Shift />)
     const teaser = screen.getByTestId('why-teaser')
-    expect(teaser).toHaveTextContent(shift.teaser)
+    expect(teaser).toHaveTextContent(
+      'Your competitors are already building one. AI writes the code, and it ships faster than ever. See the whole factory in one drawing.'
+    )
+    // The problem waits for its own section.
+    expect(teaser).not.toHaveTextContent(/leave out|pays off/)
     expect(follows(screen.getByRole('heading', { level: 2 }), teaser)).toBe(true)
     expect(follows(teaser, screen.getByRole('button', { name: 'What is a software factory?' }))).toBe(true)
   })
@@ -97,7 +98,6 @@ describe('Shift ("Why now")', () => {
 
   it('stops at the tools row: the problem is a section of its own now', async () => {
     const { container } = await renderOpen()
-    expect(screen.queryByTestId('problem-statement')).not.toBeInTheDocument()
     expect(container).not.toHaveTextContent(/The problem|Most factories are built for delivery|See what I deliver/)
     expect(screen.getByTestId('why-section')).toHaveClass('bg-charcoal')
     for (const key of ['statement', 'punch', 'promise', 'problemEyebrow']) expect(key in shift, key).toBe(false)

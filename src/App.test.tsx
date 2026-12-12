@@ -20,28 +20,53 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Everyone wants a software factory.' })).toBeInTheDocument()
   })
 
-  it('renders the deliverables section', () => {
+  it('opens the approach section on the statement about delivery and discovery', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
-    expect(document.body).not.toHaveTextContent(/My approach|What I do/)
+    const statement = screen.getByRole('heading', { level: 2, name: /^Most factories are built for delivery\./ })
+    expect(screen.getByTestId('deliverables-section')).toContainElement(statement)
+    expect(document.body).not.toHaveTextContent(/My approach|What I do|What I deliver/)
   })
 
-  it('labels the menu Why now, Deliverables, Outcomes, and every in-page link lands on a section', () => {
+  it('labels the menu Why now, The problem, Approach, Outcomes, and every in-page link lands on a section', () => {
     const { container } = render(<App />)
     const nav = screen.getByRole('navigation', { name: 'Main' })
-    const labels = within(nav)
-      .getAllByRole('link')
-      .map((link) => link.textContent)
-    expect(labels).toEqual(['Why now', 'Deliverables', 'Outcomes', 'Get in touch'])
-    expect(within(nav).getByRole('link', { name: 'Deliverables' })).toHaveAttribute('href', '#approach')
+    const links = within(nav).getAllByRole('link')
+    expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['Why now', '#why'],
+      ['The problem', '#problem'],
+      ['Approach', '#approach'],
+      ['Outcomes', '#impact'],
+      ['Get in touch', 'https://hej-michael.lovable.app'],
+    ])
 
     const anchors = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
-    expect(anchors.length).toBeGreaterThanOrEqual(4)
+    expect(anchors.length).toBeGreaterThanOrEqual(5)
     for (const anchor of anchors) {
       const target = anchor.getAttribute('href') as string
       expect(container.querySelector(target), target).not.toBeNull()
     }
-    expect(container.querySelector('#approach')?.tagName).toBe('SECTION')
+    for (const id of ['#why', '#problem', '#approach', '#impact']) expect(container.querySelector(id)?.tagName, id).toBe('SECTION')
+  })
+
+  it('puts the eight slides on the first screen, not in the problem section', () => {
+    const { container } = render(<App />)
+    const slides = screen.getByRole('button', { name: 'Or swipe it in eight slides' })
+    expect(container.querySelector('#hero')).toContainElement(slides)
+    expect(screen.getAllByRole('button', { name: /eight slides/i })).toHaveLength(1)
+  })
+
+  it('gives each of the four sections with a video its own one', () => {
+    const { container } = render(<App />)
+    const cues = Array.from(container.querySelectorAll('[data-testid$="-video-cue"]')).map((cue) => [
+      cue.closest('section')?.id,
+      cue.textContent,
+    ])
+    expect(cues).toEqual([
+      ['hero', 'Time To Build in 90 seconds'],
+      ['problem', '1:29How speed becomes a liability'],
+      ['approach', '0:42What I learned from 100 companies'],
+      ['impact', '1:50What Jabra headsets taught me'],
+    ])
   })
 
   it('keeps one way to book at the top and one at the bottom, and none in the hero', () => {
@@ -115,7 +140,7 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 
-  it('tells the story in order: hero, why now, the problem, deliverables, outcomes, contact', () => {
+  it('tells the story in order: hero, why now, the problem, the approach, outcomes, contact', () => {
     const { container } = render(<App />)
     const ids = Array.from(container.querySelectorAll('section')).map((section) => section.id)
     expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'contact'])
@@ -135,7 +160,7 @@ describe('App', () => {
     const factory = screen.getByRole('figure', { name: /^The software factory: six stations/i })
     expect(screen.getByTestId('why-section')).toContainElement(factory)
     expect(screen.getByTestId('problem-section')).not.toContainElement(factory)
-    expect(screen.getByTestId('problem-section')).toContainElement(screen.getByTestId('problem-statement'))
+    expect(screen.getByTestId('problem-section')).toContainElement(screen.getByTestId('factory-flow'))
     // Every section after "Why now" carries the plain section boundary.
     for (const id of ['problem-section', 'deliverables-section', 'outcomes-section', 'contact-section']) {
       expect(screen.getByTestId(id), id).toHaveClass('sheet')
@@ -182,8 +207,7 @@ describe('App', () => {
       render(<App />)
       const whyMe = screen.getByRole('figure', { name: 'Why me' })
       expect(within(whyMe).getByText(/^I'm Michael Haase\./)).toBeInTheDocument()
-      expect(screen.getByText('At Time To Build, I make sure your software factory has great, fast discovery built in.')).toBeInTheDocument()
-      expect(screen.getByRole('heading', { level: 2, name: 'What I deliver' })).toBeInTheDocument()
+      expect(screen.getByText(/^At Time To Build, I make sure your software factory has great, fast discovery built in\. I work with you/)).toBeInTheDocument()
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
     })
 

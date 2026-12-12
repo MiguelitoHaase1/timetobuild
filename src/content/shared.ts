@@ -25,7 +25,8 @@ export const site = {
   independence: "Time To Build is an independent one-person consultancy run by Michael Haase. I am not Lovable and I do not speak for Lovable. Product names and logos belong to their owners.",
   nav: [
     { label: "Why now", href: "#why" },
-    { label: "Deliverables", href: "#approach" },
+    { label: "The problem", href: "#problem" },
+    { label: "Approach", href: "#approach" },
     { label: "Outcomes", href: "#impact" },
   ],
   headerCta: "Get in touch",

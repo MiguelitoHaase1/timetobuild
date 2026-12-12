@@ -16,7 +16,7 @@ export function spokenLength(length: string) {
 /**
  * Open-and-play for one of Michael's videos, used by VideoCue.
  * The tap that opens it counts as the visitor's go-ahead, so the video starts then and never on its own.
- * Escape closes only this video, so it can sit inside another box that also closes on Escape.
+ * Escape closes only this video, and nothing around it.
  */
 export function useVideoToggle(video: SiteVideo | null) {
   const { trackEvent, EVENTS } = useAnalytics()
@@ -61,7 +61,7 @@ export function useVideoToggle(video: SiteVideo | null) {
     close()
   }
 
-  // Start past the blank title card some of the videos open on.
+  // Start where the video should: past a blank title card, or past an opening line that doesn't fit here.
   const src = video?.startAt ? `${video.src}#t=${video.startAt}` : video?.src
 
   return {

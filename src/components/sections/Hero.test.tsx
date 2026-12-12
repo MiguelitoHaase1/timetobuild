@@ -110,6 +110,42 @@ describe('Hero', () => {
     expect(screen.queryByTestId('hero-video-player')).not.toBeInTheDocument()
   })
 
+  // 12 Dec 2026: the eight slides moved up from the problem section. They tell the same story as the video.
+  it('offers the eight slides as a quiet line right under the video line, closed and without a picture', () => {
+    render(<Hero />)
+    const slides = screen.getByRole('button', { name: 'Or swipe it in eight slides' })
+    expect(slides).toHaveAttribute('aria-expanded', 'false')
+    const cue = screen.getByTestId('hero-video-cue')
+    expect(cue.compareDocumentPosition(slides) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(slides.compareDocumentPosition(screen.getByTestId('hero-quote-rule')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Slides' })).not.toBeInTheDocument()
+    fireEvent.click(slides)
+    expect(within(screen.getByTestId('hero-slides')).getByRole('region', { name: 'Slides' })).toBeInTheDocument()
+  })
+
+  it('pauses the video when the slides open, and leaves the slides open when the video starts', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    render(<Hero />)
+    const video = within(screen.getByTestId('hero-video-cue')).getByRole('button')
+    const slides = screen.getByRole('button', { name: 'Or swipe it in eight slides' })
+
+    fireEvent.click(video)
+    expect(pause).not.toHaveBeenCalled()
+    fireEvent.click(slides)
+    expect(pause).toHaveBeenCalledTimes(1)
+    // The player stays where it is, paused, so the visitor can pick it up again.
+    expect(screen.getByTestId('hero-video-player')).toBeInTheDocument()
+
+    // The other way round: starting the video again leaves the slides open.
+    fireEvent.click(video)
+    fireEvent.click(video)
+    expect(play).toHaveBeenCalledTimes(2)
+    expect(screen.getByRole('region', { name: 'Slides' })).toBeInTheDocument()
+    play.mockRestore()
+    pause.mockRestore()
+  })
+
   // Michael, 10 Dec 2026: more room before Shakespeare, so the quote reads as its own section.
   it('sets the Shakespeare quote apart with a rule and room above it', () => {
     render(<Hero />)

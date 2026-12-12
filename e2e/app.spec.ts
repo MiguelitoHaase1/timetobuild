@@ -16,7 +16,38 @@ test.describe('Homepage', () => {
     await page.getByRole('button', { name: 'What is a software factory?' }).click()
     const figure = page.getByRole('figure', { name: /^The software factory: six stations/ })
     await expect(figure.getByTestId('factory-station')).toHaveCount(6)
-    await expect(figure.getByTestId('factory-gate')).toHaveCount(3)
+    await expect(figure.getByTestId('factory-zone')).toHaveCount(3)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+  })
+
+  test('opens the eight slides in place on the first screen, and Escape hands focus back', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    const toggle = page.getByRole('button', { name: 'Or swipe it in eight slides' })
+    await toggle.click()
+    const deck = page.locator('#hero').getByRole('region', { name: 'Slides' })
+    await expect(deck).toBeInViewport()
+    await expect(deck).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByTestId('slide-position')).toHaveText('Slide 2 of 8')
+    await page.keyboard.press('Escape')
+    await expect(deck).toHaveCount(0)
+    await expect(toggle).toBeFocused()
+  })
+
+  test('tells the problem as one picture, with no sideways scroll on a small phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.goto('/')
+
+    const flow = page.getByTestId('factory-flow')
+    await flow.scrollIntoViewIfNeeded()
+    await expect(flow.getByRole('listitem')).toHaveCount(6)
+    // Stacked on a phone: fed, then the factory, then the costs.
+    const tops = await Promise.all(['flow-fed', 'flow-factory', 'flow-costs'].map(async (id) => (await page.getByTestId(id).boundingBox())!.y))
+    expect(tops[0]).toBeLessThan(tops[1])
+    expect(tops[1]).toBeLessThan(tops[2])
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(0)
   })
@@ -35,6 +66,8 @@ test.describe('Homepage', () => {
 
     await expect(page.getByRole('heading', { name: 'Lovable at the enterprise' })).toHaveCount(0)
 
+    // The tools row sits behind the "Why now" button.
+    await page.getByRole('button', { name: 'What is a software factory?' }).click()
     const chip = page.getByRole('button', { name: /Lovable: read how it works/ }).first()
     await chip.scrollIntoViewIfNeeded()
     await chip.click()

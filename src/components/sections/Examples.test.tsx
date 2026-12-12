@@ -20,7 +20,7 @@ describe('Examples', () => {
     expect(deal.compareDocumentPosition(firstBox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('no longer shows how an engagement runs: that moved up to "What I deliver"', () => {
+  it('no longer shows how an engagement runs: that moved up to the approach section', () => {
     render(<Examples />)
     expect(screen.queryByRole('list', { name: 'How an engagement runs' })).not.toBeInTheDocument()
   })
@@ -56,7 +56,7 @@ describe('Examples', () => {
   it('offers Michael\'s own video above the two outcomes, closed until tapped', () => {
     render(<Examples />)
     const cue = screen.getByTestId('outcomes-video-cue')
-    const play = within(cue).getByRole('button', { name: `Play video: ${outcomesVideo.label} (2 minutes)` })
+    const play = within(cue).getByRole('button', { name: `Play video: ${outcomesVideo.label} (1 minute 50 seconds)` })
     const boxes = screen.getByRole('list', { name: 'What you gain' })
     expect(play.compareDocumentPosition(boxes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(play).toHaveAttribute('aria-expanded', 'false')

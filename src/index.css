@@ -70,6 +70,15 @@
     line-height: 1.1;
   }
 
+  /* The last words of a big statement, set apart like a highlighter mark. */
+  .rust-mark {
+    @apply inline-block whitespace-nowrap bg-coral text-white;
+    border-radius: 0.14em;
+    padding: 0 0.2em 0.06em;
+    /* Room above, so the tilted mark clears the descenders of the line over it. */
+    margin-top: 0.16em;
+  }
+
   .btn-primary {
     @apply inline-block bg-coral text-white px-6 py-3 rounded-button font-medium transition-all duration-hover;
     @apply hover:shadow-lg hover:-translate-y-0.5;
@@ -253,6 +262,92 @@
     50% { transform: translateX(5px); }
   }
 
+  /*
+   * The problem picture (FactoryFlow.tsx). The still picture is complete; these only add to it, once.
+   * --flow-at is when a part plays, counted from the moment its group scrolls into view.
+   */
+  @keyframes flow-send {
+    0% { transform: translateX(0); opacity: 0; }
+    12% { opacity: 1; }
+    100% { transform: translateX(calc(100% + 12px)); opacity: 1; }
+  }
+
+  @keyframes flow-push {
+    0%, 100% { transform: translate(0, 0); }
+    35% { transform: translate(var(--flow-push-x), var(--flow-push-y)); }
+  }
+
+  @keyframes flow-drop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  @keyframes flow-door {
+    0%, 100% { opacity: 0; }
+    30%, 60% { opacity: 1; }
+  }
+
+  /* One door's width along the belt, in the drawing's own units. */
+  @keyframes flow-belt {
+    to { transform: translateX(66px); }
+  }
+
+  @keyframes flow-stamp {
+    0% { background-color: rgba(196, 83, 47, 0.3); transform: scale(1.02); }
+    100% { background-color: rgba(196, 83, 47, 0); transform: scale(1); }
+  }
+
+  /* The bill is torn off at its far edge: the bottom on a phone, the right side from tablets up. */
+  .flow-bill {
+    --flow-tooth: 6px;
+    --flow-bill-at: 0.3s;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--flow-tooth) * 2) 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--flow-tooth) * 2) 100%;
+  }
+
+  /* A soft shadow where the bill leaves the factory, so it reads as coming out from behind the wall. */
+  .flow-bill::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 12px;
+    background: linear-gradient(to bottom, rgba(19, 33, 58, 0.14), rgba(19, 33, 58, 0));
+    pointer-events: none;
+  }
+
+  .flow-push {
+    --flow-push-x: 0px;
+    --flow-push-y: 4px;
+  }
+
+  @media (min-width: 768px) {
+    /* Each request points at the factory wall. */
+    .flow-chip {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+    }
+
+    .flow-push {
+      --flow-push-x: 7px;
+      --flow-push-y: 0px;
+    }
+
+    .flow-bill::before {
+      inset: 0 auto 0 0;
+      width: 12px;
+      height: auto;
+      background: linear-gradient(to right, rgba(19, 33, 58, 0.14), rgba(19, 33, 58, 0));
+    }
+
+    .flow-bill {
+      /* Fewer, bigger teeth on the long side edge: small ones read as a postage stamp. */
+      --flow-tooth: 11px;
+      /* The factory has to finish first. */
+      --flow-bill-at: 2.3s;
+      -webkit-mask: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 50% / 100% calc(var(--flow-tooth) * 2);
+      mask: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 50% / 100% calc(var(--flow-tooth) * 2);
+    }
+  }
+
   @keyframes bloom-twinkle {
     0%, 100% { opacity: var(--bloom-opacity); }
     50% { opacity: calc(var(--bloom-opacity) * 0.3); }
@@ -295,6 +390,12 @@
     .deliver-breathe { animation: deliver-breathe 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
     .deliver-feed { animation: deliver-feed 1.6s linear infinite; }
     .deliver-ship { animation: deliver-ship 4.8s ease-in-out infinite backwards; transform-origin: center; transform-box: fill-box; }
+    [data-play='in'] .flow-ghost { animation: flow-send 0.7s cubic-bezier(0.5, 0, 0.2, 1) var(--flow-at, 0s); }
+    [data-play='in'] .flow-push { animation: flow-push 0.6s ease-in-out var(--flow-at, 0s); }
+    [data-play='in'] .flow-drop { animation: flow-drop 0.5s ease-in-out 0.5s 3; }
+    [data-play='in'] .flow-door { animation: flow-door 0.6s ease-in-out var(--flow-at, 0s) 2; }
+    [data-play='in'] .flow-belt { animation: flow-belt 0.6s cubic-bezier(0.5, 0, 0.2, 1) var(--flow-at, 0s) 2; }
+    .flow-bill[data-play='in'] .flow-stamp { animation: flow-stamp 0.9s ease-out calc(var(--flow-bill-at) + var(--flow-at, 0s)); }
     /* "What you gain" drawings. --gain-delay staggers the parts as they join in. */
     .gain-pop, .gain-grow, .gain-fade {
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--gain-delay, 0s), opacity 0.5s ease var(--gain-delay, 0s);

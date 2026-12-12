@@ -34,6 +34,10 @@ export function createMockMotionValue<T>(initial: T): MotionValue<T> {
   return motionValue(initial)
 }
 
+/** Whether `second` comes after `first` in the page. */
+export const follows = (first: Element, second: Element) =>
+  Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
+
 /**
  * Mocks the prefers-reduced-motion media query
  * @param enabled - Whether reduced motion should be enabled
