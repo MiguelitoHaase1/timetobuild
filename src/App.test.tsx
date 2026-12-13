@@ -255,6 +255,15 @@ describe('App', () => {
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
     })
 
+    // Michael, 13 Dec 2026.
+    it('is a one-man band that can bring in partners, each called by its full name', () => {
+      render(<App />)
+      const partners = within(screen.getByTestId('partners'))
+      expect(partners.getByText('Time To Build is a one-man band.')).toBeInTheDocument()
+      const body = partners.getByText(/^When a job needs more people, I can bring in /)
+      for (const company of content.partners.companies) expect(body).toHaveTextContent(company.name)
+    })
+
     it('keeps Time To Build as the name of the practice', () => {
       renderOpen(<App />)
       expect(document.body).toHaveTextContent(/© \d{4} Time To Build · Michael Haase/)

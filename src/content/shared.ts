@@ -24,8 +24,8 @@ export const michael = {
  * Michael chose the four names and logos on 12 Dec 2026 and asks each company himself. If one says no, take its row out here and its name out of `body`.
  */
 export const partners = {
-  heading: "Time To Build is me.",
-  body: "When a job needs more people, I bring in Heyra, Implement, Institute of AI or Framna. I put the team together, and I stay responsible for the result.",
+  heading: "Time To Build is a one-man band.",
+  body: "When a job needs more people, I can bring in Heyra, Implement Consulting Group, Institute of AI or Framna. I put the team together, and I stay responsible for the result.",
   label: "Companies I bring in",
   companies: [
     { name: "Heyra", logo: "/logos/partners/heyra.svg", url: "https://heyra.ai" },
