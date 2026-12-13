@@ -85,3 +85,62 @@ html { scroll-padding-top: 96px; }
 
 /* /hej is for picking a time, so it starts closer to the header. */
 .ln-margin--close { padding-top: 116px; }
+
+/* The podcast over the headline: a short aside for readers who can't look at a screen. It takes its room from the air
+   under the header, so the headline moves down as little as it can. Small on purpose: the headline and the video win. */
+.ln-listen {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px;
+  margin-top: -54px; padding-bottom: 14px; border-bottom: var(--ln-rule);
+}
+.ln-listen__text { grid-column: 1 / -1; min-width: 0; }
+.ln-listen__words { max-width: 700px; font-style: italic; font-size: 17px; line-height: 1.3; }
+.ln-listen__controls { display: flex; gap: 8px; }
+.ln-listen__note { font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; letter-spacing: var(--ln-track-mono); }
+.ln-listen__art { display: none; width: 96px; height: 44px; }
+
+/* The button is the videos' play bar, made small: an ink block and the length beside it. */
+.ln-listen__toggle { display: flex; align-items: stretch; min-height: 44px; border: 1.5px solid var(--ln-ink); background: var(--ln-sheet); font-family: var(--ln-mono); }
+.ln-listen__play { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 41px; padding: 0 14px; background: var(--ln-ink); color: var(--ln-sheet); font-size: var(--ln-size-mono); }
+.ln-listen__toggle:hover { border-color: var(--ln-red-text); }
+.ln-listen__toggle:hover .ln-listen__play { background: var(--ln-red-text); }
+.ln-listen__length { display: flex; align-items: center; padding: 0 12px; font-size: var(--ln-size-mono-sm); font-variant-numeric: tabular-nums; }
+.ln-listen__skip { min-width: 44px; min-height: 44px; border: 1.5px solid var(--ln-ink); font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); }
+.ln-listen__skip:hover { color: var(--ln-red-text); border-color: var(--ln-red-text); }
+
+/* The seek bar: a thin rule for the whole length, a thick one for what has played, and a tick where you are.
+   The two flat "gradients" are only a way to draw two rules of different weight. --seek is the height to aim a thumb at. */
+.ln-listen__seek { --seek: 44px; display: flex; align-items: center; gap: 12px; font-family: var(--ln-mono); font-size: var(--ln-size-label); font-variant-numeric: tabular-nums; }
+.ln-listen__seek input {
+  flex: 1 1 auto; min-width: 0; height: var(--seek); margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none;
+  background:
+    linear-gradient(var(--ln-ink) 0 0) left center / var(--played, 0%) 5px no-repeat,
+    linear-gradient(var(--ln-ink) 0 0) left center / 100% 1px no-repeat;
+}
+.ln-listen__seek input::-webkit-slider-runnable-track { height: var(--seek); background: transparent; }
+.ln-listen__seek input::-moz-range-track { height: var(--seek); background: transparent; }
+.ln-listen__seek input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 5px; height: 20px; margin-top: calc((var(--seek) - 20px) / 2); border: 0; border-radius: 0; background: var(--ln-ink); }
+.ln-listen__seek input::-moz-range-thumb { width: 5px; height: 20px; border: 0; border-radius: 0; background: var(--ln-ink); }
+.ln-listen__seek input:hover::-webkit-slider-thumb { background: var(--ln-red-text); }
+.ln-listen__seek input:hover::-moz-range-thumb { background: var(--ln-red-text); }
+
+/* On the narrowest phones the line about the page goes under the button, where it has the whole width. */
+@media (max-width: 359px) { .ln-listen__note { grid-column: 1 / -1; } }
+
+/* A way to pause once the player has scrolled away. In the bottom corner, clear of the header and the red line. */
+.ln-listen__corner { position: fixed; z-index: 20; bottom: 16px; right: calc(max(0px, (100% - var(--ln-page-max)) / 2) + 16px); }
+
+/* With room to spare the button stands first, the words beside it, and the small drawing at the far end. */
+@media (min-width: 768px) {
+  .ln-listen { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 28px; margin-top: -48px; margin-bottom: 6px; }
+  .ln-listen__controls { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .ln-listen__text { grid-column: 2; grid-row: 1; }
+  .ln-listen__words { font-size: 18px; }
+  .ln-listen__note { grid-column: 2; grid-row: 2; }
+  .ln-listen__toggle, .ln-listen__skip { min-height: 48px; }
+  .ln-listen__skip { min-width: 48px; }
+  .ln-listen__play { min-width: 45px; padding: 0 16px; }
+  .ln-listen__seek { --seek: 28px; }
+}
+@media (min-width: 900px) { .ln-listen__art { display: block; grid-column: 3; grid-row: 1 / span 2; } }
+/* Wide enough for the question to keep one line, and the offer the next. */
+@media (min-width: 1100px) { .ln-listen__words span { display: block; } }

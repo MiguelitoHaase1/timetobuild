@@ -1,6 +1,7 @@
 export * from './shared';
 export * from './career';
 export * from './hero';
+export * from './podcast';
 export * from './hej';
 export * from './lovable';
 export * from './shift';

@@ -62,6 +62,9 @@ export const ANALYTICS_EVENTS = {
   FILM_OPEN: 'film_open',
   // Michael's videos that open in place (hero 1:29, problem 1:30)
   VIDEO_PLAY: 'video_play',
+  // The podcast over the headline: once when it first starts, once when it has played to the end
+  PODCAST_PLAY: 'podcast_play',
+  PODCAST_FINISHED: 'podcast_finished',
   FILM_CLOSE: 'film_close',
   FILM_SOUND_ON: 'film_sound_on',
 

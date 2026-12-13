@@ -1,15 +1,17 @@
 import { OutcomeConveyor } from '@/components/ui/OutcomeConveyor'
 import { hero, heroVideo } from '@/content'
 import { useSectionTracking } from '@/hooks'
+import { Podcast } from './Podcast'
 import { VideoFigure } from './VideoFigure'
 
-/** The claim of the whole page, with the video up front. */
+/** The claim of the whole page, with the video up front. Over it, the podcast for readers who can't look. */
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
   const lead = hero.heading.slice(0, hero.heading.length - hero.headingAccent.length)
 
   return (
     <section ref={sectionRef} id="hero" className="ln-section gap-[26px]">
+      <Podcast />
       <h1 className="ln-h1">{lead}<span className="ln-marker">{hero.headingAccent}</span></h1>
 
       {/* On a phone the video comes right after the first line. On a wide screen it stands beside it and the quote. */}
