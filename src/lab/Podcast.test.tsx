@@ -54,14 +54,15 @@ afterEach(() => {
   Reflect.deleteProperty(navigator, 'mediaSession')
 })
 
-describe('The podcast over the headline', () => {
-  it('says what it is in Michael’s words, with the length from the content file, before the headline', () => {
+describe('The podcast after the Shakespeare quote', () => {
+  it('says what it is in Michael’s words, with the length from the content file, right after the quote', () => {
     render(<App />)
     const box = screen.getByTestId('podcast')
     for (const line of [podcast.invite, podcast.offer, podcast.otherwise, podcast.length]) expect(box).toHaveTextContent(line)
     expect(box).toHaveTextContent('7-minute podcast')
     expect(podcast.length).toBe(`${Math.floor(podcast.seconds / 60)}:${String(podcast.seconds % 60).padStart(2, '0')}`)
-    expect(box.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByTestId('hero-quote').compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByTestId('hero-quote').closest('section')).toBe(box.closest('section'))
   })
 
   it('asks for nothing before somebody presses play', () => {

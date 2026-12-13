@@ -86,11 +86,11 @@ html { scroll-padding-top: 96px; }
 /* /hej is for picking a time, so it starts closer to the header. */
 .ln-margin--close { padding-top: 116px; }
 
-/* The podcast over the headline: a short aside for readers who can't look at a screen. It takes its room from the air
-   under the header, so the headline moves down as little as it can. Small on purpose: the headline and the video win. */
+/* The podcast at the end of the opening, after the Shakespeare quote: a short aside for readers who can't look at a
+   screen. A rule above it, like the quote has. Small on purpose: the headline and the video win. */
 .ln-listen {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px;
-  margin-top: -54px; padding-bottom: 14px; border-bottom: var(--ln-rule);
+  margin-top: 22px; padding-top: 24px; border-top: var(--ln-rule);
 }
 .ln-listen__text { grid-column: 1 / -1; min-width: 0; }
 .ln-listen__words { max-width: 700px; font-style: italic; font-size: 17px; line-height: 1.3; }
@@ -131,7 +131,7 @@ html { scroll-padding-top: 96px; }
 
 /* With room to spare the button stands first, the words beside it, and the small drawing at the far end. */
 @media (min-width: 768px) {
-  .ln-listen { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 28px; margin-top: -48px; margin-bottom: 6px; }
+  .ln-listen { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 28px; }
   .ln-listen__controls { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
   .ln-listen__text { grid-column: 2; grid-row: 1; }
   .ln-listen__words { font-size: 18px; }

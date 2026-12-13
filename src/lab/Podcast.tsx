@@ -28,7 +28,7 @@ const PauseIcon = () => (
 )
 
 /**
- * The podcast over the headline (Michael, 13 Dec 2026): the short version of the page for the car or the kitchen.
+ * The podcast under the Shakespeare quote, where Michael put it (13 Dec 2026): the short version of the page for the car or the kitchen.
  * Closed it is two lines and one button. Once it plays it is a player: pause, 15 seconds back and forward, a seek bar.
  * The <audio> element is always here, so the sound goes on while the reader scrolls, opens sections or locks the phone.
  * When the player has scrolled out of view, a small pause button waits in the bottom corner.

@@ -3,7 +3,7 @@ export const AUDIO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/o
 
 /**
  * The whole of Time To Build as a short podcast, for somebody who can't look at a screen: in the car, or cooking.
- * The words are Michael's own (13 Dec 2026), tightened. The player sits over the headline (lab/Podcast.tsx).
+ * The words are Michael's own (13 Dec 2026), tightened. The player sits right after the Shakespeare quote (lab/Podcast.tsx).
  */
 export const podcast = {
   src: `${AUDIO_HOST}/ttb-podcast-v1.mp3`,
@@ -20,7 +20,7 @@ export const podcast = {
   invite: "Want to listen to a short version of Time To Build in the car or while cooking?",
   offer: "Here's a 7-minute podcast for you, just for that.",
   /** Who it is not for. */
-  otherwise: "If you can look at a screen, the page below is better.",
+  otherwise: "If you can look at a screen, this page is better.",
   listen: "Listen",
   play: "Play",
   pause: "Pause",
