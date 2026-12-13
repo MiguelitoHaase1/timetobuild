@@ -3,7 +3,6 @@ import { contact } from '@/content'
 import { useAnalytics } from '@/hooks'
 import { CALL_LENGTHS, book, byDay, endTime, fetchSlots, longTime, startTime, type BookingRequest, type BookingResult, type CallLength } from '@/lib/booking'
 import { HoldToTalk } from './HoldToTalk'
-import { PortalDialog } from './PortalDialog'
 
 const MAX_TEXT = 1000
 const RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2'
@@ -21,7 +20,7 @@ function Choice<T extends string | number>({ label, options, value, onChange }: 
         {options.map((option) => (
           <label key={option.value} className="relative flex-1 cursor-pointer">
             <input type="radio" name={name} checked={option.value === value} onChange={() => onChange(option.value)} className="peer sr-only" />
-            <span className="flex min-h-[44px] items-center justify-center px-2 text-center font-mono text-[15px] text-text-secondary transition-colors duration-hover hover:text-text-primary peer-checked:bg-charcoal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral peer-focus-visible:ring-offset-2">
+            <span className="flex min-h-[44px] items-center justify-center px-1 text-center font-mono text-[15px] text-text-secondary transition-colors duration-hover hover:text-text-primary peer-checked:bg-charcoal peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral peer-focus-visible:ring-offset-2">
               {option.text}
             </span>
           </label>
@@ -77,6 +76,7 @@ function PickTime({ minutes, onMinutes, onPick, notice, returning }: {
 
   return (
     <div ref={ref} tabIndex={-1} className="space-y-6 focus:outline-none">
+      <h2 className="ln-h3">Pick a time.</h2>
       {notice && <Problem>{notice}</Problem>}
       <Choice label="How long?" options={CALL_LENGTHS.map((length) => ({ value: length, text: `${length} min` }))} value={minutes} onChange={onMinutes} />
 
@@ -109,7 +109,7 @@ function PickTime({ minutes, onMinutes, onPick, notice, returning }: {
           <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 text-[17px] font-semibold text-text-primary">
             When? <span className="text-[16px] font-normal text-text-secondary">Copenhagen time</span>
           </p>
-          <div role="group" aria-label="Day" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-8 sm:px-8">
+          <div role="group" aria-label="Day" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-3 pt-1">
             {days.map(({ day }) => (
               <button
                 key={day}
@@ -166,14 +166,19 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
   onDetails: (change: Partial<Details>) => void
   onBack: () => void
   sending: boolean
-  /** Resolves to what went wrong, or to nothing when the pop-up has moved on. */
+  /** Resolves to what went wrong, or to nothing when the form has moved on. */
   onSend: (request: BookingRequest) => Promise<keyof typeof PROBLEMS | undefined>
 }) {
   const id = useId()
   const [problem, setProblem] = useState('')
   const [talking, setTalking] = useState(false)
   const emailRef = useRef<HTMLInputElement>(null)
-  useEffect(() => emailRef.current?.focus(), [])
+  // Focus alone would bring only the field into view, with the chosen time above the screen on a phone.
+  const formRef = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    emailRef.current?.focus({ preventScroll: true })
+    formRef.current?.scrollIntoView?.()
+  }, [])
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -188,12 +193,12 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-6">
       <div>
         <button type="button" aria-disabled={sending} onClick={onBack} className={`-ml-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-button px-1 text-[17px] font-medium text-text-secondary hover:text-text-primary ${RING}`}>
           <span aria-hidden="true">←</span> Other times
         </button>
-        <p className="font-heading text-[20px] font-semibold leading-tight text-text-primary sm:text-[24px]">{longTime(slot, minutes)}</p>
+        <h2 className="ln-h3">{longTime(slot, minutes)}</h2>
         <p className="mt-1 text-[17px] text-text-secondary">{minutes} minutes, Copenhagen time</p>
       </div>
 
@@ -228,8 +233,8 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
       </div>
 
       {problem && <Problem>{problem}</Problem>}
-      {/* Not `disabled`: that would drop the keyboard focus out of the pop-up. */}
-      <button type="submit" aria-disabled={sending || talking} className={`min-h-[52px] w-full rounded-button bg-coral px-6 font-mono text-[15px] text-white transition-colors duration-hover hover:bg-ember-deep aria-disabled:opacity-60 ${RING}`}>
+      {/* Not `disabled`: that would drop the keyboard focus. */}
+      <button type="submit" aria-disabled={sending || talking} className="ln-btn ln-btn--call min-h-[52px] w-full aria-disabled:opacity-60">
         {sending ? 'Booking…' : 'Confirm the meeting'}
       </button>
     </form>
@@ -237,29 +242,34 @@ function YourDetails({ slot, minutes, details, onDetails, onBack, sending, onSen
 }
 
 /** Step 3. */
-function Booked({ meeting, onClose }: { meeting: BookingRequest; onClose: () => void }) {
+function Booked({ meeting }: { meeting: BookingRequest }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => ref.current?.focus(), [])
   return (
     <div ref={ref} tabIndex={-1} role="status" className="focus:outline-none">
-      <p className="font-heading text-[20px] font-semibold leading-tight text-text-primary sm:text-[24px]">{longTime(meeting.start, meeting.duration)}</p>
+      <p className="ln-label">You're booked</p>
+      <h2 className="ln-h3 mt-3">{longTime(meeting.start, meeting.duration)}</h2>
       <p className="ph-no-capture mt-2 text-[18px] leading-relaxed text-text-secondary">
         Copenhagen time. Where: {meeting.location || 'Google Meet'}. The invitation is on its way to {meeting.email}.
       </p>
-      <button type="button" onClick={onClose} className="btn-primary mt-6">
-        Done
-      </button>
     </div>
   )
 }
 
 const NO_DETAILS: Details = { email: '', place: 'meet', location: '', note: '' }
 
-/** Pick a time, say where, confirm: the invitation comes from Michael's own calendar. Nothing about who he is, since the page says that. */
-export function BookingModal({ onClose }: { onClose: () => void }) {
+interface BookerProps {
+  minutes: CallLength
+  onMinutes: (minutes: CallLength) => void
+  /** True while a guest fills in the details, so the page can step back. */
+  onFilling?: (filling: boolean) => void
+}
+
+/** Pick a time, say where, confirm: the invitation comes from Michael's own calendar. Who he is stands beside it on /hej. */
+export function Booker({ minutes, onMinutes, onFilling }: BookerProps) {
   const { trackEvent, EVENTS } = useAnalytics()
-  const [minutes, setMinutes] = useState<CallLength>(15)
-  const [slot, setSlot] = useState('')
+  /** The time and the length it was picked for. The length in the address can still change, with the Back button. */
+  const [slot, setSlot] = useState<{ start: string; minutes: CallLength } | null>(null)
   /** Exactly what was sent, so the confirmation can't drift from the invitation. */
   const [booked, setBooked] = useState<BookingRequest | null>(null)
   const [sending, setSending] = useState(false)
@@ -267,15 +277,26 @@ export function BookingModal({ onClose }: { onClose: () => void }) {
   const [notice, setNotice] = useState('')
   const [details, setDetails] = useState(NO_DETAILS)
 
-  const pick = (next: string) => {
+  const filling = slot !== null && !booked
+  useEffect(() => onFilling?.(filling), [filling, onFilling])
+
+  // Leaving now would hide the answer, and a booking you can't see is one you make twice.
+  useEffect(() => {
+    if (!sending) return
+    const stay = (event: BeforeUnloadEvent) => event.preventDefault()
+    window.addEventListener('beforeunload', stay)
+    return () => window.removeEventListener('beforeunload', stay)
+  }, [sending])
+
+  const pick = (start: string) => {
     setNotice('')
-    setSlot(next)
+    setSlot({ start, minutes })
   }
 
   const backToTimes = (why = '') => {
     setNotice(why)
     setReturning(true)
-    setSlot('')
+    setSlot(null)
   }
 
   const send = async (request: BookingRequest) => {
@@ -289,28 +310,17 @@ export function BookingModal({ onClose }: { onClose: () => void }) {
     else return result
   }
 
-  /** The pop-up stays until the answer is in: a booking you can't see is one you make twice. */
-  const unlessSending = (action: () => void) => () => {
-    if (!sending) action()
-  }
-
+  if (booked) return <Booked meeting={booked} />
+  if (!slot) return <PickTime minutes={minutes} onMinutes={onMinutes} onPick={pick} notice={notice} returning={returning} />
   return (
-    <PortalDialog isOpen onClose={unlessSending(onClose)} title={booked ? "You're booked" : 'Book a call with me'} testId="booking" size="narrow">
-      {booked ? (
-        <Booked meeting={booked} onClose={onClose} />
-      ) : slot ? (
-        <YourDetails
-          slot={slot}
-          minutes={minutes}
-          details={details}
-          onDetails={(change) => setDetails((current) => ({ ...current, ...change }))}
-          onBack={unlessSending(() => backToTimes())}
-          sending={sending}
-          onSend={send}
-        />
-      ) : (
-        <PickTime minutes={minutes} onMinutes={setMinutes} onPick={pick} notice={notice} returning={returning} />
-      )}
-    </PortalDialog>
+    <YourDetails
+      slot={slot.start}
+      minutes={slot.minutes}
+      details={details}
+      onDetails={(change) => setDetails((current) => ({ ...current, ...change }))}
+      onBack={() => !sending && backToTimes()}
+      sending={sending}
+      onSend={send}
+    />
   )
 }

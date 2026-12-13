@@ -3,7 +3,8 @@ import { act, render } from '@testing-library/react'
 import { useSectionTracking } from './useSectionTracking'
 
 const trackEvent = vi.hoisted(() => vi.fn())
-vi.mock('./useAnalytics', () => ({ useAnalytics: () => ({ trackEvent }) }))
+// A new function on every render, as when the address changes.
+vi.mock('./useAnalytics', () => ({ useAnalytics: () => ({ trackEvent: (...args: unknown[]) => trackEvent(...args) }) }))
 
 const SCREEN = 800
 let report: (shown: number, sectionHeight: number) => void
@@ -24,12 +25,14 @@ function Section() {
   return <section ref={useSectionTracking('approach')} />
 }
 
+let view: ReturnType<typeof render>
+
 describe('useSectionTracking', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.stubGlobal('IntersectionObserver', FakeObserver)
     trackEvent.mockClear()
-    render(<Section />)
+    view = render(<Section />)
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -48,6 +51,18 @@ describe('useSectionTracking', () => {
     expect(trackEvent.mock.calls).toEqual([
       ['section_view', { section: 'approach' }],
       ['section_time', { section: 'approach', seconds: 13 }],
+    ])
+  })
+
+  it('keeps counting the same visit when the address changes', () => {
+    report(500, 500)
+    vi.advanceTimersByTime(3000)
+    view.rerender(<Section />)
+    vi.advanceTimersByTime(2000)
+    report(0, 500)
+    expect(trackEvent.mock.calls).toEqual([
+      ['section_view', { section: 'approach' }],
+      ['section_time', { section: 'approach', seconds: 5 }],
     ])
   })
 

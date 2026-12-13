@@ -131,14 +131,14 @@ test('keeps the logo and "Get in touch" on one row on a phone', async ({ page })
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/')
     const logo = (await page.getByRole('link', { name: 'Time To Build' }).boundingBox())!
-    const button = (await page.getByRole('button', { name: 'Get in touch' }).boundingBox())!
+    const button = (await page.getByRole('link', { name: 'Get in touch' }).boundingBox())!
     expect(logo.x + logo.width, `at ${width}`).toBeLessThan(button.x)
     expect(Math.abs(logo.y + logo.height / 2 - (button.y + button.height / 2)), `at ${width}`).toBeLessThan(3)
   }
 })
 
 // Michael, 12 Dec 2026: the way to get in touch follows the reader, and what the client gains stands out.
-const button = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Get in touch' })
+const button = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Get in touch' })
 
 test('keeps "Get in touch" in view all the way down, and sections stop clear of the header', async ({ page }) => {
   for (const width of [320, 390, 480, 520, 768, 1016, 1100, 1280]) {
@@ -153,24 +153,6 @@ test('keeps "Get in touch" in view all the way down, and sections stop clear of 
       expect((await page.locator(`#${id}`).boundingBox())!.y, `${id} at ${width}`).toBeGreaterThanOrEqual(bar.y + bar.height)
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
-  }
-})
-
-test('stays where the reader was when the booking pop-up opens and closes', async ({ page }) => {
-  for (const width of [390, 1280]) {
-    await page.setViewportSize({ width, height: 800 })
-    await page.goto('/', { waitUntil: 'networkidle' })
-    await page.evaluate(() => scrollTo({ top: 2000, behavior: 'instant' }))
-    const scrolled = () => page.evaluate(() => Math.round(scrollY))
-    await expect.poll(scrolled).toBe(2000)
-    await button(page).click()
-    await expect(page.getByRole('dialog')).toBeVisible()
-    await page.waitForTimeout(700)
-    expect(await scrolled(), `open at ${width}`).toBe(2000)
-    await page.keyboard.press('Escape')
-    await expect(page.getByRole('dialog')).toHaveCount(0)
-    await page.waitForTimeout(700)
-    expect(await scrolled(), `closed at ${width}`).toBe(2000)
   }
 })
 

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, renderOpen, screen, within } from '@/test/test-utils'
 import App from './App'
@@ -32,8 +32,8 @@ describe('App', () => {
     const { container } = render(<App />)
     const nav = screen.getByRole('navigation', { name: 'Main' })
     const links = within(nav).getAllByRole('link')
-    expect(within(nav).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
-    expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+    expect(within(nav).getByRole('link', { name: 'Get in touch' })).toBeInTheDocument()
+    expect(links.filter((link) => !link.classList.contains('ln-btn')).map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['Software Factory', '#why'],
       ['The problem', '#problem'],
       ['My approach', '#approach'],
@@ -117,12 +117,20 @@ describe('App', () => {
     ])
   })
 
+  // Michael, 13 Dec 2026: the first section had no picture, the others have a video.
+  it('shows a simple drawing of the factory beside the first section, before anything is opened', () => {
+    render(<App />)
+    const picture = within(screen.getByTestId('why-section')).getByTestId('why-picture')
+    expect(within(picture).getByRole('img', { name: content.shift.picture.label })).toHaveTextContent(/Discovery.*Delivery/)
+    expect(picture).toHaveTextContent(content.shift.picture.caption)
+  })
+
   it('keeps one way to book at the top and one at the bottom, and none in the hero', () => {
     const { container } = render(<App />)
     expect(screen.queryByRole('link', { name: /Talk to Michael/i })).not.toBeInTheDocument()
-    expect(within(container.querySelector('#hero') as HTMLElement).queryByRole('button', { name: /Book|Get in touch/i })).not.toBeInTheDocument()
-    expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('button', { name: 'Get in touch' })).toBeInTheDocument()
-    expect(within(container.querySelector('#contact') as HTMLElement).getByRole('button', { name: 'Book 15 minutes with me' })).toBeInTheDocument()
+    expect(within(container.querySelector('#hero') as HTMLElement).queryByRole('link', { name: /Book|Get in touch/i })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Get in touch' })).toBeInTheDocument()
+    expect(within(container.querySelector('#contact') as HTMLElement).getByRole('link', { name: 'Book 15 minutes with me' })).toBeInTheDocument()
   })
 
   it('names the tools in "Why now", below the detailed-view button, not in the hero', async () => {
@@ -156,17 +164,10 @@ describe('App', () => {
     expect(screen.queryByText(/I am not Lovable/i)).not.toBeInTheDocument()
   })
 
-  it('opens the booking pop-up from every contact button, and links to no other booking page or mail', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ slots: [], error: false })))
+  // Michael, 13 Dec 2026: to /hej "instead of the modal".
+  it('leads to /hej from every contact button, and links to no other booking page or mail', () => {
     render(<App />)
-    for (const name of [/Get in touch/i, /Book 15 minutes with me/i]) {
-      const [button] = screen.getAllByRole('button', { name })
-      await userEvent.click(button)
-      const dialog = await screen.findByRole('dialog', { name: 'Book a call with me' })
-      await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    }
-    vi.unstubAllGlobals()
+    for (const name of [/Get in touch/i, /Book 15 minutes with me/i]) expect(screen.getByRole('link', { name })).toHaveAttribute('href', '/hej')
     expect(document.querySelector('a[href*="hej-michael"]')).toBeNull()
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })

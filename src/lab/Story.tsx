@@ -8,13 +8,13 @@ import { ToolLogos } from '@/components/ui/ToolLogos'
 import { approach, approachVideo, impact, michael, outcomesVideo, problem, problemVideo, shift } from '@/content'
 import { Factory } from './Factory'
 import { Flow } from './Flow'
-import { HeadsetCover, HundredCover, PileCover } from './covers'
+import { FactoryCover, HeadsetCover, HundredCover, PileCover } from './covers'
 import { Section } from './Section'
 
 /** The situation: everyone is building a software factory. */
 export function Observation() {
   return (
-    <Section id="why" testId="why-section" trackAs="shift" label={shift.label} heading={shift.heading} sentence={shift.sentence} explore={shift.expand}>
+    <Section id="why" testId="why-section" trackAs="shift" label={shift.label} heading={shift.heading} sentence={shift.sentence} explore={shift.expand} cover={<FactoryCover label={shift.picture.label} />} caption={shift.picture.caption}>
       <p className="ln-measure">{shift.introduction}</p>
       <Factory />
       <ToolLogos label={shift.toolsLabel} limit={6} />

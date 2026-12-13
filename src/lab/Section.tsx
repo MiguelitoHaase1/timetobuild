@@ -19,17 +19,18 @@ interface SectionProps {
   /** The one part that speaks up: its closed part stands on a yellow band. */
   loud?: boolean
   video?: SiteVideo
-  /** The line drawing on the closed video. */
+  /** The line drawing on the closed video. Without a video it stands there as a picture, over its caption. */
   cover?: ReactNode
+  caption?: string
   /** What unfolds. Not in the page until the button is tapped. */
   children: ReactNode
 }
 
 /**
- * One of the four parts of the story, closed: label, claim, one sentence, a button, and Michael's video beside it.
+ * One of the four parts of the story, closed: label, claim, one sentence, a button, and Michael's video or a drawing beside it.
  * The button unfolds the detail under it. The same button, or the one at the end of the detail, folds it up again.
  */
-export function Section({ id, testId, trackAs, label, heading, sentence, explore, loud, video, cover, children }: SectionProps) {
+export function Section({ id, testId, trackAs, label, heading, sentence, explore, loud, video, cover, caption, children }: SectionProps) {
   const sectionRef = useSectionTracking(trackAs)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const returnToTop = useRef(false)
@@ -76,7 +77,16 @@ export function Section({ id, testId, trackAs, label, heading, sentence, explore
             </button>
           </div>
         </div>
-        {video && <VideoFigure video={video} testId={`${id}-video`} cover={cover} />}
+        {video ? (
+          <VideoFigure video={video} testId={`${id}-video`} cover={cover} />
+        ) : (
+          cover && (
+            <figure className="ln-figure" data-testid={`${id}-picture`}>
+              <div className="ln-figure__frame"><div className="ln-cover__art h-full py-3">{cover}</div></div>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          )
+        )}
       </div>
 
       {/* Always in the page, so aria-controls has something to point at. Empty until the tap. */}

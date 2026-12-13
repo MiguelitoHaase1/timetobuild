@@ -6,6 +6,11 @@ export const shift = {
   expand: "What is a software factory?",
   /** The one sentence under the heading. */
   sentence: "Your competitors are already building one. AI writes the code, and it ships faster than ever.",
+  /** The drawing beside the closed section, where the other three have a video. A simple version of the full factory (Michael, 13 Dec 2026). */
+  picture: {
+    caption: "Inside a software factory",
+    label: "A software factory: work moves through discovery, delivery and operations, past three gates, and what happens in production comes back as new work.",
+  },
   /** One line above the drawing. */
   introduction: "Companies of every kind are building one: a harness around AI coding tools that lets them discover, build, ship and operate software faster than ever.",
   /** The label over the tools row, under the drawing. */

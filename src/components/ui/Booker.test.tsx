@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useState } from 'react'
 import userEvent from '@testing-library/user-event'
 import { act, fireEvent, render, screen, within } from '@/test/test-utils'
-import { BookingModal } from './BookingModal'
+import { Booker } from './Booker'
+import type { CallLength } from '@/lib/booking'
 
 // Copenhagen is an hour ahead of UTC in December.
 const OPEN: Record<string, string[]> = {
@@ -27,10 +29,20 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+/** The page keeps the length of the call, in its address. */
+function Page({ onFilling }: { onFilling: (filling: boolean) => void }) {
+  const [minutes, setMinutes] = useState<CallLength>(15)
+  return (
+    <>
+      <button onClick={() => setMinutes(45)}>The address changes</button>
+      <Booker minutes={minutes} onMinutes={setMinutes} onFilling={onFilling} />
+    </>
+  )
+}
 const open = () => {
-  const onClose = vi.fn()
-  render(<BookingModal onClose={onClose} />)
-  return onClose
+  const onFilling = vi.fn()
+  render(<Page onFilling={onFilling} />)
+  return onFilling
 }
 const pickFirst = async () => {
   open()
@@ -38,7 +50,7 @@ const pickFirst = async () => {
 }
 const confirm = () => userEvent.click(screen.getByRole('button', { name: 'Confirm the meeting' }))
 
-describe('BookingModal', () => {
+describe('Booker', () => {
   it('starts at 15 minutes and shows the open times per day, in Copenhagen time', async () => {
     open()
     expect(screen.getByRole('radio', { name: '15 min' })).toBeChecked()
@@ -51,20 +63,23 @@ describe('BookingModal', () => {
     expect(screen.queryByRole('button', { name: '10:30 to 10:45' })).not.toBeInTheDocument()
   })
 
-  it('says nothing about who Michael is, Time To Build or Lovable: the page does', async () => {
-    open()
-    await screen.findByRole('group', { name: 'Day' })
-    expect(screen.getByRole('dialog')).not.toHaveTextContent(/Haase|Time To Build|Lovable|factory/i)
-  })
-
   it('asks for new times when the length changes, and books that length', async () => {
     open()
     await userEvent.click(screen.getByRole('radio', { name: '45 min' }))
     await userEvent.click(await screen.findByRole('button', { name: '14:00 to 14:45' }))
     await userEvent.type(screen.getByLabelText('Your email'), 'alex@example.com')
     await confirm()
-    expect(await screen.findByRole('dialog', { name: "You're booked" })).toBeInTheDocument()
+    expect(await screen.findByText("You're booked")).toBeInTheDocument()
     expect(posts).toEqual([{ start: '2026-12-16T13:00:00.000Z', duration: 45, email: 'alex@example.com', note: '', location: '' }])
+  })
+
+  it('books the length the time was picked for, also when Back changes the address under the form', async () => {
+    await pickFirst()
+    await userEvent.click(screen.getByRole('button', { name: 'The address changes' }))
+    expect(screen.getByRole('heading', { name: 'Monday 14 December, 10:00–10:15' })).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Your email'), 'alex@example.com')
+    await confirm()
+    expect(posts).toEqual([expect.objectContaining({ start: '2026-12-14T09:00:00.000Z', duration: 15 })])
   })
 
   it('ignores a slow answer for a length that is no longer chosen', async () => {
@@ -119,26 +134,28 @@ describe('BookingModal', () => {
   })
 
   it('stays put while the booking is on its way, then confirms the time that was sent', async () => {
-    const onClose = open()
+    const onFilling = open()
     await userEvent.click(await screen.findByRole('button', { name: '10:00 to 10:15' }))
     await userEvent.type(screen.getByLabelText('Your email'), 'alex@example.com')
     let reply: (response: Response) => void = () => {}
     fetchMock.mockImplementationOnce(() => new Promise<Response>((resolve) => (reply = resolve)))
     const before = fetchMock.mock.calls.length
+    /** True when the browser asks before it leaves the page. */
+    const asksToStay = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+    expect(asksToStay()).toBe(false)
     await confirm()
     expect(screen.getByRole('button', { name: 'Booking…' })).toHaveFocus()
+    expect(asksToStay()).toBe(true)
     await userEvent.click(screen.getByRole('button', { name: 'Booking…' }))
     await userEvent.click(screen.getByRole('button', { name: /Other times/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'Close' }))
-    await userEvent.keyboard('{Escape}')
     await userEvent.type(screen.getByLabelText('Your email'), '.changed')
-    expect(onClose).not.toHaveBeenCalled()
+    expect(onFilling).toHaveBeenLastCalledWith(true)
     expect(fetchMock.mock.calls).toHaveLength(before + 1)
     await act(async () => reply(Response.json({ booked: true, reason: '' })))
     expect(screen.getByRole('status')).toHaveTextContent('Monday 14 December, 10:00–10:15')
     expect(screen.getByRole('status')).toHaveTextContent('to alex@example.com.')
-    await userEvent.click(screen.getByRole('button', { name: 'Done' }))
-    expect(onClose).toHaveBeenCalledOnce()
+    expect(onFilling).toHaveBeenLastCalledWith(false)
+    expect(asksToStay()).toBe(false)
   })
 
   it('warns that you may be booked already when no answer comes back', async () => {
@@ -187,16 +204,6 @@ describe('BookingModal', () => {
     open()
     await userEvent.click(screen.getByRole('radio', { name: '60 min' }))
     expect(await screen.findByText(/No open times for 60 minutes/)).toBeInTheDocument()
-  })
-
-  it('keeps Tab inside the pop-up and closes on Escape', async () => {
-    const onClose = open()
-    const last = await screen.findByRole('button', { name: '10:30 to 10:45' })
-    last.focus()
-    await userEvent.tab()
-    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
-    await userEvent.keyboard('{Escape}')
-    expect(onClose).toHaveBeenCalledOnce()
   })
 
   it('adds what you say to what you typed, while the button is held', async () => {

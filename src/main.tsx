@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { PostHogProvider } from '@posthog/react'
 import App from './App.tsx'
+import { Hej } from './pages/Hej.tsx'
 import { ImpactPrototypes } from './pages/ImpactPrototypes.tsx'
 import { PageViewTracker } from './components/analytics'
 import { posthogConfig } from './lib/analytics'
@@ -21,6 +22,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <PageViewTracker />
         <Routes>
           <Route path="/" element={<App />} />
+          <Route path="/hej/:length?" element={<Hej />} />
           <Route path="/prototype-impact" element={<ImpactPrototypes />} />
         </Routes>
       </BrowserRouter>

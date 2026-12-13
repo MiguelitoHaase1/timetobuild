@@ -82,10 +82,4 @@ describe('The Lab Notebook page', () => {
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByTestId(modal)).toBeNull()
   })
-
-  it.each([/Get in touch/, /Book 15 minutes with me/])('opens the booking pop-up from %s', async (name) => {
-    render(<App />)
-    await userEvent.click(screen.getByRole('button', { name }))
-    expect(screen.getByRole('dialog', { name: 'Book a call with me' })).toBeInTheDocument()
-  })
 })

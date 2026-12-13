@@ -20,6 +20,12 @@ export function useSectionTracking(sectionName: string) {
   const { trackEvent } = useAnalytics();
   const startTime = useRef<number>();
   const elementRef = useRef<HTMLElement>(null);
+  // In a ref: trackEvent changes with the address, and /hej changes its address with the length of the call.
+  // Starting over then would count the same reading time twice.
+  const track = useRef(trackEvent);
+  useEffect(() => {
+    track.current = trackEvent;
+  }, [trackEvent]);
 
   useEffect(() => {
     const element = elementRef.current;
@@ -31,14 +37,14 @@ export function useSectionTracking(sectionName: string) {
         if (visible && !startTime.current) {
           // Section came into view
           startTime.current = Date.now();
-          trackEvent(ANALYTICS_EVENTS.SECTION_VIEW, { section: sectionName });
+          track.current(ANALYTICS_EVENTS.SECTION_VIEW, { section: sectionName });
         } else if (!visible && startTime.current) {
           // Section left view - track time spent
           const timeSpent = Math.round((Date.now() - startTime.current) / 1000);
 
           // Only track if user spent at least 1 second
           if (timeSpent >= 1) {
-            trackEvent(ANALYTICS_EVENTS.SECTION_TIME, {
+            track.current(ANALYTICS_EVENTS.SECTION_TIME, {
               section: sectionName,
               seconds: timeSpent,
             });
@@ -63,14 +69,14 @@ export function useSectionTracking(sectionName: string) {
       if (startTime.current) {
         const timeSpent = Math.round((Date.now() - startTime.current) / 1000);
         if (timeSpent >= 1) {
-          trackEvent(ANALYTICS_EVENTS.SECTION_TIME, {
+          track.current(ANALYTICS_EVENTS.SECTION_TIME, {
             section: sectionName,
             seconds: timeSpent,
           });
         }
       }
     };
-  }, [sectionName, trackEvent]);
+  }, [sectionName]);
 
   return elementRef;
 }

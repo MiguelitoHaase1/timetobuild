@@ -21,6 +21,8 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  // /hej is its own document, so a shared link carries its own title. vercel.json points the address at it.
+  build: { rollupOptions: { input: ['index.html', 'hej.html'] } },
   server: {
     port: 5173,
     strictPort: true,

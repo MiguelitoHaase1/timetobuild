@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-const WIDTHS = { narrow: 'max-w-xl', default: 'max-w-5xl', wide: 'max-w-7xl' }
+const WIDTHS = { default: 'max-w-5xl', wide: 'max-w-7xl' }
 
 interface PortalDialogProps {
   isOpen: boolean
@@ -11,7 +11,7 @@ interface PortalDialogProps {
   title: string
   /** Prefix for the test ids: `<testId>-modal` and `<testId>-backdrop`. */
   testId: string
-  /** `wide` is for drawings that need six columns, `narrow` for a form. */
+  /** `wide` is for drawings that need six columns. */
   size?: keyof typeof WIDTHS
   children: ReactNode
 }

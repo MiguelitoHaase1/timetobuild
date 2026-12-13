@@ -38,7 +38,7 @@ export const ANALYTICS_EVENTS = {
   // CTA interactions
   CTA_CLICK_EMAIL: 'cta_click_email',
   CTA_CLICK_BOOKING: 'cta_click_booking',
-  // Somebody booked a call in the pop-up. Length and place only, never who.
+  // Somebody booked a call on /hej. Length and place only, never who.
   BOOKING_CONFIRMED: 'booking_confirmed',
   CTA_TOGGLE_DETAILS: 'cta_toggle_details',
 

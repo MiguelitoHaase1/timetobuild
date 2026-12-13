@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { career, contact, michael, partners, site } from '@/content'
-import { useAnalytics, useBooking, useSectionTracking } from '@/hooks'
+import { useAnalytics, useSectionTracking } from '@/hooks'
 
 function LogoRow({ logo, name, title, line }: { logo: string; name: string; title: string; line: string }) {
   return (
@@ -83,7 +83,6 @@ export function About() {
 export function Contact() {
   const sectionRef = useSectionTracking('contact')
   const { trackEvent, EVENTS } = useAnalytics()
-  const openBooking = useBooking()
   const [more, setMore] = useState(false)
 
   const toggleMore = () => {
@@ -96,9 +95,9 @@ export function Contact() {
       <h2 className="ln-h2">{contact.mainText}</h2>
       <p className="ln-measure">{site.closingBody}</p>
       <div className="ln-actions items-center">
-        <button type="button" aria-haspopup="dialog" onClick={() => openBooking('contact_cta')} className="ln-btn ln-btn--call">
+        <a href={site.bookingPage} onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'contact_cta' })} className="ln-btn ln-btn--call">
           {contact.bookingText} <span aria-hidden="true">→</span>
-        </button>
+        </a>
         <button type="button" aria-expanded={more} aria-label={more ? 'Show less' : 'Show more details'} onClick={toggleMore} className="ln-mono ln-link min-h-[44px] px-1">
           {more ? <>Less <span aria-hidden="true">↑</span></> : <>More <span aria-hidden="true">↓</span></>}
         </button>

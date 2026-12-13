@@ -33,14 +33,14 @@ interface HoldToTalkProps {
 
 /**
  * Hold the button and talk: the browser turns it into text after what is already typed.
- * Same as on Michael's booking page. Shows nothing in a browser that can't do it.
+ * Shows nothing in a browser that can't do it.
  */
 export function HoldToTalk({ value, onChange, onActiveChange, maxLength }: HoldToTalkProps) {
   const recognition = useRef<Recognition | null>(null)
   const [phase, setPhase] = useState<'idle' | 'listening' | 'finishing'>('idle')
   const [problem, setProblem] = useState('')
 
-  // Closing the pop-up mid-sentence switches the microphone off.
+  // Leaving the form mid-sentence switches the microphone off.
   useEffect(
     () => () => {
       const current = recognition.current
@@ -104,7 +104,7 @@ export function HoldToTalk({ value, onChange, onActiveChange, maxLength }: HoldT
         type="button"
         aria-label="Hold to talk"
         aria-pressed={phase === 'listening'}
-        // Not `disabled`: that would drop the keyboard focus out of the pop-up.
+        // Not `disabled`: that would drop the keyboard focus.
         aria-disabled={phase === 'finishing'}
         onPointerDown={(event) => {
           if (event.button !== 0) return

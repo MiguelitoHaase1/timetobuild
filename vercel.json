@@ -4,6 +4,7 @@
   },
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -42,6 +43,14 @@
     {
       "source": "/api/booking/:path(slots|book)",
       "destination": "https://hej-michael.lovable.app/api/public/:path"
+    },
+    {
+      "source": "/hej",
+      "destination": "/hej.html"
+    },
+    {
+      "source": "/hej/:length(30mins|45mins|60mins)",
+      "destination": "/hej.html"
     },
     {
       "source": "/improve/login",

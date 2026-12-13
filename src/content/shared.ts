@@ -1,6 +1,7 @@
 export const contact = {
   name: "Michael Haase",
   email: "michael@timetobuild.ai",
+  phone: { label: "+45 93 86 46 47", href: "tel:+4593864647" },
   domain: "timetobuild.ai",
   bookingText: "Book 15 minutes with me",
   mainText: "Start with a short call.",
@@ -45,6 +46,8 @@ export const site = {
     { label: "What you gain", href: "#impact" },
   ],
   headerCta: "Get in touch",
+  /** Where every "get in touch" button leads (Michael, 13 Dec 2026). It was a pop-up before. */
+  bookingPage: "/hej",
 } as const;
 
 export const cta = {
