@@ -1,10 +1,9 @@
 import { OutcomeConveyor } from '@/components/ui/OutcomeConveyor'
 import { hero, heroVideo } from '@/content'
 import { useSectionTracking } from '@/hooks'
-import { Podcast } from './Podcast'
 import { VideoFigure } from './VideoFigure'
 
-/** The claim of the whole page, with the video up front. It ends with the podcast, for readers who can't look at a screen. */
+/** The claim of the whole page, with the video up front. */
 export function Hero() {
   const sectionRef = useSectionTracking('hero')
   const lead = hero.heading.slice(0, hero.heading.length - hero.headingAccent.length)
@@ -38,8 +37,6 @@ export function Hero() {
           </div>
         </figure>
       </div>
-
-      <Podcast />
     </section>
   )
 }

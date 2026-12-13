@@ -228,3 +228,24 @@ test('gives what the client gains the biggest headline after the first, on its o
   }
   await expect(page.locator('.ln-band')).toHaveCount(1)
 })
+
+test('has the podcast in a box on a phone that hides nothing, closes for good and comes back, and nowhere on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const box = page.getByTestId('podcast')
+  await expect(box).toBeVisible()
+
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  const footer = await page.locator('.ln-footer').boundingBox()
+  expect(footer!.y + footer!.height).toBeLessThan((await box.boundingBox())!.y)
+
+  await page.getByRole('button', { name: 'Close the podcast' }).click()
+  await page.reload()
+  await expect(box).toHaveCount(0)
+  await page.getByRole('button', { name: 'Listen to this page as a podcast' }).click()
+  await expect(box).toBeVisible()
+
+  await page.setViewportSize({ width: 768, height: 1024 })
+  await expect(box).toHaveCount(0)
+  await expect(page.locator('audio')).toHaveCount(0)
+})

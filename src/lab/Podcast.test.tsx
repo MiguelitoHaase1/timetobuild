@@ -27,16 +27,18 @@ const start = async () => {
 /** What the lock screen would call for one of its buttons. */
 const lockScreen = (action: string) => mediaSession.setActionHandler.mock.calls.find(([name]) => name === action)?.[1] as (details: object) => void
 
-/** Catches the watcher on the player (the page has others, for the sections), and returns a way to scroll it out of view. */
-const watchScrolling = () => {
-  let report: (entries: { isIntersecting: boolean }[]) => void = () => {}
-  vi.stubGlobal('IntersectionObserver', class {
-    constructor(private callback: typeof report) {}
-    observe(target: Element) { if (target.getAttribute('data-testid') === 'podcast') report = this.callback }
-    disconnect() {}
-    unobserve() {}
+/** A phone, or a wide screen. The podcast is on phones only. */
+const screenIs = (phone: boolean) => vi.stubGlobal('matchMedia', (query: string) => ({ matches: phone && query.includes('max-width'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+
+/** What the browser remembers between visits. The test environment's own storage is not a real one. */
+let kept: Record<string, string> = {}
+const storage = (refuses = false) => {
+  const refuse = () => { if (refuses) throw new DOMException('denied', 'SecurityError') }
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => { refuse(); return kept[key] ?? null },
+    setItem: (key: string, value: string) => { refuse(); kept[key] = value },
+    removeItem: (key: string) => { refuse(); delete kept[key] },
   })
-  return (away: boolean) => act(() => report([{ isIntersecting: !away }]))
 }
 
 beforeEach(() => {
@@ -47,6 +49,9 @@ beforeEach(() => {
   vi.stubGlobal('MediaMetadata', class { constructor(init: object) { Object.assign(this, init) } })
   Object.defineProperty(navigator, 'mediaSession', { configurable: true, value: mediaSession })
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+  kept = {}
+  storage()
+  screenIs(true)
 })
 
 afterEach(() => {
@@ -55,21 +60,43 @@ afterEach(() => {
   Reflect.deleteProperty(navigator, 'mediaSession')
 })
 
-describe('The podcast after the Shakespeare quote', () => {
-  it('says what it is in Michael’s words, with the length from the content file, right after the quote', () => {
+describe('The podcast, a small box at the bottom of a phone screen', () => {
+  it('is there from the start, with the four moments, one line, a play button and an x, and takes no focus', () => {
     render(<App />)
     const box = screen.getByTestId('podcast')
-    for (const line of [podcast.invite, podcast.offer, podcast.otherwise, podcast.length]) expect(box).toHaveTextContent(line)
-    expect(box).toHaveTextContent('7-minute podcast')
+    expect(box).toHaveAccessibleName(podcast.label)
+    expect(box).toHaveTextContent(podcast.invite)
     // When it fits: four drawings, in this order, each with a word. They are a list to read, with nothing to press.
     const moments = screen.getByTestId('podcast-moments')
     expect([...moments.querySelectorAll('li')].map((item) => item.textContent)).toEqual(['Driving', 'Walking', 'Cycling', 'Cooking'])
     expect(moments.querySelectorAll('svg')).toHaveLength(4)
     expect(moments.querySelector('button, a')).toBeNull()
-    expect(moments.compareDocumentPosition(screen.getByText(podcast.invite)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(toggle()).toHaveAccessibleName(`${podcast.listen}: ${podcast.title} (7 minutes 26 seconds)`)
+    expect(screen.getByTestId('podcast-close')).toHaveAccessibleName(podcast.close)
     expect(podcast.length).toBe(`${Math.floor(podcast.seconds / 60)}:${String(podcast.seconds % 60).padStart(2, '0')}`)
-    expect(screen.getByTestId('hero-quote').compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(screen.getByTestId('hero-quote').closest('section')).toBe(box.closest('section'))
+    expect(document.body).toHaveFocus()
+    expect(screen.queryByTestId('podcast-back')).toBeNull()
+  })
+
+  it('is nowhere on a wide screen: no box, no sound element, no room kept for it', () => {
+    screenIs(false)
+    render(<App />)
+    for (const part of ['podcast', 'podcast-audio', 'podcast-room', 'podcast-back']) expect(screen.queryByTestId(part)).toBeNull()
+    expect(document.querySelector('audio')).toBeNull()
+  })
+
+  it('is no longer in the opening: that ends with the Shakespeare quote', () => {
+    render(<App />)
+    const opening = screen.getByTestId('hero-quote').closest('section')!
+    expect(opening.contains(screen.getByTestId('podcast'))).toBe(false)
+    expect(opening.querySelector('audio')).toBeNull()
+  })
+
+  it('leaves as much empty room under the footer as the box is tall, so the whole page scrolls clear of it', () => {
+    render(<App />)
+    const room = screen.getByTestId('podcast-room')
+    expect(parseInt(room.style.height)).toBeGreaterThanOrEqual(88)
+    expect(document.querySelector('footer')!.compareDocumentPosition(room) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('asks for nothing before somebody presses play', () => {
@@ -207,54 +234,16 @@ describe('The podcast after the Shakespeare quote', () => {
     expect(await screen.findByText(podcast.failed)).toBeInTheDocument()
   })
 
-  it('offers a small pause in the corner once the player has scrolled away, and only while it plays', async () => {
-    const scrollAway = watchScrolling()
-    render(<App />)
-    scrollAway(true)
-    expect(screen.queryByTestId('podcast-corner')).toBeNull()
-
-    scrollAway(false)
-    await start()
-    expect(screen.queryByTestId('podcast-corner')).toBeNull()
-    scrollAway(true)
-    const corner = screen.getByTestId('podcast-corner')
-    expect(corner).toHaveAccessibleName(`${podcast.pause}: ${podcast.title}`)
-
-    await userEvent.click(corner)
-    expect(toggle()).toHaveAccessibleName(podcast.play)
-    expect(screen.getByTestId('podcast-corner')).toHaveAccessibleName(`${podcast.play}: ${podcast.title}`)
-    scrollAway(false)
-    expect(screen.queryByTestId('podcast-corner')).toBeNull()
-  })
-
-  it('keeps the same corner button, and the focus on it, while the sound is on its way back', async () => {
-    const scrollAway = watchScrolling()
+  it('carries on from the same place after the connection dropped', async () => {
     render(<App />)
     await start()
-    scrollAway(true)
-    const corner = screen.getByTestId('podcast-corner')
-    await userEvent.click(corner)
-    // A real browser says "play" a moment later, and here it hasn't yet.
-    play.mockImplementationOnce(() => new Promise(() => {}))
-    await userEvent.click(corner)
-    expect(screen.getByTestId('podcast-corner')).toBe(corner)
-    expect(corner).toHaveFocus()
-  })
-
-  it('says in the corner that the sound stopped when the connection drops, and carries on from the same place', async () => {
-    const scrollAway = watchScrolling()
-    render(<App />)
-    await start()
-    scrollAway(true)
     audio().currentTime = 200
     fireEvent.timeUpdate(audio())
     Object.defineProperty(audio(), 'error', { configurable: true, value: { code: 2 } })
     audio().currentTime = 0 // some browsers forget
     fireEvent.error(audio())
-    const corner = screen.getByTestId('podcast-corner')
-    expect(corner).toHaveTextContent(podcast.failedShort)
-    expect(corner).toHaveAccessibleName(podcast.failed)
-    await userEvent.click(corner)
+    expect(screen.getByRole('status')).toHaveTextContent(podcast.failed)
+    await userEvent.click(toggle())
     expect(load).toHaveBeenCalledTimes(1)
     expect(audio().currentTime).toBe(200)
   })
@@ -280,199 +269,111 @@ describe('The podcast after the Shakespeare quote', () => {
   })
 })
 
-describe('The small podcast box on a phone', () => {
-  const box = () => screen.queryByTestId('podcast-box')
-  const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms) })
-  const phone = () => vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+describe('The x on the podcast box, and the way back', () => {
+  const box = () => screen.queryByTestId('podcast')
+  const x = () => screen.getByTestId('podcast-close')
+  const back = () => screen.getByTestId('podcast-back')
 
-  /** Catches the watchers on the player and on the closing sheet, and returns a way to scroll either in or out of view. */
-  const watchPage = () => {
-    type Report = (entries: object[]) => void
-    // The sections have watchers of their own on the same elements, so every one of them hears the news, as in a browser.
-    const reports: Record<string, Report[]> = {}
-    vi.stubGlobal('IntersectionObserver', class {
-      constructor(private callback: Report) {}
-      observe(target: Element) { (reports[target.getAttribute('data-testid') ?? ''] ??= []).push(this.callback) }
-      disconnect() {}
-      unobserve() {}
-    })
-    const tell = (name: string, onScreen: boolean) => act(() => {
-      const entry = { isIntersecting: onScreen, intersectionRatio: onScreen ? 1 : 0, rootBounds: null, intersectionRect: { height: 0 } }
-      for (const report of reports[name] ?? []) report([entry])
-    })
-    return {
-      player: (onScreen: boolean) => tell('podcast', onScreen),
-      closingSheet: (onScreen: boolean) => tell('contact-section', onScreen),
-    }
-  }
-
-  /** A phone, with the player scrolled out of view: what a reader has after a few seconds. */
-  const open = () => {
-    phone()
-    const scroll = watchPage()
+  it('closes the box and leaves one line under the footer, on this visit and the next', async () => {
     render(<App />)
-    scroll.player(false)
-    return scroll
-  }
-
-  /** What the browser remembers between visits. The test environment's own storage is not a real one. */
-  let kept: Record<string, string> = {}
-  const storage = (refuses = false) => vi.stubGlobal('localStorage', {
-    getItem: (key: string) => { if (refuses) throw new DOMException('denied', 'SecurityError'); return kept[key] ?? null },
-    setItem: (key: string, value: string) => { if (refuses) throw new DOMException('denied', 'SecurityError'); kept[key] = value },
-  })
-
-  beforeEach(() => {
-    vi.useFakeTimers()
-    kept = {}
-    storage()
-  })
-
-  afterEach(() => {
-    vi.useRealTimers()
-  })
-
-  it('comes up 15 seconds after the page opened, not before, and takes no focus', () => {
-    open()
-    wait(14_900)
+    await userEvent.click(x())
     expect(box()).toBeNull()
-    wait(200)
-    expect(box()).toHaveTextContent(podcast.boxLine)
-    expect(box()).toHaveTextContent(podcast.length)
-    expect(screen.getByTestId('podcast-box-close')).toHaveAccessibleName(podcast.boxClose)
+    expect(screen.queryByTestId('podcast-room')).toBeNull()
+    expect(back()).toHaveTextContent(podcast.bringBack)
+    expect(back()).toHaveFocus()
+    expect(document.querySelector('footer')!.compareDocumentPosition(back()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(kept['ttb-podcast-player']).toBe('closed')
+
+    cleanup()
+    render(<App />)
+    expect(box()).toBeNull()
+    expect(back()).toBeInTheDocument()
     expect(document.body).toHaveFocus()
-    expect(audio()).not.toHaveAttribute('src')
   })
 
-  it('stays away on a wide screen', () => {
-    const scroll = watchPage()
+  it('comes back from the line under the footer, also on the visit after', async () => {
+    kept['ttb-podcast-player'] = 'closed'
     render(<App />)
-    scroll.player(false)
-    wait(60_000)
-    expect(box()).toBeNull()
-  })
-
-  it('waits while the player itself is on screen', () => {
-    const scroll = open()
-    scroll.player(true)
-    wait(20_000)
-    expect(box()).toBeNull()
-    scroll.player(false)
-    expect(box()).toBeInTheDocument()
-    scroll.player(true)
-    expect(box()).toBeNull()
-  })
-
-  it('waits while the closing sheet with the contact button is on screen', () => {
-    const scroll = open()
-    scroll.closingSheet(true)
-    wait(20_000)
-    expect(box()).toBeNull()
-    scroll.closingSheet(false)
-    expect(box()).toBeInTheDocument()
-    scroll.closingSheet(true)
-    expect(box()).toBeNull()
-  })
-
-  it('waits while a video plays', () => {
-    open()
-    fireEvent.click(screen.getByRole('button', { name: /^Play video: Time To Build in 90 seconds/ }))
-    const video = screen.getByTestId('hero-video-player')
-    Object.defineProperty(video, 'paused', { configurable: true, value: false })
-    wait(20_000)
-    expect(box()).toBeNull()
-    Object.defineProperty(video, 'paused', { configurable: true, value: true })
-    wait(1_000)
-    expect(box()).toBeInTheDocument()
-  })
-
-  it('waits while a pop-up is open, and goes when one opens', () => {
-    open()
-    wait(15_000)
-    expect(box()).toBeInTheDocument()
-    const popUp = document.body.appendChild(document.createElement('div'))
-    popUp.setAttribute('role', 'dialog')
-    wait(1_000)
-    expect(box()).toBeNull()
-    popUp.remove()
-    wait(1_000)
-    expect(box()).toBeInTheDocument()
-  })
-
-  it('goes for good when the x is pressed, also on the next visit', () => {
-    const first = open()
-    wait(15_000)
-    fireEvent.click(screen.getByTestId('podcast-box-close'))
-    expect(box()).toBeNull()
-    first.player(true)
-    first.player(false)
-    wait(60_000)
-    expect(box()).toBeNull()
-    expect(kept['ttb-podcast-box']).toBe('closed')
+    await userEvent.click(back())
+    expect(box()).toHaveTextContent(podcast.invite)
+    expect(toggle()).toHaveFocus()
+    expect(screen.queryByTestId('podcast-back')).toBeNull()
+    expect(kept['ttb-podcast-player']).toBeUndefined()
+    expect(play).not.toHaveBeenCalled()
 
     cleanup()
-    open()
-    wait(60_000)
-    expect(box()).toBeNull()
+    render(<App />)
+    expect(box()).toBeInTheDocument()
   })
 
-  it('plays the one <audio> element, and gives way to the corner button', () => {
-    open()
-    wait(15_000)
-    fireEvent.click(screen.getByTestId('podcast-box-play'))
+  it('stops the sound when it is pressed while the podcast plays, and gives the lock screen back', async () => {
+    render(<App />)
+    await start()
+    expect(mediaSession.metadata).not.toBeNull()
+    expect(x()).toHaveAccessibleName(podcast.stopAndClose)
+    await userEvent.click(x())
+    expect(pause.mock.contexts).toContain(audio())
+    expect(box()).toBeNull()
+    expect(mediaSession.metadata).toBeNull()
     expect(document.querySelectorAll('audio')).toHaveLength(1)
-    expect(audio()).toHaveAttribute('src', podcast.src)
-    expect(play.mock.contexts).toEqual([audio()])
-    expect(box()).toBeNull()
-    expect(screen.getByTestId('podcast-corner')).toHaveFocus()
-    expect(kept['ttb-podcast-box']).toBe('closed')
   })
 
-  it('never comes up once the podcast has been started in the page, now or on the next visit', () => {
-    const scroll = open()
-    scroll.player(true)
-    fireEvent.click(toggle())
-    fireEvent.click(toggle())
-    scroll.player(false)
-    wait(60_000)
-    expect(box()).toBeNull()
-
-    cleanup()
-    open()
-    wait(60_000)
-    expect(box()).toBeNull()
+  it('cannot be started again from the lock screen or a headset after the x', async () => {
+    render(<App />)
+    await start()
+    await userEvent.click(x())
+    expect(audio()).not.toHaveAttribute('src')
+    pause.mockClear()
+    // Safari calls play() on the element itself when the page has no handler.
+    act(() => void audio().play())
+    expect(pause.mock.contexts).toContain(audio())
   })
 
-  it('works when the browser refuses storage: it shows, and the x closes it for this visit', () => {
-    storage(true)
-    open()
-    wait(15_000)
+  it('keeps the place in the podcast, so the box comes back as the player and play goes on from there', async () => {
+    render(<App />)
+    await start()
+    audio().currentTime = 200
+    fireEvent.timeUpdate(audio())
+    await userEvent.click(x())
+    await userEvent.click(back())
+    expect(elapsed()).toBe('3:20')
+    expect(toggle()).toHaveAccessibleName(podcast.play)
+    await userEvent.click(toggle())
+    expect(audio().currentTime).toBe(200)
+    expect(mediaSession.metadata?.title).toBe(podcast.title)
+  })
+
+  it('stays, playing, when the phone is turned on its side and the screen is wide', async () => {
+    const { rerender } = render(<App />)
+    await start()
+    screenIs(false)
+    rerender(<App />)
     expect(box()).toBeInTheDocument()
-    fireEvent.click(screen.getByTestId('podcast-box-close'))
-    expect(box()).toBeNull()
-    wait(60_000)
-    expect(box()).toBeNull()
+    expect(audio()).toHaveAttribute('src', podcast.src)
   })
 
-  it('counts the box coming up, the x, and where a play came from', () => {
+  it('works when the browser refuses storage: the box shows, the x closes it, the line brings it back', async () => {
+    storage(true)
+    render(<App />)
+    expect(box()).toBeInTheDocument()
+    await userEvent.click(x())
+    expect(box()).toBeNull()
+    await userEvent.click(back())
+    expect(box()).toBeInTheDocument()
+  })
+
+  it('counts the box being there, a play, the x and the way back', async () => {
     const capture = vi.fn()
     const posthog = vi.spyOn(posthogReact, 'usePostHog').mockReturnValue({ capture } as unknown as ReturnType<typeof posthogReact.usePostHog>)
-    open()
-    wait(15_000)
-    expect(capture).toHaveBeenCalledWith('podcast_box_shown', expect.anything())
-    fireEvent.click(screen.getByTestId('podcast-box-play'))
-    expect(capture).toHaveBeenCalledWith('podcast_play', expect.objectContaining({ from: 'box' }))
-
-    cleanup()
-    kept = {}
-    capture.mockClear()
-    const scroll = open()
-    wait(15_000)
-    fireEvent.click(screen.getByTestId('podcast-box-close'))
-    expect(capture).toHaveBeenCalledWith('podcast_box_closed', expect.anything())
-    scroll.player(true)
-    fireEvent.click(toggle())
-    expect(capture).toHaveBeenCalledWith('podcast_play', expect.objectContaining({ from: 'page' }))
+    render(<App />)
+    expect(capture.mock.calls.filter(([name]) => name === 'podcast_box_shown')).toHaveLength(1)
+    await start()
+    expect(capture).toHaveBeenCalledWith('podcast_play', expect.objectContaining({ src: podcast.src }))
+    await userEvent.click(x())
+    expect(capture).toHaveBeenCalledWith('podcast_box_closed', expect.objectContaining({ playing: true }))
+    await userEvent.click(back())
+    expect(capture).toHaveBeenCalledWith('podcast_box_reopened', expect.anything())
+    expect(capture.mock.calls.filter(([name]) => name === 'podcast_box_shown')).toHaveLength(1)
     posthog.mockRestore()
   })
 })

@@ -3,7 +3,8 @@ export const AUDIO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/o
 
 /**
  * The whole of Time To Build as a short podcast, for somebody who can't look at a screen: driving, walking, cycling or cooking.
- * The words are Michael's own (13 Dec 2026), tightened. The player sits right after the Shakespeare quote (lab/Podcast.tsx).
+ * It lives on phones only, as a small box at the bottom of the screen that is there from the start and can be closed (lab/Podcast.tsx).
+ * Michael's idea and words (13 Dec 2026), tightened to fit the box.
  */
 export const podcast = {
   src: `${AUDIO_HOST}/ttb-podcast-v2.mp3`,
@@ -17,16 +18,16 @@ export const podcast = {
   length: "7:26",
   /** The same running time in seconds, for the seek bar until the file has said its own. */
   seconds: 446,
-  /** When it fits: four small drawings over the words, each with one of these under it. The invite points at them. */
+  /** When it fits: four small drawings, each with one of these under it. The invite points at them. */
   moments: ["Driving", "Walking", "Cycling", "Cooking"],
-  invite: "Want to listen to a short version of Time To Build while you do one of these?",
-  offer: "Here's a 7-minute podcast for you, just for that.",
-  /** Who it is not for. */
-  otherwise: "If you can look at a screen, this page is better.",
-  /** On a phone, after 15 seconds: a small box at the bottom of the screen with this line, the drawings and a play button. */
-  boxLine: "Want to just listen?",
-  boxLabel: "The page as a podcast",
-  boxClose: "Close, and don't show this again",
+  invite: "Doing one of these? Listen to this page in 7 minutes.",
+  /** What a screen reader calls the box. */
+  label: "Time To Build as a podcast",
+  /** The x. While it plays, the x stops the sound too. */
+  close: "Close the podcast",
+  stopAndClose: "Stop the podcast and close it",
+  /** After the x: one quiet line under the footer that brings the box back. */
+  bringBack: "Listen to this page as a podcast",
   listen: "Listen",
   play: "Play",
   pause: "Pause",
@@ -35,10 +36,8 @@ export const podcast = {
   back: "Back 15 seconds",
   forward: "Forward 15 seconds",
   position: "Position in the podcast",
-  /** Under the controls while it plays. */
-  locked: "It keeps playing when you lock your phone.",
+  /** Under the seek bar while it plays. */
+  locked: "Plays on when you lock your phone.",
   loading: "Loading the podcast.",
-  failed: "The podcast didn't load. Press play to try again.",
-  /** The same, beside the small button in the corner. */
-  failedShort: "Didn't load. Try again.",
+  failed: "Didn't load. Press play to try again.",
 } as const;

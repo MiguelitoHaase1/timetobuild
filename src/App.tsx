@@ -2,6 +2,7 @@ import { About, Contact } from './lab/About'
 import { Footer } from './lab/Footer'
 import { Header } from './lab/Header'
 import { Hero } from './lab/Hero'
+import { Podcast } from './lab/Podcast'
 import { Hypothesis, Method, Observation, Results } from './lab/Story'
 
 /** The whole page, in the Lab Notebook look (visual-identity.md). */
@@ -18,6 +19,7 @@ function App() {
         <About />
         <Contact />
         <Footer />
+        <Podcast />
       </div>
     </div>
   )

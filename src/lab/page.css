@@ -86,35 +86,37 @@ html { scroll-padding-top: 96px; }
 /* /hej is for picking a time, so it starts closer to the header. */
 .ln-margin--close { padding-top: 116px; }
 
-/* The podcast at the end of the opening, after the Shakespeare quote: a short aside for readers who can't look at a
-   screen. It stands on its own sheet with a frame, as the videos do, so it reads as something else than the page
-   around it. Small on purpose: the headline and the video win. */
+/* The podcast, on phones only: a small box fixed to the bottom of the screen, there from the start. It stands on the
+   videos' sheet and frame, so it reads as something else than the page behind it. Clear of the red line, and of the
+   phone's own bar where the page runs under it. It never slides in. */
 .ln-listen {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 16px;
-  margin-top: 22px; padding: 16px; background: var(--ln-sheet); border: var(--ln-rule-strong);
+  position: fixed; z-index: 20; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: 0 0 8px 8px; background: var(--ln-sheet); border: var(--ln-rule-strong);
 }
-.ln-listen__text { grid-column: 1 / -1; min-width: 0; }
-.ln-listen__words { max-width: 700px; font-style: italic; font-size: 17px; line-height: 1.3; }
-.ln-listen__controls { display: flex; gap: 8px; }
-.ln-listen__note { font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; letter-spacing: var(--ln-track-mono); }
-/* When it fits: four small drawings, a word under each. Something to read, so they have no frame and nothing happens on hover. */
-.ln-listen__moments { grid-column: 1 / -1; display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.ln-listen__moments li { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 51px; font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; }
-.ln-listen__moments svg { display: block; }
-@media (min-width: 390px) { .ln-listen__moments { gap: 22px; } }
-
-/* The button is the videos' play bar, made small: an ink block and the length beside it. */
-.ln-listen__toggle { display: flex; align-items: stretch; min-height: 44px; border: 1.5px solid var(--ln-ink); background: var(--ln-sheet); font-family: var(--ln-mono); }
-.ln-listen__play { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 41px; padding: 0 14px; background: var(--ln-ink); color: var(--ln-sheet); font-size: var(--ln-size-mono); }
-.ln-listen__toggle:hover { border-color: var(--ln-red-text); }
-.ln-listen__toggle:hover .ln-listen__play { background: var(--ln-red-text); }
-.ln-listen__length { display: flex; align-items: center; padding: 0 12px; font-size: var(--ln-size-mono-sm); font-variant-numeric: tabular-nums; }
-.ln-listen__skip { min-width: 44px; min-height: 44px; border: 1.5px solid var(--ln-ink); font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); }
+/* Play on the left, the x in the far corner, as far from it as the box allows. */
+.ln-listen__row { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
+.ln-listen__play { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--ln-ink); color: var(--ln-sheet); }
+.ln-listen__play:hover { background: var(--ln-red-text); }
+.ln-listen__skip { flex: none; min-width: 44px; height: 44px; border: 1.5px solid var(--ln-ink); font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); }
 .ln-listen__skip:hover { color: var(--ln-red-text); border-color: var(--ln-red-text); }
+.ln-listen__close { flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -8px 0 0 auto; font-family: var(--ln-mono); font-size: 22px; line-height: 1; }
+.ln-listen__close:hover { color: var(--ln-red-text); }
+.ln-listen__close:focus-visible { outline-offset: -4px; }
+
+/* When it fits: four small drawings, a word under each. Something to read, so they have no frame and nothing happens on hover. */
+.ln-listen__moments { display: flex; flex: 1 1 auto; justify-content: space-evenly; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ln-listen__moments li { display: flex; flex-direction: column; align-items: center; font-family: var(--ln-mono); font-size: 10px; line-height: 1.5; }
+.ln-listen__moments svg { display: block; }
+/* On the narrowest phones the words borrow the empty half of the x's square. */
+@media (max-width: 359px) { .ln-listen__moments { margin-right: -10px; } }
+@media (min-width: 360px) { .ln-listen__moments li { font-size: 11px; } }
+
+.ln-listen__words { margin-top: 6px; padding-right: 8px; font-style: italic; font-size: 16px; line-height: 1.25; }
+.ln-listen__note { padding-right: 8px; font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; }
 
 /* The seek bar: a thin rule for the whole length, a thick one for what has played, and a tick where you are.
    The two flat "gradients" are only a way to draw two rules of different weight. --seek is the height to aim a thumb at. */
-.ln-listen__seek { --seek: 44px; display: flex; align-items: center; gap: 12px; font-family: var(--ln-mono); font-size: var(--ln-size-label); font-variant-numeric: tabular-nums; }
+.ln-listen__seek { --seek: 40px; display: flex; align-items: center; gap: 12px; padding-right: 8px; font-family: var(--ln-mono); font-size: var(--ln-size-label); font-variant-numeric: tabular-nums; }
 .ln-listen__seek input {
   flex: 1 1 auto; min-width: 0; height: var(--seek); margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none;
   background:
@@ -128,42 +130,13 @@ html { scroll-padding-top: 96px; }
 .ln-listen__seek input:hover::-webkit-slider-thumb { background: var(--ln-red-text); }
 .ln-listen__seek input:hover::-moz-range-thumb { background: var(--ln-red-text); }
 
-/* On the narrowest phones the line about the page goes under the button, where it has the whole width. */
-@media (max-width: 359px) { .ln-listen__note { grid-column: 1 / -1; } }
+/* A link reached with the keyboard stops clear of the box, the way it stops clear of the header. */
+html:has(.ln-listen) { scroll-padding-bottom: 136px; }
 
-/* A way to pause once the player has scrolled away. In the bottom corner, clear of the header and the red line. */
-.ln-listen__corner { position: fixed; z-index: 20; bottom: 16px; right: calc(max(0px, (100% - var(--ln-page-max)) / 2) + 16px); }
+/* Both stand under the footer, close to it: they aren't sections, so they give the space between sections back. */
+.ln-listen__room { margin-top: calc(24px - var(--ln-gap-section)); }
 
-/* On a phone, after 15 seconds: the same sheet and frame, small, at the bottom of the screen. Play on the left, the x
-   far from it on the right. It sits clear of the red line, and of the phone's own bar where the page runs under it. */
-.ln-listen__box {
-  position: fixed; z-index: 20; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  padding-left: 8px; background: var(--ln-sheet); border: var(--ln-rule-strong);
-}
-.ln-listen__box .ln-listen__words { font-size: 16px; line-height: 1.25; }
-.ln-listen__box-moments { display: flex; gap: 8px; margin-bottom: 2px; }
-.ln-listen__box-close { align-self: stretch; min-width: 48px; min-height: 60px; border-left: var(--ln-rule); font-family: var(--ln-mono); font-size: 22px; line-height: 1; }
-.ln-listen__box-close:hover { color: var(--ln-red-text); }
-.ln-listen__box-close:focus-visible { outline-offset: -4px; }
-@keyframes listen-box-in { from { transform: translateY(12px); opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) { .ln-listen__box { animation: listen-box-in 0.25s ease-out; } }
-@media (min-width: 768px) { .ln-listen__box { display: none; } }
-
-/* A little more room for the buttons once there is a mouse. */
-@media (min-width: 768px) {
-  .ln-listen { padding: 20px 24px; }
-  .ln-listen__words { font-size: 18px; }
-  .ln-listen__toggle, .ln-listen__skip { min-height: 48px; }
-  .ln-listen__skip { min-width: 48px; }
-  .ln-listen__play { min-width: 45px; padding: 0 16px; }
-}
-/* On a wide screen it is one row: the drawings, the words, the button. */
-@media (min-width: 1000px) {
-  .ln-listen { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 36px; }
-  .ln-listen__moments { grid-column: 1; grid-row: 1 / span 2; }
-  .ln-listen__text { grid-column: 2; grid-row: 1; }
-  .ln-listen__note { grid-column: 2; grid-row: 2; }
-  .ln-listen__controls { grid-column: 3; grid-row: 1 / span 2; }
-  .ln-listen__seek { --seek: 28px; }
-}
+/* After the x: one line under the footer, in the footer's own type, that brings the box back. */
+.ln-listen__back { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: calc(12px - var(--ln-gap-section)); font-family: var(--ln-mono); font-size: var(--ln-size-label); text-decoration: underline; text-underline-offset: 4px; }
+.ln-listen__back:hover { color: var(--ln-red-text); }
+.ln-listen__back svg { width: 12px; height: 12px; }

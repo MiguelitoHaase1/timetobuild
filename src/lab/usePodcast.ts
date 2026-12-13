@@ -36,8 +36,10 @@ function reportPosition(audio: HTMLAudioElement) {
 export function usePodcast() {
   const { trackEvent, EVENTS } = useAnalytics()
   const audioRef = useRef<HTMLAudioElement>(null)
-  /** The last second that played, for a retry: a browser may forget it when the file fails. */
+  /** The last second that played: a browser forgets it when the file fails, or when the x unloads it. */
   const reached = useRef(0)
+  /** The first play is counted once, also when the box was closed and opened in between. */
+  const counted = useRef(false)
   const [started, setStarted] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -59,19 +61,35 @@ export function usePodcast() {
 
   const skip = (by: number) => {
     const audio = audioRef.current
-    if (audio) seek(audio.currentTime + by)
+    if (audio) seek((audio.getAttribute('src') ? audio.currentTime : reached.current) + by)
   }
 
   const pause = () => audioRef.current?.pause()
 
-  /** `from` is where the first press came from, for the count: the player in the page, or the small box on a phone. */
-  const play = (from: 'page' | 'box' = 'page') => {
+  /**
+   * The box was closed: the sound stops and the file is unloaded. Pausing is not enough. Safari keeps a paused element on the
+   * lock screen, and a press there or on a headset would start the sound with no control on the page.
+   */
+  const stop = () => {
+    const audio = audioRef.current
+    if (!audio?.getAttribute('src')) return
+    audio.pause()
+    audio.removeAttribute('src')
+    audio.load()
+    withdraw()
+    setPlaying(false)
+    setLoading(false)
+    setFailed(false)
+  }
+
+  const play = () => {
     const audio = audioRef.current
     if (!audio) return
-    const first = !audio.getAttribute('src')
-    if (first) {
+    if (!audio.getAttribute('src')) {
       audio.src = podcast.src
-      trackEvent(EVENTS.PODCAST_PLAY, { src: podcast.src, from })
+      if (reached.current > 0) audio.currentTime = reached.current
+      if (!counted.current) trackEvent(EVENTS.PODCAST_PLAY, { src: podcast.src })
+      counted.current = true
     } else if (audio.error) {
       // It failed last time. Ask for the file again, and carry on from where the listener was.
       audio.load()
@@ -159,20 +177,26 @@ export function usePodcast() {
   const audioProps = {
     ref: audioRef,
     preload: 'none' as const,
-    onPlay: () => { setPlaying(true); setPlaybackState('playing') },
+    onPlay: (event: AudioEvent) => {
+      // Started from outside after the x: there is no file, and nothing on the page to stop it with.
+      if (!event.currentTarget.getAttribute('src')) return event.currentTarget.pause()
+      setPlaying(true)
+      setPlaybackState('playing')
+    },
     onPlaying: (event: AudioEvent) => { setLoading(false); setFailed(false); reportPosition(event.currentTarget) },
     onWaiting: () => setLoading(true),
     onPause: (event: AudioEvent) => { setPlaying(false); setLoading(false); setPlaybackState('paused'); reportPosition(event.currentTarget) },
     onTimeUpdate: (event: AudioEvent) => {
+      if (!event.currentTarget.getAttribute('src')) return // unloaded by the x: the place is kept
       const now = event.currentTarget.currentTime
       if (now > 0) reached.current = now
       setTime(now)
     },
     onSeeked: (event: AudioEvent) => reportPosition(event.currentTarget),
     onDurationChange: (event: AudioEvent) => { setDuration(length(event.currentTarget)); reportPosition(event.currentTarget) },
-    onEnded: () => { setPlaying(false); trackEvent(EVENTS.PODCAST_FINISHED, { src: podcast.src }) },
+    onEnded: () => { reached.current = 0; setPlaying(false); trackEvent(EVENTS.PODCAST_FINISHED, { src: podcast.src }) },
     onError: () => { setPlaying(false); setLoading(false); setFailed(true); setPlaybackState('paused') },
   }
 
-  return { audioProps, started, playing, loading, failed, time, duration, play, pause, seek, skip }
+  return { audioProps, started, playing, loading, failed, time, duration, play, pause, stop, seek, skip }
 }
