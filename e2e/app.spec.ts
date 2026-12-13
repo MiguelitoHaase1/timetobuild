@@ -211,7 +211,8 @@ test('keeps "Get in touch" in view all the way down, and sections stop clear of 
       await expect(button(page), `${id} at ${width}`).toBeInViewport({ ratio: 1 })
       const bar = (await header.boundingBox())!
       expect(bar.height, `one row at ${width}`).toBeLessThan(85)
-      expect((await page.locator(`#${id}`).boundingBox())!.y, `${id} at ${width}`).toBeGreaterThanOrEqual(bar.y + bar.height)
+      // The first words, and not the section's edge: the thin line above a section stops behind the header.
+      expect((await page.locator(`#${id} :is(.ln-label, h2)`).first().boundingBox())!.y, `${id} at ${width}`).toBeGreaterThanOrEqual(bar.y + bar.height + 8)
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   }
@@ -283,4 +284,17 @@ test('has Save top left and play under the thumb, in the same spot once it plays
     await expect(page.getByTestId('podcast-time')).toBeVisible()
     expect(await place('podcast-toggle')).toEqual(play)
   }
+})
+
+test('starts every part under a thin line, except the yellow band and the closing sheet', async ({ page }) => {
+  await page.goto('/')
+  const line = (id: string) => page.locator(`#${id}`).evaluate((el) => parseFloat(getComputedStyle(el).borderTopWidth))
+  for (const id of ['why', 'problem', 'approach', 'about']) expect(await line(id), id).toBe(1)
+  for (const id of ['hero', 'impact']) expect(await line(id), id).toBe(0)
+
+  // A link to a section leaves the line behind the header, and the writing clear of it.
+  await page.goto('/#problem')
+  const header = (await page.locator('.ln-header').boundingBox())!
+  await expect.poll(async () => (await page.locator('#problem').boundingBox())!.y).toBeLessThan(header.y + header.height)
+  expect((await page.locator('#problem .ln-label').first().boundingBox())!.y).toBeGreaterThan(header.y + header.height)
 })

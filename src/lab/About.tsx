@@ -22,8 +22,8 @@ export function About() {
   const sectionRef = useSectionTracking('about')
 
   return (
-    <section ref={sectionRef} id="about" data-testid="about" className="ln-section gap-12">
-      <p className="ln-label border-t-[1.5px] border-ink pt-8">{michael.eyebrow}</p>
+    <section ref={sectionRef} id="about" data-testid="about" className="ln-section ln-ruled gap-12">
+      <p className="ln-label">{michael.eyebrow}</p>
 
       <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
         <img src={michael.photo} alt={contact.name} width={180} height={180} loading="lazy" className="h-[132px] w-[132px] shrink-0 border-[1.5px] border-ink object-cover sm:h-[180px] sm:w-[180px]" />
@@ -60,7 +60,7 @@ export function About() {
         <p className="mt-4 font-mono text-[14px]">{career.awardsLabel}: {career.awards.join(' · ')}</p>
       </div>
 
-      <div data-testid="partners" className="ln-split border-t-[1.5px] border-ink pt-8">
+      <div data-testid="partners" className="ln-split ln-ruled">
         <div className="ln-stack">
           <p className="ln-h3">{partners.heading}</p>
           <p>{partners.body}</p>

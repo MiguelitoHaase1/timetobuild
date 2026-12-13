@@ -19,7 +19,7 @@ interface SectionProps {
   sentence: string
   /** The button that unfolds the section. */
   explore: string
-  /** The one part that speaks up: its closed part stands on a yellow band. */
+  /** The one part that speaks up: its closed part stands on a yellow band, and needs no line above it. */
   loud?: boolean
   video?: SiteVideo
   /** The line drawing on the closed video. Without a video it stands there as a picture, over its caption. */
@@ -62,7 +62,7 @@ export function Section({ id, testId, trackAs, label, heading, sentence, explore
   }, [open, sectionRef])
 
   return (
-    <section ref={sectionRef} id={id} data-testid={testId} className="ln-section">
+    <section ref={sectionRef} id={id} data-testid={testId} className={loud ? 'ln-section' : 'ln-section ln-ruled'}>
       <div className={loud ? 'ln-split ln-band' : 'ln-split'}>
         <div className="ln-stack ln-split__wide">
           <p data-testid="story-step" className="ln-label">{label}</p>

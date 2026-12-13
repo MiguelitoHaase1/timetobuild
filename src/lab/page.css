@@ -38,6 +38,10 @@ html { scroll-padding-top: 96px; }
 .ln-btn--call { background: var(--ln-red-text); border-color: var(--ln-red-text); }
 .ln-btn--call:hover { background: var(--ln-ink); border-color: var(--ln-ink); }
 
+/* Every part of the page starts under a thin line, like the quote in the opening (Michael, 13 Dec 2026). Not the yellow band and
+   not the closing sheet: their own edges do that job. A link to a section stops with the line just behind the header, so two lines never stand together. */
+.ln-ruled { border-top: var(--ln-rule); padding-top: 32px; scroll-margin-top: -32px; }
+
 /* What the client gains: the one band of colour on the page, and the biggest headline after the first. */
 .ln-band { margin-left: calc(-1 * var(--ln-margin-gutter)); padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px); align-items: center; }
 .ln-band .ln-h2 { font-size: clamp(38px, 5vw, 60px); line-height: 1.04; }
