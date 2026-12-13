@@ -93,9 +93,9 @@ html { scroll-padding-top: 96px; }
   position: fixed; z-index: 20; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   padding: 0 0 8px 8px; background: var(--ln-sheet); border: var(--ln-rule-strong);
 }
-/* Play on the left, the x in the far corner, as far from it as the box allows. */
+/* Save top left, the x top right, play bottom right under the thumb. The x is as high in its corner as it goes, to stay clear of play. */
 .ln-listen__row { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
-.ln-listen__play { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--ln-ink); color: var(--ln-sheet); }
+.ln-listen__play { display: flex; flex: none; align-items: center; justify-content: center; width: 56px; height: 48px; background: var(--ln-ink); color: var(--ln-sheet); }
 .ln-listen__play:hover { background: var(--ln-red-text); }
 .ln-listen__skip { flex: none; min-width: 44px; height: 44px; border: 1.5px solid var(--ln-ink); font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); }
 /* Only with a mouse: on a phone the red would stay after the tap. */
@@ -112,9 +112,10 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 359px) { .ln-listen__moments { margin-right: -10px; } }
 @media (min-width: 360px) { .ln-listen__moments li { font-size: 11px; } }
 
-/* The line and Save share a row. Once it plays, Save stands with the skip buttons and looks like them. */
-.ln-listen__invite { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding-right: 8px; }
-.ln-listen__save { padding: 0 10px; }
+/* The line, or the seek bar once it plays, and play at the end of the row. */
+.ln-listen__row--play { align-items: flex-end; gap: 12px; padding-right: 8px; }
+.ln-listen__main { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; min-width: 0; min-height: 48px; }
+.ln-listen__save { width: 56px; }
 .ln-listen__words { font-style: italic; font-size: 16px; line-height: 1.25; }
 .ln-listen__note { padding-right: 8px; font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; }
 
@@ -135,7 +136,7 @@ html { scroll-padding-top: 96px; }
 .ln-listen__seek input:hover::-moz-range-thumb { background: var(--ln-red-text); }
 
 /* A link reached with the keyboard stops clear of the box, the way it stops clear of the header. */
-html:has(.ln-listen:not(.ln-listen--page)) { scroll-padding-bottom: 136px; }
+html:has(.ln-listen:not(.ln-listen--page)) { scroll-padding-bottom: 164px; }
 
 /* Both stand under the footer, close to it: they aren't sections, so they give the space between sections back. */
 .ln-listen__room { margin-top: calc(24px - var(--ln-gap-section)); }

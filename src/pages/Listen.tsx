@@ -31,12 +31,16 @@ export function Listen() {
             <div role="region" aria-label={podcast.label} data-testid="podcast" className="ln-listen ln-listen--page">
               <audio {...player.audioProps} data-testid="podcast-audio" />
               <div className="ln-listen__row">
-                <PlayButton player={player} onPress={clearSaved} />
-                <SkipButtons player={player} />
                 <SaveButton onSave={save} />
+                <SkipButtons player={player} />
               </div>
-              <SeekBar player={player} />
-              <Note player={player} saved={saved} quiet={phone ? podcast.locked : ''} />
+              <div className="ln-listen__row ln-listen__row--play">
+                <div className="ln-listen__main">
+                  <SeekBar player={player} />
+                  <Note player={player} saved={saved} quiet={phone ? podcast.locked : ''} />
+                </div>
+                <PlayButton player={player} onPress={clearSaved} />
+              </div>
             </div>
             <div className="ln-mono -my-3 flex flex-wrap gap-x-7">
               <a href={podcast.download} onClick={() => trackEvent(EVENTS.PODCAST_DOWNLOAD)} className="ln-link inline-block py-3">{download}</a>

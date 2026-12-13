@@ -90,7 +90,8 @@ const BOX_HEIGHT = 112
  * "a frozen thing you can X out from the beginning, and only for mobile").
  * A small box fixed to the bottom of the screen, on the videos' sheet and frame. It is there from the first moment and never slides in:
  * a box that is part of the page from the start interrupts nobody, and the only other place the podcast can be found is the link that Save gives (pages/Listen.tsx).
- * Before play: four drawings that say when it fits, one line, play, Save and an x. Once it plays, the same box is the player.
+ * Before play: four drawings that say when it fits, one line, Save, play and an x. Once it plays, the same box is the player.
+ * Save is top left and play bottom right, "because then it's easily accessible on your thumb" (Michael, 13 Dec 2026).
  * The x stops the sound and closes the box, for this visit and the next. One line under the footer brings it back.
  * Under the footer there is as much empty room as the box is tall, so everything on the page can be scrolled clear of it.
  */
@@ -170,29 +171,24 @@ function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
           <div aria-hidden="true" data-testid="podcast-room" className="ln-listen__room" style={{ height: height + 8 }} />
           <aside ref={boxRef} className="ln-listen" data-testid="podcast" data-state={started ? 'open' : 'closed'} aria-label={podcast.label}>
             <div className="ln-listen__row">
-              <PlayButton ref={toggleRef} player={player} onPress={clearSaved} />
-              {started ? (
-                <>
-                  <SkipButtons player={player} />
-                  <SaveButton onSave={save} />
-                </>
-              ) : (
-                <Moments />
-              )}
+              <SaveButton onSave={save} />
+              {started ? <SkipButtons player={player} /> : <Moments />}
               <button type="button" onClick={close} aria-label={playing ? podcast.stopAndClose : podcast.close} data-testid="podcast-close" className="ln-listen__close">×</button>
             </div>
-
-            {started ? (
-              <>
-                <SeekBar player={player} />
-                <Note player={player} saved={saved} />
-              </>
-            ) : (
-              <div className="ln-listen__invite">
-                <p className="ln-listen__words" role="status">{saved || invite}</p>
-                <SaveButton onSave={save} />
+            {/* Play stands in the corner the thumb reaches, and pause in the very same spot: the box is fixed to the bottom and grows upwards. */}
+            <div className="ln-listen__row ln-listen__row--play">
+              <div className="ln-listen__main">
+                {started ? (
+                  <>
+                    <SeekBar player={player} />
+                    <Note player={player} saved={saved} />
+                  </>
+                ) : (
+                  <p className="ln-listen__words" role="status">{saved || invite}</p>
+                )}
               </div>
-            )}
+              <PlayButton ref={toggleRef} player={player} onPress={clearSaved} />
+            </div>
           </aside>
         </>
       )}

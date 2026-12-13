@@ -265,3 +265,22 @@ test('saves the podcast as a link to a page that only plays it', async ({ page }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
   }
 })
+
+test('has Save top left and play under the thumb, in the same spot once it plays, with the x clear of it', async ({ page }) => {
+  await page.route(/\.mp3/, (route) => route.abort()) // no sound in a test
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    const place = async (id: string) => (await page.getByTestId(id).boundingBox())!
+    const [box, save, play, x] = [await place('podcast'), await place('podcast-save'), await place('podcast-toggle'), await place('podcast-close')]
+    expect(save.x - box.x).toBeLessThan(16)
+    expect(save.y - box.y).toBeLessThan(16)
+    expect(box.x + box.width - (play.x + play.width)).toBeLessThan(16)
+    expect(box.y + box.height - (play.y + play.height)).toBeLessThan(16)
+    expect(play.y - (x.y + x.height)).toBeGreaterThanOrEqual(12)
+
+    await page.getByTestId('podcast-toggle').click()
+    await expect(page.getByTestId('podcast-time')).toBeVisible()
+    expect(await place('podcast-toggle')).toEqual(play)
+  }
+})
