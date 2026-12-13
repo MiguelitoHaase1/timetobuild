@@ -98,7 +98,8 @@ html { scroll-padding-top: 96px; }
 .ln-listen__play { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--ln-ink); color: var(--ln-sheet); }
 .ln-listen__play:hover { background: var(--ln-red-text); }
 .ln-listen__skip { flex: none; min-width: 44px; height: 44px; border: 1.5px solid var(--ln-ink); font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); }
-.ln-listen__skip:hover { color: var(--ln-red-text); border-color: var(--ln-red-text); }
+/* Only with a mouse: on a phone the red would stay after the tap. */
+@media (hover: hover) { .ln-listen__skip:hover { color: var(--ln-red-text); border-color: var(--ln-red-text); } }
 .ln-listen__close { flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -8px 0 0 auto; font-family: var(--ln-mono); font-size: 22px; line-height: 1; }
 .ln-listen__close:hover { color: var(--ln-red-text); }
 .ln-listen__close:focus-visible { outline-offset: -4px; }
@@ -111,7 +112,10 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 359px) { .ln-listen__moments { margin-right: -10px; } }
 @media (min-width: 360px) { .ln-listen__moments li { font-size: 11px; } }
 
-.ln-listen__words { margin-top: 6px; padding-right: 8px; font-style: italic; font-size: 16px; line-height: 1.25; }
+/* The line and Save share a row. Once it plays, Save stands with the skip buttons and looks like them. */
+.ln-listen__invite { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding-right: 8px; }
+.ln-listen__save { padding: 0 10px; }
+.ln-listen__words { font-style: italic; font-size: 16px; line-height: 1.25; }
 .ln-listen__note { padding-right: 8px; font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; }
 
 /* The seek bar: a thin rule for the whole length, a thick one for what has played, and a tick where you are.
@@ -131,7 +135,7 @@ html { scroll-padding-top: 96px; }
 .ln-listen__seek input:hover::-moz-range-thumb { background: var(--ln-red-text); }
 
 /* A link reached with the keyboard stops clear of the box, the way it stops clear of the header. */
-html:has(.ln-listen) { scroll-padding-bottom: 136px; }
+html:has(.ln-listen:not(.ln-listen--page)) { scroll-padding-bottom: 136px; }
 
 /* Both stand under the footer, close to it: they aren't sections, so they give the space between sections back. */
 .ln-listen__room { margin-top: calc(24px - var(--ln-gap-section)); }
@@ -140,3 +144,10 @@ html:has(.ln-listen) { scroll-padding-bottom: 136px; }
 .ln-listen__back { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: calc(12px - var(--ln-gap-section)); font-family: var(--ln-mono); font-size: var(--ln-size-label); text-decoration: underline; text-underline-offset: 4px; }
 .ln-listen__back:hover { color: var(--ln-red-text); }
 .ln-listen__back svg { width: 12px; height: 12px; }
+
+/* /listen: the same player as a sheet on the page, always open. */
+.ln-listen--page { position: static; max-width: 620px; padding: 8px 8px 16px 16px; }
+.ln-listen--page .ln-listen__row { padding-top: 8px; }
+.ln-listen--page .ln-listen__note { min-height: 1.5em; }
+/* A short page: the red line still runs to the bottom of the screen. */
+.ln-margin--short { min-height: 100vh; }

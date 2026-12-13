@@ -200,3 +200,5 @@ export function usePodcast() {
 
   return { audioProps, started, playing, loading, failed, time, duration, play, pause, stop, seek, skip }
 }
+
+export type PodcastPlayer = ReturnType<typeof usePodcast>

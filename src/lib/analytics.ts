@@ -62,13 +62,16 @@ export const ANALYTICS_EVENTS = {
   FILM_OPEN: 'film_open',
   // Michael's videos that open in place (hero 1:29, problem 1:30)
   VIDEO_PLAY: 'video_play',
-  // The podcast, on phones: once when it first starts, once when it has played to the end
+  // The podcast, on phones and on /listen: once when it first starts, once when it has played to the end
   PODCAST_PLAY: 'podcast_play',
   // The podcast box at the bottom of a phone screen: it was there, the reader closed it (playing or not), or brought it back from the line under the footer
   PODCAST_BOX_SHOWN: 'podcast_box_shown',
   PODCAST_BOX_CLOSED: 'podcast_box_closed',
   PODCAST_BOX_REOPENED: 'podcast_box_reopened',
   PODCAST_FINISHED: 'podcast_finished',
+  // Save was pressed. `how`: shared, cancelled (the share menu was closed again), copied, or shown (the address, when copying was refused)
+  PODCAST_SAVE: 'podcast_save',
+  PODCAST_DOWNLOAD: 'podcast_download',
   FILM_CLOSE: 'film_close',
   FILM_SOUND_ON: 'film_sound_on',
 

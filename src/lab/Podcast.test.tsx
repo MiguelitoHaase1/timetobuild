@@ -4,6 +4,7 @@ import * as posthogReact from '@posthog/react'
 import { act, cleanup, fireEvent, render, screen } from '@/test/test-utils'
 import App from '@/App'
 import { podcast } from '@/content'
+import { Listen } from '@/pages/Listen'
 
 /** jsdom has no real media. These stand-ins do what a browser does that the player listens for: they fire the events. */
 const play = vi.fn(function (this: HTMLMediaElement) {
@@ -58,6 +59,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
   vi.clearAllMocks()
   Reflect.deleteProperty(navigator, 'mediaSession')
+  Reflect.deleteProperty(navigator, 'share')
 })
 
 describe('The podcast, a small box at the bottom of a phone screen', () => {
@@ -375,5 +377,135 @@ describe('The x on the podcast box, and the way back', () => {
     expect(capture).toHaveBeenCalledWith('podcast_box_reopened', expect.anything())
     expect(capture.mock.calls.filter(([name]) => name === 'podcast_box_shown')).toHaveLength(1)
     posthog.mockRestore()
+  })
+})
+
+/** The phone's share menu. Without it the test browser has none, like an older one. */
+const shareMenu = (answer: () => Promise<void>) => {
+  const share = vi.fn(answer)
+  Object.defineProperty(navigator, 'share', { configurable: true, value: share })
+  return share
+}
+const refusal = (name: string) => () => Promise.reject(new DOMException('no', name))
+const clipboard = (writeText: () => Promise<void>) => {
+  const copy = vi.fn(writeText)
+  // After the render: userEvent brings its own clipboard.
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: copy } })
+  return copy
+}
+const save = () => fireEvent.click(screen.getByTestId('podcast-save'))
+
+describe('Save on the podcast', () => {
+  it('opens the share menu with the link that never changes, before the podcast has played', async () => {
+    const share = shareMenu(() => Promise.resolve())
+    render(<App />)
+    expect(screen.getByTestId('podcast-save')).toHaveTextContent('Save')
+    expect(screen.getByTestId('podcast-save')).toHaveAccessibleName(podcast.saveName)
+    await act(async () => save())
+    expect(share).toHaveBeenCalledExactlyOnceWith({ title: podcast.title, url: 'https://www.timetobuild.ai/listen' })
+    expect(play).not.toHaveBeenCalled()
+    expect(screen.getByTestId('podcast')).toHaveTextContent(podcast.invite)
+  })
+
+  it('is there while it plays too, and the sound goes on', async () => {
+    const share = shareMenu(() => Promise.resolve())
+    render(<App />)
+    await start()
+    await act(async () => save())
+    expect(share).toHaveBeenCalledTimes(1)
+    expect(pause).not.toHaveBeenCalled()
+    expect(toggle()).toHaveAccessibleName(podcast.pause)
+  })
+
+  it('says nothing and copies nothing when the reader closes the menu again', async () => {
+    shareMenu(refusal('AbortError'))
+    render(<App />)
+    const copy = clipboard(() => Promise.resolve())
+    await act(async () => save())
+    expect(copy).not.toHaveBeenCalled()
+    expect(screen.getByTestId('podcast')).toHaveTextContent(podcast.invite)
+  })
+
+  it('copies the link where there is no share menu, says so, and then shows the usual line again', async () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      const copy = clipboard(() => Promise.resolve())
+      await act(async () => save())
+      expect(copy).toHaveBeenCalledWith(podcast.page)
+      expect(screen.getByRole('status')).toHaveTextContent(podcast.copied)
+      act(() => void vi.advanceTimersByTime(7000))
+      expect(screen.getByTestId('podcast')).toHaveTextContent(podcast.invite)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('copies it too when a built-in browser refuses to open the menu, and shows the address when copying is refused as well', async () => {
+    shareMenu(refusal('NotAllowedError'))
+    render(<App />)
+    clipboard(() => Promise.resolve())
+    await act(async () => save())
+    expect(screen.getByRole('status')).toHaveTextContent(podcast.copied)
+    clipboard(refusal('NotAllowedError'))
+    await act(async () => save())
+    expect(screen.getByRole('status')).toHaveTextContent(podcast.address)
+  })
+
+  it('answers also when the podcast did not load, and play takes the answer away again', async () => {
+    render(<App />)
+    await start()
+    Object.defineProperty(audio(), 'error', { configurable: true, value: { code: 4 } })
+    fireEvent.error(audio())
+    clipboard(refusal('NotAllowedError'))
+    await act(async () => save())
+    expect(screen.getByRole('status')).toHaveTextContent(podcast.address)
+    fireEvent.click(toggle())
+    expect(screen.getByRole('status')).not.toHaveTextContent(podcast.address)
+  })
+
+  it('counts what came of it', async () => {
+    const capture = vi.fn()
+    const posthog = vi.spyOn(posthogReact, 'usePostHog').mockReturnValue({ capture } as unknown as ReturnType<typeof posthogReact.usePostHog>)
+    shareMenu(() => Promise.resolve())
+    render(<App />)
+    await act(async () => save())
+    expect(capture).toHaveBeenCalledWith('podcast_save', expect.objectContaining({ how: 'shared' }))
+    posthog.mockRestore()
+  })
+})
+
+describe('/listen, the page a saved link opens', () => {
+  it.each([['a phone', true], ['a computer', false]])('has the whole player on %s, with no x, and asks for nothing before play', async (_, phone) => {
+    screenIs(phone)
+    render(<Listen />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The short version.')
+    expect(audio()).not.toHaveAttribute('src')
+    expect(screen.queryByTestId('podcast-close')).toBeNull()
+    await start()
+    // The address is the same for good. What it plays is whatever the podcast is today.
+    expect(audio()).toHaveAttribute('src', podcast.src)
+    expect(toggle()).toHaveAccessibleName(podcast.pause)
+  })
+
+  it('opens also for somebody who closed the box on the front page', () => {
+    kept['ttb-podcast-player'] = 'closed'
+    render(<Listen />)
+    expect(toggle()).toBeInTheDocument()
+  })
+
+  it('starts from where the listener put the bar before pressing play', async () => {
+    render(<Listen />)
+    fireEvent.change(screen.getByRole('slider', { name: podcast.position }), { target: { value: '120' } })
+    await userEvent.click(screen.getByRole('button', { name: podcast.forward }))
+    expect(elapsed()).toBe('2:15')
+    await start()
+    expect(audio().currentTime).toBe(135)
+  })
+
+  it('has the newest file as a download, and the way to the whole page', () => {
+    render(<Listen />)
+    expect(screen.getByRole('link', { name: podcast.listenPage.download })).toHaveAttribute('href', expect.stringContaining(`${podcast.src}?download=`))
+    expect(screen.getByRole('link', { name: new RegExp(podcast.listenPage.read) })).toHaveAttribute('href', '/')
   })
 })

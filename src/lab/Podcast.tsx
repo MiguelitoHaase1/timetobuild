@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MutableRefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react'
 import { INK, SHEET, YELLOW } from '@/components/ui/drawingColours'
-import { spokenLength } from '@/components/ui/useVideoToggle'
 import { podcast } from '@/content'
 import { useAnalytics, useMediaQuery } from '@/hooks'
-import { clock, usePodcast } from './usePodcast'
+import { Note, PlayButton, PlayIcon, SaveButton, SeekBar, SkipButtons } from './PodcastPlayer'
+import { usePodcast } from './usePodcast'
+import { useSavePodcast } from './useSavePodcast'
 
 const ink = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -73,13 +74,6 @@ const remember = (closed: boolean) => {
   }
 }
 
-const PlayIcon = () => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M6 4v16l14-8z" /></svg>
-)
-const PauseIcon = () => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
-)
-
 /** Kept outside the box, so a phone that is turned on its side and back doesn't count twice or forget the x. */
 interface BoxProps {
   onStarted: () => void
@@ -89,20 +83,22 @@ interface BoxProps {
 }
 
 /** Room for the box under the footer before it has been measured. */
-const BOX_HEIGHT = 104
+const BOX_HEIGHT = 112
 
 /**
  * The podcast: the short version of the page for when you can't look. Phones only, and nowhere else on the page (Michael, 13 Dec 2026:
  * "a frozen thing you can X out from the beginning, and only for mobile").
  * A small box fixed to the bottom of the screen, on the videos' sheet and frame. It is there from the first moment and never slides in:
- * a box that is part of the page from the start interrupts nobody, and it is the only place the podcast can be found.
- * Before play: four drawings that say when it fits, one line, a play button, an x. Once it plays, the same box is the player.
+ * a box that is part of the page from the start interrupts nobody, and the only other place the podcast can be found is the link that Save gives (pages/Listen.tsx).
+ * Before play: four drawings that say when it fits, one line, play, Save and an x. Once it plays, the same box is the player.
  * The x stops the sound and closes the box, for this visit and the next. One line under the footer brings it back.
  * Under the footer there is as much empty room as the box is tall, so everything on the page can be scrolled clear of it.
  */
 function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
   const { trackEvent, EVENTS } = useAnalytics()
-  const { audioProps, started, playing, loading, failed, time, duration, play, pause, stop, seek, skip } = usePodcast()
+  const player = usePodcast()
+  const { audioProps, started, playing, stop } = player
+  const { save, saved, clearSaved } = useSavePodcast()
   const [height, setHeight] = useState(BOX_HEIGHT)
   const boxRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -156,9 +152,6 @@ function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
     setClosed(false)
   }
 
-  const length = clock(duration)
-  const toggleName = playing ? podcast.pause : started ? podcast.play : `${podcast.listen}: ${podcast.title} (${spokenLength(podcast.length)})`
-  const note = failed ? podcast.failed : loading ? podcast.loading : podcast.locked
   // "7 minutes" stays together: a line that ends on the number reads badly.
   const invite = podcast.invite.replace(/(\d) /g, '$1\u00a0')
 
@@ -177,13 +170,11 @@ function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
           <div aria-hidden="true" data-testid="podcast-room" className="ln-listen__room" style={{ height: height + 8 }} />
           <aside ref={boxRef} className="ln-listen" data-testid="podcast" data-state={started ? 'open' : 'closed'} aria-label={podcast.label}>
             <div className="ln-listen__row">
-              <button ref={toggleRef} type="button" onClick={() => (playing ? pause() : play())} aria-label={toggleName} data-testid="podcast-toggle" className="ln-listen__play">
-                {playing ? <PauseIcon /> : <PlayIcon />}
-              </button>
+              <PlayButton ref={toggleRef} player={player} onPress={clearSaved} />
               {started ? (
                 <>
-                  <button type="button" onClick={() => skip(-podcast.skip)} aria-label={podcast.back} className="ln-listen__skip">−{podcast.skip}</button>
-                  <button type="button" onClick={() => skip(podcast.skip)} aria-label={podcast.forward} className="ln-listen__skip">+{podcast.skip}</button>
+                  <SkipButtons player={player} />
+                  <SaveButton onSave={save} />
                 </>
               ) : (
                 <Moments />
@@ -193,25 +184,14 @@ function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
 
             {started ? (
               <>
-                <div className="ln-listen__seek">
-                  <span data-testid="podcast-time">{clock(time)}</span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={Math.round(duration)}
-                    step={1}
-                    value={Math.round(time)}
-                    onChange={(event) => seek(Number(event.target.value))}
-                    aria-label={podcast.position}
-                    aria-valuetext={`${spokenLength(clock(time)) || '0 seconds'} of ${spokenLength(length)}`}
-                    style={{ '--played': `${duration ? Math.min(100, (time / duration) * 100) : 0}%` } as CSSProperties}
-                  />
-                  <span>{length}</span>
-                </div>
-                <p className={`ln-listen__note ${failed ? 'text-red' : ''}`} role="status" data-testid="podcast-note">{note}</p>
+                <SeekBar player={player} />
+                <Note player={player} saved={saved} />
               </>
             ) : (
-              <p className="ln-listen__words">{invite}</p>
+              <div className="ln-listen__invite">
+                <p className="ln-listen__words" role="status">{saved || invite}</p>
+                <SaveButton onSave={save} />
+              </div>
             )}
           </aside>
         </>

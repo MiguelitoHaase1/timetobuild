@@ -249,3 +249,19 @@ test('has the podcast in a box on a phone that hides nothing, closes for good an
   await expect(box).toHaveCount(0)
   await expect(page.locator('audio')).toHaveCount(0)
 })
+
+test('saves the podcast as a link to a page that only plays it', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: async (data: ShareData) => void Object.assign(window, { shared: data }) }))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Save the podcast for later' }).click()
+  const url = await page.evaluate(() => (window as unknown as { shared: ShareData }).shared.url!)
+  expect(url).toBe('https://www.timetobuild.ai/listen')
+
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(new URL(url).pathname)
+    await expect(page.getByRole('button', { name: /^Listen: Time To Build/ })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
+  }
+})

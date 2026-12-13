@@ -21,8 +21,8 @@ export function Header() {
   )
 }
 
-/** The header on /hej is only the logo, which leads back to the site. The booking is the page, so it needs no button to it. */
-export function BookingHeader() {
+/** The header on /hej and /listen is only the logo, which leads back to the site. Those pages do one thing, so they need no button to another. */
+export function LogoHeader() {
   return (
     <header className="ln-header">
       <a href="/" className="ln-logo"><img src={logo} alt={site.name} width={770} height={98} /></a>

@@ -5,7 +5,7 @@ import { OutcomeConveyor } from '@/components/ui/OutcomeConveyor'
 import { contact, hej, hero, michael, site } from '@/content'
 import { useAnalytics, useSectionTracking } from '@/hooks'
 import { Footer } from '@/lab/Footer'
-import { BookingHeader } from '@/lab/Header'
+import { LogoHeader } from '@/lab/Header'
 import { CALL_LENGTHS, type CallLength } from '@/lib/booking'
 
 /** /hej is 15 minutes, /hej/30mins is 30, as on the Lovable page: a link can ask for a longer call. */
@@ -29,7 +29,7 @@ export function Hej() {
   return (
     <div id="top" className="ln-page">
       <div className="ln-margin ln-margin--close">
-        <BookingHeader />
+        <LogoHeader />
         <main className="contents">
           <section ref={bookRef} id="book" className="ln-section gap-8">
             <div className="flex items-start gap-4 sm:gap-8">

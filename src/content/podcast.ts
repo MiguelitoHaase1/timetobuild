@@ -5,9 +5,17 @@ export const AUDIO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/o
  * The whole of Time To Build as a short podcast, for somebody who can't look at a screen: driving, walking, cycling or cooking.
  * It lives on phones only, as a small box at the bottom of the screen that is there from the start and can be closed (lab/Podcast.tsx).
  * Michael's idea and words (13 Dec 2026), tightened to fit the box.
+ * Save is his too: play it at some other point. It shares a link to /listen, the one other place the podcast lives.
  */
+const FILE = `${AUDIO_HOST}/ttb-podcast-v2.mp3`
+
 export const podcast = {
-  src: `${AUDIO_HOST}/ttb-podcast-v2.mp3`,
+  src: FILE,
+  /** The podcast's own page (pages/Listen.tsx), and what Save hands to the phone. People keep this link, so the address never changes.
+   *  It plays whatever `src` is today, so a link saved last month plays the newest version. */
+  page: "https://www.timetobuild.ai/listen",
+  /** The same file, sent as a download. */
+  download: `${FILE}?download=Time%20To%20Build%20podcast.mp3`,
   /** On the phone's lock screen, and over the seek bar once it plays. */
   title: "Time To Build: the short version",
   artist: "Michael Haase",
@@ -40,4 +48,18 @@ export const podcast = {
   locked: "Plays on when you lock your phone.",
   loading: "Loading the podcast.",
   failed: "Didn't load. Press play to try again.",
+  /** Opens the phone's share menu with the link. The name starts with the word on the button. */
+  save: "Save",
+  saveName: "Save the podcast for later",
+  /** Only in a browser without a share menu. The second one is for when copying is refused too. */
+  copied: "Link copied. Paste it where you'll find it.",
+  address: "Your link: timetobuild.ai/listen",
+  /** The words on /listen. */
+  listenPage: {
+    label: "Podcast",
+    heading: ["The ", "short version."],
+    lead: "Time To Build in 7 minutes. For when you're driving, walking, cycling or cooking.",
+    download: "Download the file",
+    read: "Read the page instead",
+  },
 } as const;

@@ -53,6 +53,10 @@
       "destination": "/hej.html"
     },
     {
+      "source": "/listen",
+      "destination": "/listen.html"
+    },
+    {
       "source": "/improve/login",
       "destination": "/improve/login.html"
     }
