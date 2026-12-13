@@ -72,8 +72,10 @@ Fonts come from Google Fonts. The link is at the top of `tokens.css`.
 
 ## Layout
 
-- **The margin line.** One red line, 2px, down the full page. It sits `clamp(4px, 6vw, 88px)` in, so on a phone
-  it hugs the left edge. All content is to its right. Nothing crosses it.
+- **The margin line.** One red line, 2px, down the full page. It sits `clamp(4px, 6vw, 88px)` in. All content is to
+  its right. Nothing crosses it.
+- **On a narrow screen (under 768px) the line stands on the left edge of the screen**, with no paper to the left of
+  it. The writing starts 16px after the line and ends 16px before the right edge, so it has the full width.
 - **Width.** 1160px at most.
 - **One column of sections**, `clamp(104px, 11vw, 144px)` apart. The first headline sits 64px under the header.
   Inside a section, 16px between blocks.

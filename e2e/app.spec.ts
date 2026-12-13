@@ -62,6 +62,26 @@ test.describe('Homepage', () => {
     await expect(page.getByTestId('approach-statement')).toBeInViewport()
   })
 
+  test('gives the writing the full width on a narrow screen, with the red line on the edge', async ({ page }) => {
+    await page.route('**/api/booking/**', (route) => route.fulfill({ json: { slots: [], error: false } }))
+    for (const path of ['/', '/hej']) {
+      for (const [width, line] of [[320, 0], [390, 0], [767, 0], [1280, 153]]) {
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto(path)
+        const sheet = page.locator('.ln-margin')
+        expect((await sheet.boundingBox())!.x, `${path} at ${width}`).toBeCloseTo(line, 0)
+        // The header and the writing start at the same place, right of the line.
+        const logo = (await page.locator('.ln-logo').boundingBox())!.x
+        const writing = (await page.locator('.ln-footer').boundingBox())!
+        expect(writing.x, `${path} at ${width}`).toBeCloseTo(logo, 0)
+        if (line === 0) {
+          expect(writing.x).toBeCloseTo(18, 0)
+          expect(width - writing.x - writing.width).toBeCloseTo(16, 0)
+        }
+      }
+    }
+  })
+
   test('puts the picture away when a section opens on a phone, and the text takes its place', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')

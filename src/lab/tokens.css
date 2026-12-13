@@ -46,3 +46,7 @@
   --ln-radius: 0;                 /* never rounded */
   --ln-shadow: none;              /* never shadowed */
 }
+
+/* On a narrow screen the red line stands on the screen edge, so the writing gets the whole width: -16px takes
+   back the side of .ln-page. Michael, 13 Dec 2026. Only on screens: a printed sheet keeps its margin. */
+@media screen and (max-width: 767px) { :root { --ln-margin-offset: -16px; --ln-margin-gutter: 16px; } }
