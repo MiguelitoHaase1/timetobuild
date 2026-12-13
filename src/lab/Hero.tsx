@@ -22,7 +22,7 @@ export function Hero() {
         )}
 
         {/* Set as a quote, and pinned on someone who never shipped code. His portrait makes the joke plain. */}
-        <figure data-testid="hero-quote" className="flex items-start gap-5 border-t border-ink pt-6 max-[899px]:mt-6 min-[900px]:self-end">
+        <figure data-testid="hero-quote" className="flex items-start gap-5 [border-top:var(--ln-rule-soft)] pt-6 max-[899px]:mt-6 min-[900px]:self-end">
           <img
             src={hero.punchlinePortrait.src}
             alt={hero.punchlinePortrait.alt}

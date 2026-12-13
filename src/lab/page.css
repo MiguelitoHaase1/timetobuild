@@ -38,9 +38,10 @@ html { scroll-padding-top: 96px; }
 .ln-btn--call { background: var(--ln-red-text); border-color: var(--ln-red-text); }
 .ln-btn--call:hover { background: var(--ln-ink); border-color: var(--ln-ink); }
 
-/* Every part of the page starts under a thin line, like the quote in the opening (Michael, 13 Dec 2026). Not the yellow band and
-   not the closing sheet: their own edges do that job. A link to a section stops with the line just behind the header, so two lines never stand together. */
-.ln-ruled { border-top: var(--ln-rule); padding-top: 32px; scroll-margin-top: -32px; }
+/* The only line on the paper: a pale green one over each main part, and over the quote in the opening. Inside a part, space does
+   the work. Black lines were "way too aggressive", and there were too many of them (Michael, 13 Dec 2026). The yellow band and the
+   closing sheet have their own edges. A link to a section stops with the line just behind the header, so two lines never stand together. */
+.ln-ruled { border-top: var(--ln-rule-soft); padding-top: 32px; scroll-margin-top: -32px; }
 
 /* What the client gains: the one band of colour on the page, and the biggest headline after the first. */
 .ln-band { margin-left: calc(-1 * var(--ln-margin-gutter)); padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px); align-items: center; }
@@ -69,20 +70,20 @@ html { scroll-padding-top: 96px; }
 .ln-cover__bar:focus-visible { outline-offset: -2px; }
 
 /* What a section's button opens. */
-.ln-panel { display: flex; flex-direction: column; gap: 32px; padding-top: 28px; border-top: var(--ln-rule-strong); }
+.ln-panel { display: flex; flex-direction: column; gap: 32px; padding-top: 16px; }
 
-/* Columns under a strong rule, split by thin ones. */
-.ln-columns > * { border-top: var(--ln-rule); padding: 18px 0; }
+/* Columns inside a figure, split by pale lines. */
+.ln-columns > * { border-top: var(--ln-rule-soft); padding: 18px 0; }
 .ln-columns > :first-child { border-top: 0; padding-top: 0; }
 .ln-columns > :last-child { padding-bottom: 0; }
 @media (min-width: 900px) {
   .ln-columns { display: grid; }
-  .ln-columns > * { border-top: 0; border-left: var(--ln-rule); padding: 0 22px; }
+  .ln-columns > * { border-top: 0; border-left: var(--ln-rule-soft); padding: 0 22px; }
   .ln-columns > :first-child { border-left: 0; padding-left: 0; }
   .ln-columns > :last-child { padding-right: 0; }
 }
 
-.ln-list > li { border-top: var(--ln-rule); padding: 10px 0; }
+.ln-list > li { border-top: var(--ln-rule-soft); padding: 10px 0; }
 
 .ln-row--open { position: relative; }
 .ln-row--open:hover .ln-h3, .ln-row--open:hover .ln-link { color: var(--ln-red-text); }

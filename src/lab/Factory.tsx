@@ -25,7 +25,7 @@ function Zone({ zone, onInfo }: { zone: FactoryZone; onInfo?: () => void }) {
           </li>
         ))}
       </ol>
-      {neglected && <p data-testid="factory-callout" className="ln-note border-t border-ink pt-2.5 text-red">{factory.callout}</p>}
+      {neglected && <p data-testid="factory-callout" className="ln-note [border-top:var(--ln-rule-soft)] pt-2.5 text-red">{factory.callout}</p>}
       {onInfo && (
         <button type="button" aria-haspopup="dialog" onClick={onInfo} className="ln-link mt-auto min-h-[44px] self-start pt-3 text-left font-mono text-[14px]">
           {zone.info} <span aria-hidden="true">→</span>

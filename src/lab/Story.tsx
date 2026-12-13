@@ -123,7 +123,7 @@ export function Results() {
     <Section id="impact" testId="outcomes-section" trackAs="examples" loud label={impact.label} heading={impact.heading} sentence={impact.sentence} explore={impact.expand} video={outcomesVideo} cover={<HeadsetCover />}>
       <ol aria-label={impact.label} className="ln-pair mt-0 gap-y-8">
         {impact.milestones.map((milestone, index) => (
-          <li key={milestone.when} data-testid="outcome" className={index === 0 ? 'border-t-0 pt-0' : 'max-[780px]:mt-2 min-[781px]:border-t-0 min-[781px]:pt-0'}>
+          <li key={milestone.when} data-testid="outcome" className={index === 0 ? 'pt-0' : 'max-[780px]:mt-2 min-[781px]:pt-0'}>
             <OutcomeArt name={drawings[milestone.icon]} className="mx-auto mb-4 max-w-[420px]" />
             <h3 className="ln-h3">{milestone.when}</h3>
             <p className="ln-note">{milestone.what}</p>

@@ -286,15 +286,27 @@ test('has Save top left and play under the thumb, in the same spot once it plays
   }
 })
 
-test('starts every part under a thin line, except the yellow band and the closing sheet', async ({ page }) => {
+test('starts every main part under a pale line, and draws no other line on the paper', async ({ page }) => {
   await page.goto('/')
   const line = (id: string) => page.locator(`#${id}`).evaluate((el) => parseFloat(getComputedStyle(el).borderTopWidth))
   for (const id of ['why', 'problem', 'approach', 'about']) expect(await line(id), id).toBe(1)
   for (const id of ['hero', 'impact']) expect(await line(id), id).toBe(0)
 
-  // A link to a section leaves the line behind the header, and the writing clear of it.
-  await page.goto('/#problem')
+  // Nothing inside a part, also when everything is open: no line between the companies in the CV. Frames, drawings, buttons and links don't count.
+  for (const toggle of await page.getByTestId('story-toggle').all()) await toggle.click()
+  const lines = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *, .ln-margin *')]
+    .filter((el) => !el.closest('.ln-header, .ln-figure, .ln-sheet, .ln-listen, svg, a, button, [data-testid="factory-flow"]'))
+    .filter((el) => { const s = getComputedStyle(el); return (parseFloat(s.borderTopWidth) > 0) !== (parseFloat(s.borderLeftWidth) > 0) || (parseFloat(s.borderBottomWidth) > 0) !== (parseFloat(s.borderLeftWidth) > 0) })
+    .map((el) => `${el.id || el.dataset.testid || el.className} ${getComputedStyle(el).borderTopColor}`))
+  const pale = 'rgba(60, 110, 70, 0.4)'
+  expect(lines).toEqual([`hero-quote ${pale}`, `why ${pale}`, `problem ${pale}`, `approach ${pale}`, `about ${pale}`])
+
+  // A link to a section leaves the line behind the header, and the writing just clear of it.
+  await page.goto('/')
+  await page.getByRole('link', { name: 'The problem' }).click()
   const header = (await page.locator('.ln-header').boundingBox())!
-  await expect.poll(async () => (await page.locator('#problem').boundingBox())!.y).toBeLessThan(header.y + header.height)
-  expect((await page.locator('#problem .ln-label').first().boundingBox())!.y).toBeGreaterThan(header.y + header.height)
+  const under = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y - (header.y + header.height)
+  await expect.poll(() => under('#problem')).toBeLessThan(0)
+  await expect.poll(async () => Math.round(await under('#problem .ln-label'))).toBeLessThan(40)
+  expect(await under('#problem .ln-label')).toBeGreaterThan(0)
 })

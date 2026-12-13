@@ -60,7 +60,7 @@ export function About() {
         <p className="mt-4 font-mono text-[14px]">{career.awardsLabel}: {career.awards.join(' · ')}</p>
       </div>
 
-      <div data-testid="partners" className="ln-split ln-ruled">
+      <div data-testid="partners" className="ln-split pt-8">
         <div className="ln-stack">
           <p className="ln-h3">{partners.heading}</p>
           <p>{partners.body}</p>

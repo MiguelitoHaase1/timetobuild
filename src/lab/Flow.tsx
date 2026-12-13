@@ -20,7 +20,7 @@ export function Flow() {
 
           <div data-testid="flow-factory" className="flex flex-col">
             <div className="flex justify-between"><h3 className="ln-label ln-label--ink">{factory.title}</h3><Way /></div>
-            <div className="mt-3 flex flex-1 flex-col justify-between gap-4 border-t border-ink pt-2.5">
+            <div className="mt-3 flex flex-1 flex-col justify-between gap-4 [border-top:var(--ln-rule-soft)] pt-2.5">
               <p>{factory.line}</p>
               <svg aria-hidden="true" viewBox="0 0 200 96" className="block w-full max-w-[260px]" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 94h196" />

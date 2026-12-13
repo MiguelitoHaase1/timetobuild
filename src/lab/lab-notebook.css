@@ -91,20 +91,20 @@ p { margin: 0; }
 .ln-figure__frame > img, .ln-figure__frame > video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ln-figure figcaption { font-family: var(--ln-mono); font-size: var(--ln-size-caption); letter-spacing: var(--ln-track-mono); }
 
-/* --- Pair: two claims side by side under a strong rule (H1 / H2) --- */
+/* --- Pair: two claims side by side, held apart by space --- */
 .ln-pair { display: flex; flex-wrap: wrap; gap: 0 48px; margin-top: 8px; }
-.ln-pair > * { flex: 1 1 320px; min-width: 0; padding: 18px 0; border-top: var(--ln-rule-strong); }
+.ln-pair > * { flex: 1 1 320px; min-width: 0; padding: 18px 0; }
 .ln-pair p { margin-top: 8px; }
 
-/* --- Rows: a ruled list with a mono key and serif text (the method table) --- */
-.ln-rows { display: flex; flex-direction: column; margin-top: 8px; border-bottom: var(--ln-rule); }
-.ln-row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: var(--ln-rule); }
+/* --- Rows: a list with a key or a logo, and serif text. Space between the rows, no lines --- */
+.ln-rows { display: flex; flex-direction: column; margin-top: 8px; }
+.ln-row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; }
 .ln-row__key { flex: 0 0 250px; font-family: var(--ln-mono); font-size: var(--ln-size-mono-sm); padding-top: 4px; }
 .ln-row__text { flex: 1 1 320px; min-width: 0; }
 
 /* --- Log: all-mono rows for results and records --- */
-.ln-log { display: flex; flex-direction: column; margin-top: 8px; border-bottom: var(--ln-rule); font-family: var(--ln-mono); font-size: var(--ln-size-mono); }
-.ln-log__row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: var(--ln-rule); }
+.ln-log { display: flex; flex-direction: column; margin-top: 8px; border-bottom: var(--ln-rule-soft); font-family: var(--ln-mono); font-size: var(--ln-size-mono); }
+.ln-log__row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: var(--ln-rule-soft); }
 .ln-log__row > :nth-child(1) { flex: 0 0 110px; }
 .ln-log__row > :nth-child(2) { flex: 0 0 180px; }
 .ln-log__row > :nth-child(3) { flex: 1 1 280px; min-width: 0; }
