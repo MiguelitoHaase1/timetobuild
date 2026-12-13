@@ -57,17 +57,12 @@ test('shows the chosen time, clear of the header, after a tap on the last time o
   }
 })
 
-test('fits /hej on every width, with the way to the times always in view', async ({ page }) => {
+test('fits /hej on every width', async ({ page }) => {
   await mockCalendar(page)
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/hej')
     await expect(page.getByRole('group', { name: 'Day' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `at ${width}`).toBeLessThanOrEqual(0)
-    await page.locator('#story').evaluate((story) => story.scrollIntoView({ behavior: 'instant' }))
-    const cta = page.getByRole('link', { name: 'Pick a time' })
-    await expect(cta, `at ${width}`).toBeInViewport({ ratio: 1 })
-    await cta.click()
-    await expect(page.getByRole('heading', { name: "Hi, I'm Michael." }), `at ${width}`).toBeInViewport()
   }
 })

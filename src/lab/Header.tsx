@@ -21,14 +21,11 @@ export function Header() {
   )
 }
 
-/** The same header on /hej: the logo leads back to the site, and the button back up to the times. */
-export function BookingHeader({ cta }: { cta: string }) {
+/** The header on /hej is only the logo, which leads back to the site. The booking is the page, so it needs no button to it. */
+export function BookingHeader() {
   return (
     <header className="ln-header">
       <a href="/" className="ln-logo"><img src={logo} alt={site.name} width={770} height={98} /></a>
-      <nav className="ln-nav" aria-label="Main">
-        <a href="#book" className="ln-btn ln-btn--call">{cta}</a>
-      </nav>
     </header>
   )
 }

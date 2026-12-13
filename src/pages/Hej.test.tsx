@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes } from 'react-router-dom'
-import { render, screen } from '@/test/test-utils'
+import { render, screen, within } from '@/test/test-utils'
 import { hej } from '@/content'
 import { Hej } from './Hej'
 
@@ -32,6 +32,9 @@ describe('Hej', () => {
     expect(href(/LinkedIn/)).toContain('linkedin.com/in/')
     expect(href(/Read more/)).toBe('/')
     expect(screen.getByTestId('outcome-conveyor')).toBeInTheDocument()
+    // The times are right there, so the header has no button to them.
+    expect(within(screen.getByRole('banner')).getAllByRole('link')).toHaveLength(1)
+    expect(screen.queryByRole('link', { name: 'Pick a time' })).toBeNull()
     expect(document.querySelectorAll('figure')).toHaveLength(1)
     expect(document.querySelectorAll('main img')).toHaveLength(1)
     expect(document.getElementById('story')!.textContent).toBe(`${hej.more} →`)

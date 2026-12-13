@@ -29,7 +29,7 @@ export function Hej() {
   return (
     <div id="top" className="ln-page">
       <div className="ln-margin ln-margin--close">
-        <BookingHeader cta={hej.headerCta} />
+        <BookingHeader />
         <main className="contents">
           <section ref={bookRef} id="book" className="ln-section gap-8">
             <div className="flex items-start gap-4 sm:gap-8">
