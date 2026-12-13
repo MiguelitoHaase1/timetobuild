@@ -37,7 +37,7 @@ export const partners = {
 
 export const site = {
   name: "Time To Build",
-  closingBody: "I work with a handful of companies at a time. Let's talk about what an outcome factory could mean for yours.",
+  closingBody: "I work with a handful of companies at a time. Let's discuss how an outcome factory could work for your company.",
   independence: "Time To Build is an independent one-person consultancy run by Michael Haase. I am not Lovable and I do not speak for Lovable. Product names and logos belong to their owners.",
   nav: [
     { label: "Software Factory", href: "#why" },

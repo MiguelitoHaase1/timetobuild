@@ -252,7 +252,7 @@ describe('App', () => {
       const whyMe = screen.getByTestId('about')
       expect(within(whyMe).getByText(/^I'm Michael Haase\./)).toBeInTheDocument()
       expect(screen.getByText('Time To Build works alongside your leadership and product team, to build a business outcome factory.')).toBeInTheDocument()
-      expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
+      expect(screen.getByText("I work with a handful of companies at a time. Let's discuss how an outcome factory could work for your company.")).toBeInTheDocument()
     })
 
     // Michael, 13 Dec 2026.
