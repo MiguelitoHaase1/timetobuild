@@ -63,7 +63,11 @@ export const ANALYTICS_EVENTS = {
   // Michael's videos that open in place (hero 1:29, problem 1:30)
   VIDEO_PLAY: 'video_play',
   // The podcast under the first quote: once when it first starts, once when it has played to the end
+  // podcast_play says where the press came from: the player in the page, or the small box on a phone
   PODCAST_PLAY: 'podcast_play',
+  // The small box at the bottom of a phone screen: it came up, or the reader closed it
+  PODCAST_BOX_SHOWN: 'podcast_box_shown',
+  PODCAST_BOX_CLOSED: 'podcast_box_closed',
   PODCAST_FINISHED: 'podcast_finished',
   FILM_CLOSE: 'film_close',
   FILM_SOUND_ON: 'film_sound_on',

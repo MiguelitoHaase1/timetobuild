@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { INK, SHEET, YELLOW } from '@/components/ui/drawingColours'
 import { spokenLength } from '@/components/ui/useVideoToggle'
 import { podcast } from '@/content'
+import { useAnalytics, useMediaQuery } from '@/hooks'
 import { clock, usePodcast } from './usePodcast'
 
 const ink = { fill: 'none', stroke: INK, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -52,6 +53,105 @@ function Moments() {
   )
 }
 
+/** Where the browser keeps that the reader closed the box, or started the podcast. Either way it never comes up again. */
+const BOX_KEY = 'ttb-podcast-box'
+/** How long the page is open before the box comes up. */
+const BOX_DELAY = 15_000
+
+// Storage can throw, in private mode for one. Then the box stays away for this visit only.
+const wasClosed = () => {
+  try {
+    return window.localStorage.getItem(BOX_KEY) === 'closed'
+  } catch {
+    return false
+  }
+}
+const rememberClosed = () => {
+  try {
+    window.localStorage.setItem(BOX_KEY, 'closed')
+  } catch {
+    // Nowhere to keep it.
+  }
+}
+
+/** A video is playing, or a pop-up is open: no time to offer something else. */
+const somethingElseIsOn = () =>
+  Boolean(document.querySelector('[role="dialog"], dialog[open]')) ||
+  [...document.querySelectorAll('video')].some((video) => !video.paused && !video.ended)
+
+/**
+ * When the small box at the bottom of a phone screen shows (Michael, 13 Dec 2026: "a service popping up as an option on mobile").
+ * Fifteen seconds after the page opened, on a narrow screen, unless the reader closed it before or has started the podcast.
+ * It waits while the player itself is on screen, a video plays, a pop-up is open, or the closing sheet with the contact button is in view.
+ */
+function useBox(started: boolean, away: boolean) {
+  const { trackEvent, EVENTS } = useAnalytics()
+  const narrow = useMediaQuery('(max-width: 767px)')
+  const opened = useRef(Date.now())
+  const counted = useRef(false)
+  const [closed, setClosed] = useState(wasClosed)
+  const [due, setDue] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [atTheEnd, setAtTheEnd] = useState(false)
+  const wanted = narrow && !closed && !started
+
+  // The 15 seconds. What else is going on is looked at in the same breath, so the box never flashes over a video.
+  useEffect(() => {
+    if (!wanted || due) return
+    const timer = setTimeout(() => {
+      setBusy(somethingElseIsOn())
+      setDue(true)
+    }, Math.max(0, BOX_DELAY - (Date.now() - opened.current)))
+    return () => clearTimeout(timer)
+  }, [wanted, due])
+
+  // From then on, keep an eye on videos and pop-ups: at once when something is pressed or starts to play, and once a second for the rest.
+  useEffect(() => {
+    if (!wanted || !due) return
+    const look = () => setBusy(somethingElseIsOn())
+    const soon = () => setTimeout(look, 0)
+    const every = setInterval(look, 1000)
+    document.addEventListener('play', look, true)
+    document.addEventListener('pause', look, true)
+    document.addEventListener('click', soon, true)
+    return () => {
+      clearInterval(every)
+      document.removeEventListener('play', look, true)
+      document.removeEventListener('pause', look, true)
+      document.removeEventListener('click', soon, true)
+    }
+  }, [wanted, due])
+
+  // The closing sheet has the page's own button. The box stays out of its way.
+  useEffect(() => {
+    const sheet = document.getElementById('contact')
+    if (!wanted || !sheet || typeof IntersectionObserver === 'undefined') return
+    const watcher = new IntersectionObserver((entries) => setAtTheEnd(entries[entries.length - 1].isIntersecting))
+    watcher.observe(sheet)
+    return () => watcher.disconnect()
+  }, [wanted])
+
+  // Starting the podcast, from anywhere, counts as having seen the offer.
+  useEffect(() => {
+    if (started) rememberClosed()
+  }, [started])
+
+  const visible = wanted && due && away && !busy && !atTheEnd
+  useEffect(() => {
+    if (!visible || counted.current) return
+    counted.current = true
+    trackEvent(EVENTS.PODCAST_BOX_SHOWN)
+  }, [visible, trackEvent, EVENTS])
+
+  const close = () => {
+    setClosed(true)
+    rememberClosed()
+    trackEvent(EVENTS.PODCAST_BOX_CLOSED)
+  }
+
+  return { visible, close }
+}
+
 const PlayIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M6 4v16l14-8z" /></svg>
 )
@@ -65,6 +165,7 @@ const PauseIcon = () => (
  * Four small drawings say when it fits. Closed it is two lines and one button. Once it plays it is a player: pause, 15 seconds back and forward, a seek bar.
  * The <audio> element is always here, so the sound goes on while the reader scrolls, opens sections or locks the phone.
  * When the player has scrolled out of view, a small pause button waits in the bottom corner.
+ * On a phone the same offer comes up once as a small box at the bottom of the screen (useBox). It is never there together with the corner button.
  */
 export function Podcast() {
   const { audioProps, started, playing, loading, failed, time, duration, play, pause, seek, skip } = usePodcast()
@@ -87,6 +188,16 @@ export function Podcast() {
     else if (active) setHeld(true)
   }, [away, active])
   const over = time >= Math.floor(duration)
+
+  const box = useBox(started, away)
+  const cornerRef = useRef<HTMLButtonElement>(null)
+  /** Play was pressed in the box. The box goes, so the focus moves to the corner button that takes its place. */
+  const fromBox = useRef(false)
+  useEffect(() => {
+    if (!started || !fromBox.current) return
+    fromBox.current = false
+    cornerRef.current?.focus({ preventScroll: true })
+  }, [started])
 
   const toggle = () => (playing ? pause() : play())
   const length = clock(duration)
@@ -146,6 +257,7 @@ export function Podcast() {
 
       {away && (active || (held && !over)) && (
         <button
+          ref={cornerRef}
           type="button"
           onClick={toggle}
           aria-label={failed ? podcast.failed : `${playing ? podcast.pause : podcast.play}: ${podcast.title}`}
@@ -155,6 +267,31 @@ export function Podcast() {
           <span className="ln-listen__play">{playing ? <PauseIcon /> : <PlayIcon />}</span>
           <span className="ln-listen__length">{failed ? podcast.failedShort : clock(time)}</span>
         </button>
+      )}
+
+      {/* On a phone, after 15 seconds: the same offer, small, at the bottom of the screen. It plays the one <audio> above. */}
+      {box.visible && (
+        <div role="group" aria-label={podcast.boxLabel} data-testid="podcast-box" className="ln-listen__box">
+          <button
+            type="button"
+            onClick={() => { fromBox.current = true; play('box') }}
+            aria-label={toggleName}
+            data-testid="podcast-box-play"
+            className="ln-listen__toggle"
+          >
+            <span className="ln-listen__play"><PlayIcon /></span>
+            <span className="ln-listen__length">{podcast.length}</span>
+          </button>
+          <div className="min-w-0">
+            <div aria-hidden="true" className="ln-listen__box-moments">
+              {MOMENTS.map((moment, index) => (
+                <svg key={index} viewBox="0 0 48 36" width="28" height="21" {...ink} strokeWidth={2.2}>{moment}</svg>
+              ))}
+            </div>
+            <p className="ln-listen__words">{podcast.boxLine}</p>
+          </div>
+          <button type="button" onClick={box.close} aria-label={podcast.boxClose} data-testid="podcast-box-close" className="ln-listen__box-close">×</button>
+        </div>
       )}
     </aside>
   )

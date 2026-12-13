@@ -23,6 +23,10 @@ export const podcast = {
   offer: "Here's a 7-minute podcast for you, just for that.",
   /** Who it is not for. */
   otherwise: "If you can look at a screen, this page is better.",
+  /** On a phone, after 15 seconds: a small box at the bottom of the screen with this line, the drawings and a play button. */
+  boxLine: "Want to just listen?",
+  boxLabel: "The page as a podcast",
+  boxClose: "Close, and don't show this again",
   listen: "Listen",
   play: "Play",
   pause: "Pause",

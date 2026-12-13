@@ -134,6 +134,22 @@ html { scroll-padding-top: 96px; }
 /* A way to pause once the player has scrolled away. In the bottom corner, clear of the header and the red line. */
 .ln-listen__corner { position: fixed; z-index: 20; bottom: 16px; right: calc(max(0px, (100% - var(--ln-page-max)) / 2) + 16px); }
 
+/* On a phone, after 15 seconds: the same sheet and frame, small, at the bottom of the screen. Play on the left, the x
+   far from it on the right. It sits clear of the red line, and of the phone's own bar where the page runs under it. */
+.ln-listen__box {
+  position: fixed; z-index: 20; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding-left: 8px; background: var(--ln-sheet); border: var(--ln-rule-strong);
+}
+.ln-listen__box .ln-listen__words { font-size: 16px; line-height: 1.25; }
+.ln-listen__box-moments { display: flex; gap: 8px; margin-bottom: 2px; }
+.ln-listen__box-close { align-self: stretch; min-width: 48px; min-height: 60px; border-left: var(--ln-rule); font-family: var(--ln-mono); font-size: 22px; line-height: 1; }
+.ln-listen__box-close:hover { color: var(--ln-red-text); }
+.ln-listen__box-close:focus-visible { outline-offset: -4px; }
+@keyframes listen-box-in { from { transform: translateY(12px); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .ln-listen__box { animation: listen-box-in 0.25s ease-out; } }
+@media (min-width: 768px) { .ln-listen__box { display: none; } }
+
 /* A little more room for the buttons once there is a mouse. */
 @media (min-width: 768px) {
   .ln-listen { padding: 20px 24px; }

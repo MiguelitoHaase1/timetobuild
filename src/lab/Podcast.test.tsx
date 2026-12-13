@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { act, fireEvent, render, screen } from '@/test/test-utils'
+import * as posthogReact from '@posthog/react'
+import { act, cleanup, fireEvent, render, screen } from '@/test/test-utils'
 import App from '@/App'
 import { podcast } from '@/content'
 
@@ -276,5 +277,202 @@ describe('The podcast after the Shakespeare quote', () => {
     await userEvent.click(toggle())
     expect(mediaSession.metadata).toMatchObject({ title: podcast.title })
     expect(mediaSession.playbackState).toBe('playing')
+  })
+})
+
+describe('The small podcast box on a phone', () => {
+  const box = () => screen.queryByTestId('podcast-box')
+  const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms) })
+  const phone = () => vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+
+  /** Catches the watchers on the player and on the closing sheet, and returns a way to scroll either in or out of view. */
+  const watchPage = () => {
+    type Report = (entries: object[]) => void
+    // The sections have watchers of their own on the same elements, so every one of them hears the news, as in a browser.
+    const reports: Record<string, Report[]> = {}
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(private callback: Report) {}
+      observe(target: Element) { (reports[target.getAttribute('data-testid') ?? ''] ??= []).push(this.callback) }
+      disconnect() {}
+      unobserve() {}
+    })
+    const tell = (name: string, onScreen: boolean) => act(() => {
+      const entry = { isIntersecting: onScreen, intersectionRatio: onScreen ? 1 : 0, rootBounds: null, intersectionRect: { height: 0 } }
+      for (const report of reports[name] ?? []) report([entry])
+    })
+    return {
+      player: (onScreen: boolean) => tell('podcast', onScreen),
+      closingSheet: (onScreen: boolean) => tell('contact-section', onScreen),
+    }
+  }
+
+  /** A phone, with the player scrolled out of view: what a reader has after a few seconds. */
+  const open = () => {
+    phone()
+    const scroll = watchPage()
+    render(<App />)
+    scroll.player(false)
+    return scroll
+  }
+
+  /** What the browser remembers between visits. The test environment's own storage is not a real one. */
+  let kept: Record<string, string> = {}
+  const storage = (refuses = false) => vi.stubGlobal('localStorage', {
+    getItem: (key: string) => { if (refuses) throw new DOMException('denied', 'SecurityError'); return kept[key] ?? null },
+    setItem: (key: string, value: string) => { if (refuses) throw new DOMException('denied', 'SecurityError'); kept[key] = value },
+  })
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    kept = {}
+    storage()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('comes up 15 seconds after the page opened, not before, and takes no focus', () => {
+    open()
+    wait(14_900)
+    expect(box()).toBeNull()
+    wait(200)
+    expect(box()).toHaveTextContent(podcast.boxLine)
+    expect(box()).toHaveTextContent(podcast.length)
+    expect(screen.getByTestId('podcast-box-close')).toHaveAccessibleName(podcast.boxClose)
+    expect(document.body).toHaveFocus()
+    expect(audio()).not.toHaveAttribute('src')
+  })
+
+  it('stays away on a wide screen', () => {
+    const scroll = watchPage()
+    render(<App />)
+    scroll.player(false)
+    wait(60_000)
+    expect(box()).toBeNull()
+  })
+
+  it('waits while the player itself is on screen', () => {
+    const scroll = open()
+    scroll.player(true)
+    wait(20_000)
+    expect(box()).toBeNull()
+    scroll.player(false)
+    expect(box()).toBeInTheDocument()
+    scroll.player(true)
+    expect(box()).toBeNull()
+  })
+
+  it('waits while the closing sheet with the contact button is on screen', () => {
+    const scroll = open()
+    scroll.closingSheet(true)
+    wait(20_000)
+    expect(box()).toBeNull()
+    scroll.closingSheet(false)
+    expect(box()).toBeInTheDocument()
+    scroll.closingSheet(true)
+    expect(box()).toBeNull()
+  })
+
+  it('waits while a video plays', () => {
+    open()
+    fireEvent.click(screen.getByRole('button', { name: /^Play video: Time To Build in 90 seconds/ }))
+    const video = screen.getByTestId('hero-video-player')
+    Object.defineProperty(video, 'paused', { configurable: true, value: false })
+    wait(20_000)
+    expect(box()).toBeNull()
+    Object.defineProperty(video, 'paused', { configurable: true, value: true })
+    wait(1_000)
+    expect(box()).toBeInTheDocument()
+  })
+
+  it('waits while a pop-up is open, and goes when one opens', () => {
+    open()
+    wait(15_000)
+    expect(box()).toBeInTheDocument()
+    const popUp = document.body.appendChild(document.createElement('div'))
+    popUp.setAttribute('role', 'dialog')
+    wait(1_000)
+    expect(box()).toBeNull()
+    popUp.remove()
+    wait(1_000)
+    expect(box()).toBeInTheDocument()
+  })
+
+  it('goes for good when the x is pressed, also on the next visit', () => {
+    const first = open()
+    wait(15_000)
+    fireEvent.click(screen.getByTestId('podcast-box-close'))
+    expect(box()).toBeNull()
+    first.player(true)
+    first.player(false)
+    wait(60_000)
+    expect(box()).toBeNull()
+    expect(kept['ttb-podcast-box']).toBe('closed')
+
+    cleanup()
+    open()
+    wait(60_000)
+    expect(box()).toBeNull()
+  })
+
+  it('plays the one <audio> element, and gives way to the corner button', () => {
+    open()
+    wait(15_000)
+    fireEvent.click(screen.getByTestId('podcast-box-play'))
+    expect(document.querySelectorAll('audio')).toHaveLength(1)
+    expect(audio()).toHaveAttribute('src', podcast.src)
+    expect(play.mock.contexts).toEqual([audio()])
+    expect(box()).toBeNull()
+    expect(screen.getByTestId('podcast-corner')).toHaveFocus()
+    expect(kept['ttb-podcast-box']).toBe('closed')
+  })
+
+  it('never comes up once the podcast has been started in the page, now or on the next visit', () => {
+    const scroll = open()
+    scroll.player(true)
+    fireEvent.click(toggle())
+    fireEvent.click(toggle())
+    scroll.player(false)
+    wait(60_000)
+    expect(box()).toBeNull()
+
+    cleanup()
+    open()
+    wait(60_000)
+    expect(box()).toBeNull()
+  })
+
+  it('works when the browser refuses storage: it shows, and the x closes it for this visit', () => {
+    storage(true)
+    open()
+    wait(15_000)
+    expect(box()).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('podcast-box-close'))
+    expect(box()).toBeNull()
+    wait(60_000)
+    expect(box()).toBeNull()
+  })
+
+  it('counts the box coming up, the x, and where a play came from', () => {
+    const capture = vi.fn()
+    const posthog = vi.spyOn(posthogReact, 'usePostHog').mockReturnValue({ capture } as unknown as ReturnType<typeof posthogReact.usePostHog>)
+    open()
+    wait(15_000)
+    expect(capture).toHaveBeenCalledWith('podcast_box_shown', expect.anything())
+    fireEvent.click(screen.getByTestId('podcast-box-play'))
+    expect(capture).toHaveBeenCalledWith('podcast_play', expect.objectContaining({ from: 'box' }))
+
+    cleanup()
+    kept = {}
+    capture.mockClear()
+    const scroll = open()
+    wait(15_000)
+    fireEvent.click(screen.getByTestId('podcast-box-close'))
+    expect(capture).toHaveBeenCalledWith('podcast_box_closed', expect.anything())
+    scroll.player(true)
+    fireEvent.click(toggle())
+    expect(capture).toHaveBeenCalledWith('podcast_play', expect.objectContaining({ from: 'page' }))
+    posthog.mockRestore()
   })
 })

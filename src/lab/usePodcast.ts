@@ -64,13 +64,14 @@ export function usePodcast() {
 
   const pause = () => audioRef.current?.pause()
 
-  const play = () => {
+  /** `from` is where the first press came from, for the count: the player in the page, or the small box on a phone. */
+  const play = (from: 'page' | 'box' = 'page') => {
     const audio = audioRef.current
     if (!audio) return
     const first = !audio.getAttribute('src')
     if (first) {
       audio.src = podcast.src
-      trackEvent(EVENTS.PODCAST_PLAY, { src: podcast.src })
+      trackEvent(EVENTS.PODCAST_PLAY, { src: podcast.src, from })
     } else if (audio.error) {
       // It failed last time. Ask for the file again, and carry on from where the listener was.
       audio.load()
