@@ -6,14 +6,14 @@ export const AUDIO_HOST = "https://xwxsrsybllifbivhgojl.supabase.co/storage/v1/o
  * The words are Michael's own (13 Dec 2026), tightened. The player sits right after the Shakespeare quote (lab/Podcast.tsx).
  */
 export const podcast = {
-  src: `${AUDIO_HOST}/ttb-podcast-v1.mp3`,
+  src: `${AUDIO_HOST}/ttb-podcast-v2.mp3`,
   /** On the phone's lock screen, and over the seek bar once it plays. */
   title: "Time To Build: the short version",
   artist: "Michael Haase",
   /** The lock screen picture: 512px square, in public/. */
   artwork: "/podcast-cover.png",
   /** Running time as m:ss. Shown before anything is loaded, so it is written here and not read from the file.
-   *  Measured on ttb-podcast-v1.mp3 with ffprobe, 13 Dec 2026: 446.4 seconds. Change both numbers when the file changes. */
+   *  Measured on ttb-podcast-v2.mp3 with ffprobe, 13 Dec 2026: 446.5 seconds. Change both numbers when the file changes. */
   length: "7:26",
   /** The same running time in seconds, for the seek bar until the file has said its own. */
   seconds: 446,
