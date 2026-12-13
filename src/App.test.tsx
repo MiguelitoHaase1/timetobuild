@@ -21,9 +21,9 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Everyone wants a software factory.' })).toBeInTheDocument()
   })
 
-  it('opens the approach section on the statement about delivery and discovery', () => {
+  it('opens the approach section on the statement about fast code and business outcomes', () => {
     render(<App />)
-    const statement = screen.getByRole('heading', { level: 2, name: /^Most factories are built for delivery\./ })
+    const statement = screen.getByRole('heading', { level: 2, name: /^AI codes fast\./ })
     expect(screen.getByTestId('deliverables-section')).toContainElement(statement)
     expect(screen.getByTestId('deliverables-section')).not.toHaveTextContent(/My approach|What I do|What I deliver/)
   })
@@ -63,7 +63,7 @@ describe('App', () => {
       { label: 'The problem I solve', heading: "Your software factory builds whatever it's fed.", button: 'Explore the problem', open: 'false' },
       {
         label: 'How I solve it',
-        heading: 'Most factories are built for delivery. Discovery decides whether they produce business outcomes.',
+        heading: 'AI codes fast. Direct it into business outcomes.',
         button: 'The three things I deliver',
         open: 'false',
       },
@@ -247,11 +247,11 @@ describe('App', () => {
       }
     })
 
-    it('speaks as I in the closing block and the deliverables', () => {
+    it('speaks as I in the closing block, and as Time To Build in the approach', () => {
       render(<App />)
       const whyMe = screen.getByTestId('about')
       expect(within(whyMe).getByText(/^I'm Michael Haase\./)).toBeInTheDocument()
-      expect(screen.getByText(/^I build great, fast discovery into yours\. I work with you/)).toBeInTheDocument()
+      expect(screen.getByText('Time To Build works alongside your leadership and product team, to build a business outcome factory.')).toBeInTheDocument()
       expect(screen.getByText(/^I work with a handful of companies at a time\./)).toBeInTheDocument()
     })
 

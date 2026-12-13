@@ -2,13 +2,13 @@ export const approach = {
   label: "How I solve it",
   /** The turn in the story, the section's heading. The second line must end with `punch`. */
   statement: [
-    "Most factories are built for delivery.",
-    "Discovery decides whether they produce business outcomes.",
+    "AI codes fast.",
+    "Direct it into business outcomes.",
   ],
   /** The last words of the statement, set apart as a rust mark. */
   punch: "business outcomes.",
-  /** The one sentence under the heading: what Michael does about it, and how he works. The hyphen in "3‑18" is a non-breaking one, so the range stays on one line. */
-  sentence: "I build great, fast discovery into yours. I work with you for 3\u201118 months, alongside your leadership and product team.",
+  /** The one sentence under the heading: what Time To Build does about it, and who with. */
+  sentence: "Time To Build works alongside your leadership and product team, to build a business outcome factory.",
   expand: "The three things I deliver",
   /** Leads into the three cards. */
   leadIn: "Three things change:",
