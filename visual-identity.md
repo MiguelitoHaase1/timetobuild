@@ -183,6 +183,6 @@ Slides, social pictures, a dark version, and the logo on dark. Show Michael one 
 - More space between sections: 64px became 104 to 144px.
 - The header follows the reader, with a red button to get in touch.
 - The loud yellow band for what the reader gains.
-- No face on closed videos. No slides on the front page. (The booking page, /hej, has his eight since 13 December.)
+- No face on closed videos. No slides, on the front page or on /hej.
 - Form fields and pop-ups, taken from the booking window on the site (my addition to the package).
 - Print rules, so a page becomes a clean PDF (my addition).

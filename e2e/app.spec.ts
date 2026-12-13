@@ -65,6 +65,10 @@ test.describe('Homepage', () => {
   test('puts the picture away when a section opens on a phone, and the text takes its place', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
+    // Measure the tap alone: no gliding scroll, and no text that moves because its font just arrived.
+    await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' })
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
 
     for (const id of ['why', 'problem', 'approach', 'impact']) {
       const section = page.locator(`#${id}`)

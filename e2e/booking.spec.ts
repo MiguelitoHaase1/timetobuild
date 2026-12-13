@@ -41,29 +41,6 @@ for (const viewport of [
     await expect(card).toContainText('Tuesday 12 January, 10:15–10:45')
     expect(sent).toEqual([{ start: '2027-01-12T09:15:00.000Z', duration: 30, email: 'alex@example.com', note: '', location: 'Borgergade 10' }])
   })
-
-  test(`moves through the slides on /hej, and the last one leads to the times, at ${viewport.width}px`, async ({ page }) => {
-    await page.setViewportSize(viewport)
-    await mockCalendar(page)
-    await page.goto('/hej/60mins')
-    const slides = page.getByRole('region', { name: 'The eight-slide version of Time To Build' })
-    const next = slides.getByRole('button', { name: 'Next slide' })
-    for (let press = 0; press < 3; press++) await next.click()
-    await expect(slides.getByText('Slide 4 of 8')).toBeAttached()
-    await expect(slides.getByAltText(/A product backlog/)).toBeInViewport({ ratio: 0.6 })
-    // A swipe, once the glide is over.
-    await page.waitForTimeout(700)
-    const row = slides.getByRole('list')
-    await row.hover()
-    await page.mouse.wheel((await row.boundingBox())!.width, 0)
-    await expect(slides.getByText('Slide 5 of 8')).toBeAttached()
-    await slides.getByRole('button', { name: 'Go to slide 8' }).click()
-    await expect(next).toBeDisabled()
-    await slides.getByRole('button', { name: 'Book 15 minutes' }).click()
-    await expect(page.getByRole('heading', { name: 'Pick a time.' })).toBeInViewport()
-    await expect(page.getByRole('radio', { name: '15 min' })).toBeChecked()
-    await expect(page).toHaveURL('/hej')
-  })
 }
 
 test('shows the chosen time, clear of the header, after a tap on the last time of the day on a phone', async ({ page }) => {
