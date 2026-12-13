@@ -1,9 +1,12 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { SiteVideo } from '@/content'
-import { useAnalytics, useSectionTracking } from '@/hooks'
+import { useAnalytics, useMediaQuery, useSectionTracking } from '@/hooks'
 import { VideoFigure } from './VideoFigure'
 
 const SHOW_LESS = 'Show less'
+
+/** Up to this width .ln-split has no room for two columns, so the picture stands between the button and the detail. */
+const ONE_COLUMN = '(max-width: 1029px)'
 
 interface SectionProps {
   id: string
@@ -29,6 +32,7 @@ interface SectionProps {
 /**
  * One of the four parts of the story, closed: label, claim, one sentence, a button, and Michael's video or a drawing beside it.
  * The button unfolds the detail under it. The same button, or the one at the end of the detail, folds it up again.
+ * In one column the picture goes away while the detail is open, so there is one thing to look at. A playing video stops.
  */
 export function Section({ id, testId, trackAs, label, heading, sentence, explore, loud, video, cover, caption, children }: SectionProps) {
   const sectionRef = useSectionTracking(trackAs)
@@ -37,6 +41,8 @@ export function Section({ id, testId, trackAs, label, heading, sentence, explore
   const { trackEvent, EVENTS } = useAnalytics()
   const [open, setOpen] = useState(false)
   const panelId = useId()
+  const oneColumn = useMediaQuery(ONE_COLUMN)
+  const showPicture = !(open && oneColumn)
 
   const toggle = () => {
     if (!open) trackEvent(EVENTS.SECTION_EXPLORE, { section: trackAs })
@@ -77,15 +83,12 @@ export function Section({ id, testId, trackAs, label, heading, sentence, explore
             </button>
           </div>
         </div>
-        {video ? (
-          <VideoFigure video={video} testId={`${id}-video`} cover={cover} />
-        ) : (
-          cover && (
-            <figure className="ln-figure" data-testid={`${id}-picture`}>
-              <div className="ln-figure__frame"><div className="ln-cover__art h-full py-3">{cover}</div></div>
-              <figcaption>{caption}</figcaption>
-            </figure>
-          )
+        {showPicture && video && <VideoFigure video={video} testId={`${id}-video`} cover={cover} />}
+        {showPicture && !video && cover && (
+          <figure className="ln-figure" data-testid={`${id}-picture`}>
+            <div className="ln-figure__frame"><div className="ln-cover__art h-full py-3">{cover}</div></div>
+            <figcaption>{caption}</figcaption>
+          </figure>
         )}
       </div>
 

@@ -62,6 +62,43 @@ test.describe('Homepage', () => {
     await expect(page.getByTestId('approach-statement')).toBeInViewport()
   })
 
+  test('puts the picture away when a section opens on a phone, and the text takes its place', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    for (const id of ['why', 'problem', 'approach', 'impact']) {
+      const section = page.locator(`#${id}`)
+      const toggle = section.getByTestId('story-toggle')
+      const picture = section.locator('.ln-split figure')
+      await toggle.scrollIntoViewIfNeeded()
+      await expect(picture).toBeVisible()
+      const before = (await toggle.boundingBox())!
+      await toggle.click()
+      await expect(picture).toHaveCount(0)
+      // The button stays under the finger, and the detail starts right below it.
+      const after = (await toggle.boundingBox())!
+      expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1)
+      const panel = (await section.locator('.ln-panel').boundingBox())!
+      expect(panel.y - (after.y + after.height)).toBeLessThan(100)
+      await toggle.click()
+      await expect(picture).toBeVisible()
+    }
+  })
+
+  test('keeps the picture exactly when it stands beside the text', async ({ page }) => {
+    for (const [width, kept] of [[1024, 0], [1040, 1]]) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/')
+      const section = page.locator('#why')
+      const text = (await section.locator('.ln-split__wide').boundingBox())!
+      const picture = (await section.locator('.ln-split figure').boundingBox())!
+      expect(picture.x > text.x + text.width ? 1 : 0).toBe(kept)
+      await section.getByTestId('story-toggle').click()
+      await expect(section.locator('.ln-panel')).toBeVisible()
+      await expect(section.locator('.ln-split figure')).toHaveCount(kept)
+    }
+  })
+
   test('fits a small phone with all four sections open', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 })
     await page.goto('/')

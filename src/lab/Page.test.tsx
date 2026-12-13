@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { render, screen, within } from '@/test/test-utils'
 import App from '@/App'
@@ -13,6 +13,10 @@ beforeEach(() => {
   HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
   HTMLMediaElement.prototype.pause = vi.fn()
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
 })
 
 describe('The Lab Notebook page', () => {
@@ -55,6 +59,33 @@ describe('The Lab Notebook page', () => {
     await userEvent.click(part.getByTestId('story-close'))
     expect(part.queryByTestId('factory-flow')).toBeNull()
     expect(part.getByTestId('story-toggle')).toHaveFocus()
+  })
+
+  it('puts the drawing or video away while a part is open on a narrow screen, and brings it back', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+    render(<App />)
+    for (const [section, picture] of [['why-section', 'why-picture'], ['problem-section', 'problem-video-cue'], ['deliverables-section', 'approach-video-cue'], ['outcomes-section', 'impact-video-cue']]) {
+      const part = within(screen.getByTestId(section))
+      expect(part.getByTestId(picture)).toBeInTheDocument()
+      await userEvent.click(part.getByTestId('story-toggle'))
+      expect(part.queryByTestId(picture)).toBeNull()
+      await userEvent.click(part.getByTestId('story-close'))
+      expect(part.getByTestId(picture)).toBeInTheDocument()
+    }
+    // A video that is playing goes too, and comes back closed.
+    const problemPart = within(screen.getByTestId('problem-section'))
+    await userEvent.click(problemPart.getByRole('button', { name: /^Play video/ }))
+    expect(problemPart.getByTestId('problem-video-player')).toBeInTheDocument()
+    await userEvent.click(problemPart.getByTestId('story-toggle'))
+    expect(problemPart.queryByTestId('problem-video-player')).toBeNull()
+    await userEvent.click(problemPart.getByTestId('story-toggle'))
+    expect(problemPart.getByRole('button', { name: /^Play video/ })).toBeInTheDocument()
+  })
+
+  it('keeps the drawings and videos beside an open part on a wide screen', async () => {
+    render(<App />)
+    await openAll()
+    for (const picture of ['why-picture', 'problem-video-cue', 'approach-video-cue', 'impact-video-cue']) expect(screen.getByTestId(picture)).toBeInTheDocument()
   })
 
   it('plays a video in its own frame only after a tap, and Escape stops it', async () => {
