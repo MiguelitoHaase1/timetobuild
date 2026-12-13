@@ -87,16 +87,21 @@ html { scroll-padding-top: 96px; }
 .ln-margin--close { padding-top: 116px; }
 
 /* The podcast at the end of the opening, after the Shakespeare quote: a short aside for readers who can't look at a
-   screen. A rule above it, like the quote has. Small on purpose: the headline and the video win. */
+   screen. It stands on its own sheet with a frame, as the videos do, so it reads as something else than the page
+   around it. Small on purpose: the headline and the video win. */
 .ln-listen {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px;
-  margin-top: 22px; padding-top: 24px; border-top: var(--ln-rule);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 16px;
+  margin-top: 22px; padding: 16px; background: var(--ln-sheet); border: var(--ln-rule-strong);
 }
 .ln-listen__text { grid-column: 1 / -1; min-width: 0; }
 .ln-listen__words { max-width: 700px; font-style: italic; font-size: 17px; line-height: 1.3; }
 .ln-listen__controls { display: flex; gap: 8px; }
 .ln-listen__note { font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; letter-spacing: var(--ln-track-mono); }
-.ln-listen__art { display: none; width: 96px; height: 44px; }
+/* When it fits: four small drawings, a word under each. Something to read, so they have no frame and nothing happens on hover. */
+.ln-listen__moments { grid-column: 1 / -1; display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ln-listen__moments li { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 51px; font-family: var(--ln-mono); font-size: var(--ln-size-caption); line-height: 1.5; }
+.ln-listen__moments svg { display: block; }
+@media (min-width: 390px) { .ln-listen__moments { gap: 22px; } }
 
 /* The button is the videos' play bar, made small: an ink block and the length beside it. */
 .ln-listen__toggle { display: flex; align-items: stretch; min-height: 44px; border: 1.5px solid var(--ln-ink); background: var(--ln-sheet); font-family: var(--ln-mono); }
@@ -129,18 +134,20 @@ html { scroll-padding-top: 96px; }
 /* A way to pause once the player has scrolled away. In the bottom corner, clear of the header and the red line. */
 .ln-listen__corner { position: fixed; z-index: 20; bottom: 16px; right: calc(max(0px, (100% - var(--ln-page-max)) / 2) + 16px); }
 
-/* With room to spare the button stands first, the words beside it, and the small drawing at the far end. */
+/* A little more room for the buttons once there is a mouse. */
 @media (min-width: 768px) {
-  .ln-listen { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 28px; }
-  .ln-listen__controls { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
-  .ln-listen__text { grid-column: 2; grid-row: 1; }
+  .ln-listen { padding: 20px 24px; }
   .ln-listen__words { font-size: 18px; }
-  .ln-listen__note { grid-column: 2; grid-row: 2; }
   .ln-listen__toggle, .ln-listen__skip { min-height: 48px; }
   .ln-listen__skip { min-width: 48px; }
   .ln-listen__play { min-width: 45px; padding: 0 16px; }
+}
+/* On a wide screen it is one row: the drawings, the words, the button. */
+@media (min-width: 1000px) {
+  .ln-listen { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 36px; }
+  .ln-listen__moments { grid-column: 1; grid-row: 1 / span 2; }
+  .ln-listen__text { grid-column: 2; grid-row: 1; }
+  .ln-listen__note { grid-column: 2; grid-row: 2; }
+  .ln-listen__controls { grid-column: 3; grid-row: 1 / span 2; }
   .ln-listen__seek { --seek: 28px; }
 }
-@media (min-width: 900px) { .ln-listen__art { display: block; grid-column: 3; grid-row: 1 / span 2; } }
-/* Wide enough for the question to keep one line, and the offer the next. */
-@media (min-width: 1100px) { .ln-listen__words span { display: block; } }

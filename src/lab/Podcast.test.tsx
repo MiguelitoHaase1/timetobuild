@@ -60,6 +60,12 @@ describe('The podcast after the Shakespeare quote', () => {
     const box = screen.getByTestId('podcast')
     for (const line of [podcast.invite, podcast.offer, podcast.otherwise, podcast.length]) expect(box).toHaveTextContent(line)
     expect(box).toHaveTextContent('7-minute podcast')
+    // When it fits: four drawings, in this order, each with a word. They are a list to read, with nothing to press.
+    const moments = screen.getByTestId('podcast-moments')
+    expect([...moments.querySelectorAll('li')].map((item) => item.textContent)).toEqual(['Driving', 'Walking', 'Cycling', 'Cooking'])
+    expect(moments.querySelectorAll('svg')).toHaveLength(4)
+    expect(moments.querySelector('button, a')).toBeNull()
+    expect(moments.compareDocumentPosition(screen.getByText(podcast.invite)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(podcast.length).toBe(`${Math.floor(podcast.seconds / 60)}:${String(podcast.seconds % 60).padStart(2, '0')}`)
     expect(screen.getByTestId('hero-quote').compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByTestId('hero-quote').closest('section')).toBe(box.closest('section'))
