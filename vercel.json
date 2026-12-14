@@ -71,6 +71,10 @@
     {
       "source": "/todo/login",
       "destination": "/todo/login.html"
+    },
+    {
+      "source": "/crm/login",
+      "destination": "/todo/login.html"
     }
   ]
 }

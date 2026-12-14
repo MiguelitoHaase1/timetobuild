@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tasks · sign in</title>
+<title>Time To Build · sign in</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&display=swap">
@@ -17,25 +17,34 @@
 </head>
 <body>
 <main>
-  <h1>Your tasks.</h1>
-  <p id="msg">Sign in with Google to open the board.</p>
+  <h1 id="title">Sign in.</h1>
+  <p id="msg">Sign in with Google to go on.</p>
   <div id="g"></div>
 </main>
 <script>
-/* Google sign-in for the todo board (pwa-seven-rosy.vercel.app). Google trusts
- * only this site, so the board sends people here and gets the answer back.
+/* Google sign-in for Michael's own apps: the todo board and the CRM. Google trusts
+ * only this site, so an app sends people here and gets the answer back.
  *
- * The token only ever goes to the one address below, never to one taken from
- * the link. It travels after the #, which browsers don't send to any server.
- * `n` is the hash of a secret the board keeps; Google puts it in the token, so
+ * The token only ever goes to one of the addresses below, never to one taken from
+ * the link. Which one depends on the path this page was opened at. It travels
+ * after the #, which browsers don't send to any server.
+ * `n` is the hash of a secret the app keeps; Google puts it in the token, so
  * a token made for anything else is refused. Who gets in is decided by the
  * database (board_access), not here. */
 (function () {
-  var BOARD = 'https://pwa-seven-rosy.vercel.app/'
+  var APPS = {
+    '/todo/login': { home: 'https://pwa-seven-rosy.vercel.app/', title: 'Your tasks.', back: 'the board' },
+    '/crm/login': { home: 'https://timetobuild-crm.vercel.app/', title: 'Your CRM.', back: 'the CRM' }
+  }
+  var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '')
+  var app = Object.prototype.hasOwnProperty.call(APPS, path) ? APPS[path] : null
   var CLIENT_ID = '146580154171-r9aqte17ar2uq3t8gdk4sr4jlrp6bd05.apps.googleusercontent.com'
   var msg = function (t) { document.getElementById('msg').textContent = t }
+  if (!app) return msg('Open the app first, and tap Sign in there.')
+  document.getElementById('title').textContent = app.title
+  msg('Sign in with Google to open ' + app.back + '.')
   var nonce = new URLSearchParams(location.search).get('n') || ''
-  if (!/^[0-9a-f]{64}$/.test(nonce)) return msg('Open the board first, and tap Sign in there.')
+  if (!/^[0-9a-f]{64}$/.test(nonce)) return msg('Open ' + app.back + ' first, and tap Sign in there.')
 
   var gsi = document.createElement('script')
   gsi.src = 'https://accounts.google.com/gsi/client'
@@ -44,8 +53,8 @@
       client_id: CLIENT_ID,
       nonce: nonce,
       callback: function (r) {
-        msg('Signed in. Going back to the board…')
-        location.replace(BOARD + '#id_token=' + encodeURIComponent(r.credential))
+        msg('Signed in. Going back to ' + app.back + '…')
+        location.replace(app.home + '#id_token=' + encodeURIComponent(r.credential))
       }
     })
     google.accounts.id.renderButton(document.getElementById('g'), { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with' })
