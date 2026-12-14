@@ -57,6 +57,23 @@ test('shows the chosen time, clear of the header, after a tap on the last time o
   }
 })
 
+test('makes the drawing and the link to the front page one thing to tap on /hej', async ({ page }) => {
+  await mockCalendar(page)
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/hej')
+    const drawing = page.getByTestId('outcome-conveyor')
+    const link = page.getByRole('link', { name: 'Read more at Time To Build' })
+    const frame = page.locator('#story .ln-figure__frame')
+    await expect(frame.filter({ has: drawing }).filter({ has: link })).toHaveCount(1)
+    // A tap on the drawing itself, not on the words.
+    await drawing.scrollIntoViewIfNeeded()
+    const box = (await drawing.boundingBox())!
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(page).toHaveURL('/')
+  }
+})
+
 test('fits /hej on every width', async ({ page }) => {
   await mockCalendar(page)
   for (const width of [320, 390, 768, 1280]) {

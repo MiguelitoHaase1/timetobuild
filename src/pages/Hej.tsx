@@ -54,12 +54,17 @@ export function Hej() {
             </div>
           </section>
 
-          {/* Only the little drawing and the way to the rest. Michael dropped the slides and the story here, 13 Dec 2026. */}
-          <section ref={storyRef} id="story" aria-label={hej.more} className={`ln-section gap-8 transition-opacity duration-500 motion-reduce:transition-none ${filling ? 'opacity-30' : ''}`}>
+          {/* One thing after the booking: the little drawing with the way to the rest in its frame, like a closed video. The link covers
+              the whole frame. Michael dropped the slides and the story here, 13 Dec 2026, and joined the two the day after. */}
+          <section ref={storyRef} id="story" aria-label={hej.more} className={`transition-opacity duration-500 motion-reduce:transition-none ${filling ? 'opacity-30' : ''}`}>
             <figure className="ln-figure max-w-[620px]">
-              <div className="ln-figure__frame aspect-auto p-4 sm:p-8"><OutcomeConveyor label={hero.illustrationLabel} /></div>
+              <div className="ln-figure__frame ln-cover aspect-auto">
+                <div className="ln-cover__art p-4 sm:p-8"><OutcomeConveyor label={hero.illustrationLabel} /></div>
+                <a href="/" className="ln-cover__bar">
+                  <span className="ln-cover__play flex-1 justify-between">{hej.more} <span aria-hidden="true">→</span></span>
+                </a>
+              </div>
             </figure>
-            <div><a href="/" className="ln-btn ln-btn--ghost">{hej.more} <span aria-hidden="true">→</span></a></div>
           </section>
         </main>
         <Footer />
