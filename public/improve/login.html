@@ -74,7 +74,11 @@
   var gsi = document.createElement('script')
   gsi.src = 'https://accounts.google.com/gsi/client'
   gsi.onload = function () {
-    google.accounts.id.initialize({ client_id: CLIENT_ID, auto_select: true, callback: function (r) { send(r.credential) } })
+    // The todo board trusts this same client ID. A token with a nonce only opens
+    // it together with the secret behind that nonce, and this one has none. So a
+    // token leaked from an app can't be traded for a session on the board.
+    var nonce = Array.from(crypto.getRandomValues(new Uint8Array(32)), function (b) { return b.toString(16).padStart(2, '0') }).join('')
+    google.accounts.id.initialize({ client_id: CLIENT_ID, nonce: nonce, auto_select: true, callback: function (r) { send(r.credential) } })
     google.accounts.id.renderButton(document.getElementById('g'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with' })
   }
   gsi.onerror = function () { msg('Could not reach Google sign-in.') }
