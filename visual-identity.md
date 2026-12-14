@@ -122,6 +122,7 @@ All are in `lab-notebook.css` and shown in `example.html`.
 | Form | `ln-field`, `ln-choice` | Square fields. The chosen option is filled with ink |
 | Pop-up | `ln-dialog` | A sheet over a dimmed page. Use a real `<dialog>` |
 | Footer | `ln-footer` | Name left, address right |
+| Links under the footer | `ln-more`, `ln-more__link` | A pair: the podcast (phones, after the x) and the project types. Small drawing, serif line, 48px tall, no frame |
 
 Three things learned the hard way:
 

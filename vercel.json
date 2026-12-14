@@ -57,6 +57,14 @@
       "destination": "/listen.html"
     },
     {
+      "source": "/projects",
+      "destination": "https://ttb-portfolio.vercel.app/projects"
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "https://ttb-portfolio.vercel.app/projects/:path*"
+    },
+    {
       "source": "/improve/login",
       "destination": "/improve/login.html"
     }

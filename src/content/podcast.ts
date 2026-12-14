@@ -34,7 +34,7 @@ export const podcast = {
   /** The x. While it plays, the x stops the sound too. */
   close: "Close the podcast",
   stopAndClose: "Stop the podcast and close it",
-  /** After the x: one quiet line under the footer that brings the box back. */
+  /** After the x: a link under the footer, with a drawing of a microphone, that brings the box back. */
   bringBack: "Listen to this page as a podcast",
   listen: "Listen",
   play: "Play",

@@ -4,7 +4,9 @@ import path from 'path'
 import sourceStamp from './babel-source-stamp'
 
 // Michael's calendar answers through his booking page. vercel.json does the same on the live site.
+// /projects is another site, the project types (~/AI/Products/ttb-portfolio). vercel.json serves it on this address, and so do dev and preview.
 const proxy = {
+  '/projects': { target: 'https://ttb-portfolio.vercel.app', changeOrigin: true },
   '/api/booking': {
     target: 'https://hej-michael.lovable.app',
     changeOrigin: true,

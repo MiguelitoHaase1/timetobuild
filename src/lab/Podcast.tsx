@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } f
 import { INK, SHEET, YELLOW } from '@/components/ui/drawingColours'
 import { podcast } from '@/content'
 import { useAnalytics, useMediaQuery } from '@/hooks'
-import { Note, PlayButton, PlayIcon, SaveButton, SeekBar, SkipButtons } from './PodcastPlayer'
+import { More, PodcastDrawing } from './More'
+import { Note, PlayButton, SaveButton, SeekBar, SkipButtons } from './PodcastPlayer'
 import { usePodcast } from './usePodcast'
 import { useSavePodcast } from './useSavePodcast'
 
@@ -92,7 +93,7 @@ const BOX_HEIGHT = 112
  * a box that is part of the page from the start interrupts nobody, and the only other place the podcast can be found is the link that Save gives (pages/Listen.tsx).
  * Before play: four drawings that say when it fits, one line, Save, play and an x. Once it plays, the same box is the player.
  * Save is top left and play bottom right, "because then it's easily accessible on your thumb" (Michael, 13 Dec 2026).
- * The x stops the sound and closes the box, for this visit and the next. One line under the footer brings it back.
+ * The x stops the sound and closes the box, for this visit and the next. A link under the footer brings it back, above the link to the project types (lab/More.tsx).
  * Under the footer there is as much empty room as the box is tall, so everything on the page can be scrolled clear of it.
  */
 function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
@@ -161,12 +162,16 @@ function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
       {/* Always here, also while the box is closed, so the place in the podcast is kept. It asks for nothing before the first play. */}
       <audio {...audioProps} data-testid="podcast-audio" />
 
-      {closed ? (
-        <button ref={backRef} type="button" onClick={bringBack} data-testid="podcast-back" className="ln-listen__back">
-          <PlayIcon />
-          {podcast.bringBack}
-        </button>
-      ) : (
+      {/* The pair of links under the footer. The podcast's own link is only there once the box is closed. */}
+      <More>
+        {closed && (
+          <button ref={backRef} type="button" onClick={bringBack} data-testid="podcast-back" className="ln-more__link">
+            <PodcastDrawing />
+            <span>{podcast.bringBack}</span>
+          </button>
+        )}
+      </More>
+      {!closed && (
         <>
           <div aria-hidden="true" data-testid="podcast-room" className="ln-listen__room" style={{ height: height + 8 }} />
           <aside ref={boxRef} className="ln-listen" data-testid="podcast" data-state={started ? 'open' : 'closed'} aria-label={podcast.label}>
@@ -196,12 +201,12 @@ function PodcastBox({ onStarted, closed, setClosed, counted }: BoxProps) {
   )
 }
 
-/** Phones only: from 768px up there is no podcast on the page at all. Once it has started it stays, so turning the phone on its side doesn't cut the sound. */
+/** Phones only: from 768px up there is no podcast on the page at all, only the link to the project types. Once it has started it stays, so turning the phone on its side doesn't cut the sound. */
 export function Podcast() {
   const narrow = useMediaQuery('(max-width: 767px)')
   const [started, setStarted] = useState(false)
   const [closed, setClosed] = useState(wasClosed)
   const counted = useRef(false)
   const onStarted = useRef(() => setStarted(true)).current
-  return narrow || started ? <PodcastBox {...{ onStarted, closed, setClosed, counted }} /> : null
+  return narrow || started ? <PodcastBox {...{ onStarted, closed, setClosed, counted }} /> : <More />
 }

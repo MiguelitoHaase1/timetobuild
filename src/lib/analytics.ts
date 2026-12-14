@@ -72,6 +72,8 @@ export const ANALYTICS_EVENTS = {
   // Save was pressed. `how`: shared, cancelled (the share menu was closed again), copied, or shown (the address, when copying was refused)
   PODCAST_SAVE: 'podcast_save',
   PODCAST_DOWNLOAD: 'podcast_download',
+  // The link under the footer to the project types at /projects
+  PROJECTS_LINK_CLICK: 'projects_link_click',
   FILM_CLOSE: 'film_close',
   FILM_SOUND_ON: 'film_sound_on',
 

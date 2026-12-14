@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import * as posthogReact from '@posthog/react'
 import { act, cleanup, fireEvent, render, screen } from '@/test/test-utils'
 import App from '@/App'
-import { podcast } from '@/content'
+import { podcast, projects } from '@/content'
 import { Listen } from '@/pages/Listen'
 
 /** jsdom has no real media. These stand-ins do what a browser does that the player listens for: they fire the events. */
@@ -507,5 +508,69 @@ describe('/listen, the page a saved link opens', () => {
     render(<Listen />)
     expect(screen.getByRole('link', { name: podcast.listenPage.download })).toHaveAttribute('href', expect.stringContaining(`${podcast.src}?download=`))
     expect(screen.getByRole('link', { name: new RegExp(podcast.listenPage.read) })).toHaveAttribute('href', '/')
+  })
+})
+
+describe('The two links under the footer: the podcast, and the types of projects', () => {
+  const link = () => screen.getByTestId('projects-link') as HTMLAnchorElement
+  const follows = (first: Element, second: Element) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
+
+  it('shows the projects link at every width, as a normal link in the same tab, with a drawing', () => {
+    for (const phone of [true, false]) {
+      screenIs(phone)
+      render(<App />)
+      expect(link()).toHaveTextContent('Types of projects that Time To Build engages with')
+      expect(link()).toHaveTextContent(projects.link)
+      expect(link().getAttribute('href')).toBe('/projects')
+      expect(link().hasAttribute('target')).toBe(false)
+      expect(link().querySelector('svg[aria-hidden="true"]')).not.toBeNull()
+      expect(follows(document.querySelector('footer')!, link())).toBe(true)
+      cleanup()
+    }
+  })
+
+  it('keeps the podcast off wide screens: there the projects link stands alone', () => {
+    screenIs(false)
+    render(<App />)
+    expect(screen.getByTestId('more-links').querySelectorAll('a, button')).toHaveLength(1)
+    expect(screen.queryByTestId('podcast-back')).toBeNull()
+  })
+
+  it('stands above the empty room while the box is open, so it scrolls clear of the box', () => {
+    render(<App />)
+    expect(screen.queryByTestId('podcast-back')).toBeNull()
+    expect(follows(link(), screen.getByTestId('podcast-room'))).toBe(true)
+    expect(follows(link(), screen.getByTestId('podcast'))).toBe(true)
+  })
+
+  it('pairs with the podcast link once the box is closed: podcast first, projects under it, each with its own drawing', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByTestId('podcast-close'))
+    const back = screen.getByTestId('podcast-back')
+    const pair = screen.getByTestId('more-links')
+    expect([...pair.querySelectorAll('a, button')]).toEqual([back, link()])
+    expect(back.querySelector('svg[aria-hidden="true"]')).not.toBeNull()
+    expect(back.querySelector('svg')!.innerHTML).not.toBe(link().querySelector('svg')!.innerHTML)
+    expect(back).toHaveTextContent(podcast.bringBack)
+    // The same link element before and after: closing the box does not move the reader's place.
+    await userEvent.click(back)
+    expect(link()).toBeInTheDocument()
+  })
+
+  it('counts a click on the projects link', async () => {
+    const capture = vi.fn()
+    const posthog = vi.spyOn(posthogReact, 'usePostHog').mockReturnValue({ capture } as unknown as ReturnType<typeof posthogReact.usePostHog>)
+    render(<App />)
+    link().addEventListener('click', (event) => event.preventDefault())
+    await userEvent.click(link())
+    expect(capture).toHaveBeenCalledWith('projects_link_click', expect.objectContaining({ location: 'under_footer' }))
+    posthog.mockRestore()
+  })
+
+  it('reaches the projects site on the live address, front page and everything under it', () => {
+    const { rewrites, trailingSlash } = JSON.parse(readFileSync('vercel.json', 'utf8'))
+    expect(trailingSlash).toBe(false)
+    expect(rewrites).toContainEqual({ source: '/projects', destination: 'https://ttb-portfolio.vercel.app/projects' })
+    expect(rewrites).toContainEqual({ source: '/projects/:path*', destination: 'https://ttb-portfolio.vercel.app/projects/:path*' })
   })
 })
