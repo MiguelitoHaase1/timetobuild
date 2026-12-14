@@ -1,4 +1,4 @@
-import { About, Contact } from './lab/About'
+import { About, Contact, Partners } from './lab/About'
 import { Footer } from './lab/Footer'
 import { Header } from './lab/Header'
 import { Hero } from './lab/Hero'
@@ -17,6 +17,7 @@ function App() {
         <Method />
         <Results />
         <About />
+        <Partners />
         <Contact />
         <Footer />
         <Podcast />

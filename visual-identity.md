@@ -80,7 +80,8 @@ Fonts come from Google Fonts. The link is at the top of `tokens.css`.
 - **One column of sections**, `clamp(104px, 11vw, 144px)` apart. The first headline sits 64px under the header.
   Inside a section, 16px between blocks.
 - **Text beside a figure** (`ln-split`): text left, figure right, 56px between. They stack on a phone.
-- **Lines, not boxes.** Group with a rule above: 1px, or 1.5px for emphasis.
+- **One pale green line above each part of the page** (`ln-ruled`), also above the partners and the closing sheet. Not above
+  the opening or the yellow band. Inside a part, group with space, not lines or boxes.
 
 ## The order of a page
 

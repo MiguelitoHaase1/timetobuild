@@ -196,10 +196,10 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 
-  it('tells the story in order: hero, why now, the problem, the approach, outcomes, about, contact', () => {
+  it('tells the story in order: hero, why now, the problem, the approach, outcomes, about, partners, contact', () => {
     const { container } = render(<App />)
     const ids = Array.from(container.querySelectorAll('section')).map((section) => section.id)
-    expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'about', 'contact'])
+    expect(ids).toEqual(['hero', 'why', 'problem', 'approach', 'impact', 'about', 'partners', 'contact'])
   })
 
   it('tells the problem apart from the software factory: two drawings, two sections', () => {

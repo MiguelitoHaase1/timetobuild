@@ -16,7 +16,7 @@ function LogoRow({ logo, name, title, line }: { logo: string; name: string; titl
   )
 }
 
-/** Who Michael is: where he worked and studied. Then, last, who he brings in when a job needs more. */
+/** Who Michael is: where he worked and studied. */
 export function About() {
   const { trackEvent, EVENTS } = useAnalytics()
   const sectionRef = useSectionTracking('about')
@@ -59,22 +59,29 @@ export function About() {
         </ul>
         <p className="mt-4 font-mono text-[14px]">{career.awardsLabel}: {career.awards.join(' · ')}</p>
       </div>
+    </section>
+  )
+}
 
-      <div data-testid="partners" className="ln-split pt-8">
-        <div className="ln-stack">
-          <p className="ln-h3">{partners.heading}</p>
-          <p>{partners.body}</p>
-        </div>
-        <ul aria-label={partners.label} className="grid grid-cols-2 gap-px border-[1.5px] border-ink bg-ink">
-          {partners.companies.map((company) => (
-            <li key={company.name} className="bg-sheet">
-              <a href={company.url} target="_blank" rel="noopener noreferrer" className="flex h-28 items-center justify-center px-5 hover:bg-paper md:px-8">
-                <img src={company.logo} alt={company.name} loading="lazy" className="max-h-[56px] w-full max-w-[140px] object-contain" />
-              </a>
-            </li>
-          ))}
-        </ul>
+/** Who he brings in when a job needs more. Its own part, so the line over it keeps it apart from his CV. */
+export function Partners() {
+  const sectionRef = useSectionTracking('partners')
+
+  return (
+    <section ref={sectionRef} id="partners" data-testid="partners" className="ln-split ln-ruled">
+      <div className="ln-stack">
+        <p className="ln-h3">{partners.heading}</p>
+        <p>{partners.body}</p>
       </div>
+      <ul aria-label={partners.label} className="grid grid-cols-2 gap-px border-[1.5px] border-ink bg-ink">
+        {partners.companies.map((company) => (
+          <li key={company.name} className="bg-sheet">
+            <a href={company.url} target="_blank" rel="noopener noreferrer" className="flex h-28 items-center justify-center px-5 hover:bg-paper md:px-8">
+              <img src={company.logo} alt={company.name} loading="lazy" className="max-h-[56px] w-full max-w-[140px] object-contain" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -91,18 +98,20 @@ export function Contact() {
   }
 
   return (
-    <section ref={sectionRef} id="contact" data-testid="contact-section" className="ln-sheet">
-      <h2 className="ln-h2">{contact.mainText}</h2>
-      <p className="ln-measure">{site.closingBody}</p>
-      <div className="ln-actions items-center">
-        <a href={site.bookingPage} onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'contact_cta' })} className="ln-btn ln-btn--call">
-          {contact.bookingText} <span aria-hidden="true">→</span>
-        </a>
-        <button type="button" aria-expanded={more} aria-label={more ? 'Show less' : 'Show more details'} onClick={toggleMore} className="ln-mono ln-link min-h-[44px] px-1">
-          {more ? <>Less <span aria-hidden="true">↑</span></> : <>More <span aria-hidden="true">↓</span></>}
-        </button>
+    <section ref={sectionRef} id="contact" data-testid="contact-section" className="ln-ruled">
+      <div className="ln-sheet">
+        <h2 className="ln-h2">{contact.mainText}</h2>
+        <p className="ln-measure">{site.closingBody}</p>
+        <div className="ln-actions items-center">
+          <a href={site.bookingPage} onClick={() => trackEvent(EVENTS.CTA_CLICK_BOOKING, { location: 'contact_cta' })} className="ln-btn ln-btn--call">
+            {contact.bookingText} <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" aria-expanded={more} aria-label={more ? 'Show less' : 'Show more details'} onClick={toggleMore} className="ln-mono ln-link min-h-[44px] px-1">
+            {more ? <>Less <span aria-hidden="true">↑</span></> : <>More <span aria-hidden="true">↓</span></>}
+          </button>
+        </div>
+        {more && <p className="ln-note ln-measure">{contact.expandedText}</p>}
       </div>
-      {more && <p className="ln-note ln-measure">{contact.expandedText}</p>}
     </section>
   )
 }

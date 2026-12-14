@@ -39,8 +39,9 @@ html { scroll-padding-top: 96px; }
 .ln-btn--call:hover { background: var(--ln-ink); border-color: var(--ln-ink); }
 
 /* The only line on the paper: a pale green one over each main part, and over the quote in the opening. Inside a part, space does
-   the work. Black lines were "way too aggressive", and there were too many of them (Michael, 13 Dec 2026). The yellow band and the
-   closing sheet have their own edges. A link to a section stops with the line just behind the header, so two lines never stand together. */
+   the work. Black lines were "way too aggressive", and there were too many of them (Michael, 13 Dec 2026). The yellow band has
+   its own edges. The closing sheet has a line since 14 Dec: he wanted one between his CV, the partners and the way to reach him.
+   A link to a section stops with the line just behind the header, so two lines never stand together. */
 .ln-ruled { border-top: var(--ln-rule-soft); padding-top: 32px; scroll-margin-top: -32px; }
 
 /* What the client gains: the one band of colour on the page, and the biggest headline after the first. */

@@ -289,7 +289,7 @@ test('has Save top left and play under the thumb, in the same spot once it plays
 test('starts every main part under a pale line, and draws no other line on the paper', async ({ page }) => {
   await page.goto('/')
   const line = (id: string) => page.locator(`#${id}`).evaluate((el) => parseFloat(getComputedStyle(el).borderTopWidth))
-  for (const id of ['why', 'problem', 'approach', 'about']) expect(await line(id), id).toBe(1)
+  for (const id of ['why', 'problem', 'approach', 'about', 'partners', 'contact']) expect(await line(id), id).toBe(1)
   for (const id of ['hero', 'impact']) expect(await line(id), id).toBe(0)
 
   // Nothing inside a part, also when everything is open: no line between the companies in the CV. Frames, drawings, buttons and links don't count.
@@ -299,7 +299,7 @@ test('starts every main part under a pale line, and draws no other line on the p
     .filter((el) => { const s = getComputedStyle(el); return (parseFloat(s.borderTopWidth) > 0) !== (parseFloat(s.borderLeftWidth) > 0) || (parseFloat(s.borderBottomWidth) > 0) !== (parseFloat(s.borderLeftWidth) > 0) })
     .map((el) => `${el.id || el.dataset.testid || el.className} ${getComputedStyle(el).borderTopColor}`))
   const pale = 'rgba(60, 110, 70, 0.4)'
-  expect(lines).toEqual([`hero-quote ${pale}`, `why ${pale}`, `problem ${pale}`, `approach ${pale}`, `about ${pale}`])
+  expect(lines).toEqual([`hero-quote ${pale}`, `why ${pale}`, `problem ${pale}`, `approach ${pale}`, `about ${pale}`, `partners ${pale}`, `contact ${pale}`])
 
   // A link to a section leaves the line behind the header, and the writing just clear of it.
   await page.goto('/')
