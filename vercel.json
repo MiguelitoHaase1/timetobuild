@@ -67,6 +67,10 @@
     {
       "source": "/improve/login",
       "destination": "/improve/login.html"
+    },
+    {
+      "source": "/todo/login",
+      "destination": "/todo/login.html"
     }
   ]
 }
