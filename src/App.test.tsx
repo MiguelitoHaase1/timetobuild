@@ -86,7 +86,22 @@ describe('App', () => {
     expect(logo).toHaveAttribute('href', '#top')
     expect(within(logo).getByRole('img').getAttribute('src')).toMatch(/Time-To-Build\.svg|^data:image\/svg/)
     const drawn = (file: string) => [...readFileSync(file, 'utf8').matchAll(/ d="([^"]+)"/g)].map((match) => match[1])
-    expect(drawn('public/favicon.svg')).toEqual(drawn('design/logo/Time-To-Build.svg').slice(0, 2))
+    expect(drawn('public/piece-t.svg').slice(1)).toEqual(drawn('design/logo/Time-To-Build.svg').slice(0, 2))
+  })
+
+  // Michael, 14 Dec 2026: the T on pure white is the icon, and the site is an app he can save on his phone.
+  it('can be saved as an app from every page, with the T on pure white', () => {
+    const manifest = JSON.parse(readFileSync('public/manifest.json', 'utf8'))
+    expect(manifest).toMatchObject({ name: 'Time To Build', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#FFFFFF' })
+    const size = (file: string) => { const png = readFileSync(`public/${file}`); return `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}` }
+    expect(manifest.icons.map((icon: { sizes: string; purpose: string }) => `${icon.sizes} ${icon.purpose}`)).toEqual(['192x192 any', '512x512 any', '512x512 maskable'])
+    for (const icon of manifest.icons) expect(size(icon.src)).toBe(icon.sizes)
+    expect(size('piece-t-180.png')).toBe('180x180')
+    expect(readFileSync('public/piece-t.svg', 'utf8')).toContain('<path fill="#FFFFFF" d="M0 0h512v512H0z"/>')
+    for (const page of ['index.html', 'hej.html', 'listen.html']) {
+      const html = readFileSync(page, 'utf8')
+      for (const link of ['rel="manifest" href="/manifest.json"', 'rel="apple-touch-icon" href="/piece-t-180.png"', 'rel="icon" type="image/svg+xml" href="/piece-t.svg"']) expect(html, page).toContain(link)
+    }
   })
 
   // Michael, 12 Dec 2026: "take away my avatar from all the thumbnails (too noisy)".

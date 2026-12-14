@@ -46,7 +46,7 @@ text on yellow 4.6, sheet on red 6.0. All pass WCAG AA. Two do not, for small te
 A scale that means something, such as the governance grid on the site, may run from green through yellow to
 red. That is data, not decoration. Put words in the cells too.
 
-There is no dark version of the page. The browser tab icon has one: its ink squares turn to sheet.
+There is no dark version of the page. The browser tab icon stands on its own white tile, so it needs none.
 
 ## Type
 
@@ -139,6 +139,8 @@ Three things learned the hard way:
 - Top left, 32px tall on a wide screen, 18px at the least on a phone. Leave one square of space around it.
 - On paper, sheet or white. There is no version for dark backgrounds, so don't put it on ink.
 - In a tight spot use the squares alone: `logo/icon.svg`.
+- The app and tab icon is the T on pure white, `public/piece-t*`. It comes from `design-ttb/assets/app-icons/make-icons.mjs`,
+  where every app has its own Tetris piece. A new picture needs a new file name.
 - The name is written "Time To Build", with three capitals.
 
 ## Drawings
